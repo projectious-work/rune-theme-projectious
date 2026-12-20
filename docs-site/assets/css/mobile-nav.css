@@ -1,0 +1,27 @@
+/* Temporary fix: brand-theme-hugo-vanilla v0.4.0 hides the main menu below
+   1024px and offers no replacement. Show it as a second header row instead.
+   Remove this file and layouts/partials/hooks/styles-end.html once the theme
+   has its own narrow-screen menu: https://github.com/projectious-work/brand-theme-hugo-vanilla/issues/79 */
+@media (max-width: 1023px) {
+  :root { --header-h: 108px; }
+  .header { flex-wrap: wrap; align-content: center; row-gap: 4px; }
+  /* Let the search box shrink, so the first row never wraps. */
+  .searchbox { flex: 1 1 0; min-width: 0; }
+  .header__nav {
+    display: flex;
+    order: 1;
+    /* Line the link text up with the logo. */
+    flex: 0 0 calc(100% + 16px);
+    min-width: 0;
+    margin: 0 -8px;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .header__nav a {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+}

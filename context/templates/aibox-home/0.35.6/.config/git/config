@@ -1,0 +1,27 @@
+[core]
+    editor = vim
+    pager = delta
+[init]
+    defaultBranch = main
+[pull]
+    rebase = true
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    syntax-theme = aibox
+    light = false
+    navigate = true
+    line-numbers = true
+    side-by-side = false
+    hunk-header-decoration-style = "#8F94B1" box bold
+    file-decoration-style = "#82AAFF" ul bold
+    minus-style = syntax "#553C4B"
+    minus-emph-style = syntax "#553C4B" bold
+    plus-style = syntax "#4B564F"
+    plus-emph-style = syntax "#4B564F" bold
+    zero-style = syntax "#585048"
+[merge]
+    conflictStyle = zdiff3
+
+[include]
+    path = ~/.config/git/aibox-github.inc

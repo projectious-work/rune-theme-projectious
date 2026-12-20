@@ -1,0 +1,5 @@
+module github.com/projectious-work/rune-theme-projectious/docs-site
+
+go 1.22
+
+require github.com/projectious-work/brand-theme-hugo-vanilla v0.4.0

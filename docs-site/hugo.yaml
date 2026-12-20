@@ -1,0 +1,91 @@
+baseURL: "https://projectious-work.github.io/rune-theme-projectious/"
+title: rune-theme-projectious
+# Rendered in the theme's footer.
+copyright: >-
+  &copy; 2026 <a href="https://projectious.work">projectious.work</a> &middot;
+  <a href="https://github.com/projectious-work/rune-theme-projectious">GitHub</a> &middot;
+  <a href="https://github.com/projectious-work/rune-theme-projectious/blob/main/CONTRIBUTING.md">Contributing</a> &middot;
+  <a href="https://github.com/projectious-work/rune-theme-projectious/blob/main/SECURITY.md">Security</a> &middot;
+  <a href="https://github.com/projectious-work/rune-theme-projectious/blob/main/LICENSE">MIT License</a>
+enableRobotsTXT: true
+
+module:
+  imports:
+    - path: github.com/projectious-work/brand-theme-hugo-vanilla
+  mounts:
+    - source: content
+      target: content
+    - source: assets
+      target: assets
+    - source: layouts
+      target: layouts
+    - source: static
+      target: static
+    - source: node_modules/@tabler/icons/icons/outline
+      target: assets/tabler-icons/outline
+    # Mermaid is served from this site, not from a CDN (params.selfHostAssets).
+    - source: node_modules/mermaid/dist/mermaid.min.js
+      target: static/vendor/mermaid/mermaid.min.js
+
+# Tailwind reads the class inventory that Hugo writes.
+build:
+  buildStats:
+    enable: true
+
+security:
+  exec:
+    allow: ["^(dart-)?sass$", "^go$", "^git$", "^node$", "^postcss$", "^tailwindcss$"]
+
+markup:
+  highlight:
+    noClasses: false
+
+outputs:
+  home: [HTML, RSS, SearchIndex, LLMS]
+  page: [HTML, Markdown]
+  section: [HTML, RSS, Markdown]
+
+outputFormats:
+  SearchIndex:
+    mediaType: application/json
+    baseName: index
+    isPlainText: true
+    notAlternative: true
+  LLMS:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  Markdown:
+    mediaType: text/markdown
+    isPlainText: true
+    permalinkable: true
+
+params:
+  description: "The projectious.work brand as a theme for Rune, the native Rust UI toolkit."
+  version: "Pre-release"
+  github: "https://github.com/projectious-work/rune-theme-projectious"
+  brand:
+    wordmark: rune-theme-projectious
+  darkSurface: navy
+  selfHostAssets: true
+  sidebarSections: [docs]
+  build:
+    tailwind: true
+  editURL:
+    default: "https://github.com/projectious-work/rune-theme-projectious/edit/main/docs-site/content/"
+
+menus:
+  main:
+    - name: Getting started
+      pageRef: /docs/getting-started
+      weight: 10
+    - name: Documentation
+      pageRef: /docs
+      weight: 20
+    - name: Roadmap
+      pageRef: /roadmap
+      weight: 30
+    - name: Releases
+      pageRef: /releases
+      weight: 40

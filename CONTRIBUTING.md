@@ -1,0 +1,62 @@
+# Contributing
+
+Contributions are welcome. For anything larger than a small fix, open an
+[issue](https://github.com/projectious-work/rune-theme-projectious/issues) first.
+
+## Where a change belongs
+
+| Change | Repository |
+|---|---|
+| How a brand value maps to a Rune token | This one |
+| A new or different brand colour, size or font | [brand](https://github.com/projectious-work/brand) |
+| A generic component, or a token type it needs | [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended) |
+| A bug in Rune or Rune Kit | [rune](https://github.com/anomalyco/rune) |
+
+## Set up
+
+The dev container is described by `aibox.toml` and managed with
+[aibox](https://github.com/projectious-work/aibox). After changing that file,
+run `aibox apply` on the host.
+
+To work on the documentation without the container, install Hugo Extended
+0.157 or newer, Go 1.22 or newer, and Node.js 20 or newer with npm.
+
+```sh
+./scripts/serve-docs.sh    # live preview
+./scripts/build-docs.sh    # production build into docs-site/public/
+```
+
+There is no Rust code yet. Build, test and lint commands will be added here
+with the crate.
+
+## Rules for theme changes
+
+- Take every value from the pinned brand release. Do not pick colours from
+  screenshots or derive them from an accent colour.
+- If the brand has no value for something, such as a chart series palette,
+  propose one in an issue. Label it as a proposal until the owner approves it.
+- Keep component behaviour out of this repository.
+- Describe planned behaviour as planned. Documentation must not present it as
+  available.
+
+## Pull requests
+
+1. Branch from `main` using `feat/`, `fix/`, `docs/` or `chore/`.
+2. Use [Conventional Commits](https://www.conventionalcommits.org/), for
+   example `docs: explain the dark appearances`.
+3. Add user-visible changes to `CHANGELOG.md` under *Unreleased*.
+4. Run `./scripts/build-docs.sh` when documentation changed, and say in the
+   pull request what you checked. There is no hosted CI.
+
+The owner approves every merge, and pull requests are squash-merged.
+Contributions are licensed under the [MIT License](LICENSE) and follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Publishing the documentation
+
+Maintainers publish from a clean, pushed `main`:
+
+```sh
+./scripts/deploy-docs.sh --dry-run    # build and commit locally, push nothing
+./scripts/deploy-docs.sh              # push to gh-pages
+```
