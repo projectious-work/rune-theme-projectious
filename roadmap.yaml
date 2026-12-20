@@ -29,7 +29,7 @@ groups:
         dependencies: [RM-1]
       - id: RM-5
         title: Accessibility preferences
-        summary: Users can adjust contrast, focus visibility, text size, spacing, motion and transparency.
+        summary: Users can adjust contrast, text size, spacing, motion and transparency.
         status: planned
         dependencies: [RM-3]
       - id: RM-6
@@ -49,7 +49,7 @@ groups:
     title: Stable release
     items:
       - id: RM-8
-        title: Published, stable crate
-        summary: Applications can depend on a published crate with an API stability policy, migration notes and a software bill of materials.
+        title: Stable release
+        summary: Applications can depend on a signed, stable release with an API stability policy, migration notes and a software bill of materials.
         status: planned
         dependencies: [RM-4, RM-5, RM-6, RM-7]

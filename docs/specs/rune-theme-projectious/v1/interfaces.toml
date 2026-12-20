@@ -60,8 +60,8 @@ check = "every Kit value is listed as brand, derived, or known deviation; each b
 id = "gallery"
 name = "Theme gallery"
 status = "planned"
-requirements = ["RTP-021"]
-check = "each supported component state can be opened in each appearance"
+requirements = ["RTP-021", "RTP-030"]
+check = "each supported component state can be opened in each appearance; the focus ring is clearly visible in all three"
 
 [[surface]]
 id = "release"

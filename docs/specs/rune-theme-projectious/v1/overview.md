@@ -11,7 +11,7 @@ theme and its values, separate from the reusable components in `rune-kit-extende
 ## Why a theme crate, and only that
 
 Rune Kit components read all their styling from a `Kit`. Supplying a complete `Kit` therefore brands
-every component at once. The component library must stay usable by applications with another brand, so
+the components together, except for the listed deviations. The component library must stay usable by applications with another brand, so
 no component may live here and `rune-kit-extended` must never depend on this crate.
 
 ## Decisions this specification asks the owner to make

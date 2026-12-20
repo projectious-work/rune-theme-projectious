@@ -64,14 +64,17 @@ source code.
 - **RTP-018** Text and the parts needed to recognise and operate a control SHALL meet the contrast
   minimums of *WCAG 2.2 AA*. A pair that does not meet them SHALL be listed as a known deviation.
 - **RTP-030** Where a brand default does not meet `RTP-018` and the brand offers a stronger variant,
-  the product SHALL use the stronger variant by default. This applies to the focus ring.
+  the product SHALL use the stronger variant by default. This applies to the focus ring, which SHALL
+  reach at least 3:1 against the page and surface in every appearance; a weaker ring SHALL NOT be
+  accepted as a known deviation.
 - **RTP-031** The brand owner SHALL approve the list of derived values and known deviations before a
   release. Each deviation SHALL state its reason and its effect on users.
 - **RTP-019** Applications SHALL be able to offer each of these preferences, independently and in
   every appearance: high contrast, text size from 100 % to 200 %, loose spacing, reduced motion and
   reduced transparency. The strong focus ring (`RTP-030`) SHALL always be on.
 - **RTP-032** While the user has not set a preference in the application, contrast, text size, motion
-  and transparency SHALL follow the system setting where Rune reports it.
+  and transparency SHALL follow the system setting where Rune reports it. A system text size outside
+  the range in `RTP-019` SHALL be limited to that range.
 - **RTP-020** The product SHALL supply the brand fonts and the Tabler icons with their licence
   notices.
 - **RTP-021** The gallery SHALL show the states of each supported component in each appearance, drawn

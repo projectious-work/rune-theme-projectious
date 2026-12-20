@@ -24,7 +24,7 @@ Planned scope:
 - **Brand token values**, generated from a pinned brand release.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 - **Fonts and icons:** Plus Jakarta Sans, Source Sans 3, IBM Plex Mono and Tabler outline icons.
-- **Accessibility preferences:** contrast, focus, text size, spacing, motion and transparency.
+- **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is always on.
 - **Values for extended components** such as charts, data grids and planning views.
 
 Not in scope: components and their behaviour. Generic components and the token
