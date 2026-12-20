@@ -181,3 +181,223 @@ implementation track, **CHK** a check in `scripts/check.sh`, **REV** review, **V
 A fresh Claude Code sub-agent, model `claude-opus-5-5`, provider Anthropic. It receives the plan,
 the three frozen specifications and the standards, but not the author's reasoning. At most 2 rounds
 (BUD-008).
+
+## 2026-12-20 Plan review, round 1
+
+Reviewer as designated above. Usage: 144 459 tokens, 39 tool uses, 5 minutes 15 seconds
+(BUD-020). Verdict: not ready. Two blocking findings (B1 missing documentation page, B2 tests and
+generator acceptance tests without owner), seven important ones (I1 build cost, I2 branch names,
+I3 information barrier, I4 report not on the baseline, I5 licence decision too late, I6 missing
+configuration, I7 class labels) and six low ones. All three specification versions were confirmed
+test-ready, and every Rune item the feature relies on was found public at `834d403`, which closes
+the first risk of revision 1. Every finding is applied in revision 2 below; none is rejected.
+
+## 2026-12-20 Plan (revision 2, replaces revision 1)
+
+This entry corrects and replaces "Plan (revision 1, for review)". Baseline, scope and the seven
+cross-cutting invariants of revision 1 stay as written there; everything else is restated here.
+
+### Information barrier (SDD-034 to SDD-036)
+
+While the barrier lasts, the implementation track does not read `docs/dev-notes/`, any file named
+`acceptance*`, or the acceptance-test branch, and its brief contains no column "AT" of the matrix
+below. The acceptance-test track does not read the implementation branch. The primary session
+writes both briefs and is the only participant that sees both.
+
+### Build settings
+
+Measured with the prototype in the container (8 cores, aarch64 Linux): a one-line change took 246 s
+until the tests ran with the system linker and full debug information, and 6.5 to 8 s with
+`rust-lld` and little debug information. WP1 therefore adds `.cargo/config.toml`
+(`[target.aarch64-unknown-linux-gnu] linker = "scripts/cc-lld.sh"`), the wrapper
+`scripts/cc-lld.sh`, and `[profile.dev] debug = "line-tables-only"` with
+`[profile.dev.package."*"] debug = false`. Details in `docs/discovery-report.md` (PR 6).
+
+Feature sets, which decide how often Rune is compiled:
+
+| Build | Rune features | When |
+|---|---|---|
+| Theme crate as a consumer sees it | `rune` and `rune-kit` with default features off (RTA-005) | `default-build` check |
+| Tests and examples | dev-dependency `rune` with its default features, which include `headless` and the window | `cargo test`, `cargo build --examples`, clippy, doc |
+| TFN-003 consumer | as a consumer | inside `/workspace` at `tests/consumer/` with an empty `[workspace]`, so it uses `.cargo/config.toml`, and the root `target/` |
+| `switch-cost` in release | dev-dependency set, release profile | once, at checkpoint 5 |
+
+Expected cold run of `scripts/check.sh`: about 15 to 25 minutes on this container (test build
+about 6.5 minutes, plus the default-feature build and the check-mode builds of clippy and doc).
+Warm run: under 1 minute. Checkpoint 1 measures both and records them here. Reference: the first
+prototype build took 19 minutes (`rune-theme-architecture@v1` risk table).
+
+### Requirement inventory (SDD-019)
+
+| Class | Requirements | ISO/IEC 25010 |
+|---|---|---|
+| Public interface | TFN-002, TFN-005–010, TFN-029 | functional suitability: completeness |
+| Brand values and contrast | TFN-011–015, TFN-018–020 | functional suitability: correctness; usability: accessibility |
+| State during a change | TFN-016, TFN-017 | reliability: maturity |
+| Generator and snapshot | TFN-004, TFN-021–025 | maintainability: modifiability |
+| Security | TFN-028, RTA-030 | security: integrity |
+| Compatibility | TFN-001, TFN-003, TFN-031 | compatibility: co-existence |
+| Performance | TFN-030 | performance efficiency: time behaviour |
+| Documentation and examples | TFN-026, TFN-027 | usability: learnability |
+| Persistence, migration | none: nothing is stored, nothing exists to migrate | – |
+| Concurrency | none: the theme holds no state; `KitTheme` takes a plain function | – |
+| Failure behaviour | TFN-023, TFN-024: generator causes and exit status | reliability: fault tolerance |
+| External dependencies | Rune `834d403`, brand `v3.0.2`, crates `yaml-rust2`, `serde`, `serde_json`, `toml`, `thiserror`, `sha2` | – |
+
+### Work packages (SDD-022, SDD-023)
+
+Each requirement has exactly one owning package. Files marked *coordinated* are owned by WP1 and
+edited by later packages of the same track in order; no other agent writes them.
+
+| WP | Files | Owned requirements | Reviewer |
+|---|---|---|---|
+| WP1 Skeleton | `Cargo.toml`*, `Cargo.lock`*, `rust-toolchain.toml`, `.cargo/config.toml`, `scripts/cc-lld.sh`, `.gitattributes`, `clippy.toml`, `deny.toml`, `src/lib.rs`*, `xtask/Cargo.toml`*, `standards.toml` (`languages` adds `"rust"`) | TFN-001, RTA-001–006, RTA-010, RTA-014, RTA-015, RTA-037, RTA-038, RTA-039 | integration owner |
+| WP2 Generator | `xtask/src/**`, `brand/**`, `src/brand.rs` | TFN-004, TFN-021–025, TFN-028, RTA-007–009, RTA-028, RTA-029, RTA-032, RTA-040 | integration owner |
+| WP3 Theme | `src/appearance.rs`, `src/mapping.rs`, `src/theme.rs` | TFN-002, TFN-005–017, TFN-029, RTA-016–019, RTA-023–025, RTA-034 (contrast part), RTA-035 | integration owner |
+| WP4 Structure, coverage and contrast tests | `docs/token-coverage.toml`, `tests/coverage.rs`, `tests/contrast.rs`, `tests/isolation.rs`, `tests/source_scan.rs` | TFN-018–020, RTA-011, RTA-012, RTA-013, RTA-020–022, RTA-030, RTA-036, RTA-042 | integration owner |
+| WP5 Examples | `examples/consumer-minimal.rs`, `examples/switch-cost.rs`, `tests/consumer/**` | TFN-003, TFN-026, TFN-030 | integration owner |
+| WP6 Checks and documentation | `scripts/check.sh`, `compatibility.toml`, `docs-site/content/docs/getting-started.md`, `appearances.md`, `token-mapping.md`, `CHANGELOG.md`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md` (About section) | TFN-027, TFN-031, RTA-026, RTA-027, RTA-044 | integration owner |
+| AT Acceptance tests | `tests/acceptance_*.rs`, `tests/acceptance/**`, `xtask/tests/acceptance_*.rs` | verifies TFN-002–031 and journeys F1–F6; owns no requirement | integration owner, against the contract only |
+| INT Integration | phase branch, this note | SDD-037 loop | conformance verifier |
+
+`tests/source_scan.rs` checks: module dependencies against `interfaces.toml` `[[module]]` (RTA-011);
+colour literals only in `src/brand.rs` (RTA-012); `Kit` fields assigned only in `src/mapping.rs`
+(RTA-013); no `std::net`, `std::fs` or `std::process` in `src/` (RTA-030). `tests/isolation.rs`
+checks that no colour of another appearance appears in a `Kit` (RTA-042). The component-ledger
+test (RTA-043) waits for RM-3.
+
+Acceptance tests of the generator live in `xtask/tests/` because only a test of the `xtask` package
+gets `CARGO_BIN_EXE_xtask`. Each test runs the program in a temporary copy of the files it needs,
+because the generator works on the current directory (TFN-028). Dev-dependencies are limited to
+the catalogue: `toml`, and features of the existing `rune` dependency. The acceptance-test track
+may build a private signature-only stub from `interfaces.toml` to compile its tests; the stub is
+never committed.
+
+### Branches (GIT-007, GIT-013, GIT-034)
+
+Phase `feat/7-rm-1-working-crate`; tracks `feat/7-rm-1-working-crate-impl` and
+`feat/7-rm-1-working-crate-tests`, each in its own worktree with its own `target/`. Issue 7 tracks
+the phase. This plan lives on `chore/rm-1-plan`.
+
+### Agents and models (SDD-024, BUD-005, BUD-015)
+
+Unchanged from revision 1: one implementation sub-agent for WP1–WP6 in order, one fresh
+acceptance-test sub-agent, both `claude-opus-5-5` (the only model `standards.toml` declares), the
+primary session as integration owner, and a fresh conformance verifier after the loop. At most two
+sub-agents run at once.
+
+### Integration checkpoints and rollback
+
+1. After WP1: `cargo build`, and `cargo tree -d` shows one `rune` and one `rune-kit`. Cold and warm
+   times of `scripts/check.sh` recorded here.
+2. After WP2: `cargo run -p xtask -- brand-tokens --check` passes; two runs give identical bytes.
+3. After WP3–WP5: the implementation track's own suite and `scripts/check.sh` pass.
+4. Integration loop (SDD-037): plain-merge both tracks into the phase branch, run the acceptance
+   tests, classify each failure, repeat until all pass without skips. `switch-cost` output format is
+   checked in the dev profile by the acceptance tests.
+5. Integration owner: `scripts/check.sh` on Linux; `cargo run --release --example switch-cost`
+   once, result recorded here; the visual check of `consumer-minimal` (TFN-026) in each appearance
+   through Rune's headless capture, with the images in the pull request for the owner. If capture is
+   not possible at the pin, the owner runs the example once on a machine with a display.
+6. Conformance verification against the same baseline (SDD section 8), then owner approval, then one
+   squash merge of the phase branch (SDD-039). The pull request carries `Spec: theme-foundation@v1`
+   and `Spec: rune-theme-architecture@v1` (SPL-039).
+
+Rollback: nothing on `main` changes before step 6; after it, one revert of the squash commit.
+
+### Security, compatibility, documentation, roadmap
+
+- Security: as revision 1. `cargo deny` with `deny.toml` holding the licence rows of SSC-008 runs
+  once at checkpoint 3, because WP1 adds the first dependencies (RTA-038). The tool must come from
+  the container configuration, not a hand install (VER-028); see the open decisions.
+- Roadmap: after approval, a `chore/` pull request sets RM-1 and RM-2 to `in_progress`; after the
+  merge is verified, another sets them to `done` with `devNote: docs/dev-notes/RM-1-working-crate.md`
+  (RMP-018, RMP-029).
+
+### Traceability (SDD-020, SDD-030)
+
+Methods: **AT** acceptance test, **CT** component or unit test of the implementation track, **CHK**
+a check in `scripts/check.sh`, **REV** review, **VIS** visual check. Classes are those of SDD-030.
+
+#### `theme-foundation@v1`
+
+| Requirement | Method | Class |
+|---|---|---|
+| TFN-001 | CHK (package metadata), REV | covered |
+| TFN-002 | AT, CT: `cargo doc` item list equals `[[item]]`, with derives, `const fn` and `#[non_exhaustive]` | covered |
+| TFN-003 | AT, CHK one-rune | covered |
+| TFN-004 | AT, CT | covered |
+| TFN-005–015 | AT, CT | covered |
+| TFN-016, TFN-017, TFN-029 | AT (headless runtime), CT | covered |
+| TFN-018–020 | AT, CT | covered |
+| TFN-021 | AT, CT | blocked by an unresolved decision: licence of the `brand.yaml` copy, decided at plan approval |
+| TFN-022–025, TFN-028 | AT (every `[[error]]` cause, exit status, `brand.rs` unchanged), CT | covered |
+| TFN-026 | AT (compiles, no colour literal), VIS | covered |
+| TFN-027 | REV, docs build | covered |
+| TFN-030 | AT (output format, dev profile); release run at checkpoint 5 | covered |
+| TFN-031 | AT, CHK compatibility | covered |
+
+#### `rune-theme-architecture@v1`
+
+| Requirement | Method | Class |
+|---|---|---|
+| RTA-001–006, RTA-010, RTA-015, RTA-037, RTA-039 | CHK (default-build, one-rune, lint), REV | covered; RTA-015 through the one-rune check, which fails if `rune-kit-extended` appears |
+| RTA-007–009, RTA-028, RTA-029, RTA-032, RTA-040 | CT, CHK brand-values | covered; RTA-007 and RTA-040 blocked with TFN-021 |
+| RTA-011–013, RTA-030 | CT (`tests/source_scan.rs`) | covered |
+| RTA-014 | REV: no placeholder modules | covered |
+| RTA-016–019, RTA-023–025, RTA-035 | AT, CT, CHK lint and doc | covered |
+| RTA-034 | AT, CT | covered for contrast; text size and preferences deferred with explicit authority (feature scope note, RM-5) |
+| RTA-020–022, RTA-036, RTA-042 | CT, AT | covered |
+| RTA-026, RTA-027, RTA-044 | CHK | covered |
+| RTA-038 | `cargo deny` at checkpoint 3 | covered once the tool decision is made |
+| RTA-033, RTA-041, RTA-043 | – | deferred with explicit authority: module `added_by` entries in `rune-theme-architecture@v1` `interfaces.toml` (RM-3) |
+| RTA-031, RTA-045 | – | deferred with explicit authority: release gates; the feature is "not released on its own" |
+
+#### `rune-theme-projectious@v1`
+
+| Requirement | Through | Class |
+|---|---|---|
+| RTP-001 | TFN-010, TFN-014 | covered |
+| RTP-002 | scope; REV | covered |
+| RTP-003 | TFN-001, RTA-010 | covered |
+| RTP-004 | TFN-010, RTA-001 | covered |
+| RTP-005 | TFN-005 | covered |
+| RTP-006 | TFN-004, RTA-028, RTA-040 | covered (blocked with TFN-021) |
+| RTP-007, RTP-017, RTP-031 | TFN-018, TFN-020, RTA-020, RTA-036 | covered for the fields this feature sets; the rest deferred with explicit authority (feature scope note, RM-3, release) |
+| RTP-009, RTP-013 | REV: no component, adapter or logo is added | covered |
+| RTP-010 | RTA-001 | covered |
+| RTP-011, RTP-012 | REV: no override interface (TFN-002) | covered |
+| RTP-014, RTP-015 | TFN-007 | covered |
+| RTP-016 | TFN-016, TFN-017 | covered |
+| RTP-018, RTP-030 | TFN-015, TFN-019, RTA-022 | covered |
+| RTP-022 | RTA-009, RTA-026 | covered |
+| RTP-023 | RTA-004, TFN-031 | covered |
+| RTP-024 | TFN-031, RTA-044 | covered for the compatibility record; the shared Extended revision deferred with explicit authority (RM-7) |
+| RTP-027 | RTA-030 | covered |
+| RTP-034 | TFN-010, TFN-029 | covered |
+| RTP-008, RTP-036 | – | deferred with explicit authority: RM-7, RM-11 |
+| RTP-019, RTP-032 | – | deferred with explicit authority: RM-5 |
+| RTP-020, RTP-021, RTP-029, RTP-035 | – | deferred with explicit authority: RM-4, RM-6, RM-3 |
+| RTP-025, RTP-026, RTP-028, RTP-033, RTP-037 | – | deferred with explicit authority: release rules; no release in this cycle |
+
+### Risks
+
+| Risk | Effect | Response |
+|---|---|---|
+| Several cold Rune builds per worktree | 15 to 25 minutes before the first full check | Measured at checkpoint 1; feature sets above keep the number fixed |
+| Acceptance tests cannot compile without the crate | Delayed feedback | Private stub from `interfaces.toml`, never committed |
+| Headless capture not available for the visual check | Manual step for the owner | Fallback named in checkpoint 5 |
+
+### Decisions needed from the owner before the tracks start (SDD-017)
+
+1. Merge PR 6 (`docs/discovery-report.md`), which this plan cites.
+2. Confirm that the MIT terms of the brand's `LICENSE.md` §3 cover the copy of `src/data/brand.yaml`
+   in `brand/`. Until then TFN-021, RTA-007 and RTA-040 are blocked.
+3. How `cargo-deny` gets into the container: the aibox Rust add-on offers `cargo-audit` but not
+   `cargo-deny`. Proposal: `post_create_command = "cargo install --locked cargo-deny"` in
+   `aibox.toml`, followed by a container rebuild.
+4. RM-9 has no specification, so under RMP-017 and RMP-025 it can never become `in_progress` or
+   `done`, and RM-1 depends on it. Proposal: set RM-9 to `cancelled` with the rationale "delivered
+   as documentation, `docs/discovery-report.md`", and remove it from RM-1's dependencies. This does
+   not block starting RM-1, because RM-1 stays `planned` until approval.
+5. Approve this plan revision.
