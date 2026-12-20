@@ -1,7 +1,7 @@
 slug = "theme-foundation"
 kind = "feature"
 version = 1
-status = "draft"
+status = "frozen"
 basis = ["rune-theme-architecture@v1"]
 roadmap = ["RM-1", "RM-2"]
 decisions = ["ADR-0001", "ADR-0002", "ADR-0003"]
