@@ -1,0 +1,124 @@
+# Contrast pairs (TFN-019). Ratios are WCAG 2.2 contrast ratios of the values in
+# brand-values.toml, rounded down to two decimals.
+
+[[pair]]
+foreground = "c.text_base"
+background = "c.page"
+minimum = 4.5
+ratio = { light = 14.88, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "c.text_base"
+background = "c.layer_01"
+minimum = 4.5
+ratio = { light = 15.68, navy = 10.04, deep = 11.74 }
+
+[[pair]]
+foreground = "c.text_muted"
+background = "c.page"
+minimum = 4.5
+ratio = { light = 5.30, navy = 6.35, deep = 7.40 }
+
+[[pair]]
+foreground = "c.text_muted"
+background = "c.layer_01"
+minimum = 4.5
+ratio = { light = 5.58, navy = 5.90, deep = 6.89 }
+
+[[pair]]
+foreground = "c.text_faint"
+background = "c.page"
+minimum = 4.5
+ratio = { light = 4.92, navy = 6.35, deep = 7.40 }
+
+[[pair]]
+foreground = "c.text_faint"
+background = "c.layer_01"
+minimum = 4.5
+ratio = { light = 5.18, navy = 5.90, deep = 6.89 }
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.page"
+minimum = 4.5
+ratio = { light = 4.86, navy = 6.99, deep = 8.14 }
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.layer_01"
+minimum = 4.5
+ratio = { light = 5.12, navy = 6.48, deep = 7.58 }
+
+[[pair]]
+foreground = "c.success.fg"
+background = "c.success.bg"
+minimum = 4.5
+ratio = { light = 4.63, navy = 6.42, deep = 6.42 }
+
+[[pair]]
+foreground = "c.warning.fg"
+background = "c.warning.bg"
+minimum = 4.5
+ratio = { light = 4.57, navy = 6.83, deep = 6.83 }
+
+[[pair]]
+foreground = "c.danger.fg"
+background = "c.danger.bg"
+minimum = 4.5
+ratio = { light = 5.55, navy = 6.40, deep = 6.40 }
+
+[[pair]]
+foreground = "c.info.fg"
+background = "c.info.bg"
+minimum = 4.5
+ratio = { light = 4.83, navy = 6.04, deep = 6.04 }
+
+[[pair]]
+foreground = "c.icon_accent"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 3.67, navy = 4.00, deep = 4.66 }
+
+[[pair]]
+foreground = "c.icon_accent"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 3.87, navy = 3.71, deep = 4.34 }
+
+[[pair]]
+foreground = "c.bg_accent"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 4.48, navy = 3.28, deep = 3.82 }
+
+[[pair]]
+foreground = "c.bg_accent"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 4.71, navy = 3.04, deep = 3.56 }
+
+[[pair]]
+foreground = "c.border_focus"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 12.09, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "c.border_focus"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 12.74, navy = 10.04, deep = 11.74 }
+
+# Known deviation (TFN-020): below 3.0 as the edge of a field.
+[[deviation]]
+foreground = "c.border_weak"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+
+# Known deviation (TFN-020): below 3.0 as the edge of a field.
+[[deviation]]
+foreground = "c.border_weak"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }

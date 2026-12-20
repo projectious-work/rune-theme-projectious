@@ -1,0 +1,53 @@
+# theme-foundation: overview (feature, v1)
+
+Non-normative.
+
+## What this delivers
+
+The smallest useful version of the theme: an application adds the crate, calls `theme(choice)`, and
+shows the brand's core colours and corner radii in Light, Navy Dark or Deep Dark. The person can switch
+while the application runs and loses nothing.
+
+It proves the whole path from the brand release to the screen before the larger mapping work of RM-3
+starts. It does not yet look fully like projectious.work: fonts, type sizes, control sizes, shadows and
+icons still come from Rune.
+
+```rust
+use rune_kit::KitCx;
+use rune_theme_projectious::{AppearanceChoice, theme};
+
+// Keep both in the application's state.
+let choice = AppearanceChoice::DeepDark;
+let kit_theme = theme(choice);
+
+// In the view: cx.with_kit(&state.kit_theme, |cx| { ... })
+// In the handler that changes the choice: tx.set_color_scheme(choice.color_scheme());
+```
+
+## Choices made here
+
+1. **Focus ring: midnight in Light, pale midnight in both dark appearances.** The brand's
+   accessibility page gives only the light value, `#1d3352`, which would be almost invisible on Navy
+   Dark (1.2:1). The brand repository's design notes name `midnight-12` for dark, and reject the accent
+   colour because it already means "active". The projectious Hugo theme uses the accent anyway; this
+   theme follows the brand repository.
+2. **Status icons use the darker "on tint" colour.** The brand's light warning colour reaches only
+   about 2.5:1 on white. The brand provides the "on tint" colour for such cases.
+3. **Field edges are a known deviation.** The brand's border colour reaches 1.4:1 to 1.8:1, below the
+   3:1 that the edge of a field needs. This feature keeps the brand's colour and records the gap. RM-3
+   should settle it with the brand owner, because it affects every product with the brand.
+4. **Dark warning colour.** Brand v3.0.2 has two. The theme uses `#eda44a`, the one defined for the
+   warning role; `#e0a92a` belongs to the code colours.
+5. **The smallest radius.** Rune has a radius below the brand's smallest. Both use the brand's 3 units.
+6. **The system's accent colour is ignored.** A brand theme that turned green with the system setting
+   would no longer be the brand's.
+
+## User interface
+
+The crate has no interface of its own, so there are no alternatives to compare here (`SDD-013`). Where
+and how people choose an appearance is the application's design. The example shows one plain way.
+
+## Boundaries
+
+`Kit` values not in the fixture come from Rune's own derivation and may look plain. They are listed in
+`docs/token-coverage.toml`, so nobody has to guess what is brand and what is not.

@@ -1,0 +1,196 @@
+# Everything theme-foundation@v1 makes observable.
+
+# Public items of the library rune_theme_projectious.
+[[item]]
+path = "Appearance"
+signature = "#[non_exhaustive] pub enum Appearance { Light, NavyDark, DeepDark }"
+derives = ["Clone", "Copy", "Debug", "PartialEq", "Eq", "Hash"]
+requirements = ["TFN-002", "TFN-005"]
+
+[[item]]
+path = "Appearance::all"
+signature = "pub const fn all() -> &'static [Appearance]"
+requirements = ["TFN-008"]
+
+[[item]]
+path = "Appearance::is_dark"
+signature = "pub const fn is_dark(self) -> bool"
+requirements = ["TFN-005"]
+
+[[item]]
+path = "AppearanceChoice"
+signature = "#[non_exhaustive] pub enum AppearanceChoice { System, Light, NavyDark, DeepDark }"
+derives = ["Clone", "Copy", "Debug", "Default", "PartialEq", "Eq", "Hash"]
+default = "System"
+requirements = ["TFN-002", "TFN-006"]
+
+[[item]]
+path = "AppearanceChoice::all"
+signature = "pub const fn all() -> &'static [AppearanceChoice]"
+requirements = ["TFN-008"]
+
+[[item]]
+path = "AppearanceChoice::resolve"
+signature = "pub const fn resolve(self, system_dark: bool) -> Appearance"
+requirements = ["TFN-007"]
+
+[[item]]
+path = "AppearanceChoice::color_scheme"
+signature = "pub const fn color_scheme(self) -> rune::ColorScheme"
+requirements = ["TFN-009"]
+
+[[item]]
+path = "theme"
+signature = "pub fn theme(choice: AppearanceChoice) -> rune_kit::KitTheme"
+errors = "none; never panics"
+requirements = ["TFN-010", "TFN-011", "TFN-012", "TFN-013", "TFN-014", "TFN-015", "TFN-016", "TFN-017"]
+
+[[item]]
+path = "BRAND_RELEASE"
+signature = "pub const BRAND_RELEASE: &str"
+value = "v3.0.2"
+requirements = ["TFN-004"]
+
+[packages]
+versions = { rune-theme-projectious = "0.1.0", brand-tokens = "0.1.0" }
+publish = false
+cargo_features = []
+targets = ["macOS", "Linux", "Windows"]
+rune_revision = "834d403ecb1afe59c8ede55881e1de23bc844483"
+requirements = ["TFN-001", "TFN-003"]
+
+[metrics]
+focus_ring = { width = 2.0, offset = 2.0 }
+requirements = ["TFN-015"]
+
+# Normative test data.
+[[fixture]]
+path = "fixtures/brand-values.toml"
+content = "Kit field, token path and value for each appearance"
+requirements = ["TFN-011", "TFN-014", "TFN-025"]
+
+[[fixture]]
+path = "fixtures/contrast.toml"
+content = "contrast pairs with minimum and ratios, and known deviations"
+requirements = ["TFN-019", "TFN-020"]
+
+[snapshot]
+file = "brand/tokens.json"
+source_file = "brand/source.toml"
+repository = "https://github.com/projectious-work/brand"
+tag = "v3.0.2"
+commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
+path = "src/static/downloads/tokens/tokens.json"
+sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
+max_bytes = 1048576
+formats = { colour = "#rrggbb, lower or upper case", radius = "decimal number from 0 to 9999 followed by px" }
+requirements = ["TFN-021", "TFN-025", "TFN-028"]
+
+[command]
+run = "cargo run --locked -p brand-tokens -- [--check]"
+output = "crates/rune-theme-projectious/src/brand.rs"
+success = { status = 0, stdout = "brand values: ok" }
+requirements = ["TFN-022", "TFN-023", "TFN-024", "TFN-028"]
+
+# <...> is replaced by the actual value. One message, on one line.
+[[error]]
+cause = "stale"
+status = 1
+message = "error: crates/rune-theme-projectious/src/brand.rs: not up to date; fix: run cargo run -p brand-tokens"
+only_with = "--check"
+
+[[error]]
+cause = "unreadable"
+status = 1
+message = "error: <file>: cannot be read: <reason>"
+
+[[error]]
+cause = "invalid-source"
+status = 1
+message = "error: brand/source.toml: <key> is missing or invalid"
+
+[[error]]
+cause = "too-large"
+status = 1
+message = "error: brand/tokens.json: larger than 1048576 bytes"
+
+[[error]]
+cause = "hash-mismatch"
+status = 1
+message = "error: brand/tokens.json: SHA-256 is <actual>, but brand/source.toml has <recorded>"
+
+[[error]]
+cause = "invalid-json"
+status = 1
+message = "error: brand/tokens.json: not valid JSON: <reason>"
+
+[[error]]
+cause = "invalid-token"
+status = 1
+message = "error: brand/tokens.json: <token path> is missing or not a valid <colour|radius>"
+
+[[error]]
+cause = "unwritable"
+status = 1
+message = "error: crates/rune-theme-projectious/src/brand.rs: cannot be written: <reason>"
+not_with = "--check"
+
+[[error]]
+cause = "usage"
+status = 2
+message = "error: usage: brand-tokens [--check]"
+when = "any other argument"
+
+# Checks run in the order: usage, unreadable, invalid-source, too-large, hash-mismatch,
+# invalid-json, invalid-token, then unwritable or stale. The first cause found is reported.
+
+[coverage]
+file = "docs/token-coverage.toml"
+format = "one [[field]] table for each path, sorted by path"
+keys = { path = "field path", class = "brand | derived | deviation", token = "brand: token path, or one for each appearance", rule = "derived: how the value is made", reason = "deviation", effect = "deviation: effect on users" }
+paths = "every field of Kit; the fields of c, elevation, ty, radius, motion, glyph, metrics and roles are listed one level deeper, and c.success, c.warning, c.danger and c.info one more; other fields are one entry"
+requirements = ["TFN-018", "TFN-020"]
+
+# The first rule that matches a path decides its class.
+[[coverage.classes]]
+match = "c.border_base, c.border_weak, c.std_border"
+class = "deviation"
+reason = "the brand's border colour is below 3:1 against page and surface"
+
+[[coverage.classes]]
+match = "any other field in fixtures/brand-values.toml"
+class = "brand"
+
+[[coverage.classes]]
+match = "metrics.focus_ring"
+class = "brand"
+token = "none in the export; brand documentation interface/accessibility.md, Focus visibility"
+
+[[coverage.classes]]
+match = "ty.*, elevation.*, motion.*"
+class = "deviation"
+reason = "brand values are not mapped yet (RM-3)"
+
+[[coverage.classes]]
+match = "glyph.*"
+class = "deviation"
+reason = "Tabler icons are not supplied yet (RM-4)"
+
+[[coverage.classes]]
+match = "metrics.button, metrics.icon_button, metrics.field"
+class = "deviation"
+reason = "the brand's control sizes are not mapped yet (RM-3)"
+
+[[coverage.classes]]
+match = "every other path"
+class = "derived"
+rule = "Rune's Kit::from_palette_focus, as TFN-011 calls it"
+
+[[example]]
+path = "crates/rune-theme-projectious/examples/appearance.rs"
+run = "cargo run --example appearance -p rune-theme-projectious"
+requirements = ["TFN-026"]
+
+[[documentation]]
+pages = ["docs-site/content/docs/getting-started.md", "docs-site/content/docs/appearances.md", "docs-site/content/docs/token-mapping.md"]
+requirements = ["TFN-027"]
