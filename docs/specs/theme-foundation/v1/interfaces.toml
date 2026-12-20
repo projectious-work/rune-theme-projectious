@@ -1,0 +1,361 @@
+# Everything theme-foundation@v1 makes observable.
+
+# Public items of the library rune_theme_projectious.
+[[item]]
+path = "Appearance"
+signature = "#[non_exhaustive] pub enum Appearance { Light, NavyDark, DeepDark }"
+derives = ["Clone", "Copy", "Debug", "PartialEq", "Eq", "Hash"]
+requirements = ["TFN-002", "TFN-005"]
+
+[[item]]
+path = "Appearance::all"
+signature = "pub const fn all() -> &'static [Appearance]"
+requirements = ["TFN-008"]
+
+[[item]]
+path = "Appearance::is_dark"
+signature = "pub const fn is_dark(self) -> bool"
+requirements = ["TFN-005"]
+
+[[item]]
+path = "AppearanceChoice"
+signature = "#[non_exhaustive] pub enum AppearanceChoice { System, Light, NavyDark, DeepDark }"
+derives = ["Clone", "Copy", "Debug", "Default", "PartialEq", "Eq", "Hash"]
+default = "System"
+requirements = ["TFN-002", "TFN-006"]
+
+[[item]]
+path = "AppearanceChoice::all"
+signature = "pub const fn all() -> &'static [AppearanceChoice]"
+requirements = ["TFN-008"]
+
+[[item]]
+path = "AppearanceChoice::resolve"
+signature = "pub const fn resolve(self, system_dark: bool) -> Appearance"
+requirements = ["TFN-007"]
+
+[[item]]
+path = "AppearanceChoice::color_scheme"
+signature = "pub const fn color_scheme(self) -> rune::ColorScheme"
+requirements = ["TFN-009"]
+
+[[item]]
+path = "ThemeOptions"
+signature = "#[non_exhaustive] pub struct ThemeOptions { /* private fields */ }"
+derives = ["Clone", "Copy", "Debug", "Default", "PartialEq", "Eq", "Hash"]
+default = "appearance System"
+requirements = ["TFN-002", "TFN-010"]
+
+[[item]]
+path = "ThemeOptions::new"
+signature = "pub const fn new() -> ThemeOptions"
+result = "equal to ThemeOptions::default()"
+requirements = ["TFN-010"]
+
+[[item]]
+path = "ThemeOptions::with_appearance"
+signature = "pub const fn with_appearance(self, choice: AppearanceChoice) -> ThemeOptions"
+requirements = ["TFN-010"]
+
+[[item]]
+path = "ThemeOptions::appearance"
+signature = "pub const fn appearance(&self) -> AppearanceChoice"
+requirements = ["TFN-010"]
+
+[[item]]
+path = "ThemeOptions::kit"
+signature = "pub fn kit(&self, env: &rune_kit::KitEnv) -> rune_kit::Kit"
+errors = "none; never panics"
+requirements = ["TFN-010", "TFN-011", "TFN-012", "TFN-013", "TFN-014", "TFN-015"]
+
+[[item]]
+path = "ThemeOptions::kit_theme"
+signature = "pub fn kit_theme(&self) -> rune_kit::KitTheme"
+errors = "none; never panics"
+requirements = ["TFN-010", "TFN-016", "TFN-017", "TFN-029"]
+
+[[item]]
+path = "BRAND_RELEASE"
+signature = "pub const BRAND_RELEASE: &str"
+value = "v3.0.2"
+requirements = ["TFN-004"]
+
+[packages]
+versions = { rune-theme-projectious = "0.1.0", xtask = "0.1.0" }
+publish = false
+cargo_features = []
+targets = ["macOS", "Linux", "Windows"]
+rune_revision = "834d403ecb1afe59c8ede55881e1de23bc844483"
+requirements = ["TFN-001", "TFN-003"]
+
+[metrics]
+focus_ring = { width = 2.0, offset = 2.0 }
+field = { focus_width = 2.0, focus_offset = 2.0, others = "FieldMetrics::kit" }
+requirements = ["TFN-015"]
+
+# Normative test data.
+[[fixture]]
+path = "fixtures/brand-values.toml"
+content = "Kit field, token path and value for each appearance"
+requirements = ["TFN-011", "TFN-014", "TFN-025"]
+
+[[fixture]]
+path = "fixtures/contrast.toml"
+content = "contrast pairs with minimum and ratios, and known deviations"
+requirements = ["TFN-019", "TFN-020"]
+
+# Syntax of a source path in brand.yaml: keys separated by dots; [key=value] selects the one list
+# entry whose key has that value; a number selects a list entry, counting from 1.
+[source_paths]
+example = "semantic[role=Warning].darkTint"
+requirements = ["TFN-025"]
+
+[snapshot]
+max_bytes = 1048576
+formats = { colour = "#rrggbb, lower or upper case", radius = "decimal number from 0 to 9999 followed by px" }
+requirements = ["TFN-021", "TFN-025", "TFN-028"]
+
+# Exact content of brand/source.toml: one [[source]] and one [[file]] with these keys.
+[[snapshot.source]]
+id = "brand"
+repository = "https://github.com/projectious-work/brand"
+tag = "v3.0.2"
+commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
+
+[[snapshot.file]]
+source = "brand"
+name = "brand.yaml"
+path = "src/data/brand.yaml"
+sha256 = "aef7a42d92cbbafa47ab0cdabbc496b3b2076a3b5e9d066a18a12a65370b2fcc"
+
+[[snapshot.file]]
+source = "brand"
+name = "tokens.json"
+path = "src/static/downloads/tokens/tokens.json"
+sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
+
+# Required format of each key in brand/source.toml.
+[snapshot.source_formats]
+"source.id" = "brand, exactly one entry"
+"source.repository" = "https:// URL"
+"source.tag" = "v followed by three numbers separated by dots"
+"source.commit" = "40 lower-case hexadecimal digits"
+"file.source" = "brand"
+"file.name" = "brand.yaml and tokens.json, one entry each, in this order"
+"file.path" = "relative path without .."
+"file.sha256" = "64 lower-case hexadecimal digits"
+
+# Exact content of brand/supplement.toml: one [[value]] for each entry here.
+[[supplement.value]]
+name = "focus-ring.width"
+value = 2
+path = "src/content/docs/interface/accessibility.md"
+line = 126
+
+[[supplement.value]]
+name = "focus-ring.offset"
+value = 2
+path = "src/content/docs/interface/accessibility.md"
+line = 126
+
+[supplement_rules]
+keys = ["name", "value", "path", "line"]
+value = "number from 0 to 9999"
+path = "relative path without .."
+line = "whole number from 1"
+entry_without_name = "reported with <name> = value"
+names = "exactly the two above; a missing, repeated or unknown name is invalid"
+requirements = ["TFN-021", "TFN-025"]
+
+[command]
+run = "cargo run --locked -p xtask -- brand-tokens [--check]"
+output = "src/brand.rs"
+success = { status = 0, stdout = "brand values: ok" }
+requirements = ["TFN-022", "TFN-023", "TFN-024", "TFN-028"]
+
+# <...> is replaced by the actual value. One message, on one line.
+[[error]]
+cause = "stale"
+status = 1
+message = "error: src/brand.rs: not up to date; fix: run cargo run -p xtask -- brand-tokens"
+only_with = "--check"
+
+[[error]]
+cause = "unreadable"
+status = 1
+message = "error: <file>: cannot be read: <reason>"
+
+[[error]]
+cause = "invalid-toml"
+status = 1
+message = "error: <file>: not valid TOML: <reason>"
+
+[[error]]
+cause = "invalid-source"
+status = 1
+message = "error: brand/source.toml: <key> is missing or invalid"
+
+[[error]]
+cause = "too-large"
+status = 1
+message = "error: <file>: larger than 1048576 bytes"
+
+[[error]]
+cause = "hash-mismatch"
+status = 1
+message = "error: <file>: SHA-256 is <actual>, but brand/source.toml has <recorded>"
+
+[[error]]
+cause = "invalid-json"
+status = 1
+message = "error: brand/tokens.json: not valid JSON: <reason>"
+
+[[error]]
+cause = "invalid-yaml"
+status = 1
+message = "error: brand/brand.yaml: not valid YAML: <reason>"
+
+[[error]]
+cause = "mismatch"
+status = 1
+message = "error: brand/brand.yaml: <source path> is <value>, but brand/tokens.json has <export value> at <export path>"
+
+[[error]]
+cause = "invalid-token"
+status = 1
+message = "error: <file>: <path> is missing or not a valid <colour|radius>"
+
+[[error]]
+cause = "invalid-supplement"
+status = 1
+message = "error: brand/supplement.toml: <name> is missing or invalid"
+
+[[error]]
+cause = "unwritable"
+status = 1
+message = "error: src/brand.rs: cannot be written: <reason>"
+not_with = "--check"
+
+[[error]]
+cause = "usage"
+status = 2
+message = "error: usage: xtask brand-tokens [--check]"
+when = "any other argument"
+
+# Order of work; the first cause found is reported, and only that one.
+# 1 usage. 2 source.toml: unreadable, invalid-toml, invalid-source, keys in the order of
+# snapshot.source_formats. 3 brand.yaml, then tokens.json: unreadable, too-large, hash-mismatch,
+# then invalid-yaml or invalid-json. 4 for each entry of fixtures/brand-values.toml in order, light
+# before navy before deep: invalid-token in brand.yaml, invalid-token in tokens.json, mismatch.
+# 5 supplement.toml: unreadable, too-large, invalid-toml, invalid-supplement, names in the order
+# above, then unknown names. 6 with --check: unreadable if src/brand.rs exists but cannot be read,
+# otherwise stale; without it: unwritable.
+# <reason> is free text without a line break.
+
+[coverage]
+file = "docs/token-coverage.toml"
+paths = "every field of Kit; the fields of c, elevation, ty, radius, motion, glyph, metrics and roles are listed one level deeper, and c.success, c.warning, c.danger and c.info one more; every other field is one path"
+order = "[[value]] entries sorted by path, then [[deviation]] entries sorted by target and against"
+value_keys = { path = "field path", origin = "brand or derived", token = "brand only: one token path, or a table with light, navy and deep", rule = "derived only: the text in coverage.origins" }
+deviation_keys = { target = "field path, group path ending in .*, or a name in quotes", appearances = "list of light, navy, deep", reason = "text", effect = "text, not empty", against = "contrast only: field path", ratio = "contrast only: table with light, navy and deep, two decimals" }
+requirements = ["TFN-018", "TFN-020"]
+
+# The first entry that matches a path decides its origin.
+[[coverage.origins]]
+match = "every field in fixtures/brand-values.toml"
+origin = "brand"
+token = "the source path: a string where the fixture uses all, otherwise a table with light, navy and deep"
+
+[[coverage.origins]]
+match = "metrics.focus_ring"
+origin = "brand"
+token = "supplement:focus-ring"
+
+[[coverage.origins]]
+match = "metrics.field"
+origin = "derived"
+rule = "FieldMetrics::kit with the width and offset of supplement:focus-ring"
+
+[[coverage.origins]]
+match = "metrics.hour_cycle, metrics.touch_controls"
+origin = "derived"
+rule = "KitEnv"
+
+[[coverage.origins]]
+match = "metrics.increased_contrast"
+origin = "derived"
+rule = "Kit::increased_contrast while KitEnv asks for it"
+
+[[coverage.origins]]
+match = "every other path"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+# Deviations other than contrast. Each applies to light, navy and deep unless it says otherwise.
+[[coverage.deviations]]
+target = "ty.*"
+reason = "brand type sizes and fonts are not mapped yet (RM-3, RM-4)"
+
+[[coverage.deviations]]
+target = "elevation.*"
+reason = "brand shadows are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "motion.*"
+reason = "brand durations are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "glyph.*"
+reason = "Tabler icons are not supplied yet (RM-4)"
+
+[[coverage.deviations]]
+target = "metrics.button"
+reason = "brand control sizes are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "metrics.icon_button"
+reason = "brand control sizes are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "metrics.field"
+reason = "brand control sizes are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "code and terminal panels"
+appearances = ["light"]
+reason = "dark panels are not supplied yet (RM-3)"
+
+# Reason text of the contrast deviations in fixtures/contrast.toml.
+[coverage.contrast_reasons]
+"c.border_base, c.border_weak, c.std_border" = "the brand's border colour is below 3:1 as the edge of a control"
+"c.text_contrast, c.submit_fg" = "Rune uses one text colour on the accent and on pale contrast fills"
+
+[[example]]
+path = "examples/consumer-minimal.rs"
+run = "cargo run --example consumer-minimal"
+requirements = ["TFN-026"]
+
+[[example]]
+path = "examples/switch-cost.rs"
+run = "cargo run --release --example switch-cost"
+output = ["median: <ms> ms", "max: <ms> ms"]
+requirements = ["TFN-030"]
+
+# Exact content of compatibility.toml.
+[compatibility]
+schema = 1
+toolchain = "1.99.1"
+
+[[compatibility.combination]]
+rune = "834d403ecb1afe59c8ede55881e1de23bc844483"
+extended = "none"
+brand = "v3.0.2"
+features = []
+status = "tested on Linux"
+
+[compatibility_rules]
+requirements = ["TFN-031"]
+
+[[documentation]]
+pages = ["docs-site/content/docs/getting-started.md", "docs-site/content/docs/appearances.md", "docs-site/content/docs/token-mapping.md"]
+requirements = ["TFN-027"]
