@@ -1,0 +1,7 @@
+slug = "rune-theme-architecture"
+kind = "architecture"
+version = 1
+status = "frozen"
+basis = ["rune-theme-projectious@v1"]
+roadmap = ["RM-1", "RM-2", "RM-3", "RM-4", "RM-5", "RM-6", "RM-7", "RM-8"]
+decisions = ["ADR-0001", "ADR-0002", "ADR-0003"]
