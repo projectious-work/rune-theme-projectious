@@ -54,6 +54,13 @@ release = "v3.0.2"
 commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
 requirements = ["RTA-007", "RTA-028"]
 
+[[external]]
+id = "tabler"
+name = "Tabler Icons"
+location = "https://github.com/tabler/tabler-icons"
+used_from = "RM-4, which names the release"
+requirements = ["RTA-007", "RTA-028"]
+
 [[file]]
 id = "snapshot"
 path = "brand/tokens.json; from RM-4 also brand/fonts/"
@@ -63,13 +70,14 @@ requirements = ["RTA-007", "RTA-028"]
 [[file]]
 id = "snapshot-source"
 path = "brand/source.toml"
-keys = ["repository", "tag", "commit", "[[file]] with name, path and sha256"]
+keys = ["[[source]] with id, repository, tag and commit", "[[file]] with source, name, path and sha256"]
 requirements = ["RTA-028"]
 
 [[file]]
 id = "supplement"
 path = "brand/supplement.toml"
-content = "brand values that the token export lacks, each with the path and line of its source"
+content = "brand values that the token export lacks"
+keys = ["[[value]] with name, value, path and line"]
 requirements = ["RTA-029", "RTA-032"]
 
 [[file]]
@@ -123,8 +131,9 @@ requirements = ["RTA-011", "RTA-016", "RTA-018", "RTA-023", "RTA-025"]
 # Added later by their features; the dependencies are decided now.
 [[module]]
 id = "code"
-responsibility = "colours of code and terminal panels, and the choice of their light variant"
+responsibility = "token colours of code and terminal panels, and the choice of their light variant"
 depends_on = ["brand"]
+used_by = ["mapping", "theme"]
 public = true
 cargo_feature = "terminal, for the terminal palette only"
 default = "off"
@@ -226,4 +235,10 @@ requirements = ["RTA-026"]
 id = "dependencies"
 command = "cargo deny check licenses advisories sources"
 when = "dependencies change, and before a release"
-requirements = ["RTA-038", "RTA-039"]
+requirements = ["RTA-038"]
+
+[[review_check]]
+id = "dependency-purpose"
+what = "each direct dependency has its purpose beside it in Cargo.toml"
+when = "pull-request review"
+requirements = ["RTA-039"]

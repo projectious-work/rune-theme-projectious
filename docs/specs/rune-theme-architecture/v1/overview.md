@@ -42,3 +42,10 @@ guard each step.
 ## Boundaries
 
 Function names, exact values, and the coverage entries belong to the feature specifications.
+
+## Review
+
+Two independent review rounds, the maximum, were made. All findings of both were applied, except one
+in part: the second reviewer asked that the coverage test open every optional group of the `Kit`, such
+as the sizes of a button. Here such a group is one entry (`RTA-020`). The theme decides on it as a
+whole today, and a feature that sets single sizes can list them.

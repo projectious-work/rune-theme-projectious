@@ -6,7 +6,8 @@ Normative, *EARS* style. IDs `RTA-NNN` are unique in this slug and never reused.
 
 Terms: **Kit**, **KitTheme** and **KitEnv** are types of Rune Kit. A `KitTheme` is a function from a
 window's environment (`KitEnv`) to the values (`Kit`) its components read. **Snapshot** is the set of
-files in `brand/` that are copied unchanged from one brand release. **Supplement** is the file
+files in `brand/` that are copied unchanged from one brand release and, from RM-4, from one Tabler
+release. **Supplement** is the file
 `brand/supplement.toml` with brand values that the release states only in prose or CSS. **Consumer** is an application that depends
 on the theme crate.
 
@@ -66,9 +67,11 @@ See `diagrams/containers.md`.
   crate that contains a brand value as a literal. A test checks this for colours;
   review checks it for numbers.
 - **RTA-013** Module `mapping` SHALL be the only place that assigns values to `Kit` fields.
-- **RTA-033** Colours of code and terminal panels are not `Kit` fields; Rune takes them as separate
-  `SyntaxTheme` and `AnsiPalette` values. Module `code` SHALL supply both, dark in every appearance
-  unless the consumer chooses the brand's light variant (`RTP-029`). The terminal palette SHALL need
+- **RTA-033** A code or terminal panel takes its surface from `Kit` and its token colours from Rune's
+  `SyntaxTheme` or `AnsiPalette`. The crate SHALL supply all three: a panel `KitTheme`, built by
+  `mapping` and offered by `theme`, which the consumer applies around the panel; and the two colour
+  sets, from `code`. All SHALL be dark in every appearance unless the consumer chooses the brand's
+  light variant (`RTP-029`). The terminal palette SHALL need
   the Cargo feature `terminal`, off by default, which turns on `ansi-log` of `rune-kit`.
 - **RTA-014** Modules for later features (`code`, `preferences`, `fonts`, `icons`, `extended`) SHALL be added
   by the feature that needs them, not as empty placeholders.
@@ -83,7 +86,8 @@ See `diagrams/appearance-change.md`.
   Rune passes to it. It SHALL give equal values for equal inputs and keep no mutable state.
 - **RTA-017** The consumer SHALL own the appearance choice and the user's preferences. The crate SHALL
   offer them as plain values and SHALL NOT save them.
-- **RTA-034** Contrast and text size SHALL be read from `KitEnv`. `KitEnv` does not contain reduced
+- **RTA-034** A contrast or text-size preference that the user has set SHALL win. Otherwise the value
+  SHALL come from `KitEnv`, with text size limited to 100 % to 200 %. `KitEnv` does not contain reduced
   motion or reduced transparency; the consumer SHALL read these from Rune and pass them in as
   preferences (RM-5).
 - **RTA-018** When the choice or a preference changes, the consumer SHALL replace its `KitTheme` and set
@@ -96,7 +100,9 @@ See `diagrams/appearance-change.md`.
 
 - **RTA-019** The mapping SHALL assign a brand value by its purpose, not because names are alike.
 - **RTA-020** The coverage list `docs/token-coverage.toml` SHALL have one `[[value]]` entry for each field
-  of `Kit`, including the fields of its nested groups, and for each value of `code` and `extended`.
+  of `Kit`, including the fields of its nested groups, and for each value of `code` and `extended`. An
+  optional group that Rune may leave unset, a colour, an icon, a text style, a list of shadows and a
+  motion curve each count as one value; a feature may list them in more detail.
   Its `origin` SHALL be `brand`, with the token, or `derived`, with the rule.
 - **RTA-036** Each way in which the result breaks a brand rule or a contrast minimum SHALL be a separate
   `[[deviation]]` entry with its target, appearances, reason and effect on users, and for contrast the
@@ -106,7 +112,9 @@ See `diagrams/appearance-change.md`.
   fields that other crates cannot access.
 - **RTA-022** Every text and control pair that a feature assigns SHALL have an automated contrast test
   with the *WCAG 2.2* formula: at least 4.5:1 for text and at least 3:1 for a control part or focus
-  indicator. A pair below the minimum SHALL be a `[[deviation]]`.
+  indicator. A pair below the minimum SHALL be a `[[deviation]]`,
+  except a focus indicator: below 3:1 against the page or surface it SHALL fail the test
+  (`RTP-030`).
 - **RTA-023** The public interface SHALL NOT panic for any input its types allow. Errors in the
   snapshot are found by the generator, not at run time.
 - **RTA-024** Public types that may gain variants or fields SHALL be `#[non_exhaustive]`.
@@ -128,7 +136,8 @@ See `diagrams/appearance-change.md`.
 - **RTA-038** When dependencies change, and before a release, `cargo deny` SHALL find no licence outside
   the allowed rows of `SSC-008` and no open security advisory. This check may use the network, so it is
   not part of `scripts/check.sh`.
-- **RTA-039** Each direct dependency SHALL have its purpose stated beside it in `Cargo.toml`.
+- **RTA-039** Each direct dependency SHALL have its purpose stated beside it in `Cargo.toml`. The
+  pull-request review checks this.
 
 ## Decisions (arc42 §9)
 
@@ -144,7 +153,7 @@ See `diagrams/appearance-change.md`.
 | `KitEnv` knows light and dark, but not Deep Dark | Deep Dark cannot follow a system setting | Explicit choice (`RTP-015`, `RTA-017`) |
 | Rune uses springs for controls, overlays and disclosures; the brand defines durations. Only hover and press accept timed curves | Some motion cannot match exactly | `[[deviation]]` in the coverage list |
 | This repository's container runs Linux only | macOS and Windows results need a person with such a machine | `RTA-031` requires them only before a release |
-| Rune takes a long time to compile for the first time | Slow first check | The gate compiles one Rune configuration where possible |
+| Rune takes long to compile for the first time: 19 minutes with 4 jobs in the project's container, measured on 2026-12-20 | Slow first check | Later checks reuse the build. The checks use as few Rune feature sets as possible |
 
 ## Security and data
 
@@ -164,8 +173,8 @@ See `diagrams/appearance-change.md`.
 | Denial of service | A crafted snapshot stalls the generator | `RTA-029` size limit | Affects only the maintainer's machine |
 | Elevation of privilege | A snapshot value is executed as code | `RTA-029` accepts only checked value formats | None known |
 
-- **RTA-028** `brand/source.toml` SHALL record the release tag and commit, and the source path and SHA-256
-  of each snapshot file. If a file does not match its SHA-256, the generator SHALL fail and write
+- **RTA-028** `brand/source.toml` SHALL record the release tag and commit of each source, and the source
+  path and SHA-256 of each snapshot file. If a file does not match its SHA-256, the generator SHALL fail and write
   nothing.
 - **RTA-029** The generator SHALL refuse a token export or supplement larger than 1 MiB and any value that does not have
   the format its field requires. It SHALL write only its generated file.

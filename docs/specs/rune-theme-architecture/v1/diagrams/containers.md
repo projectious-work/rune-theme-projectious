@@ -42,6 +42,8 @@ flowchart TD
   mapping --> preferences
   mapping --> icons
   code --> brand
+  mapping --> code
+  theme --> code
   theme --> extended
   extended --> appearance
   extended --> brand
@@ -52,5 +54,6 @@ flowchart TD
 
 Text alternative: `theme` uses `appearance` and `mapping`; `mapping` uses `appearance` and `brand`.
 Planned: `preferences`, used by `theme` and `mapping`; `icons`, used by `mapping`; `extended`, used by
-`theme` and using `appearance` and `brand`; `code`, using `brand`; and `fonts`. Applications use `code`
+`theme` and using `appearance` and `brand`; `code`, using `brand` and used by
+`theme` and `mapping`; and `fonts`. Applications use `code`
 and `fonts` directly.
