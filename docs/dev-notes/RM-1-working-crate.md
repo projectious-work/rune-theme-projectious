@@ -401,3 +401,42 @@ a check in `scripts/check.sh`, **REV** review, **VIS** visual check. Classes are
    as documentation, `docs/discovery-report.md`", and remove it from RM-1's dependencies. This does
    not block starting RM-1, because RM-1 stays `planned` until approval.
 5. Approve this plan revision.
+
+## 2026-12-21 Plan review, round 2, and corrections to revision 2
+
+Reviewer as designated. Usage: 160 825 tokens, 4 tool uses, 1 minute 8 seconds (BUD-020). Verdict:
+ready for owner approval. All round-1 findings were resolved, except I4 in part. There are seven new
+findings, all applied below; this was the last round (BUD-008). This entry corrects "Plan
+(revision 2, replaces revision 1)" in these points only:
+
+- **N1.** The discovery report is in PR 8. PR 6 closed when its branch was renamed to the `chore/`
+  prefix. Every mention of "PR 6" in revision 2 means PR 8.
+- **N3.** Both tracks start from the `main` commit after PR 8 merges, not from `c374fc3`. That commit
+  still carries all three specification tags (SDD-032).
+- **N4.** The TFN-003 consumer in `tests/consumer/` builds with `CARGO_TARGET_DIR` set to the root
+  `target/`. Its lock file is seeded from the root `Cargo.lock`, so it reuses the compiled Rune.
+- **N5.** The class of RTA-038 is "blocked by an unresolved decision (decision 3)".
+- **N6.** At checkpoint 1, the implementation track also measures a narrower set of dev-dependency
+  features: `headless` plus the window features that `consumer-minimal` needs. It keeps the faster
+  set that compiles everything, and records the choice here.
+- **N7.** The pull request carries `Spec: rune-theme-projectious@v1`,
+  `Spec: rune-theme-architecture@v1` and `Spec: theme-foundation@v1`.
+
+### Decisions needed from the owner before the tracks start (replaces the list in revision 2)
+
+1. Merge PR 8 (`docs/discovery-report.md`).
+2. Confirm that the MIT terms of the brand's `LICENSE.md` §3 cover the copy of `src/data/brand.yaml`
+   in `brand/`. Until then, TFN-021, RTA-007 and RTA-040 are blocked.
+3. How `cargo-deny` gets into the container. The aibox Rust add-on offers `cargo-audit`, but not
+   `cargo-deny`. Proposal: in `aibox.toml`, set
+   `post_create_command = "cargo install --locked cargo-deny --version 0.22.3"`, then rebuild the
+   container.
+4. How RM-9 is recorded. RM-9 has no specification, so under RMP-017 and RMP-025 it can never
+   become `in_progress` or `done`, yet RM-1 depends on it. The options:
+   a. Treat RM-9 as a report outside the spec-driven cycle, so RMP-017 does not apply. Set it to
+      `done` with `devNote: docs/discovery-report.md` once PR 8 merges; RM-1 keeps the dependency.
+   b. Cancel RM-9 with the rationale "superseded: the report is part of RM-1's evidence", and remove
+      it from RM-1's dependencies.
+5. Approve this plan: revision 2 with these corrections. That includes two settings changes in WP1:
+   `"rust"` added to `languages` in `standards.toml`, and the licence policy in `deny.toml` (the
+   allowed rows of SSC-008).
