@@ -100,6 +100,7 @@ requirements = ["RTA-020", "RTA-021", "RTA-022", "RTA-031", "RTA-036"]
 
 # Modules of the theme crate. depends_on lists modules of this crate only. The allowed dependencies
 # are depends_on, plus used_by of a module once its feature has added that module.
+# public means that the crate root offers items of the module; the modules themselves are private.
 [[module]]
 id = "appearance"
 responsibility = "the appearances, the user's choice, and the rule that resolves a choice"

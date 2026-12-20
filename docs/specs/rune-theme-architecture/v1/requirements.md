@@ -86,8 +86,9 @@ See `diagrams/appearance-change.md`.
   Rune passes to it. It SHALL give equal values for equal inputs and keep no mutable state.
 - **RTA-017** The consumer SHALL own the appearance choice and the user's preferences. The crate SHALL
   offer them as plain values and SHALL NOT save them.
-- **RTA-034** A contrast or text-size preference that the user has set SHALL win. Otherwise the value
-  SHALL come from `KitEnv`, with text size limited to 100 % to 200 %. `KitEnv` does not contain reduced
+- **RTA-034** Contrast SHALL follow `KitEnv`; from RM-5 on, text size SHALL too. From RM-5 on, a
+  contrast or text-size preference that the user has set SHALL win over
+  `KitEnv`, and text size SHALL be limited to 100 % to 200 %. `KitEnv` does not contain reduced
   motion or reduced transparency; the consumer SHALL read these from Rune and pass them in as
   preferences (RM-5).
 - **RTA-018** When the choice or a preference changes, the consumer SHALL replace its `KitTheme` and set
