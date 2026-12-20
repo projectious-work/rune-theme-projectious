@@ -29,10 +29,11 @@ guard each step.
 | `RTP-006`, `RTP-011`, `RTP-022` | `RTA-007`, `RTA-009`, `RTA-028` |
 | `RTP-007`, `RTP-017` | `RTA-019`, `RTA-020`, `RTA-021` |
 | `RTP-008`, `RTP-009`, `RTP-024` | `RTA-006`, `RTA-015` |
-| `RTP-016` | `RTA-016`, `RTA-018` |
+| `RTP-016`, `RTP-029`, `RTP-030` | `RTA-016`, `RTA-018`, `RTA-019` |
 | `RTP-018` | `RTA-022` |
-| `RTP-019`, `RTP-020` | modules `preferences`, `fonts`, `icons` (`RTA-014`) |
-| `RTP-013`, `RTP-025`, `RTP-026` | release and content rules; no structure of their own |
+| `RTP-019`, `RTP-020`, `RTP-032` | modules `preferences`, `fonts`, `icons` (`RTA-014`) |
+| `RTP-028`, `RTP-031` | `RTA-031` |
+| `RTP-002`, `RTP-013`, `RTP-025`, `RTP-026`, `RTP-033` | release and content rules; no structure of their own |
 | `RTP-023` | `RTA-004` |
 | `RTP-027` | `RTA-030` |
 

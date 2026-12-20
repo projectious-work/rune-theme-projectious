@@ -38,3 +38,5 @@
 1. Replace the snapshot and update `brand/source.toml` (`RTA-007`, `RTA-028`).
 2. Run the generator. Only `brand.rs` changes (`RTA-008`, `RTA-029`).
 3. The contrast tests pass, or name the pair that is now too weak (`RTA-022`).
+4. Before a release, the gate passes on macOS, Linux and Windows, and the owner approves the coverage
+   list (`RTA-031`).

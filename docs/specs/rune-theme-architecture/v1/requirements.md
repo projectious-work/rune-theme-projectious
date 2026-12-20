@@ -81,8 +81,9 @@ See `diagrams/appearance-change.md`.
 - **RTA-019** The mapping SHALL assign a brand value by its purpose, not because names are alike.
 - **RTA-020** Every field of `Kit`, including the fields of its nested groups, SHALL be in exactly one
   class of the coverage list: `brand` (a brand value), `derived` (a rule produced it) or `deviation`
-  (the brand defines a value that the `Kit` does not show). The list SHALL be a machine-readable file,
-  `docs/token-coverage.toml`.
+  (the result breaks a brand rule or a contrast minimum). A `derived` entry SHALL state its rule; a
+  `deviation` entry SHALL state its reason and its effect on users. The list SHALL be a
+  machine-readable file, `docs/token-coverage.toml`.
 - **RTA-021** If Rune adds, removes or renames a `Kit` field, the local gate SHALL fail until the
   coverage list is updated.
 - **RTA-022** Every text and control pair that a feature assigns SHALL have an automated contrast test
@@ -101,6 +102,9 @@ See `diagrams/appearance-change.md`.
   toolchain are present.
 - **RTA-027** Automated tests SHALL use Rune's headless runtime; no check in `scripts/check.sh` SHALL
   need a display or a GPU.
+- **RTA-031** Before a release, `scripts/check.sh` SHALL have passed on macOS, Linux and Windows
+  (`RTP-028`) for the commit to be released, and the owner SHALL have approved that commit's coverage
+  list (`RTP-031`). The release record names both.
 
 ## Decisions (arc42 §9)
 
@@ -115,6 +119,7 @@ See `diagrams/appearance-change.md`.
 | `rune-kit-extended` moves to another revision | Feature `extended` does not compile | Both repositories change the revision together (`RTP-024`) |
 | `KitEnv` distinguishes only light and dark | Deep Dark cannot follow a system setting | Explicit choice (`RTP-015`, `RTA-017`) |
 | Rune uses springs; the brand defines durations | Some motion cannot match exactly | `deviation` in the coverage list |
+| This repository's container runs Linux only | macOS and Windows results need a person with such a machine | `RTA-031` requires them only before a release |
 | Rune takes a long time to compile for the first time | Slow first check | The gate compiles one Rune configuration where possible |
 
 ## Security and data
