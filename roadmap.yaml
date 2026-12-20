@@ -1,0 +1,55 @@
+# The only roadmap source. Rules: .standards/product-roadmap-and-development-evidence.md
+# docs-site/ renders this file; status records facts, not hopes.
+schemaVersion: 1
+groups:
+  - id: foundation
+    title: Foundation
+    items:
+      - id: RM-1
+        title: Working crate on pinned revisions
+        summary: A small Rune application compiles with a custom Kit from this crate, using Rune and brand revisions shared with rune-kit-extended.
+        status: planned
+      - id: RM-2
+        title: Appearance switching
+        summary: An application can switch between appearances at run time without losing its state.
+        status: planned
+        dependencies: [RM-1]
+  - id: base-theme
+    title: First usable theme
+    items:
+      - id: RM-3
+        title: Complete base theme in three appearances
+        summary: Base Rune Kit components show brand values in Light, Navy Dark and Deep Dark, generated from the pinned brand release.
+        status: planned
+        dependencies: [RM-2]
+      - id: RM-4
+        title: Brand fonts and icons
+        summary: Applications get the brand fonts and Tabler icons offline, with their license notices.
+        status: planned
+        dependencies: [RM-1]
+      - id: RM-5
+        title: Accessibility preferences
+        summary: Users can adjust contrast, focus visibility, text size, spacing, motion and transparency.
+        status: planned
+        dependencies: [RM-3]
+      - id: RM-6
+        title: Theme gallery
+        summary: Every component state can be inspected in each appearance, using real rendering.
+        status: planned
+        dependencies: [RM-3]
+  - id: extended
+    title: Extended components
+    items:
+      - id: RM-7
+        title: Brand values for extended components
+        summary: Data grids, charts, planning, document and graph components from rune-kit-extended match the brand, with a data palette approved by the owner.
+        status: planned
+        dependencies: [RM-3]
+  - id: stable
+    title: Stable release
+    items:
+      - id: RM-8
+        title: Published, stable crate
+        summary: Applications can depend on a published crate with an API stability policy, migration notes and a software bill of materials.
+        status: planned
+        dependencies: [RM-4, RM-5, RM-6, RM-7]

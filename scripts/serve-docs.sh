@@ -5,6 +5,12 @@
 #   SERVE_BIND=0.0.0.0   address; the default is reachable from outside a container
 set -euo pipefail
 
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  echo "usage: serve-docs.sh [hugo arguments]"
+  echo "Preview the documentation site. SERVE_PORT and SERVE_BIND set the address. Other arguments go to Hugo."
+  exit 0
+fi
+
 cd "$(dirname "${BASH_SOURCE[0]}")/../docs-site"
 
 for tool in hugo go npm; do

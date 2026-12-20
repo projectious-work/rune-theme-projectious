@@ -3,6 +3,12 @@
 # Extra arguments are passed to Hugo.
 set -euo pipefail
 
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  echo "usage: build-docs.sh [hugo arguments]"
+  echo "Build the documentation site into docs-site/public/. Other arguments go to Hugo."
+  exit 0
+fi
+
 cd "$(dirname "${BASH_SOURCE[0]}")/../docs-site"
 
 for tool in hugo go npm; do

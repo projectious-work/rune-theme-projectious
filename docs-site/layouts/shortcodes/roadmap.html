@@ -1,0 +1,12 @@
+{{- /* Renders roadmap.yaml as Markdown; use the percent-sign shortcode form. */ -}}
+{{- $labels := dict "idea" "Idea" "planned" "Planned" "in_progress" "In progress" "done" "Done — awaiting release" "released" "Released" "cancelled" "Cancelled" -}}
+{{- range hugo.Data.roadmap.groups }}
+
+## {{ .title }}
+
+| ID | Outcome | Status |
+|---|---|---|
+{{- range .items }}
+| {{ replace .id "-" "&#8209;" }} | **{{ .title }}.** {{ .summary }} | {{ index $labels .status }}{{ with .release }} in {{ . }}{{ end }} |
+{{- end }}
+{{ end -}}

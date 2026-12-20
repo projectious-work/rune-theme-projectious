@@ -9,7 +9,7 @@
 
 **Pre-release: there is no crate to install yet.** The repository currently
 holds the project documents and the documentation site. The
-[roadmap](docs-site/content/roadmap.md) lists what comes next.
+[roadmap](roadmap.yaml) lists what comes next.
 
 ## What it is for
 
@@ -59,7 +59,9 @@ Start with [Getting started](docs-site/content/docs/getting-started.md),
 ## Contributing and support
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request; agents also read
-[AGENTS.md](AGENTS.md). Ask questions and report bugs in
+[AGENTS.md](AGENTS.md). The
+[company standards](https://github.com/projectious-work/standards) apply, with
+the settings in [standards.toml](standards.toml). Ask questions and report bugs in
 [GitHub issues](https://github.com/projectious-work/rune-theme-projectious/issues).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 Changes are listed in [CHANGELOG.md](CHANGELOG.md), and participation follows
