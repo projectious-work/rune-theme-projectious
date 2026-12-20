@@ -10,6 +10,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Project documents and the MIT License.
 - Company standards v3.4.0 and a machine-readable `roadmap.yaml`.
-- Drafts of the concept, the architecture and the first feature, the theme
-  foundation, as specifications in `docs/specs/`.
+- Frozen specifications in `docs/specs/`: the concept
+  (`rune-theme-projectious@v1`), the architecture (`rune-theme-architecture@v1`)
+  and the first feature, the theme foundation (`theme-foundation@v1`).
 - Documentation site built with the projectious.work Hugo theme.
