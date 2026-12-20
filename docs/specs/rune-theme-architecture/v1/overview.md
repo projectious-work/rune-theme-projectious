@@ -1,0 +1,41 @@
+# rune-theme-architecture: overview (architecture, v1)
+
+Non-normative.
+
+## Summary
+
+Brand values flow one way: from a pinned copy of the brand's token export, through a generator, into
+committed Rust constants, through one mapping module, into the `KitTheme` an application uses. Tests
+guard each step.
+
+## Why this shape
+
+- **Brand fidelity is the first goal.** Generated constants and a hash make it checkable. Typed-in
+  colours drift without anyone noticing.
+- **The theme is a function, not an object with state.** Rune asks for values when a window's
+  environment changes. With no state in the theme, changing the appearance cannot lose user input.
+- **The mapping is one module.** It holds the design judgement: which brand purpose belongs in which
+  `Kit` field. Keeping it apart from values and from wiring makes it reviewable by the brand owner.
+- **The coverage list makes gaps visible.** Rune has many more fields than the brand has rules. A
+  list that must be complete stops a field from being forgotten when Rune changes.
+
+## Tracing the concept
+
+| Concept | Architecture |
+|---|---|
+| `RTP-001`, `RTP-004`, `RTP-010`, `RTP-012` | `RTA-001`, `RTA-013`, `RTA-016` |
+| `RTP-003`, `RTP-021` | `RTA-010` |
+| `RTP-005`, `RTP-014`, `RTP-015` | module `appearance`, `RTA-017` |
+| `RTP-006`, `RTP-011`, `RTP-022` | `RTA-007`, `RTA-009`, `RTA-028` |
+| `RTP-007`, `RTP-017` | `RTA-019`, `RTA-020`, `RTA-021` |
+| `RTP-008`, `RTP-009`, `RTP-024` | `RTA-006`, `RTA-015` |
+| `RTP-016` | `RTA-016`, `RTA-018` |
+| `RTP-018` | `RTA-022` |
+| `RTP-019`, `RTP-020` | modules `preferences`, `fonts`, `icons` (`RTA-014`) |
+| `RTP-013`, `RTP-025`, `RTP-026` | release and content rules; no structure of their own |
+| `RTP-023` | `RTA-004` |
+| `RTP-027` | `RTA-030` |
+
+## Boundaries
+
+Function names, exact values, and the coverage entries belong to the feature specifications.

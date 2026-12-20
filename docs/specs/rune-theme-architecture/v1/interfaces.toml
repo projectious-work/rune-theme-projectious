@@ -1,0 +1,192 @@
+# Containers, modules, files and checks of rune-theme-architecture@v1.
+# Exact functions, values and error texts belong to the feature specifications.
+
+[[container]]
+id = "theme-crate"
+name = "Theme crate"
+location = "crates/rune-theme-projectious"
+technology = "Rust library, edition 2024"
+for_consumers = true
+depends_on = ["rune", "rune-kit", "rune-kit-extended (feature extended only)"]
+requirements = ["RTA-001", "RTA-002", "RTA-003", "RTA-005", "RTA-006", "RTA-009", "RTA-010", "RTA-030"]
+
+[[container]]
+id = "generator"
+name = "Brand token generator"
+location = "crates/brand-tokens"
+technology = "Rust command-line program, edition 2024"
+for_consumers = false
+depends_on = ["serde", "serde_json", "thiserror", "anyhow", "sha2"]
+reads = ["snapshot", "snapshot-source"]
+writes = ["generated-values"]
+requirements = ["RTA-002", "RTA-003", "RTA-008", "RTA-010", "RTA-028", "RTA-029"]
+
+[[container]]
+id = "gallery"
+name = "Theme gallery"
+location = "crates/gallery"
+technology = "Rust application, edition 2024"
+for_consumers = false
+depends_on = ["theme-crate", "rune", "rune-kit"]
+added_by = "the gallery feature (RM-6)"
+requirements = ["RTA-010"]
+
+[[external]]
+id = "rune"
+name = "Rune and Rune Kit"
+location = "https://github.com/anomalyco/rune"
+revision = "834d403ecb1afe59c8ede55881e1de23bc844483"
+requirements = ["RTA-001", "RTA-004"]
+
+[[external]]
+id = "rune-kit-extended"
+name = "rune-kit-extended"
+location = "https://github.com/projectious-work/rune-kit-extended"
+used_when = "Cargo feature extended is on"
+requirements = ["RTA-006", "RTA-015"]
+
+[[external]]
+id = "brand"
+name = "projectious.work brand"
+location = "https://github.com/projectious-work/brand"
+release = "v3.0.2"
+commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
+requirements = ["RTA-007", "RTA-028"]
+
+[[file]]
+id = "snapshot"
+path = "brand/tokens.json"
+content = "unchanged copy of src/static/downloads/tokens/tokens.json at the brand release"
+requirements = ["RTA-007", "RTA-028"]
+
+[[file]]
+id = "snapshot-source"
+path = "brand/source.toml"
+keys = ["repository", "tag", "commit", "path", "sha256"]
+requirements = ["RTA-028"]
+
+[[file]]
+id = "generated-values"
+path = "crates/rune-theme-projectious/src/brand.rs"
+content = "constants, generated; never edited by hand"
+requirements = ["RTA-009", "RTA-012"]
+
+[[file]]
+id = "coverage-list"
+path = "docs/token-coverage.toml"
+content = "one entry for every Kit field: class brand, derived or deviation"
+requirements = ["RTA-020", "RTA-021", "RTA-022"]
+
+# Modules of the theme crate. depends_on lists modules of this crate only. The allowed dependencies
+# are depends_on, plus used_by of a module once its feature has added that module.
+[[module]]
+id = "appearance"
+responsibility = "the appearances, the user's choice, and the rule that resolves a choice"
+depends_on = []
+public = true
+requirements = ["RTA-011", "RTA-017", "RTA-024"]
+
+[[module]]
+id = "brand"
+responsibility = "generated brand values"
+depends_on = []
+public = false
+requirements = ["RTA-011", "RTA-012"]
+
+[[module]]
+id = "mapping"
+responsibility = "brand values to Kit fields for one appearance"
+depends_on = ["appearance", "brand"]
+public = false
+requirements = ["RTA-011", "RTA-013", "RTA-019"]
+
+[[module]]
+id = "theme"
+responsibility = "public entry points; builds the KitTheme from a choice"
+depends_on = ["appearance", "mapping"]
+public = true
+requirements = ["RTA-011", "RTA-016", "RTA-018", "RTA-023", "RTA-025"]
+
+# Added later by their features; the dependencies are decided now.
+[[module]]
+id = "preferences"
+responsibility = "accessibility preferences as plain values"
+depends_on = []
+used_by = ["mapping", "theme"]
+public = true
+added_by = "RM-5"
+requirements = ["RTA-014", "RTA-017"]
+
+[[module]]
+id = "fonts"
+responsibility = "brand font data and registration"
+depends_on = []
+public = true
+added_by = "RM-4"
+requirements = ["RTA-014"]
+
+[[module]]
+id = "icons"
+responsibility = "Tabler icon data"
+depends_on = []
+used_by = ["mapping"]
+public = true
+added_by = "RM-4"
+requirements = ["RTA-014"]
+
+[[module]]
+id = "extended"
+responsibility = "brand values for the token types of rune-kit-extended"
+depends_on = ["appearance", "brand"]
+used_by = ["theme"]
+public = false
+cargo_feature = "extended"
+default = "off"
+added_by = "RM-7"
+requirements = ["RTA-014", "RTA-015"]
+
+# scripts/check.sh runs these in this order; each must exit 0.
+[[check]]
+id = "format"
+command = "cargo fmt --all --check"
+requirements = ["RTA-026"]
+
+[[check]]
+id = "brand-values"
+command = "cargo run --locked -p brand-tokens -- --check"
+fails_when = "the snapshot does not match its SHA-256, or brand.rs differs from the generator's output"
+requirements = ["RTA-009", "RTA-026", "RTA-028"]
+
+[[check]]
+id = "lint"
+command = "cargo clippy --locked --workspace --all-targets --all-features -- -D warnings"
+fails_when = "a lint fails, an item lacks documentation, unsafe code is used, or the theme crate uses std::net, std::fs or std::process"
+requirements = ["RTA-003", "RTA-025", "RTA-026", "RTA-030"]
+
+[[check]]
+id = "documentation"
+command = "RUSTDOCFLAGS=\"-D warnings\" cargo doc --locked --workspace --no-deps"
+requirements = ["RTA-025", "RTA-026"]
+
+[[check]]
+id = "tests"
+command = "cargo test --locked --workspace --all-features"
+includes = [
+  "module dependencies match this catalog (RTA-011)",
+  "brand literals only in brand.rs (RTA-012)",
+  "Kit fields assigned only in mapping (RTA-013)",
+  "coverage list is complete (RTA-020, RTA-021)",
+  "contrast minimums (RTA-022)",
+]
+requirements = ["RTA-011", "RTA-012", "RTA-013", "RTA-020", "RTA-021", "RTA-022", "RTA-026", "RTA-027"]
+
+[[check]]
+id = "one-rune"
+command = "cargo tree --locked --workspace --all-features, read by scripts/check.sh"
+fails_when = "packages rune or rune-kit resolve to more than one source revision, or to one other than the root Cargo.toml names"
+requirements = ["RTA-004", "RTA-026"]
+
+[[check]]
+id = "standards"
+command = "python3 .standards/standards.py check && python3 .standards/standards.py check-specs"
+requirements = ["RTA-026"]
