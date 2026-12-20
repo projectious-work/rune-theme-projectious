@@ -1,0 +1,77 @@
+# Public surfaces of rune-theme-projectious at user level (concept v1).
+# Names of functions and types are fixed by the feature specifications.
+# "planned" means decided but not implemented.
+
+[[surface]]
+id = "crate"
+name = "Theme crate"
+package = "rune-theme-projectious"
+import = "rune_theme_projectious"
+status = "planned"
+requirements = ["RTP-001", "RTP-003", "RTP-004", "RTP-010", "RTP-012", "RTP-027"]
+check = "an application that depends on the crate shows brand values in Rune Kit components and defines no brand value itself"
+
+[[surface]]
+id = "appearance-choice"
+name = "Appearance choice"
+status = "planned"
+options = ["follow the system", "Light", "Navy Dark", "Deep Dark"]
+default = "follow the system"
+requirements = ["RTP-005", "RTP-014", "RTP-015", "RTP-016"]
+check = "system light shows Light; system dark shows Navy Dark; Deep Dark appears only when chosen; application state survives a change"
+
+[[surface]]
+id = "preferences"
+name = "Accessibility preferences"
+status = "planned"
+options = ["contrast", "focus visibility", "text size up to 200 %", "spacing", "motion", "transparency"]
+requirements = ["RTP-018", "RTP-019"]
+check = "each preference changes the result in all three appearances"
+
+[[surface]]
+id = "fonts-and-icons"
+name = "Brand fonts and icons"
+status = "planned"
+content = ["Plus Jakarta Sans", "Source Sans 3", "IBM Plex Mono", "Tabler outline icons"]
+licences = { fonts = "OFL-1.1", icons = "MIT" }
+requirements = ["RTP-013", "RTP-020", "RTP-022"]
+check = "text and icons render correctly with no network and no brand font installed on the system; licence notices are in the repository; no logo is"
+
+[[surface]]
+id = "extended-values"
+name = "Values for rune-kit-extended"
+status = "planned"
+optional = true
+default = "off"
+requirements = ["RTP-007", "RTP-008", "RTP-024"]
+check = "with the option off, rune-kit-extended is absent from the application's dependency tree"
+
+[[surface]]
+id = "coverage-list"
+name = "List of supplied values and known deviations"
+status = "planned"
+requirements = ["RTP-006", "RTP-007", "RTP-011", "RTP-017", "RTP-018"]
+check = "every Kit value is listed as brand, derived, or known deviation; the brand release is named"
+
+[[surface]]
+id = "gallery"
+name = "Theme gallery"
+status = "planned"
+requirements = ["RTP-009", "RTP-021"]
+check = "each supported component state can be opened in each appearance"
+
+[[surface]]
+id = "release"
+name = "Release"
+status = "planned"
+location = "Git tag vX.Y.Z in projectious-work/rune-theme-projectious"
+requirements = ["RTP-023", "RTP-025", "RTP-026"]
+check = "cargo resolves the tag; CHANGELOG.md lists the version; the Rune revision is stated"
+
+[[surface]]
+id = "documentation"
+name = "Documentation site"
+status = "available"
+location = "https://projectious-work.github.io/rune-theme-projectious/"
+requirements = ["RTP-002", "RTP-003"]
+check = "the site explains how to add the theme, choose an appearance, and read the coverage list"
