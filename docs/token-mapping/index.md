@@ -16,10 +16,11 @@ a proposal and has not been implemented or tested.
 | Borders | `c.border_muted`, `c.border_base`, `c.border_strong` |
 | Identity accent | `c.icon_accent` |
 | Accent-solid | `c.bg_accent` |
+| Strong focus ring | `c.border_focus`, `metrics.focus_ring`, `metrics.field` |
 | Success, warning, danger, info | `c.success`, `c.warning`, `c.danger`, `c.info` |
 | Type styles | `ty` |
 | Corner radii | `radius` |
-| Control sizes and focus ring | `metrics.button`, `metrics.field`, `metrics.focus_ring` |
+| Control sizes | `metrics.button`, `metrics.icon_button`, `metrics.field` |
 | Motion | `motion` |
 | Tabler icons | `glyph` |
 | Chart, grid and planning values | `extensions` |
@@ -41,9 +42,15 @@ curves. The Kit uses springs for controls, overlays and disclosures, and
 accepts duration-based curves only for hover and press. Springs can only
 approximate the brand values.
 
-**Warning on dark.** Brand v3.0.2 has two values: `#eda44a` for the warning
-role, and `#e0a92a` where the syntax palette refers to `warning-dark`. The
-brand repository needs to say which is intended.
+**Field edges.** The brand's border colour reaches about 1.5:1 to 1.7:1 against
+page and surface. The edge of a field needs 3:1.
+
+**Text on the accent in dark appearances.** Rune uses one text colour on the
+accent and on pale contrast buttons, so it cannot suit both.
+
+**Warning on dark.** Brand v3.0.2 has two values. The theme plans to use
+`#eda44a`, which the brand defines for the warning role. `#e0a92a` belongs to
+the code colours.
 
 **Chart colours.** The brand has no palette for data series. Status colours
 must not be reused for ordinary series.

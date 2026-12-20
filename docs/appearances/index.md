@@ -37,8 +37,9 @@ theme needs its own preference for it.
 
 ## Accessibility preferences
 
-Appearances combine with preferences for contrast, focus visibility, text size
-up to 200%, spacing, reduced motion and reduced transparency. `KitEnv` already
+Appearances combine with preferences for contrast, text size up to 200%,
+spacing, reduced motion and reduced transparency. The brand's strong focus ring
+is always on, because its quiet ring is too faint to rely on. `KitEnv` already
 reports increased contrast and text scale. How the theme receives the others is
 still to be designed.
 
