@@ -37,8 +37,19 @@ Approving this version approves these points:
 7. **macOS, Linux and Windows are supported** (`RTP-028`). Web and mobile are not promised.
 8. **Extended support is off until an application turns it on** (`RTP-008`). Applications that use only
    Rune Kit then do not download the extended components.
-9. **No component wrappers here** (`RTP-009`). The original briefing allowed thin style adapters where
-   necessary. With two repositories, a missing style option goes to Rune or to `rune-kit-extended`.
+9. **Thin adapters only** (`RTP-009`). A named brand variant may configure a Rune or Extended component,
+   but never implement behaviour. A missing style option is requested from Rune or Extended.
+10. **The focus ring is not a preference** (`RTP-019`, `RTP-030`). The repository briefing lists strong
+    focus as a profile. The brand calls its quiet ring non-conforming, so the strong ring is always on
+    and there is nothing weaker to choose. The gallery shows it in every view.
+11. **No density preference.** The repository briefing mentions density, but the brand defines none.
+    Loose text spacing is the brand's only spacing preference.
+
+## Sources
+
+The owner's repository briefing of 2026-12-20 is the mandate; it replaces the earlier combined
+briefing where they differ. It names the brand as v3.0.0, as the brand's README does. The pinned
+commit, `b8b6b4e`, is tagged `v3.0.2`, which this product uses.
 
 ## Success
 

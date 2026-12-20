@@ -9,8 +9,8 @@ package = "rune-theme-projectious"
 import = "rune_theme_projectious"
 status = "planned"
 targets = ["macOS", "Linux", "Windows"]
-requirements = ["RTP-001", "RTP-003", "RTP-004", "RTP-009", "RTP-010", "RTP-012", "RTP-027", "RTP-028"]
-check = "an application that depends on the crate shows brand values in Rune Kit components and defines no brand value itself; the crate exports no component and no way to replace brand colours, contains no Rune source, and opens no connection, file or process"
+requirements = ["RTP-001", "RTP-003", "RTP-004", "RTP-009", "RTP-034", "RTP-010", "RTP-012", "RTP-027", "RTP-028"]
+check = "an application that depends on the crate shows brand values in Rune Kit components and defines no brand value itself; the crate exports no component and no way to replace brand colours, contains no Rune source, and opens no connection, file or process; no thin adapter contains component behaviour; the theme can be applied to a window or a part of it, and its resolved values can be read directly"
 
 [[surface]]
 id = "appearance-choice"
@@ -25,17 +25,19 @@ check = "system light shows Light; system dark shows Navy Dark; Deep Dark appear
 id = "preferences"
 name = "Accessibility preferences"
 status = "planned"
-options = ["high contrast", "text size 100 % to 200 %", "loose spacing", "reduced motion", "reduced transparency"]
+options = ["high contrast", "text size 100 %, 112.5 %, 125 %, 150 % or 200 %", "loose text spacing", "underlined links", "reduced motion", "reduced transparency"]
 follows_system_until_set = ["high contrast", "text size", "reduced motion", "reduced transparency"]
-defaults = { "loose spacing" = "off" }
+defaults = { "loose text spacing" = "off", "underlined links" = "off" }
+always_on = ["strong focus ring"]
 requirements = ["RTP-016", "RTP-019", "RTP-032"]
-check = "each preference works alone and together with the others in all three appearances; application state survives a change"
+check = "each preference works alone and together with the others in all three appearances; a value outside the list is rejected or limited; a setting the application made itself is kept; application state survives a change"
 
 [[surface]]
 id = "fonts-and-icons"
 name = "Brand fonts and icons"
 status = "planned"
 content = ["Plus Jakarta Sans", "Source Sans 3", "IBM Plex Mono", "Tabler outline icons"]
+registration = "safe to repeat; reports fonts or icons that could not be registered"
 licences = { fonts = "OFL-1.1", icons = "MIT" }
 requirements = ["RTP-013", "RTP-020", "RTP-022"]
 check = "text and icons render correctly with no network and no brand font installed on the system; licence notices are in the repository; no logo is"
@@ -46,8 +48,8 @@ name = "Values for rune-kit-extended"
 status = "planned"
 optional = true
 default = "off"
-requirements = ["RTP-007", "RTP-008", "RTP-024"]
-check = "with the option off, rune-kit-extended is absent from the application's dependency tree; with it on, data grid, chart, planning, document and graph components show the listed values and one Rune revision is resolved"
+requirements = ["RTP-007", "RTP-008", "RTP-016", "RTP-024", "RTP-036"]
+check = "with the option off, rune-kit-extended is absent from the application's dependency tree; with it on, data grid, chart, planning, document and graph components show the listed values and one Rune revision is resolved; grid filters and chart viewports survive a change of appearance; a chart palette proposal states source, contrast and colour-vision effect"
 
 [[surface]]
 id = "coverage-list"
@@ -61,15 +63,32 @@ id = "gallery"
 name = "Theme gallery"
 status = "planned"
 requirements = ["RTP-021", "RTP-030"]
-check = "each supported component state can be opened in each appearance; the focus ring is clearly visible in all three"
+views = ["Rune neutral", "Light", "Navy Dark", "Deep Dark", "each preference"]
+check = "each supported component state can be opened in each view; Extended components use the stories and fixtures of Extended; the focus ring is clearly visible in all three appearances"
+
+[[surface]]
+id = "component-ledger"
+name = "Component ledger"
+status = "planned"
+states = ["existing settings", "thin adapter", "requested from Rune or Extended", "not yet"]
+requirements = ["RTP-009", "RTP-035"]
+check = "every component family of Rune Kit, and of Extended once supported, has a state and evidence"
+
+[[surface]]
+id = "compatibility"
+name = "Compatibility record"
+status = "planned"
+content = ["Rune revision", "Extended revision", "brand release", "Rust toolchain", "test status"]
+requirements = ["RTP-023", "RTP-024"]
+check = "the record names the combination that the repository builds and tests"
 
 [[surface]]
 id = "release"
 name = "Release"
 status = "planned"
 location = "Git tag vX.Y.Z in projectious-work/rune-theme-projectious"
-requirements = ["RTP-023", "RTP-025", "RTP-026", "RTP-033"]
-check = "Cargo resolves the tag; its signature is valid; CHANGELOG.md lists the version; the Rune revision is stated; the first stable release also has the stability policy, migration notes and software bill of materials"
+requirements = ["RTP-023", "RTP-025", "RTP-026", "RTP-033", "RTP-037"]
+check = "Cargo resolves the tag; its signature is valid; CHANGELOG.md lists the version; the Rune revision is stated; the first stable release also has the stability policy, migration notes and software bill of materials; the cost of an appearance change is recorded with the reference machine"
 
 [[surface]]
 id = "documentation"
