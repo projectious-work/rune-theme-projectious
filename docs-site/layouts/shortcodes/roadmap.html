@@ -7,6 +7,6 @@
 | ID | Outcome | Status |
 |---|---|---|
 {{- range .items }}
-| {{ replace .id "-" "&#8209;" }} | **{{ .title }}.** {{ .summary }} | {{ index $labels .status }}{{ with .release }} in {{ . }}{{ end }} |
+| {{ replace .id "-" "\u2011" }} | **{{ .title }}.** {{ .summary }} | {{ index $labels .status }}{{ with .release }} in {{ . }}{{ end }} |
 {{- end }}
 {{ end -}}
