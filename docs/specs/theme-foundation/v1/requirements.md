@@ -76,7 +76,8 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 - **TFN-019** Tests SHALL compute every `[[pair]]` in `fixtures/contrast.toml` from the built `Kit`.
   Each ratio SHALL be at least its `minimum` and, rounded down to two decimals, equal to `ratio`.
 - **TFN-020** The coverage list SHALL have one `[[deviation]]` entry for each `[[deviation]]` in
-  `fixtures/contrast.toml`, with the same target, background, appearances and ratios, and one for each
+  `fixtures/contrast.toml`, with the same target, background,
+  appearances and ratios (rounded down to two decimals), and one for each
   `[[coverage.deviations]]` in `interfaces.toml`. It SHALL have no others. Tests SHALL compute the
   ratios from the built `Kit`.
 
@@ -106,7 +107,7 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 ## Security and data
 
 - **Surfaces and trust boundaries:** the public functions, which take only plain values; and the
-  generator, which reads two files of this repository. The *STRIDE* model is in
+  generator, which reads three files of this repository. The *STRIDE* model is in
   `rune-theme-architecture@v1`; this feature adds no boundary. Its tampering and denial-of-service rows
   are met by `TFN-023` and `TFN-024`.
 - **TFN-028** The generator SHALL use the current directory as the workspace root, accept no path as an

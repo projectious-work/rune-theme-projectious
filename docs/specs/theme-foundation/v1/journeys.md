@@ -29,7 +29,7 @@
 2. With increased contrast requested, muted text and borders move towards the text colour as Rune
    defines (`TFN-012`).
 3. Another system accent colour or text size changes no brand value (`TFN-013`).
-4. Tab to a button and to a text field: a ring 2 units wide, 2 units outside, is visible in all
+4. Tab to a button and to a Rune `TextInput`: a ring 2 units wide, 2 units outside, is visible in all
    appearances (`TFN-015`,
    `TFN-019`).
 

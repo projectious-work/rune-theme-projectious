@@ -80,23 +80,27 @@ max_bytes = 1048576
 formats = { colour = "#rrggbb, lower or upper case", radius = "decimal number from 0 to 9999 followed by px" }
 requirements = ["TFN-021", "TFN-025", "TFN-028"]
 
-# Exact content of brand/source.toml.
-[snapshot.source]
+# Exact content of brand/source.toml: one [[source]] and one [[file]] with these keys.
+[[snapshot.source]]
+id = "brand"
 repository = "https://github.com/projectious-work/brand"
 tag = "v3.0.2"
 commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
 
-[[snapshot.source.file]]
+[[snapshot.file]]
+source = "brand"
 name = "tokens.json"
 path = "src/static/downloads/tokens/tokens.json"
 sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
 
 # Required format of each key in brand/source.toml.
 [snapshot.source_formats]
-repository = "https:// URL"
-tag = "v followed by three numbers separated by dots"
-commit = "40 lower-case hexadecimal digits"
-file = "exactly one entry with name tokens.json"
+"source.id" = "brand, exactly one entry"
+"source.repository" = "https:// URL"
+"source.tag" = "v followed by three numbers separated by dots"
+"source.commit" = "40 lower-case hexadecimal digits"
+"file.source" = "brand"
+"file.name" = "tokens.json, exactly one entry"
 "file.path" = "relative path without .."
 "file.sha256" = "64 lower-case hexadecimal digits"
 
@@ -104,17 +108,21 @@ file = "exactly one entry with name tokens.json"
 [[supplement.value]]
 name = "focus-ring.width"
 value = 2
-source = "src/content/docs/interface/accessibility.md"
+path = "src/content/docs/interface/accessibility.md"
 line = 126
 
 [[supplement.value]]
 name = "focus-ring.offset"
 value = 2
-source = "src/content/docs/interface/accessibility.md"
+path = "src/content/docs/interface/accessibility.md"
 line = 126
 
 [supplement_rules]
+keys = ["name", "value", "path", "line"]
 value = "number from 0 to 9999"
+path = "relative path without .."
+line = "whole number from 1"
+entry_without_name = "reported with <name> = value"
 names = "exactly the two above; a missing, repeated or unknown name is invalid"
 requirements = ["TFN-021", "TFN-025"]
 
@@ -188,7 +196,8 @@ when = "any other argument"
 # snapshot.source_formats. 3 tokens.json: unreadable, too-large, hash-mismatch, invalid-json,
 # invalid-token, tokens in the order of fixtures/brand-values.toml, light before navy before deep.
 # 4 supplement.toml: unreadable, too-large, invalid-toml, invalid-supplement, names in the order
-# above, then unknown names. 5 stale or unwritable.
+# above, then unknown names. 5 with --check: unreadable if brand.rs exists but
+# cannot be read, otherwise stale; without it: unwritable.
 # <reason> is free text without a line break.
 
 [coverage]
@@ -203,7 +212,7 @@ requirements = ["TFN-018", "TFN-020"]
 [[coverage.origins]]
 match = "every field in fixtures/brand-values.toml"
 origin = "brand"
-token = "as in the fixture"
+token = "a string where the fixture uses all, otherwise a table with light, navy and deep"
 
 [[coverage.origins]]
 match = "metrics.focus_ring"
