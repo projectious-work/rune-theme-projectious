@@ -4,7 +4,7 @@
 [[container]]
 id = "theme-crate"
 name = "Theme crate"
-location = "crates/rune-theme-projectious"
+location = "repository root"
 technology = "Rust library, edition 2024"
 for_consumers = true
 depends_on = ["rune: colours and types", "rune-kit: Kit and KitTheme", "rune-kit-extended: its token types, feature extended only"]
@@ -13,24 +13,22 @@ requirements = ["RTA-001", "RTA-002", "RTA-003", "RTA-005", "RTA-006", "RTA-009"
 
 [[container]]
 id = "generator"
-name = "Brand token generator"
-location = "crates/brand-tokens"
+name = "Brand token generator, part of xtask"
+location = "xtask/"
 technology = "Rust command-line program, edition 2024"
 for_consumers = false
-depends_on = ["serde: read typed data", "serde_json: token export", "toml: source record and supplement", "thiserror: error types", "sha2: SHA-256"]
+depends_on = ["yaml-rust2: brand.yaml", "serde: read typed data", "serde_json: token export", "toml: source record and supplement", "thiserror: error types", "sha2: SHA-256"]
 reads = ["snapshot", "snapshot-source", "supplement"]
 writes = ["generated-values"]
-requirements = ["RTA-002", "RTA-003", "RTA-008", "RTA-010", "RTA-028", "RTA-029"]
+requirements = ["RTA-002", "RTA-003", "RTA-008", "RTA-010", "RTA-028", "RTA-029", "RTA-040"]
 
 [[container]]
-id = "gallery"
-name = "Theme gallery"
-location = "crates/gallery"
-technology = "Rust application, edition 2024"
+id = "examples"
+name = "Examples of the theme crate"
+location = "examples/"
+items = ["consumer-minimal (RM-1)", "switch-cost (RM-2)", "base-gallery (RM-6)", "full-gallery (RM-7, needs feature extended)"]
 for_consumers = false
-depends_on = ["theme-crate", "rune", "rune-kit"]
-added_by = "the gallery feature (RM-6)"
-requirements = ["RTA-010"]
+requirements = ["RTA-010", "RTA-045"]
 
 [[external]]
 id = "rune"
@@ -63,8 +61,8 @@ requirements = ["RTA-007", "RTA-028"]
 
 [[file]]
 id = "snapshot"
-path = "brand/tokens.json; from RM-4 also brand/fonts/"
-content = "unchanged copies of src/static/downloads/tokens/tokens.json and src/static/fonts/brand/ with its licences at the brand release"
+path = "brand/brand.yaml, brand/tokens.json; from RM-4 also brand/fonts/"
+content = "unchanged copies of src/data/brand.yaml (source), src/static/downloads/tokens/tokens.json (cross-check) and src/static/fonts/brand/ with its licences at the brand release"
 requirements = ["RTA-007", "RTA-028"]
 
 [[file]]
@@ -76,9 +74,21 @@ requirements = ["RTA-028"]
 [[file]]
 id = "supplement"
 path = "brand/supplement.toml"
-content = "brand values that the token export lacks"
+content = "brand values that brand.yaml lacks, and conversions such as CSS pixels to Rune units"
 keys = ["[[value]] with name, value, path and line"]
 requirements = ["RTA-029", "RTA-032"]
+
+[[file]]
+id = "component-ledger"
+path = "docs/component-ledger.toml"
+keys = ["family", "state: native | adapter | requested | pending", "kit_paths or adapter", "evidence"]
+requirements = ["RTA-043"]
+
+[[file]]
+id = "compatibility"
+path = "compatibility.toml"
+keys = ["rune", "extended", "brand", "toolchain", "features", "status"]
+requirements = ["RTA-044"]
 
 [[file]]
 id = "git-attributes"
@@ -87,7 +97,7 @@ requirements = ["RTA-037"]
 
 [[file]]
 id = "generated-values"
-path = "crates/rune-theme-projectious/src/brand.rs"
+path = "src/brand.rs"
 content = "constants, generated; never edited by hand"
 requirements = ["RTA-009", "RTA-012"]
 
@@ -124,10 +134,10 @@ requirements = ["RTA-011", "RTA-013", "RTA-019"]
 
 [[module]]
 id = "theme"
-responsibility = "public entry points; builds the KitTheme from a choice"
+responsibility = "public entry points: the options value, the KitTheme and the resolved Kit"
 depends_on = ["appearance", "mapping"]
 public = true
-requirements = ["RTA-011", "RTA-016", "RTA-018", "RTA-023", "RTA-025"]
+requirements = ["RTA-011", "RTA-016", "RTA-018", "RTA-023", "RTA-025", "RTA-042"]
 
 # Added later by their features; the dependencies are decided now.
 [[module]]
@@ -168,6 +178,14 @@ added_by = "RM-4"
 requirements = ["RTA-014"]
 
 [[module]]
+id = "adapters"
+responsibility = "thin adapters: brand variants as settings of a Rune or Extended component"
+depends_on = []
+public = true
+added_by = "RM-3"
+requirements = ["RTA-014", "RTA-041"]
+
+[[module]]
 id = "extended"
 responsibility = "brand values for the token types of rune-kit-extended"
 depends_on = ["appearance", "brand"]
@@ -186,9 +204,9 @@ requirements = ["RTA-026"]
 
 [[check]]
 id = "brand-values"
-command = "cargo run --locked -p brand-tokens -- --check"
-fails_when = "a snapshot file does not match its SHA-256, or brand.rs differs from the generator's output"
-requirements = ["RTA-009", "RTA-026", "RTA-028"]
+command = "cargo run --locked -p xtask -- brand-tokens --check"
+fails_when = "a snapshot file does not match its SHA-256, brand.yaml and the token export differ, or brand.rs differs from the generator's output"
+requirements = ["RTA-009", "RTA-026", "RTA-028", "RTA-040"]
 
 [[check]]
 id = "lint"
@@ -210,9 +228,11 @@ includes = [
   "Kit fields assigned only in mapping (RTA-013)",
   "src/ of the theme crate uses no std::net, std::fs or std::process (RTA-030)",
   "coverage list is complete (RTA-020, RTA-021)",
+  "component ledger has every Rune Kit family (RTA-043)",
+  "a Kit holds no value of another appearance (RTA-042)",
   "contrast minimums (RTA-022)",
 ]
-requirements = ["RTA-011", "RTA-012", "RTA-013", "RTA-020", "RTA-021", "RTA-022", "RTA-026", "RTA-027", "RTA-030"]
+requirements = ["RTA-011", "RTA-012", "RTA-013", "RTA-020", "RTA-021", "RTA-022", "RTA-026", "RTA-027", "RTA-030", "RTA-042", "RTA-043"]
 
 [[check]]
 id = "default-build"
@@ -223,8 +243,13 @@ requirements = ["RTA-005", "RTA-026"]
 [[check]]
 id = "one-rune"
 command = "cargo tree --locked, for the workspace with all features and for the theme crate with default features, read by scripts/check.sh"
-fails_when = "packages rune or rune-kit resolve to more than one source revision, or to one other than the root Cargo.toml names; or the theme crate with default features depends on rune-kit-extended, brand-tokens, or a default feature of rune-kit"
+fails_when = "packages rune or rune-kit resolve to more than one source revision, or to one other than the root Cargo.toml names; or the theme crate with default features depends on rune-kit-extended, xtask, or a default feature of rune-kit"
 requirements = ["RTA-004", "RTA-005", "RTA-006", "RTA-015", "RTA-026"]
+
+[[check]]
+id = "compatibility"
+command = "scripts/check.sh compares compatibility.toml with Cargo.lock, rust-toolchain.toml and brand/source.toml"
+requirements = ["RTA-044"]
 
 [[check]]
 id = "standards"
@@ -237,6 +262,12 @@ id = "dependencies"
 command = "cargo deny check licenses advisories sources"
 when = "dependencies change, and before a release"
 requirements = ["RTA-038"]
+
+[[release_check]]
+id = "switch-cost"
+command = "cargo run --release --example switch-cost"
+when = "before a release, on the reference machine"
+requirements = ["RTA-045"]
 
 [[review_check]]
 id = "dependency-purpose"

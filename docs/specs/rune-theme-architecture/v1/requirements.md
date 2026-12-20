@@ -41,15 +41,19 @@ See `diagrams/context.md`.
 - **RTA-006** A consumer SHALL depend on this crate, and this crate SHALL NOT depend on any
   application. `rune-kit-extended` SHALL NOT be changed to depend on this crate.
 - **RTA-007** The only contact with the brand repository SHALL be a maintainer copying files from one
-  tagged release into the snapshot: the token export, and for RM-4 the fonts with their licences.
+  tagged release into the snapshot: the structured source `src/data/brand.yaml`, the token export for
+  the cross-check, and for RM-4 the fonts with their licences.
   Tabler icons come from a tagged Tabler release in the same way.
 
 ## Solution strategy (arc42 §4)
 
 - **RTA-008** The structure SHALL be a one-way pipeline (`ADR-0001`): snapshot, generator, generated
   constants, mapping, theme. A later stage never changes an earlier one.
-- **RTA-032** A brand value that the token export lacks SHALL be entered in the supplement with the path
-  and line of its source in the same brand release. The generator SHALL treat it like the export.
+- **RTA-040** The generator SHALL read brand values from `brand.yaml`. For each value that the token
+  export also contains, it SHALL compare the two and fail on any difference (`ADR-0002`).
+- **RTA-032** A brand value that `brand.yaml` lacks SHALL be entered in the supplement with the path
+  and line of its source in the same brand release. The generator SHALL treat it like `brand.yaml`. Conversions, such as
+  from CSS pixels to Rune's units, SHALL also be recorded there, not in the mapping.
 - **RTA-009** Brand values SHALL be generated into Rust source that is committed and reviewed
   (`ADR-0002`). Building the theme crate SHALL NOT run the generator or a build script.
 
@@ -57,23 +61,26 @@ See `diagrams/context.md`.
 
 See `diagrams/containers.md`.
 
-- **RTA-010** The repository SHALL be a Cargo workspace with the members `crates/rune-theme-projectious`
-  (the theme crate) and `crates/brand-tokens` (the generator). The gallery is added as
-  `crates/gallery` by its feature. Only the theme crate is for consumers; the others set
-  `publish = false`.
+- **RTA-010** The repository root SHALL be the theme crate and a Cargo workspace whose only other
+  member is `xtask`, the development tool that holds the generator (`publish = false`). Galleries and
+  the minimal consumer SHALL be examples of the theme crate, so they add no package. Only the theme
+  crate is for consumers.
 - **RTA-011** The theme crate SHALL consist of the modules listed in `interfaces.toml` with the
   dependencies given there, and no others. Module dependencies SHALL have no cycle.
 - **RTA-012** Module `brand` SHALL be the only place in hand-written or generated Rust code of the theme
   crate that contains a brand value as a literal. A test checks this for colours;
   review checks it for numbers.
 - **RTA-013** Module `mapping` SHALL be the only place that assigns values to `Kit` fields.
+- **RTA-041** Module `adapters` SHALL hold the thin adapters of `RTP-009`. An adapter SHALL take a `Kit`
+  and return the settings of a Rune or Extended component's public interface. It SHALL NOT handle
+  input, keep state or draw anything itself.
 - **RTA-033** A code or terminal panel takes its surface from `Kit` and its token colours from Rune's
   `SyntaxTheme` or `AnsiPalette`. The crate SHALL supply all three: a panel `KitTheme`, built by
   `mapping` and offered by `theme`, which the consumer applies around the panel; and the two colour
   sets, from `code`. All SHALL be dark in every appearance unless the consumer chooses the brand's
   light variant (`RTP-029`). The terminal palette SHALL need
   the Cargo feature `terminal`, off by default, which turns on `ansi-log` of `rune-kit`.
-- **RTA-014** Modules for later features (`code`, `preferences`, `fonts`, `icons`, `extended`) SHALL be added
+- **RTA-014** Modules for later features (`code`, `preferences`, `fonts`, `icons`, `adapters`, `extended`) SHALL be added
   by the feature that needs them, not as empty placeholders.
 - **RTA-015** Support for `rune-kit-extended` SHALL be the Cargo feature `extended`, off by default.
   While it is off, `rune-kit-extended` SHALL NOT be in the consumer's dependency tree.
@@ -82,13 +89,18 @@ See `diagrams/containers.md`.
 
 See `diagrams/appearance-change.md`.
 
-- **RTA-016** The theme SHALL be delivered as a `KitTheme` that builds each `Kit` from the environment
-  Rune passes to it. It SHALL give equal values for equal inputs and keep no mutable state.
+- **RTA-016** The theme SHALL be built from one options value, which holds the appearance choice and,
+  from RM-5, the preferences. From it the consumer SHALL get a `KitTheme`, which builds each `Kit` from
+  the environment Rune passes to it, or the resolved `Kit` for a given environment directly. Both SHALL
+  give equal values for equal inputs and keep no mutable state. A `KitTheme` can be applied to a
+  window or to part of it with Rune's `with_kit`.
+- **RTA-042** Each `Kit` SHALL be built completely for its appearance and preferences, including the
+  values for Extended. No value SHALL be carried over from a `Kit` of another appearance.
 - **RTA-017** The consumer SHALL own the appearance choice and the user's preferences. The crate SHALL
   offer them as plain values and SHALL NOT save them.
 - **RTA-034** Contrast SHALL follow `KitEnv`; from RM-5 on, text size SHALL too. From RM-5 on, a
   contrast or text-size preference that the user has set SHALL win over
-  `KitEnv`, and text size SHALL be limited to 100 % to 200 %. `KitEnv` does not contain reduced
+  `KitEnv`, and text size SHALL be one of the brand's steps from 100 % to 200 %. `KitEnv` does not contain reduced
   motion or reduced transparency; the consumer SHALL read these from Rune and pass them in as
   preferences (RM-5).
 - **RTA-018** When the choice or a preference changes, the consumer SHALL replace its `KitTheme` and set
@@ -108,6 +120,10 @@ See `diagrams/appearance-change.md`.
 - **RTA-036** Each way in which the result breaks a brand rule or a contrast minimum SHALL be a separate
   `[[deviation]]` entry with its target, appearances, reason and effect on users, and for contrast the
   pair and ratio. The target may be a value or a property that Rune does not let a theme set.
+- **RTA-043** From RM-3 on, the component ledger `docs/component-ledger.toml` SHALL have one entry for each component
+  family of Rune Kit, and of Extended once supported, with its state (`native`, `adapter`,
+  `requested`, `pending`), the `Kit` paths or adapter it uses, and its evidence: a gallery story, a
+  test, or the link to a request.
 - **RTA-021** If Rune adds, removes or renames a `Kit` field, the local gate SHALL fail until the
   coverage list is updated. The fields are read from the `Debug` output of a `Kit`, which also shows
   fields that other crates cannot access.
@@ -132,6 +148,11 @@ See `diagrams/appearance-change.md`.
 - **RTA-031** Before a release, `scripts/check.sh` SHALL have passed on macOS, Linux and Windows
   (`RTP-028`) for the commit to be released, and the owner SHALL have approved that commit's coverage
   list (`RTP-031`). The message of the release tag names the three systems and the approval.
+- **RTA-044** `compatibility.toml` SHALL record the Rune revision, the Extended revision once used, the
+  brand release, the Rust toolchain and the Cargo features tested together. A check SHALL fail if it
+  differs from `Cargo.lock`, `rust-toolchain.toml` or `brand/source.toml`.
+- **RTA-045** Before a release, the example `switch-cost` SHALL measure the time from replacing the
+  `KitTheme` to the next finished frame, and the release notes SHALL state it with the machine.
 - **RTA-037** `.gitattributes` SHALL keep the bytes of the snapshot (`-text`) and store generated and
   shell files with LF line ends on every system. `scripts/check.sh` needs Bash and Python 3.11 or later.
 - **RTA-038** When dependencies change, and before a release, `cargo deny` SHALL find no licence outside

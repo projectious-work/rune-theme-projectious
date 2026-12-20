@@ -17,14 +17,16 @@
 3. Assign a `Kit` field in `theme`: the assignment test fails (`RTA-013`).
 4. Use `std::fs` in `src/` of the theme crate: the source scan fails (`RTA-030`).
 5. Remove one entry from the coverage list: the coverage test fails and names the field (`RTA-020`,
-   `RTA-021`).
+   `RTA-021`). Remove a family from the component ledger: its test fails (`RTA-043`).
+6. Give an adapter a pointer handler: review rejects it (`RTA-041`).
 
 ## A3 A consumer uses the crate
 
 1. Create an application that names the same Rune hash and depends on the theme crate (`RTA-004`,
-   `RTA-006`).
+   `RTA-006`). Apply its `KitTheme` to the window and a second one to a sidebar; read the resolved
+   `Kit` for an environment directly (`RTA-016`).
 2. It compiles, and `cargo tree` shows one `rune` and one `rune-kit` (`RTA-004`).
-3. `rune-kit-extended` and `brand-tokens` are not in the tree (`RTA-010`, `RTA-015`).
+3. `rune-kit-extended` and `xtask` are not in the tree (`RTA-010`, `RTA-015`).
 4. The build runs no build script of this repository (`RTA-009`).
 
 ## A4 An appearance changes
@@ -33,6 +35,7 @@
 2. It replaces the `KitTheme` after a new choice and sets the window's colour scheme. Scroll position
    and entered text are unchanged (`RTA-016`, `RTA-018`).
 3. With an explicit choice, a change of the system setting changes nothing (`RTA-035`).
+   With feature `extended`, no Extended value of the previous appearance remains (`RTA-042`).
 4. In Light, code and terminal panels are dark until the application chooses the light variant
    (`RTA-033`).
 
@@ -40,7 +43,9 @@
 
 1. Replace the snapshot, update `brand/source.toml`, and compare each supplement value with its source
    in the new release (`RTA-007`, `RTA-028`, `RTA-032`).
-2. Run the generator. Only `brand.rs` changes (`RTA-008`, `RTA-029`).
-3. The contrast tests pass, or name the pair that is now too weak (`RTA-022`).
-4. Before a release, the dependency check passes (`RTA-038`), the gate passes on macOS, Linux and Windows, and the owner approves the coverage
+2. Run the generator. Only `brand.rs` changes. If `brand.yaml` and the token export disagree, it
+   fails and names the value (`RTA-008`, `RTA-029`, `RTA-040`).
+3. Update `compatibility.toml`; the check fails until it matches (`RTA-044`).
+4. The contrast tests pass, or name the pair that is now too weak (`RTA-022`).
+5. Before a release, `switch-cost` is measured (`RTA-045`), the dependency check passes (`RTA-038`), the gate passes on macOS, Linux and Windows, and the owner approves the coverage
    list (`RTA-031`).
