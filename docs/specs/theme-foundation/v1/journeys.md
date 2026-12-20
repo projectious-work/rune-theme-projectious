@@ -4,8 +4,9 @@
 
 1. In an empty Cargo project, name `rune` and `rune-kit` at the pinned revision and the theme crate by
    Git commit (`TFN-001`, `TFN-003`).
-2. Call `theme(AppearanceChoice::default())` and apply it with Rune's `with_kit` (`TFN-002`, `TFN-006`,
-   `TFN-010`).
+2. Call `ThemeOptions::new().kit_theme()` and apply it with Rune's `with_kit` (`TFN-002`, `TFN-006`,
+   `TFN-010`). Apply it a second time to one panel only: elements outside the panel keep Rune's
+   neutral values (`TFN-029`).
 3. It compiles; `cargo tree` shows one `rune` and one `rune-kit` (`TFN-003`).
 4. In a light and a dark environment, page, text, accent and radii have the values of the fixture
    (`TFN-011`, `TFN-014`).
@@ -16,7 +17,8 @@
    list (`TFN-016`).
 2. With the choice `System`, switch the system from light to dark: the next frame is Navy Dark
    (`TFN-005`, `TFN-007`, `TFN-017`).
-3. Replace the theme with `theme(AppearanceChoice::DeepDark)`: the next frame is Deep Dark
+3. Replace the theme with
+   `ThemeOptions::new().with_appearance(AppearanceChoice::DeepDark).kit_theme()`: the next frame is Deep Dark
    (`TFN-007`, `TFN-016`).
 4. After each step the scroll position and the focused field are unchanged (`TFN-016`, `TFN-017`).
 5. Switch the system to light: the application stays Deep Dark (`TFN-007`).
@@ -35,12 +37,13 @@
 
 ## F4 Keep brand values right
 
-1. `brand-tokens --check` prints `brand values: ok` and exits 0 (`TFN-004`, `TFN-021`, `TFN-023`).
+1. `cargo run -p xtask -- brand-tokens --check` prints `brand values: ok` and exits 0 (`TFN-004`, `TFN-021`, `TFN-023`).
 2. Change a value in `brand.rs`, or delete the file: cause `stale`, status 1; running without options restores the file
    byte for byte (`TFN-022`, `TFN-023`).
 3. Trigger every other `[[error]]`: message and status match, and `brand.rs` is unchanged (`TFN-024`,
    `TFN-028`).
-4. Remove a token that the fixture names and correct the hash: cause `invalid-token` names its path.
+4. Change a colour in `brand.yaml` that the fixture names and correct the hash: cause `mismatch`
+   names both paths (`TFN-025`). Remove a token that the fixture names and correct the hash: cause `invalid-token` names its path.
    Remove a token it does not name instead: the generator succeeds (`TFN-025`).
 
 ## F5 See what is missing
@@ -53,5 +56,7 @@
 
 ## F6 Try the example
 
-1. Run the example. Each control changes the appearance and the title bar follows where the platform
+1. Run `consumer-minimal`. Each control changes the appearance and the title bar follows where the platform
    supports it; the text and scroll position stay (`TFN-026`, `TFN-009`, `TFN-016`).
+2. Run `switch-cost`: it prints a median and a maximum time in milliseconds (`TFN-030`).
+3. `compatibility.toml` names Rune `834d403`, no Extended, brand `v3.0.2` and Rust 1.99.1 (`TFN-031`).

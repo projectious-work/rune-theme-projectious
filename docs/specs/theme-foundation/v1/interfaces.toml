@@ -40,10 +40,39 @@ signature = "pub const fn color_scheme(self) -> rune::ColorScheme"
 requirements = ["TFN-009"]
 
 [[item]]
-path = "theme"
-signature = "pub fn theme(choice: AppearanceChoice) -> rune_kit::KitTheme"
+path = "ThemeOptions"
+signature = "#[non_exhaustive] pub struct ThemeOptions { /* private fields */ }"
+derives = ["Clone", "Copy", "Debug", "Default", "PartialEq", "Eq", "Hash"]
+default = "appearance System"
+requirements = ["TFN-002", "TFN-010"]
+
+[[item]]
+path = "ThemeOptions::new"
+signature = "pub const fn new() -> ThemeOptions"
+result = "equal to ThemeOptions::default()"
+requirements = ["TFN-010"]
+
+[[item]]
+path = "ThemeOptions::with_appearance"
+signature = "pub const fn with_appearance(self, choice: AppearanceChoice) -> ThemeOptions"
+requirements = ["TFN-010"]
+
+[[item]]
+path = "ThemeOptions::appearance"
+signature = "pub const fn appearance(&self) -> AppearanceChoice"
+requirements = ["TFN-010"]
+
+[[item]]
+path = "ThemeOptions::kit"
+signature = "pub fn kit(&self, env: &rune_kit::KitEnv) -> rune_kit::Kit"
 errors = "none; never panics"
-requirements = ["TFN-010", "TFN-011", "TFN-012", "TFN-013", "TFN-014", "TFN-015", "TFN-016", "TFN-017"]
+requirements = ["TFN-010", "TFN-011", "TFN-012", "TFN-013", "TFN-014", "TFN-015"]
+
+[[item]]
+path = "ThemeOptions::kit_theme"
+signature = "pub fn kit_theme(&self) -> rune_kit::KitTheme"
+errors = "none; never panics"
+requirements = ["TFN-010", "TFN-016", "TFN-017", "TFN-029"]
 
 [[item]]
 path = "BRAND_RELEASE"
@@ -52,7 +81,7 @@ value = "v3.0.2"
 requirements = ["TFN-004"]
 
 [packages]
-versions = { rune-theme-projectious = "0.1.0", brand-tokens = "0.1.0" }
+versions = { rune-theme-projectious = "0.1.0", xtask = "0.1.0" }
 publish = false
 cargo_features = []
 targets = ["macOS", "Linux", "Windows"]
@@ -75,6 +104,12 @@ path = "fixtures/contrast.toml"
 content = "contrast pairs with minimum and ratios, and known deviations"
 requirements = ["TFN-019", "TFN-020"]
 
+# Syntax of a source path in brand.yaml: keys separated by dots; [key=value] selects the one list
+# entry whose key has that value; a number selects a list entry, counting from 1.
+[source_paths]
+example = "semantic[role=Warning].darkTint"
+requirements = ["TFN-025"]
+
 [snapshot]
 max_bytes = 1048576
 formats = { colour = "#rrggbb, lower or upper case", radius = "decimal number from 0 to 9999 followed by px" }
@@ -89,6 +124,12 @@ commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
 
 [[snapshot.file]]
 source = "brand"
+name = "brand.yaml"
+path = "src/data/brand.yaml"
+sha256 = "aef7a42d92cbbafa47ab0cdabbc496b3b2076a3b5e9d066a18a12a65370b2fcc"
+
+[[snapshot.file]]
+source = "brand"
 name = "tokens.json"
 path = "src/static/downloads/tokens/tokens.json"
 sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
@@ -100,7 +141,7 @@ sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
 "source.tag" = "v followed by three numbers separated by dots"
 "source.commit" = "40 lower-case hexadecimal digits"
 "file.source" = "brand"
-"file.name" = "tokens.json, exactly one entry"
+"file.name" = "brand.yaml and tokens.json, one entry each, in this order"
 "file.path" = "relative path without .."
 "file.sha256" = "64 lower-case hexadecimal digits"
 
@@ -127,8 +168,8 @@ names = "exactly the two above; a missing, repeated or unknown name is invalid"
 requirements = ["TFN-021", "TFN-025"]
 
 [command]
-run = "cargo run --locked -p brand-tokens -- [--check]"
-output = "crates/rune-theme-projectious/src/brand.rs"
+run = "cargo run --locked -p xtask -- brand-tokens [--check]"
+output = "src/brand.rs"
 success = { status = 0, stdout = "brand values: ok" }
 requirements = ["TFN-022", "TFN-023", "TFN-024", "TFN-028"]
 
@@ -136,7 +177,7 @@ requirements = ["TFN-022", "TFN-023", "TFN-024", "TFN-028"]
 [[error]]
 cause = "stale"
 status = 1
-message = "error: crates/rune-theme-projectious/src/brand.rs: not up to date; fix: run cargo run -p brand-tokens"
+message = "error: src/brand.rs: not up to date; fix: run cargo run -p xtask -- brand-tokens"
 only_with = "--check"
 
 [[error]]
@@ -162,7 +203,7 @@ message = "error: <file>: larger than 1048576 bytes"
 [[error]]
 cause = "hash-mismatch"
 status = 1
-message = "error: brand/tokens.json: SHA-256 is <actual>, but brand/source.toml has <recorded>"
+message = "error: <file>: SHA-256 is <actual>, but brand/source.toml has <recorded>"
 
 [[error]]
 cause = "invalid-json"
@@ -170,9 +211,19 @@ status = 1
 message = "error: brand/tokens.json: not valid JSON: <reason>"
 
 [[error]]
+cause = "invalid-yaml"
+status = 1
+message = "error: brand/brand.yaml: not valid YAML: <reason>"
+
+[[error]]
+cause = "mismatch"
+status = 1
+message = "error: brand/brand.yaml: <source path> is <value>, but brand/tokens.json has <export value> at <export path>"
+
+[[error]]
 cause = "invalid-token"
 status = 1
-message = "error: brand/tokens.json: <token path> is missing or not a valid <colour|radius>"
+message = "error: <file>: <path> is missing or not a valid <colour|radius>"
 
 [[error]]
 cause = "invalid-supplement"
@@ -182,22 +233,23 @@ message = "error: brand/supplement.toml: <name> is missing or invalid"
 [[error]]
 cause = "unwritable"
 status = 1
-message = "error: crates/rune-theme-projectious/src/brand.rs: cannot be written: <reason>"
+message = "error: src/brand.rs: cannot be written: <reason>"
 not_with = "--check"
 
 [[error]]
 cause = "usage"
 status = 2
-message = "error: usage: brand-tokens [--check]"
+message = "error: usage: xtask brand-tokens [--check]"
 when = "any other argument"
 
 # Order of work; the first cause found is reported, and only that one.
 # 1 usage. 2 source.toml: unreadable, invalid-toml, invalid-source, keys in the order of
-# snapshot.source_formats. 3 tokens.json: unreadable, too-large, hash-mismatch, invalid-json,
-# invalid-token, tokens in the order of fixtures/brand-values.toml, light before navy before deep.
-# 4 supplement.toml: unreadable, too-large, invalid-toml, invalid-supplement, names in the order
-# above, then unknown names. 5 with --check: unreadable if brand.rs exists but
-# cannot be read, otherwise stale; without it: unwritable.
+# snapshot.source_formats. 3 brand.yaml, then tokens.json: unreadable, too-large, hash-mismatch,
+# then invalid-yaml or invalid-json. 4 for each entry of fixtures/brand-values.toml in order, light
+# before navy before deep: invalid-token in brand.yaml, invalid-token in tokens.json, mismatch.
+# 5 supplement.toml: unreadable, too-large, invalid-toml, invalid-supplement, names in the order
+# above, then unknown names. 6 with --check: unreadable if src/brand.rs exists but cannot be read,
+# otherwise stale; without it: unwritable.
 # <reason> is free text without a line break.
 
 [coverage]
@@ -212,7 +264,7 @@ requirements = ["TFN-018", "TFN-020"]
 [[coverage.origins]]
 match = "every field in fixtures/brand-values.toml"
 origin = "brand"
-token = "a string where the fixture uses all, otherwise a table with light, navy and deep"
+token = "the source path: a string where the fixture uses all, otherwise a table with light, navy and deep"
 
 [[coverage.origins]]
 match = "metrics.focus_ring"
@@ -279,9 +331,30 @@ reason = "dark panels are not supplied yet (RM-3)"
 "c.text_contrast, c.submit_fg" = "Rune uses one text colour on the accent and on pale contrast fills"
 
 [[example]]
-path = "crates/rune-theme-projectious/examples/appearance.rs"
-run = "cargo run --example appearance -p rune-theme-projectious"
+path = "examples/consumer-minimal.rs"
+run = "cargo run --example consumer-minimal"
 requirements = ["TFN-026"]
+
+[[example]]
+path = "examples/switch-cost.rs"
+run = "cargo run --release --example switch-cost"
+output = ["median: <ms> ms", "max: <ms> ms"]
+requirements = ["TFN-030"]
+
+# Exact content of compatibility.toml.
+[compatibility]
+schema = 1
+toolchain = "1.99.1"
+
+[[compatibility.combination]]
+rune = "834d403ecb1afe59c8ede55881e1de23bc844483"
+extended = "none"
+brand = "v3.0.2"
+features = []
+status = "tested on Linux"
+
+[compatibility_rules]
+requirements = ["TFN-031"]
 
 [[documentation]]
 pages = ["docs-site/content/docs/getting-started.md", "docs-site/content/docs/appearances.md", "docs-site/content/docs/token-mapping.md"]

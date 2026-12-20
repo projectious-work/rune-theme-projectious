@@ -1,137 +1,137 @@
 # Brand values in the Kit, for each appearance. Normative (TFN-014).
-# token: path in the brand export tokens.json of release v3.0.2; the value is the member "value" at
-# that path. Colours are opaque sRGB.
+# source: path in brand.yaml of release v3.0.2 (syntax in interfaces.toml [source_paths]).
+# export: path in tokens.json whose member "value" must be equal. Colours are opaque sRGB.
 
 [[brand]]
 fields = ["c.page", "c.bg_base", "c.bg_deep"]
-light = { token = "surface.bg.light", value = "#f8f9fb" }
-navy = { token = "surface.bg.navy", value = "#132440" }
-deep = { token = "surface.bg.deep", value = "#0e1720" }
+light = { source = "surfaces[token=--color-bg].light", export = "surface.bg.light", value = "#f8f9fb" }
+navy = { source = "surfaces[token=--color-bg].navy", export = "surface.bg.navy", value = "#132440" }
+deep = { source = "surfaces[token=--color-bg].deep", export = "surface.bg.deep", value = "#0e1720" }
 
 [[brand]]
 fields = ["c.layer_01", "c.surface_raised", "c.surface_raised_base"]
-light = { token = "surface.surface.light", value = "#ffffff" }
-navy = { token = "surface.surface.navy", value = "#1a2b3e" }
-deep = { token = "surface.surface.deep", value = "#131e2b" }
+light = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+navy = { source = "surfaces[token=--color-surface].navy", export = "surface.surface.navy", value = "#1a2b3e" }
+deep = { source = "surfaces[token=--color-surface].deep", export = "surface.surface.deep", value = "#131e2b" }
 
 [[brand]]
 fields = ["c.text_base", "c.text_strong", "c.icon_base", "c.std_text", "c.std_icon_strong", "c.bg_contrast", "c.bg_icon_button_contrast"]
-light = { token = "surface.textPrimary.light", value = "#142438" }
-navy = { token = "surface.textPrimary.navy", value = "#c5daf0" }
-deep = { token = "surface.textPrimary.deep", value = "#c5daf0" }
+light = { source = "surfaces[token=--color-text-primary].light", export = "surface.textPrimary.light", value = "#142438" }
+navy = { source = "surfaces[token=--color-text-primary].navy", export = "surface.textPrimary.navy", value = "#c5daf0" }
+deep = { source = "surfaces[token=--color-text-primary].deep", export = "surface.textPrimary.deep", value = "#c5daf0" }
 
 [[brand]]
 fields = ["c.text_muted", "c.text_weak", "c.icon_muted", "c.std_icon"]
-light = { token = "surface.textSecondary.light", value = "#546a82" }
-navy = { token = "surface.textSecondary.navy", value = "#97a8b8" }
-deep = { token = "surface.textSecondary.deep", value = "#97a8b8" }
+light = { source = "surfaces[token=--color-text-secondary].light", export = "surface.textSecondary.light", value = "#546a82" }
+navy = { source = "surfaces[token=--color-text-secondary].navy", export = "surface.textSecondary.navy", value = "#97a8b8" }
+deep = { source = "surfaces[token=--color-text-secondary].deep", export = "surface.textSecondary.deep", value = "#97a8b8" }
 
 [[brand]]
 fields = ["c.text_faint", "c.icon_faint", "c.icon_weaker"]
-light = { token = "surface.textMuted.light", value = "#5c6f82" }
-navy = { token = "surface.textMuted.navy", value = "#97a8b8" }
-deep = { token = "surface.textMuted.deep", value = "#97a8b8" }
+light = { source = "surfaces[token=--color-text-muted].light", export = "surface.textMuted.light", value = "#5c6f82" }
+navy = { source = "surfaces[token=--color-text-muted].navy", export = "surface.textMuted.navy", value = "#97a8b8" }
+deep = { source = "surfaces[token=--color-text-muted].deep", export = "surface.textMuted.deep", value = "#97a8b8" }
 
 [[brand]]
 fields = ["c.border_base", "c.border_weak", "c.std_border"]
-light = { token = "surface.border.light", value = "#cdd0d5" }
-navy = { token = "surface.border.navy", value = "#2e4b68" }
-deep = { token = "surface.border.deep", value = "#263f5a" }
+light = { source = "surfaces[token=--color-border].light", export = "surface.border.light", value = "#cdd0d5" }
+navy = { source = "surfaces[token=--color-border].navy", export = "surface.border.navy", value = "#2e4b68" }
+deep = { source = "surfaces[token=--color-border].deep", export = "surface.border.deep", value = "#263f5a" }
 
 [[brand]]
 fields = ["c.bg_accent"]
-light = { token = "color.accentSolid", value = "#cc4528" }
-navy = { token = "color.accentSolid", value = "#cc4528" }
-deep = { token = "color.accentSolid", value = "#cc4528" }
+light = { source = "core[name=Accent Solid].hex", export = "color.accentSolid", value = "#cc4528" }
+navy = { source = "core[name=Accent Solid].hex", export = "color.accentSolid", value = "#cc4528" }
+deep = { source = "core[name=Accent Solid].hex", export = "color.accentSolid", value = "#cc4528" }
 
 [[brand]]
 fields = ["c.icon_accent"]
-light = { token = "color.accent", value = "#e05232" }
-navy = { token = "color.accent", value = "#e05232" }
-deep = { token = "color.accent", value = "#e05232" }
+light = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
+navy = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
+deep = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
 
 [[brand]]
 fields = ["c.text_accent"]
-light = { token = "scale.orange.light.11", value = "#c04424" }
-navy = { token = "scale.orange.navy.11", value = "#f09878" }
-deep = { token = "scale.orange.deep.11", value = "#f09878" }
+light = { source = "scales.orange.light.11", export = "scale.orange.light.11", value = "#c04424" }
+navy = { source = "scales.orange.dark.11", export = "scale.orange.navy.11", value = "#f09878" }
+deep = { source = "scales.orange.dark.11", export = "scale.orange.deep.11", value = "#f09878" }
 
 [[brand]]
 fields = ["c.border_focus"]
-light = { token = "scale.midnight.light.9", value = "#1d3352" }
-navy = { token = "scale.midnight.navy.12", value = "#c5daf0" }
-deep = { token = "scale.midnight.deep.12", value = "#c5daf0" }
+light = { source = "scales.midnight.light.9", export = "scale.midnight.light.9", value = "#1d3352" }
+navy = { source = "scales.midnight.dark.12", export = "scale.midnight.navy.12", value = "#c5daf0" }
+deep = { source = "scales.midnight.dark.12", export = "scale.midnight.deep.12", value = "#c5daf0" }
 
 [[brand]]
 fields = ["c.text_contrast", "c.submit_fg", "c.submit_icon"]
-light = { token = "surface.surface.light", value = "#ffffff" }
-navy = { token = "surface.bg.navy", value = "#132440" }
-deep = { token = "surface.bg.deep", value = "#0e1720" }
+light = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+navy = { source = "surfaces[token=--color-bg].navy", export = "surface.bg.navy", value = "#132440" }
+deep = { source = "surfaces[token=--color-bg].deep", export = "surface.bg.deep", value = "#0e1720" }
 
 [[brand]]
 fields = ["c.success.bg"]
-light = { token = "semantic.success.light.tint", value = "#d1ebe0" }
-navy = { token = "semantic.success.navy.tint", value = "#16302a" }
-deep = { token = "semantic.success.deep.tint", value = "#16302a" }
+light = { source = "semantic[role=Success].lightTint", export = "semantic.success.light.tint", value = "#d1ebe0" }
+navy = { source = "semantic[role=Success].darkTint", export = "semantic.success.navy.tint", value = "#16302a" }
+deep = { source = "semantic[role=Success].darkTint", export = "semantic.success.deep.tint", value = "#16302a" }
 
 [[brand]]
 fields = ["c.success.fg", "c.success.icon"]
-light = { token = "semantic.success.light.onTint", value = "#17734c" }
-navy = { token = "semantic.success.navy.onTint", value = "#6cc090" }
-deep = { token = "semantic.success.deep.onTint", value = "#6cc090" }
+light = { source = "semantic[role=Success].lightOnTint", export = "semantic.success.light.onTint", value = "#17734c" }
+navy = { source = "semantic[role=Success].darkSolid", export = "semantic.success.navy.onTint", value = "#6cc090" }
+deep = { source = "semantic[role=Success].darkSolid", export = "semantic.success.deep.onTint", value = "#6cc090" }
 
 [[brand]]
 fields = ["c.warning.bg"]
-light = { token = "semantic.warning.light.tint", value = "#fff1e0" }
-navy = { token = "semantic.warning.navy.tint", value = "#3a2611" }
-deep = { token = "semantic.warning.deep.tint", value = "#3a2611" }
+light = { source = "semantic[role=Warning].lightTint", export = "semantic.warning.light.tint", value = "#fff1e0" }
+navy = { source = "semantic[role=Warning].darkTint", export = "semantic.warning.navy.tint", value = "#3a2611" }
+deep = { source = "semantic[role=Warning].darkTint", export = "semantic.warning.deep.tint", value = "#3a2611" }
 
 [[brand]]
 fields = ["c.warning.fg", "c.warning.icon"]
-light = { token = "semantic.warning.light.onTint", value = "#b3520c" }
-navy = { token = "semantic.warning.navy.onTint", value = "#eda44a" }
-deep = { token = "semantic.warning.deep.onTint", value = "#eda44a" }
+light = { source = "semantic[role=Warning].lightOnTint", export = "semantic.warning.light.onTint", value = "#b3520c" }
+navy = { source = "semantic[role=Warning].darkSolid", export = "semantic.warning.navy.onTint", value = "#eda44a" }
+deep = { source = "semantic[role=Warning].darkSolid", export = "semantic.warning.deep.onTint", value = "#eda44a" }
 
 [[brand]]
 fields = ["c.danger.bg"]
-light = { token = "semantic.danger.light.tint", value = "#fce8e8" }
-navy = { token = "semantic.danger.navy.tint", value = "#3a1c19" }
-deep = { token = "semantic.danger.deep.tint", value = "#3a1c19" }
+light = { source = "semantic[role=Danger].lightTint", export = "semantic.danger.light.tint", value = "#fce8e8" }
+navy = { source = "semantic[role=Danger].darkTint", export = "semantic.danger.navy.tint", value = "#3a1c19" }
+deep = { source = "semantic[role=Danger].darkTint", export = "semantic.danger.deep.tint", value = "#3a1c19" }
 
 [[brand]]
 fields = ["c.danger.fg", "c.danger.icon"]
-light = { token = "semantic.danger.light.onTint", value = "#b3261e" }
-navy = { token = "semantic.danger.navy.onTint", value = "#f08b80" }
-deep = { token = "semantic.danger.deep.onTint", value = "#f08b80" }
+light = { source = "semantic[role=Danger].lightOnTint", export = "semantic.danger.light.onTint", value = "#b3261e" }
+navy = { source = "semantic[role=Danger].darkSolid", export = "semantic.danger.navy.onTint", value = "#f08b80" }
+deep = { source = "semantic[role=Danger].darkSolid", export = "semantic.danger.deep.onTint", value = "#f08b80" }
 
 [[brand]]
 fields = ["c.info.bg"]
-light = { token = "semantic.info.light.tint", value = "#dae2ec" }
-navy = { token = "semantic.info.navy.tint", value = "#1a2b3e" }
-deep = { token = "semantic.info.deep.tint", value = "#1a2b3e" }
+light = { source = "semantic[role=Info].lightTint", export = "semantic.info.light.tint", value = "#dae2ec" }
+navy = { source = "semantic[role=Info].darkTint", export = "semantic.info.navy.tint", value = "#1a2b3e" }
+deep = { source = "semantic[role=Info].darkTint", export = "semantic.info.deep.tint", value = "#1a2b3e" }
 
 [[brand]]
 fields = ["c.info.fg", "c.info.icon"]
-light = { token = "semantic.info.light.onTint", value = "#2f5fa8" }
-navy = { token = "semantic.info.navy.onTint", value = "#8aacc8" }
-deep = { token = "semantic.info.deep.onTint", value = "#8aacc8" }
+light = { source = "semantic[role=Info].lightOnTint", export = "semantic.info.light.onTint", value = "#2f5fa8" }
+navy = { source = "semantic[role=Info].darkSolid", export = "semantic.info.navy.onTint", value = "#8aacc8" }
+deep = { source = "semantic[role=Info].darkSolid", export = "semantic.info.deep.onTint", value = "#8aacc8" }
 
 [[brand]]
 fields = ["radius.xs"]
-all = { token = "radius.sm", value = 3.0 }
+all = { source = "radius[name=sm].value", export = "radius.sm", value = 3.0 }
 
 [[brand]]
 fields = ["radius.sm"]
-all = { token = "radius.sm", value = 3.0 }
+all = { source = "radius[name=sm].value", export = "radius.sm", value = 3.0 }
 
 [[brand]]
 fields = ["radius.md"]
-all = { token = "radius.md", value = 6.0 }
+all = { source = "radius[name=md].value", export = "radius.md", value = 6.0 }
 
 [[brand]]
 fields = ["radius.lg"]
-all = { token = "radius.lg", value = 9.0 }
+all = { source = "radius[name=lg].value", export = "radius.lg", value = 9.0 }
 
 [[brand]]
 fields = ["radius.xl"]
-all = { token = "radius.xl", value = 13.0 }
+all = { source = "radius[name=xl].value", export = "radius.xl", value = 13.0 }

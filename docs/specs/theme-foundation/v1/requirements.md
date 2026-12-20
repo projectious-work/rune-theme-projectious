@@ -10,8 +10,9 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 
 ## Crate
 
-- **TFN-001** The workspace SHALL contain `rune-theme-projectious` (library `rune_theme_projectious`)
-  and `brand-tokens` (program), both at version `0.1.0` with licence `MIT` and `publish = false`.
+- **TFN-001** The repository root SHALL be the package `rune-theme-projectious` (library
+  `rune_theme_projectious`), and the workspace's only other member SHALL be `xtask` (program). Both
+  SHALL be at version `0.1.0` with licence `MIT` and `publish = false`.
 - **TFN-002** The theme crate's public interface SHALL be exactly the items in `interfaces.toml`
   `[[item]]`, all at the crate root. The modules themselves SHALL be private.
 - **TFN-003** An application that names the pinned Rune revision and depends on the theme crate by path
@@ -41,8 +42,10 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 
 ## Theme
 
-- **TFN-010** `theme(choice)` SHALL return a `KitTheme`. For a `KitEnv`, the `Kit` it builds SHALL show
-  the appearance `choice.resolve(env.dark)`, and `Kit::dark` SHALL equal `is_dark` of that appearance.
+- **TFN-010** `ThemeOptions` SHALL hold the appearance choice, `System` by default. `kit(env)` SHALL return
+  the `Kit` for the appearance `choice.resolve(env.dark)`, and `Kit::dark` SHALL equal `is_dark` of that
+  appearance. `kit_theme()` SHALL return a `KitTheme` whose `Kit` for every `KitEnv` equals `kit` for
+  that environment in every field that `TFN-014` and `TFN-015` name.
 - **TFN-011** Each `Kit` SHALL start from Rune's `Kit::from_palette_focus`. Its seed SHALL be the
   fixture's values of `c.page`, `c.text_base` and `c.icon_accent` for the appearance, and its focus
   SHALL be `PaletteFocus::Custom` with `c.border_focus`. The fields of `TFN-014` are then assigned.
@@ -61,6 +64,9 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 
 ## Changing the appearance
 
+- **TFN-029** When an application applies a `KitTheme` from `kit_theme()` with Rune's `with_kit` to one
+  part of its view, elements inside that part SHALL get the theme's values and elements outside it
+  Rune's neutral values.
 - **TFN-016** When a running application replaces its `KitTheme` with one for another choice, the next
   frame SHALL show the new appearance, and the scroll position of a keyed list and the keyboard focus
   of a keyed field SHALL be unchanged.
@@ -83,23 +89,28 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 
 ## Generator
 
-- **TFN-021** `brand/tokens.json`, `brand/source.toml` and `brand/supplement.toml` SHALL hold the export,
-  the source record and the supplement given in `interfaces.toml` `[snapshot]` and `[supplement]`.
-- **TFN-022** When `brand-tokens` runs without options, it SHALL write
-  `crates/rune-theme-projectious/src/brand.rs`. The file SHALL start with a notice that it is
+- **TFN-021** `brand/brand.yaml`, `brand/tokens.json`, `brand/source.toml` and `brand/supplement.toml`
+  SHALL hold the brand's source, its export, the source record and the supplement given in
+  `interfaces.toml` `[snapshot]` and `[supplement]`.
+- **TFN-022** When the generator runs without `--check`, it SHALL write `src/brand.rs`. The file SHALL start with a notice that it is
   generated, the brand release, commit and SHA-256. Two runs SHALL write identical bytes.
-- **TFN-023** When `brand-tokens --check` runs, it SHALL write nothing. It SHALL exit 0 if `brand.rs`
+- **TFN-023** When the generator runs with `--check`, it SHALL write nothing. It SHALL exit 0 if `brand.rs`
   equals what it would write, and fail with cause `stale` if it differs or does not exist.
 - **TFN-024** If a cause in `interfaces.toml` `[[error]]` occurs, the generator SHALL print its message
   to standard error, exit with the status given there, and leave `brand.rs` unchanged.
-- **TFN-025** The generator SHALL read every token path that `fixtures/brand-values.toml` names. It SHALL
-  ignore other content of the export. It SHALL read both values of the supplement.
+- **TFN-025** The generator SHALL read every `source` path that `fixtures/brand-values.toml` names from
+  `brand.yaml`, and SHALL fail with cause `mismatch` if the value at its `export` path differs, letter
+  case aside. It SHALL ignore other content of both files. It SHALL read both values of the supplement.
 
 ## Example and documentation
 
-- **TFN-026** `examples/appearance.rs` of the theme crate SHALL be an application with one control for
-  each choice, a text field and a list that scrolls. It SHALL contain no colour value, apply the choice
-  with `theme`, and pass `color_scheme` to the window.
+- **TFN-026** `examples/consumer-minimal.rs` SHALL be an application with one control for each choice, a
+  text field and a list that scrolls. It SHALL contain no colour value, apply the choice with
+  `ThemeOptions`, and pass `color_scheme` to the window.
+- **TFN-030** `examples/switch-cost.rs` SHALL change the choice 100 times in a headless application with
+  the view of `TFN-026`, measure each time from replacing the `KitTheme` to the end of the next frame,
+  and print two lines: `median: <ms> ms` and `max: <ms> ms`, with two decimals.
+- **TFN-031** `compatibility.toml` SHALL have the content of `interfaces.toml` `[compatibility]`.
 - **TFN-027** The documentation site SHALL explain how to add the crate, apply the theme, offer the
   choice and read the coverage list. It SHALL name the Rune revision and explain the compile error that
   a different revision causes. It SHALL state that the theme is not yet complete.
@@ -107,11 +118,11 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 ## Security and data
 
 - **Surfaces and trust boundaries:** the public functions, which take only plain values; and the
-  generator, which reads three files of this repository. The *STRIDE* model is in
+  generator, which reads four files of this repository. The *STRIDE* model is in
   `rune-theme-architecture@v1`; this feature adds no boundary. Its tampering and denial-of-service rows
   are met by `TFN-023` and `TFN-024`.
 - **TFN-028** The generator SHALL use the current directory as the workspace root, accept no path as an
-  argument, and refuse an export or supplement larger than 1 048 576 bytes before parsing it.
+  argument, and refuse an input file larger than 1 048 576 bytes before parsing it.
 - **Data:** brand values, class public. The choice is held by the application. Nothing is stored or
   sent, so no retention or deletion applies.
 - **Secrets, authentication, authorization:** none; there are no tenants.

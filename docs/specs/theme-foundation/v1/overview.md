@@ -4,7 +4,7 @@ Non-normative.
 
 ## What this delivers
 
-The smallest useful version of the theme: an application adds the crate, calls `theme(choice)`, and
+The smallest useful version of the theme: an application adds the crate, builds `ThemeOptions`, and
 shows the brand's core colours and corner radii in Light, Navy Dark or Deep Dark. The person can switch
 while the application runs and loses nothing.
 
@@ -14,11 +14,11 @@ icons still come from Rune.
 
 ```rust
 use rune_kit::KitCx;
-use rune_theme_projectious::{AppearanceChoice, theme};
+use rune_theme_projectious::{AppearanceChoice, ThemeOptions};
 
 // Keep both in the application's state.
 let choice = AppearanceChoice::DeepDark;
-let kit_theme = theme(choice);
+let kit_theme = ThemeOptions::new().with_appearance(choice).kit_theme();
 
 // In the view: cx.with_kit(&state.kit_theme, |cx| { ... })
 // In the handler that changes the choice: tx.set_color_scheme(choice.color_scheme());
@@ -46,6 +46,13 @@ let kit_theme = theme(choice);
 6. **The smallest radius.** Rune has a radius below the brand's smallest. Both use the brand's 3 units.
 7. **The system's accent colour is ignored.** A brand theme that turned green with the system setting
    would no longer be the brand's.
+
+## Following the repository briefing
+
+The briefing asks for an options value rather than separate functions, so that preferences (RM-5) can
+join the appearance choice later without a breaking change. It also asks for the resolved `Kit` to be
+available directly, and for scoped use, both covered here. Brand values are read from `brand.yaml`
+and checked against the export.
 
 ## User interface
 
