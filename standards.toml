@@ -1,0 +1,23 @@
+# Repository settings for the company standards.
+# Schema: .standards/schemas/repository-settings-v1.schema.json
+schema = 1
+
+[repository]
+# library: the planned theme crate. documentation: docs-site/.
+profiles = ["library", "documentation"]
+classification = "public"
+# Add "rust" together with the crate.
+languages = ["shell"]
+
+[writing]
+language = "en"
+
+[approval]
+mode = "owner"
+
+[tickets]
+system = "github-issues"
+
+[agents]
+models = { default = "claude-opus-5-5", review = "claude-opus-5-5" }
+ai_services = ["Anthropic API (Claude Code)", "OpenAI API (Codex)"]

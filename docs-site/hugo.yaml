@@ -19,6 +19,9 @@ module:
       target: assets
     - source: layouts
       target: layouts
+    # The roadmap page is rendered from the roadmap in the repository root.
+    - source: ../roadmap.yaml
+      target: data/roadmap.yaml
     - source: static
       target: static
     - source: node_modules/@tabler/icons/icons/outline

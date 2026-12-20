@@ -13,7 +13,14 @@ dry_run=false
 case "${1:-}" in
   "") ;;
   --dry-run) dry_run=true ;;
-  *) echo "usage: deploy-docs.sh [--dry-run]" >&2; exit 2 ;;
+  -h | --help)
+    echo "usage: deploy-docs.sh [--dry-run]"
+    echo "Build the documentation and push it to gh-pages; --dry-run pushes nothing."
+    exit 0
+    ;;
+  *)
+    echo "usage: deploy-docs.sh [--dry-run]" >&2; exit 2
+    ;;
 esac
 
 cd "${root}"
@@ -52,7 +59,9 @@ case "${status}" in
     git rm -r --quiet --ignore-unmatch .
     ;;
   2) git checkout --quiet --orphan "${branch}" ;;
-  *) echo "deploy-docs: cannot read ${remote}." >&2; exit 1 ;;
+  *)
+    echo "deploy-docs: cannot read ${remote}." >&2; exit 1
+    ;;
 esac
 
 cp -R "${root}/docs-site/public/." .

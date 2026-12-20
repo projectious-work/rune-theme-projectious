@@ -29,6 +29,27 @@ To work on the documentation without the container, install Hugo Extended
 There is no Rust code yet. Build, test and lint commands will be added here
 with the crate.
 
+## Standards
+
+This repository follows the projectious.work
+[standards](https://github.com/projectious-work/standards), vendored in
+`.standards/`. The choices made here are in `standards.toml`: the `library`
+profile covers the planned crate, and `documentation` covers `docs-site/`.
+
+Do not edit `.standards/`, the `s-*` skills or the marked block in `AGENTS.md`.
+They are generated. To update them, run `standards.py install` from a newer
+standards release.
+
+Before a pull request, run the checks for what you changed:
+
+```sh
+python3 .standards/standards.py check
+python3 .standards/standards.py check-specs --base main
+shellcheck scripts/*.sh
+shfmt -i 2 -ci -d scripts/*.sh
+./scripts/build-docs.sh
+```
+
 ## Rules for theme changes
 
 - Take every value from the pinned brand release. Do not pick colours from
@@ -41,12 +62,11 @@ with the crate.
 
 ## Pull requests
 
-1. Branch from `main` using `feat/`, `fix/`, `docs/` or `chore/`.
+1. Branch from `main` using `feat/`, `fix/`, `chore/` or `spec/`.
 2. Use [Conventional Commits](https://www.conventionalcommits.org/), for
    example `docs: explain the dark appearances`.
 3. Add user-visible changes to `CHANGELOG.md` under *Unreleased*.
-4. Run `./scripts/build-docs.sh` when documentation changed, and say in the
-   pull request what you checked. There is no hosted CI.
+4. Run the checks above and put the results in the pull request. There is no hosted CI.
 
 The owner approves every merge, and pull requests are squash-merged.
 Contributions are licensed under the [MIT License](LICENSE) and follow the
