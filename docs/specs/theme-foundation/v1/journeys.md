@@ -29,13 +29,14 @@
 2. With increased contrast requested, muted text and borders move towards the text colour as Rune
    defines (`TFN-012`).
 3. Another system accent colour or text size changes no brand value (`TFN-013`).
-4. Tab to a button: a ring 2 units wide, 2 units outside it, is visible in all appearances (`TFN-015`,
+4. Tab to a button and to a text field: a ring 2 units wide, 2 units outside, is visible in all
+   appearances (`TFN-015`,
    `TFN-019`).
 
 ## F4 Keep brand values right
 
 1. `brand-tokens --check` prints `brand values: ok` and exits 0 (`TFN-004`, `TFN-021`, `TFN-023`).
-2. Change a value in `brand.rs`: cause `stale`, status 1; running without options restores the file
+2. Change a value in `brand.rs`, or delete the file: cause `stale`, status 1; running without options restores the file
    byte for byte (`TFN-022`, `TFN-023`).
 3. Trigger every other `[[error]]`: message and status match, and `brand.rs` is unchanged (`TFN-024`,
    `TFN-028`).
@@ -45,7 +46,8 @@
 ## F5 See what is missing
 
 1. The coverage test passes. Delete an entry: it fails and names the path (`TFN-018`).
-2. The entry `c.border_weak` is a `deviation` with its three ratios for page and surface (`TFN-020`).
+2. The list has a deviation for `c.border_base` against page and surface, and for `c.text_contrast`
+   against the accent fill in the dark appearances, each with its ratios (`TFN-020`).
 3. The documentation site says that the theme is not complete and links to the coverage list
    (`TFN-027`).
 

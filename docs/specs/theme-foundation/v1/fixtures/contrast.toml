@@ -109,16 +109,78 @@ background = "c.layer_01"
 minimum = 3.0
 ratio = { light = 12.74, navy = 10.04, deep = 11.74 }
 
-# Known deviation (TFN-020): below 3.0 as the edge of a field.
+[[pair]]
+foreground = "c.text_contrast"
+background = "c.bg_contrast"
+minimum = 4.5
+ratio = { light = 15.68, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "c.submit_fg"
+background = "c.bg_icon_button_contrast"
+minimum = 4.5
+ratio = { light = 15.68, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "c.submit_icon"
+background = "c.bg_icon_button_contrast"
+minimum = 4.5
+ratio = { light = 15.68, navy = 10.82, deep = 12.61 }
+
+# Known deviations (TFN-020): below the minimum in the appearances listed. ratio lists all three.
+
 [[deviation]]
-foreground = "c.border_weak"
-background = "c.page"
+target = "c.border_base"
+against = "c.page"
 minimum = 3.0
+appearances = ["light", "navy", "deep"]
 ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
 
-# Known deviation (TFN-020): below 3.0 as the edge of a field.
 [[deviation]]
-foreground = "c.border_weak"
-background = "c.layer_01"
+target = "c.border_base"
+against = "c.layer_01"
 minimum = 3.0
+appearances = ["light", "navy", "deep"]
 ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+
+[[deviation]]
+target = "c.border_weak"
+against = "c.page"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+
+[[deviation]]
+target = "c.border_weak"
+against = "c.layer_01"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+
+[[deviation]]
+target = "c.std_border"
+against = "c.page"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+
+[[deviation]]
+target = "c.std_border"
+against = "c.layer_01"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+
+[[deviation]]
+target = "c.text_contrast"
+against = "c.bg_accent"
+minimum = 4.5
+appearances = ["navy", "deep"]
+ratio = { light = 4.71, navy = 3.28, deep = 3.82 }
+
+[[deviation]]
+target = "c.submit_fg"
+against = "c.bg_accent"
+minimum = 4.5
+appearances = ["navy", "deep"]
+ratio = { light = 4.71, navy = 3.28, deep = 3.82 }

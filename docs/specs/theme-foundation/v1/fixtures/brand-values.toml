@@ -1,5 +1,6 @@
 # Brand values in the Kit, for each appearance. Normative (TFN-014).
-# token: path in the brand export tokens.json of release v3.0.2. Colours are opaque sRGB.
+# token: path in the brand export tokens.json of release v3.0.2; the value is the member "value" at
+# that path. Colours are opaque sRGB.
 
 [[brand]]
 fields = ["c.page", "c.bg_base", "c.bg_deep"]
@@ -14,7 +15,7 @@ navy = { token = "surface.surface.navy", value = "#1a2b3e" }
 deep = { token = "surface.surface.deep", value = "#131e2b" }
 
 [[brand]]
-fields = ["c.text_base", "c.text_strong", "c.icon_base", "c.std_text", "c.std_icon_strong"]
+fields = ["c.text_base", "c.text_strong", "c.icon_base", "c.std_text", "c.std_icon_strong", "c.bg_contrast", "c.bg_icon_button_contrast"]
 light = { token = "surface.textPrimary.light", value = "#142438" }
 navy = { token = "surface.textPrimary.navy", value = "#c5daf0" }
 deep = { token = "surface.textPrimary.deep", value = "#c5daf0" }
@@ -60,6 +61,12 @@ fields = ["c.border_focus"]
 light = { token = "scale.midnight.light.9", value = "#1d3352" }
 navy = { token = "scale.midnight.navy.12", value = "#c5daf0" }
 deep = { token = "scale.midnight.deep.12", value = "#c5daf0" }
+
+[[brand]]
+fields = ["c.text_contrast", "c.submit_fg", "c.submit_icon"]
+light = { token = "surface.surface.light", value = "#ffffff" }
+navy = { token = "surface.bg.navy", value = "#132440" }
+deep = { token = "surface.bg.deep", value = "#0e1720" }
 
 [[brand]]
 fields = ["c.success.bg"]

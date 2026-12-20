@@ -61,6 +61,7 @@ requirements = ["TFN-001", "TFN-003"]
 
 [metrics]
 focus_ring = { width = 2.0, offset = 2.0 }
+field = { focus_width = 2.0, focus_offset = 2.0, others = "FieldMetrics::kit" }
 requirements = ["TFN-015"]
 
 # Normative test data.
@@ -75,16 +76,47 @@ content = "contrast pairs with minimum and ratios, and known deviations"
 requirements = ["TFN-019", "TFN-020"]
 
 [snapshot]
-file = "brand/tokens.json"
-source_file = "brand/source.toml"
-repository = "https://github.com/projectious-work/brand"
-tag = "v3.0.2"
-commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
-path = "src/static/downloads/tokens/tokens.json"
-sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
 max_bytes = 1048576
 formats = { colour = "#rrggbb, lower or upper case", radius = "decimal number from 0 to 9999 followed by px" }
 requirements = ["TFN-021", "TFN-025", "TFN-028"]
+
+# Exact content of brand/source.toml.
+[snapshot.source]
+repository = "https://github.com/projectious-work/brand"
+tag = "v3.0.2"
+commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
+
+[[snapshot.source.file]]
+name = "tokens.json"
+path = "src/static/downloads/tokens/tokens.json"
+sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
+
+# Required format of each key in brand/source.toml.
+[snapshot.source_formats]
+repository = "https:// URL"
+tag = "v followed by three numbers separated by dots"
+commit = "40 lower-case hexadecimal digits"
+file = "exactly one entry with name tokens.json"
+"file.path" = "relative path without .."
+"file.sha256" = "64 lower-case hexadecimal digits"
+
+# Exact content of brand/supplement.toml: one [[value]] for each entry here.
+[[supplement.value]]
+name = "focus-ring.width"
+value = 2
+source = "src/content/docs/interface/accessibility.md"
+line = 126
+
+[[supplement.value]]
+name = "focus-ring.offset"
+value = 2
+source = "src/content/docs/interface/accessibility.md"
+line = 126
+
+[supplement_rules]
+value = "number from 0 to 9999"
+names = "exactly the two above; a missing, repeated or unknown name is invalid"
+requirements = ["TFN-021", "TFN-025"]
 
 [command]
 run = "cargo run --locked -p brand-tokens -- [--check]"
@@ -105,6 +137,11 @@ status = 1
 message = "error: <file>: cannot be read: <reason>"
 
 [[error]]
+cause = "invalid-toml"
+status = 1
+message = "error: <file>: not valid TOML: <reason>"
+
+[[error]]
 cause = "invalid-source"
 status = 1
 message = "error: brand/source.toml: <key> is missing or invalid"
@@ -112,7 +149,7 @@ message = "error: brand/source.toml: <key> is missing or invalid"
 [[error]]
 cause = "too-large"
 status = 1
-message = "error: brand/tokens.json: larger than 1048576 bytes"
+message = "error: <file>: larger than 1048576 bytes"
 
 [[error]]
 cause = "hash-mismatch"
@@ -130,6 +167,11 @@ status = 1
 message = "error: brand/tokens.json: <token path> is missing or not a valid <colour|radius>"
 
 [[error]]
+cause = "invalid-supplement"
+status = 1
+message = "error: brand/supplement.toml: <name> is missing or invalid"
+
+[[error]]
 cause = "unwritable"
 status = 1
 message = "error: crates/rune-theme-projectious/src/brand.rs: cannot be written: <reason>"
@@ -141,50 +183,91 @@ status = 2
 message = "error: usage: brand-tokens [--check]"
 when = "any other argument"
 
-# Checks run in the order: usage, unreadable, invalid-source, too-large, hash-mismatch,
-# invalid-json, invalid-token, then unwritable or stale. The first cause found is reported.
+# Order of work; the first cause found is reported, and only that one.
+# 1 usage. 2 source.toml: unreadable, invalid-toml, invalid-source, keys in the order of
+# snapshot.source_formats. 3 tokens.json: unreadable, too-large, hash-mismatch, invalid-json,
+# invalid-token, tokens in the order of fixtures/brand-values.toml, light before navy before deep.
+# 4 supplement.toml: unreadable, too-large, invalid-toml, invalid-supplement, names in the order
+# above, then unknown names. 5 stale or unwritable.
+# <reason> is free text without a line break.
 
 [coverage]
 file = "docs/token-coverage.toml"
-format = "one [[field]] table for each path, sorted by path"
-keys = { path = "field path", class = "brand | derived | deviation", token = "brand: token path, or one for each appearance", rule = "derived: how the value is made", reason = "deviation", effect = "deviation: effect on users" }
-paths = "every field of Kit; the fields of c, elevation, ty, radius, motion, glyph, metrics and roles are listed one level deeper, and c.success, c.warning, c.danger and c.info one more; other fields are one entry"
+paths = "every field of Kit; the fields of c, elevation, ty, radius, motion, glyph, metrics and roles are listed one level deeper, and c.success, c.warning, c.danger and c.info one more; every other field is one path"
+order = "[[value]] entries sorted by path, then [[deviation]] entries sorted by target and against"
+value_keys = { path = "field path", origin = "brand or derived", token = "brand only: one token path, or a table with light, navy and deep", rule = "derived only: the text in coverage.origins" }
+deviation_keys = { target = "field path, group path ending in .*, or a name in quotes", appearances = "list of light, navy, deep", reason = "text", effect = "text, not empty", against = "contrast only: field path", ratio = "contrast only: table with light, navy and deep, two decimals" }
 requirements = ["TFN-018", "TFN-020"]
 
-# The first rule that matches a path decides its class.
-[[coverage.classes]]
-match = "c.border_base, c.border_weak, c.std_border"
-class = "deviation"
-reason = "the brand's border colour is below 3:1 against page and surface"
+# The first entry that matches a path decides its origin.
+[[coverage.origins]]
+match = "every field in fixtures/brand-values.toml"
+origin = "brand"
+token = "as in the fixture"
 
-[[coverage.classes]]
-match = "any other field in fixtures/brand-values.toml"
-class = "brand"
-
-[[coverage.classes]]
+[[coverage.origins]]
 match = "metrics.focus_ring"
-class = "brand"
-token = "none in the export; brand documentation interface/accessibility.md, Focus visibility"
+origin = "brand"
+token = "supplement:focus-ring"
 
-[[coverage.classes]]
-match = "ty.*, elevation.*, motion.*"
-class = "deviation"
-reason = "brand values are not mapped yet (RM-3)"
+[[coverage.origins]]
+match = "metrics.field"
+origin = "derived"
+rule = "FieldMetrics::kit with the width and offset of supplement:focus-ring"
 
-[[coverage.classes]]
-match = "glyph.*"
-class = "deviation"
+[[coverage.origins]]
+match = "metrics.hour_cycle, metrics.touch_controls"
+origin = "derived"
+rule = "KitEnv"
+
+[[coverage.origins]]
+match = "metrics.increased_contrast"
+origin = "derived"
+rule = "Kit::increased_contrast while KitEnv asks for it"
+
+[[coverage.origins]]
+match = "every other path"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+# Deviations other than contrast. Each applies to light, navy and deep unless it says otherwise.
+[[coverage.deviations]]
+target = "ty.*"
+reason = "brand type sizes and fonts are not mapped yet (RM-3, RM-4)"
+
+[[coverage.deviations]]
+target = "elevation.*"
+reason = "brand shadows are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "motion.*"
+reason = "brand durations are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "glyph.*"
 reason = "Tabler icons are not supplied yet (RM-4)"
 
-[[coverage.classes]]
-match = "metrics.button, metrics.icon_button, metrics.field"
-class = "deviation"
-reason = "the brand's control sizes are not mapped yet (RM-3)"
+[[coverage.deviations]]
+target = "metrics.button"
+reason = "brand control sizes are not mapped yet (RM-3)"
 
-[[coverage.classes]]
-match = "every other path"
-class = "derived"
-rule = "Rune's Kit::from_palette_focus, as TFN-011 calls it"
+[[coverage.deviations]]
+target = "metrics.icon_button"
+reason = "brand control sizes are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "metrics.field"
+reason = "brand control sizes are not mapped yet (RM-3)"
+
+[[coverage.deviations]]
+target = "code and terminal panels"
+appearances = ["light"]
+reason = "dark panels are not supplied yet (RM-3)"
+
+# Reason text of the contrast deviations in fixtures/contrast.toml.
+[coverage.contrast_reasons]
+"c.border_base, c.border_weak, c.std_border" = "the brand's border colour is below 3:1 as the edge of a control"
+"c.text_contrast, c.submit_fg" = "Rune uses one text colour on the accent and on pale contrast fills"
 
 [[example]]
 path = "crates/rune-theme-projectious/examples/appearance.rs"

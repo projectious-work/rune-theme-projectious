@@ -28,8 +28,9 @@ let kit_theme = theme(choice);
 
 1. **Focus ring: midnight in Light, pale midnight in both dark appearances.** The brand's
    accessibility page gives only the light value, `#1d3352`, which would be almost invisible on Navy
-   Dark (1.2:1). The brand repository's design notes name `midnight-12` for dark, and reject the accent
-   colour because it already means "active". The projectious Hugo theme uses the accent anyway; this
+   Dark (1.2:1). The brand repository's design source names `midnight-12` for dark
+   (`colors_and_type.css`, line 398), and its notes reject the accent colour because it already means
+   "active". The projectious Hugo theme uses the accent anyway; this
    theme follows the brand repository.
 2. **Status icons use the darker "on tint" colour.** The brand's light warning colour reaches only
    about 2.5:1 on white. The brand provides the "on tint" colour for such cases.
@@ -38,8 +39,12 @@ let kit_theme = theme(choice);
    should settle it with the brand owner, because it affects every product with the brand.
 4. **Dark warning colour.** Brand v3.0.2 has two. The theme uses `#eda44a`, the one defined for the
    warning role; `#e0a92a` belongs to the code colours.
-5. **The smallest radius.** Rune has a radius below the brand's smallest. Both use the brand's 3 units.
-6. **The system's accent colour is ignored.** A brand theme that turned green with the system setting
+5. **White on accent works only in Light for now.** In the dark appearances Rune uses one text colour
+   both on the accent, where white would be right, and on pale contrast buttons, where dark is right.
+   This feature keeps contrast buttons readable. An accent badge then reaches 3.3:1 in Navy Dark and
+   3.8:1 in Deep Dark instead of 4.5:1. It is recorded as a deviation for RM-3 to solve.
+6. **The smallest radius.** Rune has a radius below the brand's smallest. Both use the brand's 3 units.
+7. **The system's accent colour is ignored.** A brand theme that turned green with the system setting
    would no longer be the brand's.
 
 ## User interface

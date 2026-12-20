@@ -13,7 +13,7 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 - **TFN-001** The workspace SHALL contain `rune-theme-projectious` (library `rune_theme_projectious`)
   and `brand-tokens` (program), both at version `0.1.0` with licence `MIT` and `publish = false`.
 - **TFN-002** The theme crate's public interface SHALL be exactly the items in `interfaces.toml`
-  `[[item]]`.
+  `[[item]]`, all at the crate root. The modules themselves SHALL be private.
 - **TFN-003** An application that names the pinned Rune revision and depends on the theme crate by path
   or by Git commit SHALL compile, and its dependency tree SHALL contain one `rune` and one `rune-kit`.
 - **TFN-004** `BRAND_RELEASE` SHALL equal the `tag` in `brand/source.toml`, which is `v3.0.2`.
@@ -43,20 +43,21 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 
 - **TFN-010** `theme(choice)` SHALL return a `KitTheme`. For a `KitEnv`, the `Kit` it builds SHALL show
   the appearance `choice.resolve(env.dark)`, and `Kit::dark` SHALL equal `is_dark` of that appearance.
-- **TFN-011** Each `Kit` SHALL start from Rune's `Kit::from_palette_focus` with the page, primary text
-  and identity accent colours of the appearance, and the focus colour of `fixtures/brand-values.toml`
-  as `PaletteFocus::Custom`. The fields of `TFN-014` are then assigned.
+- **TFN-011** Each `Kit` SHALL start from Rune's `Kit::from_palette_focus`. Its seed SHALL be the
+  fixture's values of `c.page`, `c.text_base` and `c.icon_accent` for the appearance, and its focus
+  SHALL be `PaletteFocus::Custom` with `c.border_focus`. The fields of `TFN-014` are then assigned.
 - **TFN-012** While `KitEnv::increased_contrast` is `true`, the `Kit` SHALL equal, in every palette
-  field, the result of Rune's `Kit::increased_contrast` applied to the `Kit` for the same environment
+  field and in `Kit::is_increased_contrast`, the result of Rune's `Kit::increased_contrast` applied to the `Kit` for the same environment
   without it.
 - **TFN-013** The theme SHALL ignore `KitEnv::accent`, so that the system's accent colour does not
   replace the brand's, and `KitEnv::text_scale`, which RM-5 handles. An application can still call
   `KitTheme::with_text_scale`.
 - **TFN-014** Without increased contrast, each field in `fixtures/brand-values.toml` SHALL have the
-  value given there for the appearance, for both values of `KitEnv::srgb_blend`. Colours are compared as
-  8-bit sRGB (`Color::hex`), radii exactly.
-- **TFN-015** The keyboard focus ring SHALL be 2 units wide at an offset of 2 units, set in
-  `metrics.focus_ring`. Where a Rune component then draws the ring differently, Rune decides.
+  value given there for the appearance, for both values of `KitEnv::srgb_blend`. `Color::hex` SHALL
+  return the fixture's colour followed by `ff`; radii SHALL be equal as `f32`.
+- **TFN-015** The keyboard focus ring SHALL be 2 units wide at an offset of 2 units: in
+  `metrics.focus_ring`, and in `focus_width` and `focus_offset` of `metrics.field`. The other values of
+  `metrics.field` SHALL be those of Rune's `FieldMetrics::kit` for the same `Kit`.
 
 ## Changing the appearance
 
@@ -68,28 +69,30 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
 
 ## Coverage and contrast
 
-- **TFN-018** `docs/token-coverage.toml` SHALL have the format in `interfaces.toml` and one entry for
-  every field path, with the class that `[coverage.classes]` gives it. A test SHALL compare the paths
+- **TFN-018** `docs/token-coverage.toml` SHALL have the format in `interfaces.toml` `[coverage]`: one
+  `[[value]]` entry for every field path, with the origin that `[[coverage.origins]]` gives it. A test SHALL compare the paths
   with the field names in the `Debug` output of a `Kit`, which include fields that other crates cannot
   access. If they differ, the test SHALL fail and name each missing or unknown path.
 - **TFN-019** Tests SHALL compute every `[[pair]]` in `fixtures/contrast.toml` from the built `Kit`.
   Each ratio SHALL be at least its `minimum` and, rounded down to two decimals, equal to `ratio`.
-- **TFN-020** The coverage entry of each field in a `[[deviation]]` of `fixtures/contrast.toml` SHALL
-  have class `deviation` and state the three ratios, in `effect`, for each background.
+- **TFN-020** The coverage list SHALL have one `[[deviation]]` entry for each `[[deviation]]` in
+  `fixtures/contrast.toml`, with the same target, background, appearances and ratios, and one for each
+  `[[coverage.deviations]]` in `interfaces.toml`. It SHALL have no others. Tests SHALL compute the
+  ratios from the built `Kit`.
 
 ## Generator
 
-- **TFN-021** `brand/tokens.json` and `brand/source.toml` SHALL hold the export and the source values in
-  `interfaces.toml` `[snapshot]`.
+- **TFN-021** `brand/tokens.json`, `brand/source.toml` and `brand/supplement.toml` SHALL hold the export,
+  the source record and the supplement given in `interfaces.toml` `[snapshot]` and `[supplement]`.
 - **TFN-022** When `brand-tokens` runs without options, it SHALL write
   `crates/rune-theme-projectious/src/brand.rs`. The file SHALL start with a notice that it is
   generated, the brand release, commit and SHA-256. Two runs SHALL write identical bytes.
 - **TFN-023** When `brand-tokens --check` runs, it SHALL write nothing. It SHALL exit 0 if `brand.rs`
-  equals what it would write, and fail with cause `stale` otherwise.
+  equals what it would write, and fail with cause `stale` if it differs or does not exist.
 - **TFN-024** If a cause in `interfaces.toml` `[[error]]` occurs, the generator SHALL print its message
   to standard error, exit with the status given there, and leave `brand.rs` unchanged.
 - **TFN-025** The generator SHALL read every token path that `fixtures/brand-values.toml` names. It SHALL
-  ignore other content of the export.
+  ignore other content of the export. It SHALL read both values of the supplement.
 
 ## Example and documentation
 
@@ -106,8 +109,8 @@ code and terminal panels (RM-3); fonts and icons (RM-4); preferences (RM-5).
   generator, which reads two files of this repository. The *STRIDE* model is in
   `rune-theme-architecture@v1`; this feature adds no boundary. Its tampering and denial-of-service rows
   are met by `TFN-023` and `TFN-024`.
-- **TFN-028** The generator SHALL take paths from the workspace root only, accept no path as an
-  argument, and refuse a snapshot larger than 1 048 576 bytes before parsing it.
+- **TFN-028** The generator SHALL use the current directory as the workspace root, accept no path as an
+  argument, and refuse an export or supplement larger than 1 048 576 bytes before parsing it.
 - **Data:** brand values, class public. The choice is held by the application. Nothing is stored or
   sent, so no retention or deletion applies.
 - **Secrets, authentication, authorization:** none; there are no tenants.
