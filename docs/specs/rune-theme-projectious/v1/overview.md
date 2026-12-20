@@ -28,8 +28,17 @@ Approving this version approves these points:
    crates, so an application must move to the new revision together with the theme.
 4. **No logos in the crate** (`RTP-013`). The brand licence makes them proprietary, while this crate
    is MIT. Applications that may use a logo add it themselves.
-5. **Gaps are listed, not hidden** (`RTP-007`, `RTP-017`, `RTP-018`). Rune has properties the brand
-   does not define, and the brand has rules Rune cannot express.
+5. **You approve the gaps before each release** (`RTP-007`, `RTP-017`, `RTP-018`, `RTP-031`). Rune has
+   properties the brand does not define, and the brand has rules Rune cannot express. One known
+   example: the brand's light border reaches only about 1.5:1 on white, below the 3:1 that a field's
+   edge needs.
+6. **The strong focus ring is the default** (`RTP-030`). The brand calls its quiet ring "not
+   conforming on its own" and asks new work to use the strong one. It is always on, so focus is not a user preference.
+7. **macOS, Linux and Windows are supported** (`RTP-028`). Web and mobile are not promised.
+8. **Extended support is off until an application turns it on** (`RTP-008`). Applications that use only
+   Rune Kit then do not download the extended components.
+9. **No component wrappers here** (`RTP-009`). The original briefing allowed thin style adapters where
+   necessary. With two repositories, a missing style option goes to Rune or to `rune-kit-extended`.
 
 ## Success
 

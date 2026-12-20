@@ -19,8 +19,10 @@
 
 ## J3 A person needs stronger presentation
 
-1. The person asks for more contrast, larger text and less motion (`RTP-019`).
-2. Text stays readable and no control is lost, in every appearance (`RTP-018`, `RTP-019`).
+1. The system asks for more contrast: the application follows (`RTP-032`).
+2. The person turns on larger text and reduced motion (`RTP-019`).
+3. Text stays readable, the focus ring is clear, and entered text is kept, in every appearance
+   (`RTP-016`, `RTP-018`, `RTP-030`).
 
 ## J4 The brand changes
 
@@ -44,4 +46,5 @@
 
 1. The owner opens the gallery and compares component states in all appearances (`RTP-021`).
 2. The owner finds a missing component: it is requested in Rune or Extended (`RTP-009`).
-3. The owner finds a chart colour without approval: the release is stopped (`RTP-007`).
+3. The owner finds a chart colour without approval: the release is stopped (`RTP-007`, `RTP-031`).
+4. In Light, code and terminal panels are still dark (`RTP-029`).

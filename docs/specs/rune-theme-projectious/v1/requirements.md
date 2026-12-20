@@ -5,7 +5,9 @@ Normative, *EARS* style. IDs `RTP-NNN` are unique in this slug and never reused.
 Terms: **Rune** is the Rust UI toolkit `anomalyco/rune`. **Kit** is the value set that Rune's
 component library, Rune Kit, reads its colours, type, radii, sizes, motion and icons from.
 **Brand release** is a tagged version of `projectious-work/brand`. **Appearance** is one of Light,
-Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extended`.
+Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extended`. A **crate** is a
+Rust package, **Cargo** is Rust's build and package tool, and a **revision** is one exact version of
+source code.
 
 ## Problem
 
@@ -27,14 +29,16 @@ Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extende
 - **RTP-006** Each brand value the product supplies SHALL come from one pinned brand release, and the
   product SHALL state which release that is.
 - **RTP-007** Where the brand does not define a value that Rune needs, the product SHALL list that
-  value as derived, with the rule that produced it. A new brand colour, including a data palette for
-  charts, SHALL be used only after the brand owner approves it.
+  value as derived, with the rule that produced it. A derived value is a proposal until the brand
+  owner approves it.
 - **RTP-008** Where Extended is used, the product SHALL supply brand values for its components. An
-  application SHALL be able to use the product without Extended.
+  application SHALL be able to use the product without Extended, and Extended support SHALL be off by default.
+- **RTP-028** The product SHALL support macOS, Linux and Windows. Web and mobile SHALL NOT be claimed
+  until they are tested.
 
 ## Non-goals
 
-- **RTP-009** The product SHALL NOT define components or change how a component behaves. A missing
+- **RTP-009** The product SHALL NOT define components, wrap them, or change how one behaves. A missing
   component or style option belongs in Rune or in Extended.
 - **RTP-010** The product SHALL NOT be a fork of Rune or contain a copy of Rune source code.
 - **RTP-011** The product SHALL NOT be the authority for brand values. A wrong brand value is
@@ -46,10 +50,12 @@ Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extende
 ## Capabilities: choosing an appearance
 
 - **RTP-014** While the application follows the system, the product SHALL show Light when the system
-  is light and Navy Dark when the system is dark.
+  is light and Navy Dark when the system is dark. Following the system SHALL be the default.
 - **RTP-015** The product SHALL show Deep Dark only when the application or its user chooses it.
-- **RTP-016** When the appearance changes while the application runs, the application SHALL keep its
-  state, including entered text, selection and scroll position.
+- **RTP-016** Changing the appearance or a preference while the application runs SHALL NOT reset the
+  application's state, including entered text, selection and scroll position.
+- **RTP-029** Code and terminal panels SHALL stay dark in every appearance, as the brand requires,
+  unless the application chooses the brand's light variant for them.
 
 ## Capabilities: a complete, readable theme
 
@@ -57,8 +63,15 @@ Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extende
   that cannot show one SHALL be listed as a known deviation.
 - **RTP-018** Text and the parts needed to recognise and operate a control SHALL meet the contrast
   minimums of *WCAG 2.2 AA*. A pair that does not meet them SHALL be listed as a known deviation.
-- **RTP-019** Users SHALL be able to adjust contrast, focus visibility, text size up to 200 %,
-  spacing, motion and transparency, in every appearance.
+- **RTP-030** Where a brand default does not meet `RTP-018` and the brand offers a stronger variant,
+  the product SHALL use the stronger variant by default. This applies to the focus ring.
+- **RTP-031** The brand owner SHALL approve the list of derived values and known deviations before a
+  release. Each deviation SHALL state its reason and its effect on users.
+- **RTP-019** Applications SHALL be able to offer each of these preferences, independently and in
+  every appearance: high contrast, text size from 100 % to 200 %, loose spacing, reduced motion and
+  reduced transparency. The strong focus ring (`RTP-030`) SHALL always be on.
+- **RTP-032** While the user has not set a preference in the application, contrast, text size, motion
+  and transparency SHALL follow the system setting where Rune reports it.
 - **RTP-020** The product SHALL supply the brand fonts and the Tabler icons with their licence
   notices.
 - **RTP-021** The gallery SHALL show the states of each supported component in each appearance, drawn
@@ -75,6 +88,8 @@ Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extende
   available Rune package and a separate decision by the owner.
 - **RTP-026** Each release SHALL follow *Semantic Versioning* and be listed in `CHANGELOG.md`. A
   change of the Rune revision is a breaking change, because Rune types are part of the interface.
+- **RTP-033** The first stable release SHALL include an API stability policy, migration notes and a
+  software bill of materials.
 
 ## Security and data
 
@@ -89,10 +104,11 @@ Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extende
   application.
 - **Retention and deletion:** the product stores nothing, so there is nothing to delete.
 - **Secrets and credentials:** none to build, test or use the product. Pushing a release uses the
-  maintainer's own Git credentials and signing key, which the repository never holds.
+  maintainer's own Git credentials and signing key. The maintainer holds them, limits them to this
+  purpose and decides when they expire; the repository never contains them.
 - **Authentication and authorization:** none in the product. Write access to the repository and the
   owner's approval of each merge (`GIT-058`) control changes. There are no tenants.
-- **Cryptography:** SHA-256 to identify the pinned brand file (`SDC-018`, hashing row). Git uses its
-  own object IDs. The product selects no other algorithm.
+- **Cryptography:** SHA-256 to identify the pinned brand file (`SDC-018`, hashing row) and Ed25519 to
+  sign release tags (`SDC-018`, signatures row). Git uses its own object IDs.
 - **Rule IDs that do not apply** (`PRF-036`): `SDC-017`, no network connection; `SDC-020` and
-  `SDC-021`, no confidential data and no keys; `SDC-022`, no random values.
+  `SDC-021`, the product holds no confidential data and no keys; `SDC-022`, no random values.
