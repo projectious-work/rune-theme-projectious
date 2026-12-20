@@ -11,7 +11,7 @@ flowchart LR
   TH -->|"builds Kit values with (RTA-001)"| RUNE
   TH -->|"supplies token values for, if feature extended is on (RTA-015)"| EXT[rune-kit-extended]
   EXT -->|"builds on"| RUNE
-  DEV([Maintainer]) -.->|"copies the token export from (RTA-007)"| BRAND[(projectious.work brand)]
+  DEV([Maintainer]) -.->|"copies brand.yaml and the token export from (RTA-007)"| BRAND[(projectious.work brand)]
   DEV -.->|"commits the snapshot to"| TH
 ```
 

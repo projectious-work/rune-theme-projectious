@@ -10,7 +10,7 @@ sequenceDiagram
   participant T as Theme crate
   participant R as Rune
   P->>A: chooses Deep Dark (RTP-015)
-  A->>T: asks for a KitTheme for the choice (RTA-017)
+  A->>T: asks for a KitTheme for its options (RTA-016, RTA-017)
   T-->>A: KitTheme
   A->>A: replaces its KitTheme (RTA-018)
   A->>R: sets the window's colour scheme (RTA-018)
