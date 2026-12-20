@@ -10,4 +10,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Project documents and the MIT License.
 - Company standards v3.4.0 and a machine-readable `roadmap.yaml`.
+- Drafts of the concept, the architecture and the first feature, the theme
+  foundation, as specifications in `docs/specs/`.
 - Documentation site built with the projectious.work Hugo theme.

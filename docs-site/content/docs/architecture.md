@@ -45,6 +45,13 @@ live in two repositories, so both must pin the **same Rune revision**. Cargo
 treats two revisions as different crates, and their `Kit` types would not be
 compatible.
 
+## Specifications
+
+The [specifications](https://github.com/projectious-work/rune-theme-projectious/tree/main/docs/specs)
+define the product, its structure and its first feature in detail. The
+[decision records](https://github.com/projectious-work/rune-theme-projectious/tree/main/docs/adrs)
+explain the main choices.
+
 ## Design baseline
 
 The design was checked against these revisions. They are a starting point, not
