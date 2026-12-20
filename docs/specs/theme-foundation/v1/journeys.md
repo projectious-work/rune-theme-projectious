@@ -15,7 +15,7 @@
 1. In a headless application with a list of 50 rows and a text field, focus the field and scroll the
    list (`TFN-016`).
 2. With the choice `System`, switch the system from light to dark: the next frame is Navy Dark
-   (`TFN-007`, `TFN-017`).
+   (`TFN-005`, `TFN-007`, `TFN-017`).
 3. Replace the theme with `theme(AppearanceChoice::DeepDark)`: the next frame is Deep Dark
    (`TFN-007`, `TFN-016`).
 4. After each step the scroll position and the focused field are unchanged (`TFN-016`, `TFN-017`).
