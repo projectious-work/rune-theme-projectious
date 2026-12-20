@@ -42,6 +42,7 @@ Cost includes 2 points for Shell, the repository's second language, used by its 
 | Modular monolith | 3 + 2 = 5 | 3×3 + 4×2 + 4×1 = 21 | 4.2 | 1 under |
 | **Pipeline** | 3 + 2 = 5 | 4×3 + 3×2 + 4×1 = 22 | 4.4 | 1 under |
 | Microkernel | 5 + 2 = 7 | 3×3 + 3×2 + 4×1 = 19 | 2.7 | 1 over |
+| Simulation core | 5 + 2 = 7 | 4×3 + 3×2 + 3×1 = 21 | 3.0 | 1 over |
 
 Styles with several services were not scored: each costs at least 8, and a library has nothing to
 distribute.

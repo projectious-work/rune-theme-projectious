@@ -5,8 +5,9 @@ Normative, *EARS* style. IDs `RTA-NNN` are unique in this slug and never reused.
 `diagrams/`. `interfaces.toml` defines the containers, modules and checks that this file names.
 
 Terms: **Kit**, **KitTheme** and **KitEnv** are types of Rune Kit. A `KitTheme` is a function from a
-window's environment (`KitEnv`) to the values (`Kit`) its components read. **Snapshot** is the copy
-of the brand's token export stored in this repository. **Consumer** is an application that depends
+window's environment (`KitEnv`) to the values (`Kit`) its components read. **Snapshot** is the set of
+files in `brand/` that are copied unchanged from one brand release. **Supplement** is the file
+`brand/supplement.toml` with brand values that the release states only in prose or CSS. **Consumer** is an application that depends
 on the theme crate.
 
 ## Quality goals (arc42 §1)
@@ -23,7 +24,8 @@ Ranked; each is an *ISO/IEC 25010* characteristic with a *Quality Attribute Scen
 
 - **RTA-001** The crate SHALL use only public interfaces of Rune and Rune Kit, without a fork, patch
   or copied source.
-- **RTA-002** All Rust code SHALL use edition 2024 and the toolchain pinned in `rust-toolchain.toml`.
+- **RTA-002** All Rust code SHALL use edition 2024 and the toolchain pinned in `rust-toolchain.toml`,
+  first Rust 1.99.1, which the pinned Rune revision uses.
 - **RTA-003** All crates in this repository SHALL forbid `unsafe` code.
 - **RTA-004** The repository SHALL depend on `rune` and `rune-kit` by one full commit hash of
   `https://github.com/anomalyco/rune`, defined once in the root `Cargo.toml` (`ADR-0003`). The first
@@ -37,13 +39,16 @@ See `diagrams/context.md`.
 
 - **RTA-006** A consumer SHALL depend on this crate, and this crate SHALL NOT depend on any
   application. `rune-kit-extended` SHALL NOT be changed to depend on this crate.
-- **RTA-007** The only contact with the brand repository SHALL be a maintainer copying its token
-  export from a tagged release into the snapshot.
+- **RTA-007** The only contact with the brand repository SHALL be a maintainer copying files from one
+  tagged release into the snapshot: the token export, and for RM-4 the fonts with their licences.
+  Tabler icons come from a tagged Tabler release in the same way.
 
 ## Solution strategy (arc42 §4)
 
 - **RTA-008** The structure SHALL be a one-way pipeline (`ADR-0001`): snapshot, generator, generated
   constants, mapping, theme. A later stage never changes an earlier one.
+- **RTA-032** A brand value that the token export lacks SHALL be entered in the supplement with the path
+  and line of its source in the same brand release. The generator SHALL treat it like the export.
 - **RTA-009** Brand values SHALL be generated into Rust source that is committed and reviewed
   (`ADR-0002`). Building the theme crate SHALL NOT run the generator or a build script.
 
@@ -58,9 +63,14 @@ See `diagrams/containers.md`.
 - **RTA-011** The theme crate SHALL consist of the modules listed in `interfaces.toml` with the
   dependencies given there, and no others. Module dependencies SHALL have no cycle.
 - **RTA-012** Module `brand` SHALL be the only place in hand-written or generated Rust code of the theme
-  crate that contains a brand value as a literal.
+  crate that contains a brand value as a literal. A test checks this for colours;
+  review checks it for numbers.
 - **RTA-013** Module `mapping` SHALL be the only place that assigns values to `Kit` fields.
-- **RTA-014** Modules for later features (`preferences`, `fonts`, `icons`, `extended`) SHALL be added
+- **RTA-033** Colours of code and terminal panels are not `Kit` fields; Rune takes them as separate
+  `SyntaxTheme` and `AnsiPalette` values. Module `code` SHALL supply both, dark in every appearance
+  unless the consumer chooses the brand's light variant (`RTP-029`). The terminal palette SHALL need
+  the Cargo feature `terminal`, off by default, which turns on `ansi-log` of `rune-kit`.
+- **RTA-014** Modules for later features (`code`, `preferences`, `fonts`, `icons`, `extended`) SHALL be added
   by the feature that needs them, not as empty placeholders.
 - **RTA-015** Support for `rune-kit-extended` SHALL be the Cargo feature `extended`, off by default.
   While it is off, `rune-kit-extended` SHALL NOT be in the consumer's dependency tree.
@@ -73,22 +83,30 @@ See `diagrams/appearance-change.md`.
   Rune passes to it. It SHALL give equal values for equal inputs and keep no mutable state.
 - **RTA-017** The consumer SHALL own the appearance choice and the user's preferences. The crate SHALL
   offer them as plain values and SHALL NOT save them.
-- **RTA-018** When the choice changes, the consumer SHALL replace only its `KitTheme`. The crate SHALL
-  hold no application state, so that Rune keeps the element state it identifies by key.
+- **RTA-034** Contrast and text size SHALL be read from `KitEnv`. `KitEnv` does not contain reduced
+  motion or reduced transparency; the consumer SHALL read these from Rune and pass them in as
+  preferences (RM-5).
+- **RTA-018** When the choice or a preference changes, the consumer SHALL replace its `KitTheme` and set
+  the window's colour scheme to the one the crate names for the choice, so that native parts match. The
+  crate SHALL hold no application state, so that Rune keeps the element state it identifies by key.
+- **RTA-035** An explicit choice SHALL decide the appearance on its own, whatever scheme the window has.
+  Only the choice to follow the system SHALL read `KitEnv::dark`.
 
 ## Crosscutting rules (arc42 §8)
 
 - **RTA-019** The mapping SHALL assign a brand value by its purpose, not because names are alike.
-- **RTA-020** Every field of `Kit`, including the fields of its nested groups, SHALL be in exactly one
-  class of the coverage list: `brand` (a brand value), `derived` (a rule produced it) or `deviation`
-  (the result breaks a brand rule or a contrast minimum). A `derived` entry SHALL state its rule; a
-  `deviation` entry SHALL state its reason and its effect on users. The list SHALL be a
-  machine-readable file, `docs/token-coverage.toml`.
+- **RTA-020** The coverage list `docs/token-coverage.toml` SHALL have one `[[value]]` entry for each field
+  of `Kit`, including the fields of its nested groups, and for each value of `code` and `extended`.
+  Its `origin` SHALL be `brand`, with the token, or `derived`, with the rule.
+- **RTA-036** Each way in which the result breaks a brand rule or a contrast minimum SHALL be a separate
+  `[[deviation]]` entry with its target, appearances, reason and effect on users, and for contrast the
+  pair and ratio. The target may be a value or a property that Rune does not let a theme set.
 - **RTA-021** If Rune adds, removes or renames a `Kit` field, the local gate SHALL fail until the
-  coverage list is updated.
+  coverage list is updated. The fields are read from the `Debug` output of a `Kit`, which also shows
+  fields that other crates cannot access.
 - **RTA-022** Every text and control pair that a feature assigns SHALL have an automated contrast test
   with the *WCAG 2.2* formula: at least 4.5:1 for text and at least 3:1 for a control part or focus
-  indicator. A pair below the minimum SHALL be a `deviation` with its measured ratio.
+  indicator. A pair below the minimum SHALL be a `[[deviation]]`.
 - **RTA-023** The public interface SHALL NOT panic for any input its types allow. Errors in the
   snapshot are found by the generator, not at run time.
 - **RTA-024** Public types that may gain variants or fields SHALL be `#[non_exhaustive]`.
@@ -104,7 +122,13 @@ See `diagrams/appearance-change.md`.
   need a display or a GPU.
 - **RTA-031** Before a release, `scripts/check.sh` SHALL have passed on macOS, Linux and Windows
   (`RTP-028`) for the commit to be released, and the owner SHALL have approved that commit's coverage
-  list (`RTP-031`). The release record names both.
+  list (`RTP-031`). The message of the release tag names the three systems and the approval.
+- **RTA-037** `.gitattributes` SHALL keep the bytes of the snapshot (`-text`) and store generated and
+  shell files with LF line ends on every system. `scripts/check.sh` needs Bash and Python 3.11 or later.
+- **RTA-038** When dependencies change, and before a release, `cargo deny` SHALL find no licence outside
+  the allowed rows of `SSC-008` and no open security advisory. This check may use the network, so it is
+  not part of `scripts/check.sh`.
+- **RTA-039** Each direct dependency SHALL have its purpose stated beside it in `Cargo.toml`.
 
 ## Decisions (arc42 §9)
 
@@ -117,8 +141,8 @@ See `diagrams/appearance-change.md`.
 | Rune is at version 0.0.1 and has no stability promise | An upgrade can break the mapping | Exact revision (`RTA-004`); `RTA-021` finds changed fields |
 | A consumer uses another Rune revision | Cargo builds two Rune copies; their types do not match, and compilation fails | The documentation names the revision; `RTP-026` makes a change breaking |
 | `rune-kit-extended` moves to another revision | Feature `extended` does not compile | Both repositories change the revision together (`RTP-024`) |
-| `KitEnv` distinguishes only light and dark | Deep Dark cannot follow a system setting | Explicit choice (`RTP-015`, `RTA-017`) |
-| Rune uses springs; the brand defines durations | Some motion cannot match exactly | `deviation` in the coverage list |
+| `KitEnv` knows light and dark, but not Deep Dark | Deep Dark cannot follow a system setting | Explicit choice (`RTP-015`, `RTA-017`) |
+| Rune uses springs for controls, overlays and disclosures; the brand defines durations. Only hover and press accept timed curves | Some motion cannot match exactly | `[[deviation]]` in the coverage list |
 | This repository's container runs Linux only | macOS and Windows results need a person with such a machine | `RTA-031` requires them only before a release |
 | Rune takes a long time to compile for the first time | Slow first check | The gate compiles one Rune configuration where possible |
 
@@ -134,18 +158,19 @@ See `diagrams/appearance-change.md`.
 |---|---|---|---|
 | Spoofing | The snapshot comes from somewhere other than the brand release | `RTA-028`; the reviewer compares the hash with the tagged file | A compromised brand repository |
 | Tampering | Generated values or the snapshot are edited by hand | `RTA-028`, `RTA-029` | A change to both files and the hash is visible in review |
-| Tampering | A dependency is replaced | Full commit hash (`RTA-004`), committed `Cargo.lock` | The content of the pinned Rune revision is trusted |
+| Tampering | A dependency is replaced | Full commit hash (`RTA-004`), committed `Cargo.lock` | The content of the pinned Rune revision is trusted. `Cargo.lock` protects only this repository: a consumer resolves Rune's own dependencies with its own lock file |
 | Repudiation | It is unclear who changed a value | Git history; owner approval (`GIT-058`) | None known |
 | Information disclosure | The theme leaks application data | It receives only `KitEnv` and plain choices; `RTA-030` | None known |
 | Denial of service | A crafted snapshot stalls the generator | `RTA-029` size limit | Affects only the maintainer's machine |
 | Elevation of privilege | A snapshot value is executed as code | `RTA-029` accepts only checked value formats | None known |
 
-- **RTA-028** The snapshot's source tag, source commit, source path and SHA-256 SHALL be recorded beside
-  it. If the snapshot does not match the recorded SHA-256, the generator SHALL fail and write nothing.
-- **RTA-029** The generator SHALL refuse a snapshot larger than 1 MiB and any value that does not have
+- **RTA-028** `brand/source.toml` SHALL record the release tag and commit, and the source path and SHA-256
+  of each snapshot file. If a file does not match its SHA-256, the generator SHALL fail and write
+  nothing.
+- **RTA-029** The generator SHALL refuse a token export or supplement larger than 1 MiB and any value that does not have
   the format its field requires. It SHALL write only its generated file.
 - **RTA-030** The theme crate SHALL NOT use the standard library's network, file system or process
-  modules.
+  modules in `src/`. A test scans these files. The crate's own tests may read files.
 - **Data:** brand values, fonts, icons, source code; class public. `KitEnv` holds display settings of
   the user's system; the crate uses them in memory and never stores or sends them.
 - **Retention and deletion:** no data store besides the Git repository.

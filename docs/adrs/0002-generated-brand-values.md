@@ -22,14 +22,18 @@ Options, compared on 2026-12-20:
 
 ## Decision
 
-Keep an unchanged copy of `tokens.json` in `brand/`, with its release, commit and SHA-256. A separate
-program generates `brand.rs` from it. The generated file is committed.
+Keep an unchanged copy of `tokens.json` in `brand/`, with its release, commit and SHA-256. Values that
+the export lacks, such as the width of the strong focus ring, are entered in `brand/supplement.toml`
+with the path and line of their source. A separate
+program generates `brand.rs` from both. The generated file is committed.
 
 ## Consequences
 
 - Applications compile plain constants and need no extra dependencies.
 - Adopting a brand release is one reviewed change that shows every changed colour.
 - The theme relies on the brand's own check that its export matches `brand.yaml`.
+- Supplement values are copied by hand, so they are compared with their source at each brand release.
+  They should move into the brand's export.
 - A change to the structure of the export needs a change to the generator.
 
 ## Governance

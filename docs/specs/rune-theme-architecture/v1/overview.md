@@ -26,12 +26,14 @@ guard each step.
 | `RTP-001`, `RTP-004`, `RTP-010`, `RTP-012` | `RTA-001`, `RTA-013`, `RTA-016` |
 | `RTP-003`, `RTP-021` | `RTA-010` |
 | `RTP-005`, `RTP-014`, `RTP-015` | module `appearance`, `RTA-017` |
-| `RTP-006`, `RTP-011`, `RTP-022` | `RTA-007`, `RTA-009`, `RTA-028` |
-| `RTP-007`, `RTP-017` | `RTA-019`, `RTA-020`, `RTA-021` |
+| `RTP-006`, `RTP-011`, `RTP-022` | `RTA-007`, `RTA-009`, `RTA-028`, `RTA-032` |
+| `RTP-007`, `RTP-017` | `RTA-019`, `RTA-020`, `RTA-021`, `RTA-036` |
 | `RTP-008`, `RTP-009`, `RTP-024` | `RTA-006`, `RTA-015` |
-| `RTP-016`, `RTP-029`, `RTP-030` | `RTA-016`, `RTA-018`, `RTA-019` |
+| `RTP-016` | `RTA-016`, `RTA-018` |
+| `RTP-029` | module `code`, `RTA-033` |
+| `RTP-030` | `RTA-022`, `RTA-032` |
 | `RTP-018` | `RTA-022` |
-| `RTP-019`, `RTP-020`, `RTP-032` | modules `preferences`, `fonts`, `icons` (`RTA-014`) |
+| `RTP-019`, `RTP-020`, `RTP-032` | modules `preferences`, `fonts`, `icons` (`RTA-014`), `RTA-034` |
 | `RTP-028`, `RTP-031` | `RTA-031` |
 | `RTP-002`, `RTP-013`, `RTP-025`, `RTP-026`, `RTP-033` | release and content rules; no structure of their own |
 | `RTP-023` | `RTA-004` |
