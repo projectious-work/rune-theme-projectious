@@ -1,0 +1,21 @@
+# Where the files in brand/ come from (RTA-028). Adopting a brand release: replace the copies,
+# update this record, compare supplement.toml with its source, then run
+#   cargo run -p xtask -- brand-tokens
+
+[[source]]
+id = "brand"
+repository = "https://github.com/projectious-work/brand"
+tag = "v3.0.2"
+commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
+
+[[file]]
+source = "brand"
+name = "brand.yaml"
+path = "src/data/brand.yaml"
+sha256 = "aef7a42d92cbbafa47ab0cdabbc496b3b2076a3b5e9d066a18a12a65370b2fcc"
+
+[[file]]
+source = "brand"
+name = "tokens.json"
+path = "src/static/downloads/tokens/tokens.json"
+sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
