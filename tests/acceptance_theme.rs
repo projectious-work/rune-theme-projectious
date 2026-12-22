@@ -1,0 +1,28 @@
+//! Acceptance tests of the crate's public interface against `theme-foundation@v1`:
+//! TFN-002, TFN-004 to TFN-020 and TFN-029, and the journeys F1 to F3 and F5.
+
+#![expect(
+    clippy::expect_used,
+    reason = "a test helper that cannot do its work must stop the test"
+)]
+
+#[path = "acceptance/spec.rs"]
+mod spec;
+
+#[path = "acceptance/kit.rs"]
+mod kit;
+
+#[path = "acceptance/appearance.rs"]
+mod appearance;
+
+#[path = "acceptance/values.rs"]
+mod values;
+
+#[path = "acceptance/contrast.rs"]
+mod contrast;
+
+#[path = "acceptance/coverage.rs"]
+mod coverage;
+
+#[path = "acceptance/runtime.rs"]
+mod runtime;
