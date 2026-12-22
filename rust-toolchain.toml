@@ -1,0 +1,5 @@
+# The toolchain that the pinned Rune revision uses (RTA-002).
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]
+targets = ["wasm32-unknown-unknown"]
