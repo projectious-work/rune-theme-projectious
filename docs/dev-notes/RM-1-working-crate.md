@@ -440,3 +440,23 @@ findings, all applied below; this was the last round (BUD-008). This entry corre
 5. Approve this plan: revision 2 with these corrections. That includes two settings changes in WP1:
    `"rust"` added to `languages` in `standards.toml`, and the licence policy in `deny.toml` (the
    allowed rows of SSC-008).
+
+## 2026-12-22 Owner decisions and plan approval
+
+The owner decided in the agent conversation on 2026-12-22. The numbers are those of the list in
+"2026-12-21 Plan review, round 2, and corrections to revision 2".
+
+1. PR 8 is merged as `23002e3`. Both tracks start from that commit or a later one on `main` (N3).
+2. The MIT terms of the brand's `LICENSE.md` §3 cover the copy of `src/data/brand.yaml` in `brand/`.
+   TFN-021, RTA-007 and RTA-040 are no longer blocked.
+3. `cargo-deny` 0.22.3 is installed through `post_create_command` in `aibox.toml`. RTA-038 stays
+   blocked until the owner has rebuilt the container.
+4. The owner chose option a, but it cannot be applied. The roadmap schema requires `specs` for
+   `done` and a `devNote` under `docs/dev-notes/`; the report has no specification. RM-9 stays
+   `planned` until the owner decides again. RM-1 cannot become `in_progress` before that.
+5. The plan is approved: revision 2 with the corrections of 2026-12-21, including `"rust"` in
+   `standards.toml` and the licence policy in `deny.toml`. Both changes belong to WP1.
+
+The owner also accepted ADR-0001, ADR-0002 and ADR-0003.
+
+RM-1 and RM-2 stay `planned`: implementation has not started.
