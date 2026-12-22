@@ -156,12 +156,34 @@ fn tfn_018_the_entries_are_sorted_and_each_occurs_once() {
     );
 
     let source = spec::read("docs/token-coverage.toml");
-    let last_value = source.rfind("[[value]]").expect("a value");
-    let first_deviation = source.find("[[deviation]]").expect("a deviation");
-    assert!(
-        last_value < first_deviation,
-        "values first, then deviations"
-    );
+    if let Err(problem) = check_entry_order(&source, paths.len(), deviations.len()) {
+        panic!("docs/token-coverage.toml: {problem}");
+    }
+}
+
+/// Checks that all `[[value]]` headers stand before all `[[deviation]]` headers. The counts from
+/// the parsed file show that the search found the real headers and nothing else.
+fn check_entry_order(source: &str, values: usize, deviations: usize) -> Result<(), String> {
+    let headers: Vec<&str> = source
+        .lines()
+        .filter_map(|line| {
+            let line = line.trim_start();
+            ["[[value]]", "[[deviation]]"]
+                .into_iter()
+                .find(|header| line.starts_with(header))
+        })
+        .collect();
+    let mut expected = vec!["[[value]]"; values];
+    expected.resize(values + deviations, "[[deviation]]");
+    match headers.iter().zip(&expected).position(|(a, b)| a != b) {
+        Some(index) => Err(format!("values first, then deviations: header {index}")),
+        None if headers.len() == expected.len() => Ok(()),
+        None => Err(format!(
+            "{} headers, but {} entries",
+            headers.len(),
+            expected.len()
+        )),
+    }
 }
 
 /// The target, without the quotes that the contract allows around a name.
