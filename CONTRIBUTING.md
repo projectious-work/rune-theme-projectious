@@ -36,6 +36,21 @@ cargo run --example consumer-minimal      # a small application
 cargo run --release --example switch-cost # cost of an appearance change
 ```
 
+### Demo application
+
+`demo/` shows the theme on Rune Kit components and measures it. It is a separate
+Cargo workspace, so `check.sh` does not build it.
+
+```sh
+./scripts/demo-macos.sh          # on macOS: build, check, open the window, print a report
+./scripts/demo-web.sh            # in the dev container: build for the browser
+./scripts/demo-web.sh --serve    # on any machine: open the built page
+```
+
+`demo-macos.sh` needs only the Apple command line tools; without `rustup` it
+installs Rust inside `demo/target/`. If a step fails, the report names it and
+holds the error.
+
 ## Brand values
 
 `src/brand.rs` is generated from the files in `brand/`; do not edit it. To adopt

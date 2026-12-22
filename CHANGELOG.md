@@ -15,6 +15,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The appearances Light, Navy Dark and Deep Dark. An application can follow the
   system or let the user choose, also while it runs.
 - The examples `consumer-minimal` and `switch-cost`.
+- A demo application in `demo/` for macOS, Linux and the browser. It shows the
+  theme and prints a report with checks and frame times. Build it with
+  `scripts/demo-macos.sh` or `scripts/demo-web.sh`.
 - A generator that writes the brand values from a pinned brand release, and
   `scripts/check.sh`, which runs all local checks.
 - Project documents and the MIT License.
