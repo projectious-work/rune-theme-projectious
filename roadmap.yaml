@@ -9,20 +9,20 @@ groups:
       - id: RM-9
         title: Source and compatibility report
         summary: The owner can read which Rune, brand and Extended revisions the theme builds on, which brand rules Rune can express, and which it cannot.
-        status: planned
+        status: cancelled
+        rationale: "Superseded: the report, docs/discovery-report.md, is part of RM-1's evidence."
   - id: foundation
     title: Foundations
     items:
       - id: RM-1
         title: Working crate on pinned revisions
         summary: A small Rune application shows the core brand colours and corner radii from this crate, generated from the pinned brand release, on the Rune revision shared with rune-kit-extended.
-        status: planned
+        status: in_progress
         specs: [theme-foundation@v1]
-        dependencies: [RM-9]
       - id: RM-2
         title: Appearance switching
         summary: An application can switch between appearances at run time without losing its state.
-        status: planned
+        status: in_progress
         specs: [theme-foundation@v1]
         dependencies: [RM-1]
       - id: RM-10
