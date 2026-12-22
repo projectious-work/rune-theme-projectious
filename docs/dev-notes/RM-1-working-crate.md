@@ -460,3 +460,9 @@ The owner decided in the agent conversation on 2026-12-22. The numbers are those
 The owner also accepted ADR-0001, ADR-0002 and ADR-0003.
 
 RM-1 and RM-2 stay `planned`: implementation has not started.
+
+## 2026-12-22 RM-9 cancelled, correction to the decisions of the same day
+
+This replaces point 4 of "2026-12-22 Owner decisions and plan approval". The owner chose option b:
+RM-9 is `cancelled` as superseded, because the report is part of RM-1's evidence, and RM-1 no longer
+depends on it. The report stays in `docs/discovery-report.md`.
