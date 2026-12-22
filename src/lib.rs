@@ -1,1 +1,44 @@
-//! The projectious.work brand as a theme for Rune Kit.
+//! The projectious.work brand as a theme for the Rust UI toolkit [Rune](rune).
+//!
+//! Rune Kit components read their colours, radii and sizes from a [`Kit`](rune_kit::Kit).
+//! [`ThemeOptions`] supplies one with the values of one pinned brand release, [`BRAND_RELEASE`], for
+//! the appearances Light, Navy Dark and Deep Dark:
+//!
+//! ```
+//! use rune::{Cx, El, col, text};
+//! use rune_kit::{KitCx, KitTheme};
+//! use rune_theme_projectious::{AppearanceChoice, ThemeOptions};
+//!
+//! struct State {
+//!     theme: KitTheme,
+//! }
+//!
+//! fn new_state(choice: AppearanceChoice) -> State {
+//!     State { theme: ThemeOptions::new().with_appearance(choice).kit_theme() }
+//! }
+//!
+//! fn view(state: &State, cx: &mut Cx<State>) -> El {
+//!     cx.with_kit(&state.theme, |cx| {
+//!         let kit = cx.kit();
+//!         col().fill(kit.c.page).child(text("Hello").color(kit.c.text_base))
+//!     })
+//! }
+//! ```
+//!
+//! Keep the [`KitTheme`](rune_kit::KitTheme) in the application's state. When the user chooses
+//! another appearance, replace it and pass [`AppearanceChoice::color_scheme`] to the window. The next
+//! frame is built with the new values, and Rune keeps the scroll position and focus of elements with
+//! a key. Rune fades from the old colours to the new ones, unless the change calls
+//! [`Tx::instant`](rune::Tx::instant).
+//!
+//! The theme is not complete yet. `docs/token-coverage.toml` in the repository lists for each `Kit`
+//! field whether its value comes from the brand, and every known deviation.
+
+mod appearance;
+mod brand;
+mod mapping;
+mod theme;
+
+pub use appearance::{Appearance, AppearanceChoice};
+pub use brand::BRAND_RELEASE;
+pub use theme::ThemeOptions;
