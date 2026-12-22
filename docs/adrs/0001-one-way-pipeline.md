@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-20
 architecture:
   catalogue: 3.4.0
