@@ -7,24 +7,47 @@
 
 ## Status
 
-**Pre-release: there is no crate to install yet.** The repository currently
-holds the project documents and the documentation site. The
-[roadmap](roadmap.yaml) lists what comes next.
+**Pre-release: the theme works, but it is not complete.** It sets the core brand
+colours, the corner radii and the focus ring in three appearances, and an
+application can change the appearance while it runs. Type, control sizes,
+shadows, motion, fonts and icons still have Rune's values. There is no release
+yet; the [roadmap](roadmap.yaml) lists what comes next.
+
+## Use it
+
+```rust
+use rune_theme_projectious::{AppearanceChoice, ThemeOptions};
+
+// Follows the system: Light or Navy Dark.
+let theme = ThemeOptions::new().kit_theme();
+// Always Deep Dark.
+let theme = ThemeOptions::new().with_appearance(AppearanceChoice::DeepDark).kit_theme();
+```
+
+Apply the theme with Rune's `with_kit`. Your application must use Rune revision
+`834d403ecb1afe59c8ede55881e1de23bc844483`.
+[Getting started](docs-site/content/docs/getting-started.md) has the complete
+steps, and `cargo run --example consumer-minimal` shows a small application.
 
 ## What it is for
 
 Rune Kit components read their colours, type, radii, spacing and motion from a
-set of semantic tokens called a `Kit`. This project will supply a `Kit` with
+set of semantic tokens called a `Kit`. This project supplies a `Kit` with
 the values of the [projectious.work brand](https://github.com/projectious-work/brand),
 so that a Rune application looks like projectious.work without hard-coding
 colours in the application.
 
-Planned scope:
+Available now:
 
-- **Brand token values**, generated from a pinned brand release.
+- **Core brand values**, generated from a pinned brand release:
+  [which ones](docs-site/content/docs/token-mapping.md), with every known deviation.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
+
+Planned:
+
+- **Type, control sizes, shadows and motion**, and dark code and terminal panels.
 - **Fonts and icons:** Plus Jakarta Sans, Source Sans 3, IBM Plex Mono and Tabler outline icons.
-- **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is always on.
+- **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is already always on.
 - **Values for extended components** such as charts, data grids and planning views.
 
 Not in scope: components and their behaviour. Generic components and the token
