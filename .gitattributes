@@ -1,0 +1,7 @@
+# Snapshot files keep the exact bytes of the brand release: their SHA-256 is checked.
+brand/brand.yaml -text
+brand/tokens.json -text
+
+# Generated files are compared byte by byte, and shell scripts must run on every system.
+src/brand.rs text eol=lf linguist-generated
+*.sh text eol=lf

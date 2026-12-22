@@ -58,7 +58,8 @@ $RECYCLE.BIN/
 
 # ── Rust ─────────────────────────────────────────────────────────────────────
 target/
-Cargo.lock
+# Cargo.lock is committed (LNG-RS-003); this one is a copy made by tests/consumer.rs.
+tests/consumer/Cargo.lock
 
 # ── Node.js ──────────────────────────────────────────────────────────────────
 node_modules/

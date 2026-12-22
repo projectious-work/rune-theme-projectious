@@ -1,0 +1,23 @@
+[package]
+name = "xtask"
+description = "Development tool of rune-theme-projectious: generates src/brand.rs from the brand snapshot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Parses the brand's token export, brand/tokens.json.
+serde_json = "1.0"
+# SHA-256 of the snapshot files.
+sha2 = "0.11"
+# Error type of the generator.
+thiserror = "2.0"
+# Parses brand/source.toml and brand/supplement.toml.
+toml = { workspace = true }
+# Parses the brand's source, brand/brand.yaml (ADR-0002).
+yaml-rust2 = { version = "0.13", default-features = false }
+
+[lints]
+workspace = true

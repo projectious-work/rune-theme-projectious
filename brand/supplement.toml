@@ -1,0 +1,14 @@
+# Brand values that the release states only in prose, each with its source (RTA-032).
+
+# "2px midnight-9 outline at 2px offset". One CSS pixel is one Rune unit.
+[[value]]
+name = "focus-ring.width"
+value = 2
+path = "src/content/docs/interface/accessibility.md"
+line = 126
+
+[[value]]
+name = "focus-ring.offset"
+value = 2
+path = "src/content/docs/interface/accessibility.md"
+line = 126
