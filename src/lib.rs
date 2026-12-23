@@ -31,14 +31,18 @@
 //! a key. Rune fades from the old colours to the new ones, unless the change calls
 //! [`Tx::instant`](rune::Tx::instant).
 //!
-//! The theme is not complete yet. `docs/token-coverage.toml` in the repository lists for each `Kit`
+//! For the brand's fonts, give [`FONTS`] and [`FAMILIES`] to the application's `AppSpec`.
+//!
+//! Icons and the colours of code panels are still Rune's own. `docs/token-coverage.toml` in the repository lists for each `Kit`
 //! field whether its value comes from the brand, and every known deviation.
 
 mod appearance;
 mod brand;
+mod fonts;
 mod mapping;
 mod theme;
 
 pub use appearance::{Appearance, AppearanceChoice};
 pub use brand::BRAND_RELEASE;
+pub use fonts::{FAMILIES, FONTS};
 pub use theme::ThemeOptions;

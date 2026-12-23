@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
-# Builds and runs the theme demo on macOS in one go, and prints a report to paste back.
+# Builds the kitchen sink, every standard component of Rune in the projectious.work theme, as a Mac
+# app and opens it. Prints a report to paste back if something fails.
 # Works with the Bash 3.2 that macOS ships. Everything it creates is in demo/target/macos/.
 set -uo pipefail
 
-usage="usage: demo-macos.sh [--no-window] [--help]
+usage="usage: demo-macos.sh [--no-window | --measure] [--help]
 
-  --no-window   build and run the checks, but do not open the window
+  (no option)   build, check and open the kitchen sink
+  --no-window   build and check, but do not open a window
+  --measure     open the theme demo instead, which measures frame times
   --help        show this help
 
 The report is printed and saved to demo/target/macos/report.txt."
 
-window=true
+window=kitchen-sink
 for arg in "$@"; do
   case "$arg" in
-    --no-window) window=false ;;
+    --no-window) window=none ;;
+    --measure) window=measure ;;
     -h | --help)
       printf '%s\n' "$usage"
       exit 0
@@ -102,11 +106,35 @@ cd "$root/demo" || exit 1
 run "install the Rust toolchain" rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown --no-self-update
 say "rust: $(rustc --version 2>&1)"
 printf '\nThe first build compiles all of Rune and can take several minutes.\n'
-run "build" cargo build --release --locked
+run "build" cargo build --release --locked --workspace
 run "checks without window" "$CARGO_TARGET_DIR/release/theme-demo" --check
 tee -a "$report" <"$log" >/dev/null
 
-if $window; then
+# An app bundle, so that macOS shows a name in the menu bar and the Dock.
+app="$out/projectious kitchen sink.app"
+mkdir -p "$app/Contents/MacOS" || exit 1
+cp "$CARGO_TARGET_DIR/release/kitchen-sink" "$app/Contents/MacOS/kitchen-sink" || exit 1
+cat >"$app/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key><string>kitchen-sink</string>
+  <key>CFBundleIdentifier</key><string>work.projectious.kitchen-sink</string>
+  <key>CFBundleName</key><string>projectious kitchen sink</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
+PLIST
+run "sign the app for this Mac" codesign --force --sign - "$app"
+say "app: $app"
+
+if [ "$window" = kitchen-sink ]; then
+  printf '\nThe kitchen sink opens. Close its window to finish the report.\n'
+  run "kitchen sink" "$app/Contents/MacOS/kitchen-sink"
+elif [ "$window" = measure ]; then
   printf '\nThe window opens and measures by itself for a few seconds. Keep it in front.\nLook around afterwards, then close it to finish the report.\n'
   run "window" env THEME_DEMO_AUTORUN=1 "$CARGO_TARGET_DIR/release/theme-demo"
   if ! grep -q 'BEGIN THEME DEMO REPORT' "$log"; then

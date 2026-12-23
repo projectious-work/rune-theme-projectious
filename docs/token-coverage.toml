@@ -6,7 +6,7 @@
 # [[deviation]]: where the theme breaks a brand rule or a WCAG 2.2 contrast minimum. ratio gives the
 # measured contrast, rounded down. Sorted by target and against.
 #
-# tests/coverage.rs compares this file with the Kit and the specification theme-foundation@v1.
+# tests/coverage.rs compares this file with the Kit and the specification theme-foundation@v2.
 
 [[value]]
 path = "blend_over"
@@ -25,8 +25,8 @@ token = { light = "surfaces[token=--color-bg].light", navy = "surfaces[token=--c
 
 [[value]]
 path = "c.bg_button_neutral"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].navy", deep = "surfaces[token=--color-surface].deep" }
 
 [[value]]
 path = "c.bg_contrast"
@@ -41,12 +41,12 @@ token = { light = "surfaces[token=--color-bg].light", navy = "surfaces[token=--c
 [[value]]
 path = "c.bg_icon_button_contrast"
 origin = "brand"
-token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+token = { light = "core[name=Accent Solid].hex", navy = "core[name=Accent Solid].hex", deep = "core[name=Accent Solid].hex" }
 
 [[value]]
 path = "c.bg_inverse"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
 
 [[value]]
 path = "c.black"
@@ -55,8 +55,8 @@ rule = "Kit::from_palette_focus"
 
 [[value]]
 path = "c.border_active"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "core[name=Accent].hex", navy = "core[name=Accent].hex", deep = "core[name=Accent].hex" }
 
 [[value]]
 path = "c.border_base"
@@ -65,8 +65,8 @@ token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token
 
 [[value]]
 path = "c.border_disabled"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token=--color-border].navy", deep = "surfaces[token=--color-border].deep" }
 
 [[value]]
 path = "c.border_focus"
@@ -75,23 +75,23 @@ token = { light = "scales.midnight.light.9", navy = "scales.midnight.dark.12", d
 
 [[value]]
 path = "c.border_hover"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
 
 [[value]]
 path = "c.border_muted"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token=--color-border].navy", deep = "surfaces[token=--color-border].deep" }
 
 [[value]]
 path = "c.border_strong"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
 
 [[value]]
 path = "c.border_weak"
 origin = "brand"
-token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token=--color-border].navy", deep = "surfaces[token=--color-border].deep" }
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
 
 [[value]]
 path = "c.contrast_hover"
@@ -150,8 +150,8 @@ token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces
 
 [[value]]
 path = "c.icon_contrast"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
 
 [[value]]
 path = "c.icon_faint"
@@ -160,8 +160,8 @@ token = { light = "surfaces[token=--color-text-muted].light", navy = "surfaces[t
 
 [[value]]
 path = "c.icon_inverse"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
 
 [[value]]
 path = "c.icon_muted"
@@ -195,13 +195,13 @@ token = { light = "semantic[role=Info].lightOnTint", navy = "semantic[role=Info]
 
 [[value]]
 path = "c.knob"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
 
 [[value]]
 path = "c.knob_on"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
 
 [[value]]
 path = "c.layer_01"
@@ -210,18 +210,18 @@ token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[toke
 
 [[value]]
 path = "c.layer_02"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.2", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.3" }
 
 [[value]]
 path = "c.layer_03"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.3", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.4" }
 
 [[value]]
 path = "c.layer_04"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
 
 [[value]]
 path = "c.page"
@@ -250,8 +250,8 @@ token = { light = "surfaces[token=--color-text-secondary].light", navy = "surfac
 
 [[value]]
 path = "c.std_icon_invert"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
 
 [[value]]
 path = "c.std_icon_strong"
@@ -266,7 +266,7 @@ token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces
 [[value]]
 path = "c.submit_fg"
 origin = "brand"
-token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
 
 [[value]]
 path = "c.submit_highlight"
@@ -281,7 +281,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "c.submit_icon"
 origin = "brand"
-token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
 
 [[value]]
 path = "c.success.bg"
@@ -305,18 +305,18 @@ token = { light = "semantic[role=Success].lightOnTint", navy = "semantic[role=Su
 
 [[value]]
 path = "c.surface_base"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.2", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.3" }
 
 [[value]]
 path = "c.surface_disabled"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.2", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.3" }
 
 [[value]]
 path = "c.surface_float"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
 
 [[value]]
 path = "c.surface_hover"
@@ -335,13 +335,13 @@ token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[toke
 
 [[value]]
 path = "c.surface_raised_hover"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.3", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.4" }
 
 [[value]]
 path = "c.surface_weak"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].navy", deep = "surfaces[token=--color-surface].deep" }
 
 [[value]]
 path = "c.text_accent"
@@ -365,13 +365,13 @@ token = { light = "surfaces[token=--color-text-muted].light", navy = "surfaces[t
 
 [[value]]
 path = "c.text_inverse"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
 
 [[value]]
 path = "c.text_invert_strong"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
 
 [[value]]
 path = "c.text_muted"
@@ -421,57 +421,57 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "elevation.button_contrast"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.button_neutral"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.elements"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.floating"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.input"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.knob"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.md"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.overlay"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.raised"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.switch_off"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "elevation.switch_on"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
 
 [[value]]
 path = "extensions"
@@ -581,7 +581,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.button"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's control heights, with two smaller steps"
 
 [[value]]
 path = "metrics.callout"
@@ -591,7 +591,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.checkbox"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "checked in c.bg_accent with a mark in c.submit_icon"
 
 [[value]]
 path = "metrics.checkbox_metrics"
@@ -616,7 +616,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.field"
 origin = "derived"
-rule = "FieldMetrics::kit with the width and offset of supplement:focus-ring"
+rule = "FieldMetrics::kit with the brand's control heights and the width and offset of supplement:focus-ring"
 
 [[value]]
 path = "metrics.fill_fields"
@@ -636,7 +636,7 @@ rule = "KitEnv"
 [[value]]
 path = "metrics.icon_button"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's control heights, with two smaller steps"
 
 [[value]]
 path = "metrics.icon_button_look"
@@ -751,27 +751,27 @@ rule = "KitEnv"
 [[value]]
 path = "motion.control"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's durations and ease-out curve"
 
 [[value]]
 path = "motion.disclosure"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's durations and ease-out curve"
 
 [[value]]
 path = "motion.hover"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's durations and ease-out curve"
 
 [[value]]
 path = "motion.overlay"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's durations and ease-out curve"
 
 [[value]]
 path = "motion.press"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's durations and ease-out curve"
 
 [[value]]
 path = "popover_escape"
@@ -806,7 +806,7 @@ token = "radius[name=sm].value"
 [[value]]
 path = "ring"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "none, because each shadow list has its own edge"
 
 [[value]]
 path = "roles.added"
@@ -846,62 +846,62 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "ty.body"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.body_medium"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.mono"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.small"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.small_medium"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.text_small"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.text_small_medium"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.text_xsmall"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.text_xsmall_medium"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.ui"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.ui_compact"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[value]]
 path = "ty.ui_medium"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's families in sizes for controls"
 
 [[deviation]]
 target = "c.border_base"
@@ -920,22 +920,6 @@ reason = "the brand's border colour is below 3:1 as the edge of a control"
 effect = "People with low vision may not see the edge of a field or an outlined control. Its label, text and focus ring stay visible."
 
 [[deviation]]
-target = "c.border_weak"
-against = "c.layer_01"
-appearances = ["light", "navy", "deep"]
-ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
-reason = "the brand's border colour is below 3:1 as the edge of a control"
-effect = "People with low vision may not see dividers, the edge of a card or popover, or the track of a progress bar."
-
-[[deviation]]
-target = "c.border_weak"
-against = "c.page"
-appearances = ["light", "navy", "deep"]
-ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
-reason = "the brand's border colour is below 3:1 as the edge of a control"
-effect = "People with low vision may not see dividers, the edge of a card or popover, or the track of a progress bar."
-
-[[deviation]]
 target = "c.std_border"
 against = "c.layer_01"
 appearances = ["light", "navy", "deep"]
@@ -950,14 +934,6 @@ appearances = ["light", "navy", "deep"]
 ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
 reason = "the brand's border colour is below 3:1 as the edge of a control"
 effect = "People with low vision may not see the edge of a menu or popover, or of a standard switch that is off."
-
-[[deviation]]
-target = "c.submit_fg"
-against = "c.bg_accent"
-appearances = ["navy", "deep"]
-ratio = { light = 4.71, navy = 3.28, deep = 3.82 }
-reason = "Rune uses one text colour on the accent and on pale contrast fills"
-effect = "In the dark appearances, the label of an accent action in a swiped row is hard to read for people with low vision."
 
 [[deviation]]
 target = "c.text_contrast"
@@ -970,14 +946,14 @@ effect = "In the dark appearances, text on an accent fill, such as an accent bad
 [[deviation]]
 target = "code and terminal panels"
 appearances = ["light"]
-reason = "dark panels are not supplied yet (RM-3)"
+reason = "Rune's Kit has no field for code and terminal colours"
 effect = "In Light, code and terminal panels are light, where the brand shows them dark."
 
 [[deviation]]
 target = "elevation.*"
-appearances = ["light", "navy", "deep"]
-reason = "brand shadows are not mapped yet (RM-3)"
-effect = "Raised parts have Rune's shadows, so depth looks different from other projectious.work products."
+appearances = ["navy", "deep"]
+reason = "Rune has one popup surface, so the brand's lighter surfaces and rims for higher levels have no place"
+effect = "In the dark appearances, popups and dialogs do not become lighter with each level; their edge and shadow set them apart."
 
 [[deviation]]
 target = "glyph.*"
@@ -986,31 +962,7 @@ reason = "Tabler icons are not supplied yet (RM-4)"
 effect = "Icons inside controls have another drawing style than the brand's icons."
 
 [[deviation]]
-target = "metrics.button"
-appearances = ["light", "navy", "deep"]
-reason = "brand control sizes are not mapped yet (RM-3)"
-effect = "Buttons have Rune's heights and padding, so layouts differ from the brand's."
-
-[[deviation]]
-target = "metrics.field"
-appearances = ["light", "navy", "deep"]
-reason = "brand control sizes are not mapped yet (RM-3)"
-effect = "Fields have Rune's heights and padding, so layouts differ from the brand's."
-
-[[deviation]]
-target = "metrics.icon_button"
-appearances = ["light", "navy", "deep"]
-reason = "brand control sizes are not mapped yet (RM-3)"
-effect = "Icon buttons have Rune's sizes, so layouts differ from the brand's."
-
-[[deviation]]
-target = "motion.*"
-appearances = ["light", "navy", "deep"]
-reason = "brand durations are not mapped yet (RM-3)"
-effect = "Transitions have Rune's timing, not the brand's."
-
-[[deviation]]
 target = "ty.*"
 appearances = ["light", "navy", "deep"]
-reason = "brand type sizes and fonts are not mapped yet (RM-3, RM-4)"
-effect = "Text has Rune's sizes and fonts, not the brand's. It stays readable."
+reason = "Rune's control layouts need text smaller than the brand's body size"
+effect = "Text in controls is 12 to 15 instead of 16, so an application sets running text itself."

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the theme demo for the browser (WebAssembly) into demo/target/web/, or serves that folder.
+# Builds the kitchen sink for the browser (WebAssembly) into demo/target/web/, or serves that folder.
 # Building needs Bash 4, Python 3.11 and rustup, as in the dev container. Serving needs only Python 3.
 set -euo pipefail
 
@@ -20,7 +20,7 @@ case "${1:-}" in
       echo "error: $web is not built; run scripts/demo-web.sh in the dev container first" >&2
       exit 1
     fi
-    echo "Open http://localhost:$port/?autorun in Chrome, Edge, Safari or Firefox. Stop with Ctrl+C."
+    echo "Open http://localhost:$port/ in Chrome, Edge, Safari or Firefox. Stop with Ctrl+C."
     exec python3 -m http.server "$port" --bind 127.0.0.1 --directory "$web"
     ;;
   -h | --help)
@@ -55,5 +55,5 @@ import json, pathlib, sys
 packages = json.load(sys.stdin)["packages"]
 manifest = next(p["manifest_path"] for p in packages if p["name"] == "rune")
 print(pathlib.Path(manifest).parents[2])')
-"$rune/scripts/web-build.sh" theme-demo --out "$web"
+"$rune/scripts/web-build.sh" kitchen-sink --out "$web"
 echo "Built $web. To open it: scripts/demo-web.sh --serve"

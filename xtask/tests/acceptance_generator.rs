@@ -99,7 +99,7 @@ impl Workspace {
             "Cargo.toml",
             "brand",
             "src",
-            "docs/specs/theme-foundation/v1",
+            "docs/specs/theme-foundation/v2",
         ] {
             copy_tree(&repository.join(path), &root.join(path));
         }
@@ -401,7 +401,7 @@ impl Token {
 }
 
 fn tokens() -> Vec<Token> {
-    let path = repository().join("docs/specs/theme-foundation/v1/fixtures/brand-values.toml");
+    let path = repository().join("docs/specs/theme-foundation/v2/fixtures/brand-values.toml");
     let fixture: Table =
         toml::from_str(&fs::read_to_string(path).expect("read fixture")).expect("fixture");
     let mut tokens = Vec::new();
@@ -613,7 +613,7 @@ fn tfn_025_f4_4_a_removed_token_that_the_fixture_does_not_name_is_ignored() {
         let Yaml::Hash(map) = yaml else {
             panic!("brand.yaml is a map")
         };
-        for key in ["terminal", "syntax", "elevation", "motion"] {
+        for key in ["terminal", "syntax", "breakpoints", "spacing"] {
             map.remove(&Yaml::String(key.into())).expect("a section");
         }
         remove_yaml(yaml, "core[name=Primary].hex");

@@ -27,7 +27,26 @@ pub(crate) struct Token {
     pub(crate) places: Places,
 }
 
-/// Every value that the generator reads from the snapshot.
+/// The form of a [`Measure`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Kind {
+    /// A CSS drop shadow in black, `0 <y>px <blur>px rgba(0,0,0,<alpha>)`.
+    Shadow,
+    /// Milliseconds, written in seconds.
+    Duration,
+    /// A CSS `cubic-bezier`.
+    Curve,
+}
+
+/// One constant that the `Kit` takes in another form than a colour or radius.
+#[derive(Debug)]
+pub(crate) struct Measure {
+    pub(crate) name: &'static str,
+    pub(crate) kind: Kind,
+    pub(crate) place: Place,
+}
+
+/// Every colour and radius that the generator reads from the snapshot.
 pub(crate) const TOKENS: &[Token] = &[
     Token {
         name: "PAGE",
@@ -353,6 +372,74 @@ pub(crate) const TOKENS: &[Token] = &[
         ]),
     },
     Token {
+        name: "CONTROL_EDGE",
+        places: Places::Colours([
+            Place {
+                source: "scales.midnight.light.8",
+                export: "scale.midnight.light.8",
+            },
+            Place {
+                source: "scales.slate.dark.10",
+                export: "scale.slate.navy.10",
+            },
+            Place {
+                source: "scales.slate.dark.10",
+                export: "scale.slate.deep.10",
+            },
+        ]),
+    },
+    Token {
+        name: "ON_ACCENT",
+        places: Places::Colours([
+            Place {
+                source: "surfaces[token=--color-surface].light",
+                export: "surface.surface.light",
+            },
+            Place {
+                source: "surfaces[token=--color-surface].light",
+                export: "surface.surface.light",
+            },
+            Place {
+                source: "surfaces[token=--color-surface].light",
+                export: "surface.surface.light",
+            },
+        ]),
+    },
+    Token {
+        name: "LAYER_02",
+        places: Places::Colours([
+            Place {
+                source: "scales.midnight.light.2",
+                export: "scale.midnight.light.2",
+            },
+            Place {
+                source: "scales.midnight.dark.4",
+                export: "scale.midnight.navy.3",
+            },
+            Place {
+                source: "scales.midnight.dark.3",
+                export: "scale.midnight.deep.3",
+            },
+        ]),
+    },
+    Token {
+        name: "LAYER_03",
+        places: Places::Colours([
+            Place {
+                source: "scales.midnight.light.3",
+                export: "scale.midnight.light.3",
+            },
+            Place {
+                source: "scales.midnight.dark.4",
+                export: "scale.midnight.navy.3",
+            },
+            Place {
+                source: "scales.midnight.dark.4",
+                export: "scale.midnight.deep.4",
+            },
+        ]),
+    },
+    Token {
         name: "RADIUS_SM",
         places: Places::Radius(Place {
             source: "radius[name=sm].value",
@@ -382,12 +469,72 @@ pub(crate) const TOKENS: &[Token] = &[
     },
 ];
 
+/// Every value of the snapshot that is not a colour or radius, after [`TOKENS`].
+pub(crate) const MEASURES: &[Measure] = &[
+    Measure {
+        name: "SHADOW_1",
+        kind: Kind::Shadow,
+        place: Place {
+            source: "elevation[name=shadow-1].value",
+            export: "elevation.1",
+        },
+    },
+    Measure {
+        name: "SHADOW_2",
+        kind: Kind::Shadow,
+        place: Place {
+            source: "elevation[name=shadow-2].value",
+            export: "elevation.2",
+        },
+    },
+    Measure {
+        name: "SHADOW_3",
+        kind: Kind::Shadow,
+        place: Place {
+            source: "elevation[name=shadow-3].value",
+            export: "elevation.3",
+        },
+    },
+    Measure {
+        name: "MICRO",
+        kind: Kind::Duration,
+        place: Place {
+            source: "motion.durations[name=micro].value",
+            export: "motion.duration.micro",
+        },
+    },
+    Measure {
+        name: "STANDARD",
+        kind: Kind::Duration,
+        place: Place {
+            source: "motion.durations[name=standard].value",
+            export: "motion.duration.standard",
+        },
+    },
+    Measure {
+        name: "EXPAND",
+        kind: Kind::Duration,
+        place: Place {
+            source: "motion.durations[name=expand].value",
+            export: "motion.duration.expand",
+        },
+    },
+    Measure {
+        name: "EASE_OUT",
+        kind: Kind::Curve,
+        place: Place {
+            source: "motion.easing[name=ease-out].value",
+            export: "motion.easing.easeOut",
+        },
+    },
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     const FIXTURE: &str =
-        include_str!("../../../docs/specs/theme-foundation/v1/fixtures/brand-values.toml");
+        include_str!("../../../docs/specs/theme-foundation/v2/fixtures/brand-values.toml");
 
     #[test]
     fn the_list_names_exactly_the_places_of_the_fixture_in_its_order() {
@@ -415,6 +562,29 @@ mod tests {
             .map(|token| match &token.places {
                 Places::Colours(places) => places.iter().map(|p| (p.source, p.export)).collect(),
                 Places::Radius(place) => vec![(place.source, place.export)],
+            })
+            .collect();
+        assert_eq!(actual, expected);
+    }
+
+    #[test]
+    fn the_measures_are_those_of_the_fixture_in_its_order() {
+        let fixture: toml::Table = FIXTURE.parse().unwrap();
+        let expected: Vec<String> = fixture["measure"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|entry| {
+                ["name", "kind", "source", "export"]
+                    .map(|key| entry[key].as_str().unwrap())
+                    .join(" ")
+            })
+            .collect();
+        let actual: Vec<String> = MEASURES
+            .iter()
+            .map(|m| {
+                let kind = format!("{:?}", m.kind).to_lowercase();
+                [m.name, &kind, m.place.source, m.place.export].join(" ")
             })
             .collect();
         assert_eq!(actual, expected);

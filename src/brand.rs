@@ -174,6 +174,38 @@ pub(crate) const INFO_ON_TINT: Shades = Shades {
     deep: 0x8aacc8,
 };
 
+/// `scales.midnight.light.8`
+/// `scales.slate.dark.10`
+pub(crate) const CONTROL_EDGE: Shades = Shades {
+    light: 0x7490b2,
+    navy: 0x627a92,
+    deep: 0x627a92,
+};
+
+/// `surfaces[token=--color-surface].light`
+pub(crate) const ON_ACCENT: Shades = Shades {
+    light: 0xffffff,
+    navy: 0xffffff,
+    deep: 0xffffff,
+};
+
+/// `scales.midnight.light.2`
+/// `scales.midnight.dark.4`
+/// `scales.midnight.dark.3`
+pub(crate) const LAYER_02: Shades = Shades {
+    light: 0xf0f3f8,
+    navy: 0x20354d,
+    deep: 0x1a2b3e,
+};
+
+/// `scales.midnight.light.3`
+/// `scales.midnight.dark.4`
+pub(crate) const LAYER_03: Shades = Shades {
+    light: 0xe2e9f2,
+    navy: 0x20354d,
+    deep: 0x20354d,
+};
+
 /// `radius[name=sm].value`
 pub(crate) const RADIUS_SM: f32 = 3.0;
 
@@ -185,6 +217,27 @@ pub(crate) const RADIUS_LG: f32 = 9.0;
 
 /// `radius[name=xl].value`
 pub(crate) const RADIUS_XL: f32 = 13.0;
+
+/// Vertical offset, blur and opacity in black: `elevation[name=shadow-1].value`
+pub(crate) const SHADOW_1: [f32; 3] = [1.0, 3.0, 0.06];
+
+/// Vertical offset, blur and opacity in black: `elevation[name=shadow-2].value`
+pub(crate) const SHADOW_2: [f32; 3] = [4.0, 12.0, 0.08];
+
+/// Vertical offset, blur and opacity in black: `elevation[name=shadow-3].value`
+pub(crate) const SHADOW_3: [f32; 3] = [8.0, 24.0, 0.12];
+
+/// `motion.durations[name=micro].value`
+pub(crate) const MICRO: f32 = 0.1;
+
+/// `motion.durations[name=standard].value`
+pub(crate) const STANDARD: f32 = 0.2;
+
+/// `motion.durations[name=expand].value`
+pub(crate) const EXPAND: f32 = 0.3;
+
+/// The curve `cubic-bezier(x1, y1, x2, y2)`: `motion.easing[name=ease-out].value`
+pub(crate) const EASE_OUT: [f32; 4] = [0.33, 1.0, 0.68, 1.0];
 
 /// `supplement: focus-ring.width`
 pub(crate) const FOCUS_RING_WIDTH: f32 = 2.0;

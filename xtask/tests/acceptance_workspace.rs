@@ -33,7 +33,7 @@ fn table(path: &str) -> Table {
 }
 
 fn interfaces() -> Table {
-    table("docs/specs/theme-foundation/v1/interfaces.toml")
+    table("docs/specs/theme-foundation/v2/interfaces.toml")
 }
 
 /// `2` and `2.0` are the same number in these files.

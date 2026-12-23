@@ -20,13 +20,16 @@ use yaml_rust2::{Yaml, YamlLoader};
 pub(crate) use error::Error;
 use error::MAX_BYTES;
 use render::Value;
-use tokens::{Place, Places, TOKENS};
+use tokens::{Kind, MEASURES, Place, Places, TOKENS};
 
 const SOURCE: &str = "brand/source.toml";
 const SUPPLEMENT: &str = "brand/supplement.toml";
 const YAML: &str = "brand/brand.yaml";
 const JSON: &str = "brand/tokens.json";
 const OUTPUT: &str = "src/brand.rs";
+
+/// Reads the numbers of a [`tokens::Measure`] from its CSS text.
+type Parse = fn(&str) -> Option<Vec<f64>>;
 
 /// What to do with the generated text.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -48,9 +51,20 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
         .iter()
         .map(|token| Ok((token.name, value(&yaml, &json, &token.places)?)))
         .collect::<Result<Vec<_>, Error>>()?;
+    let measures = MEASURES
+        .iter()
+        .map(|measure| {
+            let (kind, parse): (_, Parse) = match measure.kind {
+                Kind::Shadow => ("shadow", values::shadow),
+                Kind::Duration => ("duration", values::duration),
+                Kind::Curve => ("curve", values::curve),
+            };
+            Ok((measure, agreed(&yaml, &json, &measure.place, kind, parse)?))
+        })
+        .collect::<Result<Vec<_>, Error>>()?;
     let supplement = supplement::read(&toml_file(root, SUPPLEMENT)?)?;
 
-    let text = render::brand_rs(&source, &tokens, &supplement);
+    let text = render::brand_rs(&source, &tokens, &measures, &supplement);
     let output = root.join(OUTPUT);
     match mode {
         Mode::Check => check(&output, &text),

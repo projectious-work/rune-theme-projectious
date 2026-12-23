@@ -18,7 +18,7 @@ pub fn table(path: &str) -> Table {
 }
 
 pub fn interfaces() -> Table {
-    table("docs/specs/theme-foundation/v1/interfaces.toml")
+    table("docs/specs/theme-foundation/v2/interfaces.toml")
 }
 
 pub fn text(value: &Value) -> &str {

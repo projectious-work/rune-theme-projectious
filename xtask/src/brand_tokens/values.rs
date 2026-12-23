@@ -59,6 +59,35 @@ pub(crate) fn in_range(value: f64) -> bool {
     (0.0..=9999.0).contains(&value)
 }
 
+/// Vertical offset, blur and opacity of `0 <y>px <blur>px rgba(0,0,0,<alpha>)`.
+pub(crate) fn shadow(text: &str) -> Option<Vec<f64>> {
+    let (y, rest) = text.strip_prefix("0 ")?.split_once(' ')?;
+    let (blur, colour) = rest.split_once(' ')?;
+    let alpha = colour.strip_prefix("rgba(0,0,0,")?.strip_suffix(')')?;
+    let alpha = fraction(alpha).filter(|alpha| *alpha <= 1.0)?;
+    Some(vec![radius(y)?, radius(blur)?, alpha])
+}
+
+/// The seconds of a duration such as `100ms`.
+pub(crate) fn duration(text: &str) -> Option<Vec<f64>> {
+    fraction(text.strip_suffix("ms")?).map(|ms| vec![ms / 1000.0])
+}
+
+/// The four numbers of `cubic-bezier(x1, y1, x2, y2)`, each from 0 to 1.
+pub(crate) fn curve(text: &str) -> Option<Vec<f64>> {
+    let numbers = text.strip_prefix("cubic-bezier(")?.strip_suffix(')')?;
+    let numbers: Vec<f64> = numbers
+        .split(", ")
+        .map(|number| fraction(number).filter(|value| *value <= 1.0))
+        .collect::<Option<_>>()?;
+    (numbers.len() == 4).then_some(numbers)
+}
+
+/// A decimal number without a sign or exponent, in the accepted range.
+fn fraction(text: &str) -> Option<f64> {
+    radius(&format!("{text}px"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -132,6 +161,42 @@ number: 3
             "3PX", "infpx", "1.2.3px",
         ] {
             assert_eq!(radius(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn a_shadow_is_a_black_drop_shadow() {
+        assert_eq!(
+            shadow("0 4px 12px rgba(0,0,0,0.08)"),
+            Some(vec![4.0, 12.0, 0.08])
+        );
+        for text in [
+            "none",
+            "0 4px rgba(0,0,0,0.08)",
+            "1px 4px 12px rgba(0,0,0,0.08)",
+            "0 4px 12px rgba(9,0,0,0.08)",
+            "0 4px 12px rgba(0,0,0,1.5)",
+        ] {
+            assert_eq!(shadow(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn a_duration_and_a_curve_have_their_css_form() {
+        assert_eq!(duration("100ms"), Some(vec![0.1]));
+        assert_eq!(
+            curve("cubic-bezier(0.33, 1, 0.68, 1)"),
+            Some(vec![0.33, 1.0, 0.68, 1.0])
+        );
+        for text in ["100", "0.1s", "-1ms"] {
+            assert_eq!(duration(text), None, "{text}");
+        }
+        for text in [
+            "ease-out",
+            "cubic-bezier(0, 0, 1)",
+            "cubic-bezier(0, 2, 1, 1)",
+        ] {
+            assert_eq!(curve(text), None, "{text}");
         }
     }
 }

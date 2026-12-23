@@ -38,11 +38,13 @@ cargo run --release --example switch-cost # cost of an appearance change
 
 ### Demo application
 
-`demo/` shows the theme on Rune Kit components and measures it. It is a separate
-Cargo workspace, so `check.sh` does not build it.
+`demo/kitchen-sink/` shows every standard component of Rune in this theme, and
+`demo/` itself measures frame times. Both are in a separate Cargo workspace, so
+`check.sh` does not build them.
 
 ```sh
-./scripts/demo-macos.sh          # on macOS: build, check, open the window, print a report
+./scripts/demo-macos.sh          # on macOS: build, check and open the kitchen sink
+./scripts/demo-macos.sh --measure # the same, but open the measuring window
 ./scripts/demo-web.sh            # in the dev container: build for the browser
 ./scripts/demo-web.sh --serve    # on any machine: open the built page
 ```

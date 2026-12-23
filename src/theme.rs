@@ -49,7 +49,9 @@ impl ThemeOptions {
             .with_hour_cycle(env.hour_cycle)
             .with_touch_controls(env.touch_controls);
         if env.increased_contrast {
-            kit.increased_contrast()
+            let mut kit = kit.increased_contrast();
+            mapping::elevation(&mut kit);
+            kit
         } else {
             kit
         }

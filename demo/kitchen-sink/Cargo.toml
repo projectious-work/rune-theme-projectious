@@ -1,0 +1,24 @@
+# Rune's component gallery in the projectious.work theme; see README.md.
+[package]
+name = "kitchen-sink"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Every standard component of Rune in the projectious.work theme."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The same revision as the theme (ADR-0003). The default features open the window; `woff2` reads the brand
+# fonts.
+rune = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57", features = ["keys-overlay", "woff2"] }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57", features = ["markdown", "mermaid"] }
+rune-knobs = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57", features = ["panel"] }
+# Only the sample icons of the stories; colours and fonts come from the theme.
+rune-theme-opencode = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57" }
+rune-theme-projectious = { path = "../.." }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.129"

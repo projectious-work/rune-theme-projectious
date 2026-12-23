@@ -138,9 +138,21 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
     }
     set("origin", "derived".into());
     let rule = match path {
-        "metrics.field" => "FieldMetrics::kit with the width and offset of supplement:focus-ring",
+        "metrics.field" => {
+            "FieldMetrics::kit with the brand's control heights and the width and offset of supplement:focus-ring"
+        }
         "metrics.hour_cycle" | "metrics.touch_controls" => "KitEnv",
         "metrics.increased_contrast" => "Kit::increased_contrast while KitEnv asks for it",
+        "metrics.button" | "metrics.icon_button" => {
+            "the brand's control heights, with two smaller steps"
+        }
+        "metrics.checkbox" => "checked in c.bg_accent with a mark in c.submit_icon",
+        "ring" => "none, because each shadow list has its own edge",
+        _ if path.starts_with("elevation.") => {
+            "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+        }
+        _ if path.starts_with("motion.") => "the brand's durations and ease-out curve",
+        _ if path.starts_with("ty.") => "the brand's families in sizes for controls",
         _ => "Kit::from_palette_focus",
     };
     set("rule", rule.into());

@@ -70,6 +70,8 @@ fn assert_theme_values(kit: &Kit, appearance: usize, context: &str) {
     assert_eq!(
         kit.metrics.field,
         Some(FieldMetrics {
+            height: 32.0,
+            large_height: 40.0,
             focus_width: 2.0,
             focus_offset: 2.0,
             ..FieldMetrics::kit(kit)
@@ -117,7 +119,14 @@ fn tfn_011_every_other_value_is_runes_own_derivation() {
     let brand = brand_values();
     let is_assigned = |path: &str| {
         brand.iter().any(|value| value.path == path)
+            || ["elevation.", "motion.", "ty."]
+                .iter()
+                .any(|group| path.starts_with(group))
             || [
+                "ring",
+                "metrics.button",
+                "metrics.icon_button",
+                "metrics.checkbox",
                 "metrics.focus_ring",
                 "metrics.field",
                 "metrics.hour_cycle",

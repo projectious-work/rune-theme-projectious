@@ -2,6 +2,7 @@
 
 use super::source::Source;
 use super::supplement::Supplement;
+use super::tokens::{Kind, Measure};
 
 /// The checked value of one token.
 #[derive(Debug)]
@@ -16,6 +17,7 @@ pub(crate) enum Value {
 pub(crate) fn brand_rs(
     source: &Source,
     tokens: &[(&'static str, Value)],
+    measures: &[(&Measure, Vec<f64>)],
     supplement: &Supplement,
 ) -> String {
     let Source {
@@ -46,6 +48,9 @@ pub(crate) struct Shades {{
     );
     for (name, value) in tokens {
         text.push_str(&constant(name, value));
+    }
+    for (measure, numbers) in measures {
+        text.push_str(&numbers_of(measure, numbers));
     }
     text.push_str(&supplement_value(
         "FOCUS_RING_WIDTH",
@@ -78,6 +83,25 @@ fn constant(name: &str, value: &Value) -> String {
             )
         }
         Value::Radius(path, radius) => number(name, path, *radius),
+    }
+}
+
+fn numbers_of(measure: &Measure, numbers: &[f64]) -> String {
+    let Measure { name, kind, place } = measure;
+    match (kind, numbers) {
+        (Kind::Duration, [seconds]) => number(name, place.source, *seconds),
+        (kind, _) => {
+            let what = if *kind == Kind::Shadow {
+                "Vertical offset, blur and opacity in black"
+            } else {
+                "The curve `cubic-bezier(x1, y1, x2, y2)`"
+            };
+            let count = numbers.len();
+            format!(
+                "\n/// {what}: `{}`\npub(crate) const {name}: [f32; {count}] = {numbers:?};\n",
+                place.source
+            )
+        }
     }
 }
 

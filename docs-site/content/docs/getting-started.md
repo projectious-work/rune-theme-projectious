@@ -6,9 +6,9 @@ icon: player-play
 ---
 
 {{< callout type="warning" title="Not complete, not released" >}}
-The theme sets the core brand colours, the corner radii and the focus ring.
-Type sizes, control sizes, shadows, motion, fonts and icons still have Rune's
-values. The [token mapping](/docs/token-mapping.md) shows what is missing, and
+The theme sets colours, fonts, control heights, shadows, motion, corner radii
+and the focus ring. Icons and the colours of code panels are still Rune's own.
+The [token mapping](/docs/token-mapping.md) shows what is missing, and
 the [roadmap](/roadmap.md) shows what comes next. There is no release yet, so
 name a commit.
 {{< /callout >}}
@@ -16,13 +16,13 @@ name a commit.
 ## Add the crate
 
 The theme works with exactly one Rune revision,
-`834d403ecb1afe59c8ede55881e1de23bc844483`. Name the same one in your
+`24916ef18c1ff7f7a22ba55e9cbd963193b0bb57`. Name the same one in your
 `Cargo.toml`:
 
 ```toml
 [dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "834d403ecb1afe59c8ede55881e1de23bc844483" }
-rune-kit = { git = "https://github.com/anomalyco/rune", rev = "834d403ecb1afe59c8ede55881e1de23bc844483" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57" }
 rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", rev = "<commit>" }
 ```
 
@@ -59,6 +59,29 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 
 To style only a part of the window, wrap only that part. Elements outside it
 keep Rune's neutral values.
+
+## Add the brand fonts
+
+The fonts are WOFF2 files. Turn on the feature that reads them, in your
+`Cargo.toml`:
+
+```toml
+rune = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57", features = ["woff2"] }
+```
+
+Then give the fonts to your application once, when you start it:
+
+```rust
+use rune_theme_projectious::{FAMILIES, FONTS};
+
+rune::AppSpec {
+    fonts: FONTS,
+    families: FAMILIES,
+    // your other settings
+}
+```
+
+Without the feature or the fonts, text appears in the system's fonts.
 
 ## Offer the choice
 

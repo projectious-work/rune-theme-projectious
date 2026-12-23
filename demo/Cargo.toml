@@ -8,15 +8,16 @@ publish = false
 description = "Shows the projectious.work theme on macOS, Linux and the web, and measures it."
 
 [workspace]
+members = ["kitchen-sink"]
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # UI toolkit; the same revision as the theme (ADR-0003). Its default features open the window.
-rune = { git = "https://github.com/anomalyco/rune", rev = "834d403ecb1afe59c8ede55881e1de23bc844483" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57" }
 # Components that the demo shows.
-rune-kit = { git = "https://github.com/anomalyco/rune", rev = "834d403ecb1afe59c8ede55881e1de23bc844483", default-features = false }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57", default-features = false }
 # The theme under test.
 rune-theme-projectious = { path = ".." }
 

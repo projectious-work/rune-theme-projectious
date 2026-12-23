@@ -1,3 +1,4 @@
+# assets/fonts/ holds src/static/fonts/brand/ of the same commit.
 # Where the files in brand/ come from (RTA-028). Adopting a brand release: replace the copies,
 # update this record, compare supplement.toml with its source, then run
 #   cargo run -p xtask -- brand-tokens

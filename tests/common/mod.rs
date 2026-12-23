@@ -34,7 +34,7 @@ pub fn toml(file: &str) -> Table {
 }
 
 pub fn feature(file: &str) -> Table {
-    toml(&format!("docs/specs/theme-foundation/v1/{file}"))
+    toml(&format!("docs/specs/theme-foundation/v2/{file}"))
 }
 
 /// The tables of a list such as `[[pair]]`.
@@ -115,6 +115,28 @@ pub fn colour(kit: &Kit, path: &str) -> Color {
             "std_icon" => c.std_icon,
             "std_icon_strong" => c.std_icon_strong,
             "std_border" => c.std_border,
+            "surface_weak" => c.surface_weak,
+            "bg_button_neutral" => c.bg_button_neutral,
+            "bg_inverse" => c.bg_inverse,
+            "surface_float" => c.surface_float,
+            "border_muted" => c.border_muted,
+            "border_disabled" => c.border_disabled,
+            "border_active" => c.border_active,
+            "text_inverse" => c.text_inverse,
+            "text_invert_strong" => c.text_invert_strong,
+            "icon_contrast" => c.icon_contrast,
+            "icon_inverse" => c.icon_inverse,
+            "std_icon_invert" => c.std_icon_invert,
+            "border_strong" => c.border_strong,
+            "border_hover" => c.border_hover,
+            "layer_02" => c.layer_02,
+            "layer_03" => c.layer_03,
+            "layer_04" => c.layer_04,
+            "surface_base" => c.surface_base,
+            "surface_disabled" => c.surface_disabled,
+            "surface_raised_hover" => c.surface_raised_hover,
+            "knob" => c.knob,
+            "knob_on" => c.knob_on,
             _ => panic!("unknown colour {path}"),
         },
         _ => panic!("unknown colour {path}"),

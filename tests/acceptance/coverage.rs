@@ -64,6 +64,12 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
             derived("metrics.hour_cycle, metrics.touch_controls")
         }
         "metrics.increased_contrast" => derived("metrics.increased_contrast"),
+        "metrics.button" | "metrics.icon_button" => derived("metrics.button, metrics.icon_button"),
+        "metrics.checkbox" => derived("metrics.checkbox"),
+        "ring" => derived("ring"),
+        _ if path.starts_with("elevation.") => derived("elevation.*"),
+        _ if path.starts_with("motion.") => derived("motion.*"),
+        _ if path.starts_with("ty.") => derived("ty.*"),
         _ => derived("every other path"),
     }
 }

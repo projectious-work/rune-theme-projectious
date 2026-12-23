@@ -4,7 +4,7 @@ schema = 1
 toolchain = "1.99.1"
 
 [[combination]]
-rune = "834d403ecb1afe59c8ede55881e1de23bc844483"
+rune = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57"
 extended = "none"
 brand = "v3.0.2"
 features = []

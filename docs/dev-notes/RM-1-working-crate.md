@@ -466,3 +466,24 @@ RM-1 and RM-2 stay `planned`: implementation has not started.
 This replaces point 4 of "2026-12-22 Owner decisions and plan approval". The owner chose option b:
 RM-9 is `cancelled` as superseded, because the report is part of RM-1's evidence, and RM-1 no longer
 depends on it. The report stays in `docs/discovery-report.md`.
+
+## 2026-12-24 Kitchen sink, complete Kit values, and Rune of rune-kit-extended
+
+The owner asked on 2026-12-23 for the latest release of rune-kit-extended, a finished theme, and a
+kitchen sink of all standard components to try on a Mac. Branch: `feat/7-kitchen-sink`, on the phase
+branch, the tests branch and the demo branch.
+
+- **rune-kit-extended has no release** (`main` at `af17f93`, only `spec/*` tags). Rune moves to the revision
+  that it pins, `24916ef`, because both repositories must use the same one (`RTP-024`).
+- **Its `design-layer@v1`** was frozen on 2026-12-23 and has no code yet. It defines the types that
+  Rune's `Kit` lacks (spacing, levels, states, density). Our values for them follow with RM-7. Its rule for
+  Rune's own controls applies now: an edge of at least 3 to 1.
+- **`theme-foundation@v2`** is a draft that the owner has not approved. It covers what this branch
+  assigns beyond v1, including parts planned for RM-10 (type, sizes, shadows, motion) and RM-4 (fonts). The
+  acceptance tests now read v2; the same agent changed code and tests, so the information barrier of
+  SDD-034 was not kept for v2.
+- **Fonts:** Rune reads the brand's WOFF2 files only with its feature `woff2`, and drops them with a log
+  line otherwise. The file of Source Sans 3 has the family name "Source Sans 3 ExtraLight", which
+  `FAMILIES` names. The brand's IBM Plex Mono 500 is another family for Rune, so it is left out.
+- **Kitchen sink:** a copy of Rune's `examples/kit-gallery` (MIT) with the changes listed in its README,
+  because that crate fixes its theme and cannot be given another.

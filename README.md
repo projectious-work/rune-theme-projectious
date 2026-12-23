@@ -7,11 +7,11 @@
 
 ## Status
 
-**Pre-release: the theme works, but it is not complete.** It sets the core brand
-colours, the corner radii and the focus ring in three appearances, and an
-application can change the appearance while it runs. Type, control sizes,
-shadows, motion, fonts and icons still have Rune's values. There is no release
-yet; the [roadmap](roadmap.yaml) lists what comes next.
+**Pre-release: the theme works, but it is not complete.** It sets the brand's
+colours, fonts, control heights, shadows, motion, corner radii and focus ring in
+three appearances, and an application can change the appearance while it runs.
+Icons and the colours of code panels are still Rune's own. There is no
+release yet; the [roadmap](roadmap.yaml) lists what comes next.
 
 ## Use it
 
@@ -25,7 +25,7 @@ let theme = ThemeOptions::new().with_appearance(AppearanceChoice::DeepDark).kit_
 ```
 
 Apply the theme with Rune's `with_kit`. Your application must use Rune revision
-`834d403ecb1afe59c8ede55881e1de23bc844483`.
+`24916ef18c1ff7f7a22ba55e9cbd963193b0bb57`.
 [Getting started](docs-site/content/docs/getting-started.md) has the complete
 steps, and `cargo run --example consumer-minimal` shows a small application.
 

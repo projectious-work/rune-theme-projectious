@@ -288,6 +288,7 @@ fn commit_crate(repository_copy: &Path) -> String {
     for path in [
         "Cargo.toml",
         "Cargo.lock",
+        "assets",
         "README.md",
         "src",
         "xtask",
@@ -439,6 +440,8 @@ fn assert_no_other_items(pages: &Path, index: &str) {
     }
     let expected = [
         "constant.BRAND_RELEASE",
+        "constant.FAMILIES",
+        "constant.FONTS",
         "enum.Appearance",
         "enum.AppearanceChoice",
         "struct.ThemeOptions",

@@ -27,6 +27,10 @@ pub fn colour(kit: &Kit, path: &str) -> Color {
         icon_base icon_muted icon_faint icon_weaker icon_accent
         std_text std_icon std_icon_strong std_border border_base border_weak border_focus
         bg_contrast bg_icon_button_contrast bg_accent submit_fg submit_icon
+        surface_weak bg_button_neutral bg_inverse surface_float border_muted border_disabled
+        border_active text_inverse text_invert_strong icon_contrast icon_inverse std_icon_invert
+        border_strong border_hover layer_02 layer_03 layer_04 surface_base surface_disabled
+        surface_raised_hover knob knob_on
     ], [
         success.bg success.fg success.icon warning.bg warning.fg warning.icon
         danger.bg danger.fg danger.icon info.bg info.fg info.icon
@@ -64,7 +68,7 @@ pub enum Brand {
 }
 
 pub fn brand_values() -> Vec<Expected> {
-    let fixture = spec::table("docs/specs/theme-foundation/v1/fixtures/brand-values.toml");
+    let fixture = spec::table("docs/specs/theme-foundation/v2/fixtures/brand-values.toml");
     let mut all = Vec::new();
     for entry in list(&fixture["brand"]) {
         let shared = entry.get("all").is_some();

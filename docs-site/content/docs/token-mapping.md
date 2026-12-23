@@ -15,18 +15,25 @@ value that Rune derives from the page, text and accent colours.
 | Brand values | Kit fields |
 |---|---|
 | Page | `c.page`, `c.bg_base`, `c.bg_deep` |
-| Surface | `c.layer_01`, `c.surface_raised`, `c.surface_raised_base` |
-| Primary text | `c.text_base`, `c.text_strong`, `c.icon_base`, `c.std_text`, `c.std_icon_strong`; as a fill `c.bg_contrast`, `c.bg_icon_button_contrast` |
+| Surface | `c.layer_01`, `c.surface_raised`, `c.surface_raised_base`, `c.surface_weak`, `c.bg_button_neutral` |
+| Midnight, steps 2 to 4 | `c.layer_02`, `c.layer_03`, `c.surface_base`, `c.surface_disabled`, `c.surface_raised_hover` |
+| Primary text | `c.text_base`, `c.text_strong`, `c.icon_base`, `c.std_text`, `c.std_icon_strong`; as a fill `c.bg_contrast`, `c.bg_inverse`, `c.surface_float` |
 | Secondary text | `c.text_muted`, `c.text_weak`, `c.icon_muted`, `c.std_icon` |
 | Muted text | `c.text_faint`, `c.icon_faint`, `c.icon_weaker` |
-| Border | `c.border_base`, `c.border_weak`, `c.std_border` |
-| Accent | `c.icon_accent` |
-| Accent-solid | `c.bg_accent` |
+| Border | `c.border_base`, `c.border_muted`, `c.border_disabled`, `c.std_border` |
+| Midnight 8 (Light) or Slate 10 (dark appearances), as the edge of controls | `c.border_weak`, `c.border_strong`, `c.border_hover`, `c.layer_04` |
+| Accent | `c.icon_accent`, `c.border_active` |
+| Accent-solid | `c.bg_accent`, and `c.bg_icon_button_contrast` for submit buttons |
+| White, on accent fills | `c.submit_fg`, `c.submit_icon`, `c.knob`, `c.knob_on` |
 | Orange, step 11 | `c.text_accent` |
-| Surface (Light) or page (dark appearances), as text on contrast fills | `c.text_contrast`, `c.submit_fg`, `c.submit_icon` |
+| Surface (Light) or page (dark appearances), as text on contrast fills | `c.text_contrast`, `c.text_inverse`, `c.text_invert_strong`, `c.icon_contrast`, `c.icon_inverse`, `c.std_icon_invert` |
 | Success, warning, danger, info | `bg`, `fg` and `icon` of `c.success`, `c.warning`, `c.danger`, `c.info` |
 | Corner radii 3, 6, 9 and 13 | `radius`; `xs` and `sm` are both 3 |
 | Strong focus ring | `c.border_focus`, `metrics.focus_ring`, `metrics.field` |
+| Shadows 1 to 3, with an edge from the palette | `elevation` |
+| Durations 100, 200 and 300 ms, ease-out | `motion` |
+| Control heights 32, 40 and 48; 20 and 24 are proposals | `metrics.button`, `metrics.icon_button`, `metrics.field` |
+| Plus Jakarta Sans, Source Sans 3, IBM Plex Mono | `ty`, with `FONTS` and `FAMILIES` |
 
 A program generates the values from brand release v3.0.2 and compares the
 brand's source file with its token export. Building the crate downloads nothing
@@ -44,7 +51,7 @@ origin = "brand"
 token = { light = "core[name=Accent Solid].hex", navy = "core[name=Accent Solid].hex", deep = "core[name=Accent Solid].hex" }
 
 [[value]]
-path = "c.border_strong"
+path = "c.black"
 origin = "derived"
 rule = "Kit::from_palette_focus"
 ```
@@ -62,16 +69,12 @@ list with the `Kit`, so it cannot become outdated.
 
 ## Known deviations
 
-**Edges of fields.** The brand's border colour reaches 1.46:1 to 1.71:1 against
-page and surface. The edge of a control needs 3:1.
-
 **Text on the accent in dark appearances.** It reaches 3.28:1 in Navy Dark and
 3.82:1 in Deep Dark; text needs 4.5:1. Rune uses one text colour on the accent
 and on pale contrast fills, so it cannot suit both.
 
-**Not mapped yet.** Type sizes, control sizes, shadows, motion and dark code and
-terminal panels are planned with RM-10 and RM-3, fonts and Tabler icons with
-RM-4.
+**Not mapped yet.** The `Kit` has no field for code and terminal panels, which
+are planned with RM-3. Tabler icons are planned with RM-4.
 
 **Chart colours.** The brand has no palette for data series, and status colours
 must not be reused for ordinary series. A proposal is planned (RM-11).
