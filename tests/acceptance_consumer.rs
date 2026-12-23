@@ -419,12 +419,18 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
     let _ = fs::remove_dir_all(&output);
 }
 
+/// `rustdoc` also makes a folder for a private module whose items are re-exported, but only with
+/// pages that redirect. The folder of a public module has an index page.
+fn is_public_module(folder: &Path) -> bool {
+    folder.join("index.html").exists()
+}
+
 fn assert_no_other_items(pages: &Path, index: &str) {
     let mut items = BTreeSet::new();
     for entry in fs::read_dir(pages).expect("read the pages") {
         let entry = entry.expect("read folder entry");
         let name = entry.file_name().to_str().expect("a UTF-8 name").to_owned();
-        assert!(!entry.path().is_dir(), "public module {name}");
+        assert!(!is_public_module(&entry.path()), "public module {name}");
         if let Some(item) = name.strip_suffix(".html")
             && !["index", "all"].contains(&item)
         {
@@ -438,7 +444,10 @@ fn assert_no_other_items(pages: &Path, index: &str) {
         "struct.ThemeOptions",
     ];
     assert_eq!(items, BTreeSet::from(expected.map(str::to_owned)));
-    assert!(!index.contains("id=\"reexports\""), "a public re-export");
+    for section in ["modules", "reexports"] {
+        let id = format!("id=\"{section}\"");
+        assert!(!index.contains(&id), "the crate has public {section}");
+    }
 }
 
 /// Compares variants, functions and traits of a type with the contract.
@@ -448,8 +457,14 @@ fn assert_type(name: &str, page: &str) {
     let item = items.iter().find(|item| text(&item["path"]) == name);
     let item = item.expect("the contract has the type");
 
+    // Only the declaration: documentation text can also name the attribute.
+    let declaration = page
+        .split_once("item-decl")
+        .and_then(|(_, rest)| rest.split_once("</pre>"))
+        .expect("the page shows the declaration")
+        .0;
     assert!(
-        page.contains("#[non_exhaustive]"),
+        declaration.contains("#[non_exhaustive]"),
         "{name} is non_exhaustive"
     );
     assert_eq!(ids(page, "structfield."), Vec::<String>::new(), "{name}");
