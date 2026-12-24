@@ -495,7 +495,8 @@ branch, the tests branch and the demo branch.
   leave `24916ef`. rune-kit-extended had already moved on its branch `feat/e1`, so this repository takes the same
   revision (`RTP-024`, ADR-0003). Its `main` still names `24916ef` until that branch is merged.
 - **Approval:** the owner approved `theme-foundation@v2` and the implementation on 2026-12-24 in the
-  conversation with the agent.
+  conversation with the agent. After the second check the owner approved the final content, with the three points named in
+  pull request #13. v2 is frozen as `0ef9191`, tag `spec/theme-foundation/v2`.
 - **Reviews of v2 and of the implementation** by two agents that had written neither. They found 9 blocking points
   in the draft and 5 in the implementation, and no wrong value in the theme. Applied: v2 states shadows, motion,
   type and button sizes as tables; the fonts and the control heights belong to the brand snapshot and their hashes
