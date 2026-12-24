@@ -1,0 +1,43 @@
+# Everything chart-colours@v1 makes observable.
+catalog_version = 1
+
+[cargo_feature]
+name = "extended"
+default = "off"
+enables = "rune-kit-extended with its feature charts-core"
+requirements = ["CHC-001", "CHC-010"]
+
+[dependency]
+name = "rune-kit-extended"
+repository = "https://github.com/projectious-work/rune-kit-extended"
+revision = "one full commit hash of main, on the same Rune revision as this crate; recorded in compatibility.toml"
+requirements = ["CHC-010", "CHC-011"]
+
+# How an application reads the values: kit.ext::<rune_kit_extended::view::tokens::ChartTokens>().
+# "palette" is fixtures/palette.toml, in the table of the appearance.
+[chart_tokens]
+series = "palette.series"
+gain = "palette.gain"
+loss = "palette.loss"
+sequential_low = "ChartTokens::derive"
+sequential_high = "palette.series, first colour"
+diverging_low = "palette.series, second colour"
+diverging_middle = "ChartTokens::derive"
+diverging_high = "palette.series, first colour"
+others = "ChartTokens::derive"
+requirements = ["CHC-001", "CHC-002"]
+
+[distance]
+measure = "Euclidean distance in OKLab, times 100"
+sight = "Machado, Oliveira and Fernandes (2009), severity 1.0, on linear RGB: protan and deutan"
+requirements = ["CHC-004", "CHC-005", "CHC-006"]
+
+[appearances]
+light = "Light"
+navy = "NavyDark"
+deep = "DeepDark"
+
+[[fixture]]
+path = "fixtures/palette.toml"
+content = "colours, contrast and distances of each appearance"
+requirements = ["CHC-001", "CHC-003", "CHC-004", "CHC-005", "CHC-006"]

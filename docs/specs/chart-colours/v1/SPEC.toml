@@ -1,0 +1,7 @@
+slug = "chart-colours"
+kind = "feature"
+version = 1
+status = "draft"
+basis = ["rune-theme-architecture@v1"]
+roadmap = ["RM-11"]
+decisions = ["ADR-0002"]
