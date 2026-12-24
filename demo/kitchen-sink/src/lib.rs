@@ -82,6 +82,9 @@ pub struct G {
     pub more: stories::more::More,
     /// State of the screens in `stories/screens.rs`.
     pub screens: stories::screens::Screens,
+    pub colours: stories::colours::Colours,
+    /// Short messages in the corner of the window.
+    pub notes: stories::notes::Notes,
     /// Size of the whole view, as the zoom of a browser.
     pub zoom: f32,
     /// `--reduced-motion`: the runtime's reduced-motion mode.
@@ -121,15 +124,22 @@ impl G {
     }
 }
 
+/// The values of all arguments such as `open=NAME`.
+fn args(name: &str) -> impl Iterator<Item = String> + '_ {
+    rune::extra_args().iter().filter_map(move |a| Some(a.strip_prefix(name)?.strip_prefix('=')?.to_owned()))
+}
+
 /// The start of the app: the start page, or the page or example after `page=`.
 fn init() -> G {
     let mut s = state();
-    let asked = rune::extra_args().iter().find_map(|a| a.strip_prefix("page=").map(str::to_owned));
-    if let Some(id) = asked.and_then(|id| explorer::known(&id)) {
+    if let Some(id) = args("page").next().and_then(|id| explorer::known(&id)) {
         explorer::select_story(&mut s, id);
         // A picture shows the first frame, so its images are decoded before.
         s.images.enter(true);
     }
+    // For pictures: `open=motion-dialog` starts with that dialog or menu open.
+    s.open = args("open").next();
+    s.on.extend(args("on"));
     s
 }
 
@@ -201,6 +211,8 @@ fn state() -> G {
         neutral: rune::extra_args().iter().any(|a| a == "neutral"),
         more: Default::default(),
         screens: Default::default(),
+        colours: Default::default(),
+        notes: Default::default(),
         zoom: explorer::ZOOM,
         reduced: rune::extra_args().iter().any(|a| a == "--reduced-motion"),
         // Pictures of one story are without the shell. Rune keeps `--scene` out of `extra_args`.
@@ -322,6 +334,8 @@ pub fn kit(s: &G, dark: bool, contrast: bool) -> &'static Kit {
 }
 
 fn view(s: &G, cx: &mut Cx<G>) -> El {
+    #[cfg(not(target_arch = "wasm32"))]
+    frame_log::page(s.story);
     if s.reduced {
         cx.reduced_motion(true);
     } else if s.explorer {
@@ -372,6 +386,7 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
                 .child(body)
         }
     };
+    stories::notes::layer(s, k, &mut overlays);
     if s.knobs.open {
         let kst = if dark { rune_knobs::Style::dark() } else { rune_knobs::Style::light() };
         overlays.push(rune_knobs::layer(&s.knobs, stories::KNOB_GROUPS, kst, |s: &mut G| &mut s.knobs));
@@ -386,8 +401,55 @@ fn on_key(s: &mut G, ev: &rune::KeyEvent, _tx: &mut rune::Tx) -> bool {
     rune_knobs::key(&mut s.knobs, ev)
 }
 
+/// Counts for a report: with `KITCHEN_SINK_FRAMES` set, the window prints every five seconds how many frames it
+/// drew, and on which page. A page at rest draws none.
+#[cfg(not(target_arch = "wasm32"))]
+mod frame_log {
+    use std::sync::{Mutex, OnceLock};
+    use std::time::Duration;
+
+    static PAGE: Mutex<&str> = Mutex::new("");
+
+    pub fn on() -> bool {
+        static ON: OnceLock<bool> = OnceLock::new();
+        *ON.get_or_init(|| std::env::var_os("KITCHEN_SINK_FRAMES").is_some())
+    }
+
+    pub fn page(id: &'static str) {
+        if on() {
+            *PAGE.lock().expect("no panic while held") = id;
+        }
+    }
+
+    pub fn start(window: &rune::WindowHandle) {
+        static STARTED: OnceLock<()> = OnceLock::new();
+        if !on() || STARTED.set(()).is_err() {
+            return;
+        }
+        let window = window.clone();
+        std::thread::spawn(move || {
+            const SECONDS: u64 = 5;
+            let mut last = window.surface_stats().totals;
+            loop {
+                std::thread::sleep(Duration::from_secs(SECONDS));
+                let stats = window.surface_stats();
+                let now = stats.totals;
+                println!(
+                    "frames: {}/s, unpaced {}/s, wakes {}/s, {}, {}",
+                    (now.presents - last.presents) / SECONDS,
+                    (now.unpaced - last.unpaced) / SECONDS,
+                    (now.wakes - last.wakes) / SECONDS,
+                    stats.pacing,
+                    PAGE.lock().expect("no panic while held"),
+                );
+                last = now;
+            }
+        });
+    }
+}
+
 pub fn build_app() -> rune::App<G> {
-    rune::App::new(AppSpec {
+    let app = rune::App::new(AppSpec {
         scenes: stories::SCENES,
         setup: Some(|s, waker| {
             s.images.set_waker(waker);
@@ -395,11 +457,11 @@ pub fn build_app() -> rune::App<G> {
                 explorer::init_from_browser(s);
             }
         }),
-        poll: Some(|s, _, _| {
+        poll: Some(|s, now, tx| {
             if (s.explorer || s.story == "index" || s.story == "rune-image--decode") && !s.images.is_loaded() {
                 s.images.enter(false);
             }
-            false
+            s.notes.tick(now, tx)
         }),
         fonts: rune_theme_projectious::FONTS,
         families: rune_theme_projectious::FAMILIES,
@@ -413,7 +475,10 @@ pub fn build_app() -> rune::App<G> {
     })
     .on_popup_menu(|s: &mut G, req, _| {
         s.popup_menu = Some(req);
-    })
+    });
+    #[cfg(not(target_arch = "wasm32"))]
+    let app = app.on_ready(frame_log::start);
+    app
 }
 
 #[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen(start))]
@@ -487,6 +552,123 @@ mod tests {
                 rt.frame(0.4);
             }
         }
+    }
+
+    /// Opens a story in the window of the website.
+    fn open_story(id: &'static str) -> rune::Runtime<G> {
+        let mut rt = build_app().headless_runtime((1280.0, 900.0), rune::Env::new(false, 1.0));
+        rt.update(|s, _| {
+            s.explorer = true;
+            explorer::select_story(s, id);
+            s.open = None;
+        });
+        rt.frame(0.1);
+        rt
+    }
+
+    #[test]
+    fn toasts_come_change_and_go() {
+        let mut rt = open_story("ui-toast--all-examples");
+        let mut press = |key: &str, wait: f64| {
+            rt.click(key);
+            rt.frame(0.1);
+            rt.frame(wait);
+            rt.frame(0.1);
+            rt.state.notes.titles().join(", ")
+        };
+        assert_eq!(press("toast-Download", 60.0), "Download started", "it waits for an answer");
+        assert_eq!(press("toast-Saved", 0.1), "Download started, Changes saved");
+        assert_eq!(press("toast-Saving", 0.1), "Download started, Saving changes…");
+        assert_eq!(press("toast-Unsaved", 3.0), "Download started, Unsaved changes, Changes saved");
+        assert_eq!(press("toast-Unsaved", 6.0), "Download started, Unsaved changes");
+    }
+
+    #[test]
+    fn tooltips_open_under_the_pointer() {
+        for (id, key) in [
+            ("ui-tooltip--simple", "tip-simple"),
+            ("ui-tooltip--with-keybind", "tip-keybind"),
+            ("ui-tooltip--path", "tip-path"),
+            ("ui-tooltip--title-description", "tip-title-description"),
+        ] {
+            let mut rt = open_story(id);
+            let (x, y) = rt.find(&format!("{key}-button")).expect("the button");
+            rt.pointer_move(x, y);
+            rt.frame(0.1);
+            rt.frame(1.0);
+            assert_eq!(rt.state.open.as_deref(), Some(key));
+            rt.pointer_move(5.0, 890.0);
+            rt.frame(0.1);
+            rt.frame(1.0);
+            assert_eq!(rt.state.open, None, "{key} stays open");
+        }
+    }
+
+    /// The palette opens the dialog, a cell of the honeycomb gives the new colour, and OK puts it to use.
+    #[test]
+    fn the_colour_dialog_applies_its_colour() {
+        let mut rt = build_app().headless_runtime((1280.0, 900.0), rune::Env::new(false, 1.0));
+        rt.update(|s, _| {
+            s.explorer = true;
+            explorer::select_story(s, "projectious-colour-choice--palette-and-dialog");
+            s.open = Some("colour-menu".into());
+        });
+        let press = |rt: &mut rune::Runtime<G>, key: &str| {
+            for _ in 0..5 {
+                rt.frame(0.2);
+            }
+            rt.click(key);
+            rt.frame(0.1);
+        };
+        let before = rt.state.colours.applied_hex();
+        press(&mut rt, "colour-more");
+        assert_eq!(rt.state.open.as_deref(), Some("colour-dialog"));
+        rt.update(|s, _| s.flip("colour-standard"));
+        press(&mut rt, "grey-12");
+        assert_eq!(rt.state.colours.applied_hex(), before, "only OK applies");
+        press(&mut rt, "colour-ok");
+        assert_eq!(rt.state.colours.applied_hex().as_deref(), Some("#000000"));
+        assert_eq!(rt.state.open, None);
+    }
+
+    /// Pages come to rest and draw nothing then, apart from the one that shows running work. Anything else would
+    /// keep the graphics processor busy for nothing. The window is high enough for all examples of a page.
+    /// `part` of 4, so that the parts run at the same time.
+    fn come_to_rest(part: usize) {
+        for id in ["index"].into_iter().chain(pages::all().map(|p| p.id)).skip(part).step_by(4) {
+            // A new window for each: Rune's own debug check can fail when pages change at an unlucky moment.
+            let mut rt = build_app().headless_runtime((1280.0, 9000.0), rune::Env::new(false, 1.0));
+            rt.update(|s, _| {
+                s.explorer = true;
+                explorer::select_story(s, id);
+            });
+            for _ in 0..20 {
+                rt.frame(0.2);
+            }
+            let moving = rt.frame(0.016);
+            let soon = rt.next_wake().is_some_and(|wait| wait.as_secs_f64() < 0.1);
+            assert_eq!(moving || soon, id == "page-progress", "{id}: moving {moving}, next {:?}", rt.next_wake());
+        }
+    }
+
+    #[test]
+    fn pages_come_to_rest_1_of_4() {
+        come_to_rest(0);
+    }
+
+    #[test]
+    fn pages_come_to_rest_2_of_4() {
+        come_to_rest(1);
+    }
+
+    #[test]
+    fn pages_come_to_rest_3_of_4() {
+        come_to_rest(2);
+    }
+
+    #[test]
+    fn pages_come_to_rest_4_of_4() {
+        come_to_rest(3);
     }
 
     #[test]

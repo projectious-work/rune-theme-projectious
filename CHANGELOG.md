@@ -21,7 +21,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   border.
 - A kitchen sink in `demo/kitchen-sink/`: Rune's own component gallery and more
   components in this theme, on pages with subpages. Whole screens show the
-  components together: a form, settings, a dashboard and an article.
+  components together: a form, settings, a dashboard and an article. A colour
+  choice works like the one of office programs: a palette, a honeycomb and exact
+  values as RGB, HSL and HSB.
   `scripts/demo-macos.sh` builds it as a Mac app.
 - The examples `consumer-minimal` and `switch-cost`.
 - A demo application in `demo/` for macOS, Linux and the browser. It shows the

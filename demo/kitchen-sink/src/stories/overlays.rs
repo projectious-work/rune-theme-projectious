@@ -227,18 +227,39 @@ fn tip_frame(e: El) -> El {
     row().w_full().padding(80.0).center().child(e)
 }
 
+/// Opens `id` while the pointer or the keyboard focus is on `trigger`.
+fn hovers(id: &'static str) -> impl Fn(&mut G, bool) + Clone + 'static {
+    move |s: &mut G, over: bool| {
+        if over {
+            s.open = Some(id.into());
+        } else if is_open(s, id) {
+            s.open = None;
+        }
+    }
+}
+
+fn tip_trigger(k: &Kit, id: &'static str) -> El {
+    let (hover, focus) = (hovers(id), hovers(id));
+    Button::new("Point at me")
+        .variant(ButtonVariant::Outline)
+        .build(k)
+        .key(format!("{id}-button"))
+        .on_hover_change(move |s: &mut G, over, _| hover(s, over))
+        .on_focus_change(move |s: &mut G, on, _| focus(s, on))
+}
+
 pub(super) fn tooltip_simple(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-simple").trigger(body_text(k, "Hover me")).open(is_open(s, "tip-simple"));
+    let t = Tooltip::new("tip-simple").trigger(tip_trigger(k, "tip-simple")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-simple"));
     tip_frame(t.text(k, "Tooltip Text").build(k, layer))
 }
 
 pub(super) fn tooltip_keybind(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-keybind").trigger(body_text(k, "Hover me")).open(is_open(s, "tip-keybind"));
+    let t = Tooltip::new("tip-keybind").trigger(tip_trigger(k, "tip-keybind")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-keybind"));
     tip_frame(t.text(k, "Tooltip Text").child(Keybind::new(&["⌘", "⌘"]).build(k)).build(k, layer))
 }
 
 pub(super) fn tooltip_path(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-path").trigger(body_text(k, "Hover me")).open(is_open(s, "tip-path"));
+    let t = Tooltip::new("tip-path").trigger(tip_trigger(k, "tip-path")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-path"));
     let font = t.font(k);
     let parts = row()
         .gap(3.0)
@@ -249,7 +270,7 @@ pub(super) fn tooltip_path(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
 }
 
 pub(super) fn tooltip_title_description(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-title-description").trigger(body_text(k, "Hover me")).open(is_open(s, "tip-title-description"));
+    let t = Tooltip::new("tip-title-description").trigger(tip_trigger(k, "tip-title-description")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-title-description"));
     let font = t.font(k);
     tip_frame(
         t.child(text("Title").font(font).color(k.c.text_base))
@@ -277,6 +298,7 @@ pub(super) fn tooltip_help_arrow(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             )
             .child(
                 Button::new("Bottom override")
+                    .on_press(super::notes::pressed("Bottom override"))
                     .variant(ButtonVariant::Outline)
                     .build(k)
                     .key("help-bottom")
@@ -285,6 +307,7 @@ pub(super) fn tooltip_help_arrow(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             )
             .child(
                 Button::new("Right override")
+                    .on_press(super::notes::pressed("Right override"))
                     .variant(ButtonVariant::Outline)
                     .build(k)
                     .key("help-right")
@@ -306,6 +329,8 @@ pub(super) fn hover_card_basic(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
                         text("Short supporting text.").font(TextStyle::new(12.0, 440.0).lh(24.0)).color(k.c.text_weak),
                     ),
             )
+            .on_hover(hovers("card"))
+            .on_trigger_focus(hovers("card"))
             .open(is_open(s, "card"))
             .build(k, layer),
     )
@@ -418,7 +443,7 @@ pub(super) fn overlays_tx_callbacks(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
             tx.focus("tx-after", true);
         })
         .build(k, layer);
-    let target = Button::new("Focus target after close").variant(ButtonVariant::Outline).build(k).key("tx-after");
+    let target = Button::new("Focus target after close").on_press(super::notes::pressed("Focus target")).variant(ButtonVariant::Outline).build(k).key("tx-after");
     row().gap(16.0).center_y().child(popover).child(select).child(target)
 }
 
@@ -512,29 +537,16 @@ pub(super) fn focus_keyboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     col().gap(20.0).items_start().child(buttons).child(group)
 }
 
-static DOWNLOAD: rune::Icon = rune::Icon {
-    name: "story-download",
-    view: 16.0,
-    body: r#"<path d="M13.5554 10.4453V13.5564H11.7777H4.22211C3.23989 13.5564 2.44434 13.5564 2.44434 13.5564V10.4453" stroke="currentColor"/><path d="M4.88867 6L7.99978 9.11111L11.1109 6" stroke="currentColor"/><path d="M8 9.11198V2.44531" stroke="currentColor"/>"#,
-};
-
-pub(super) fn toast_all(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let buttons = col()
+pub(super) fn toast_all(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
+    use super::notes::{Kind, show};
+    let button = |label: &str, kind| {
+        Button::new(label).variant(ButtonVariant::Outline).on_press(show(kind)).build(k).key(format!("toast-{kind:?}"))
+    };
+    row()
         .gap(12.0)
-        .items_start()
-        .child(Button::new("Show download toast").on_press(|s: &mut G| s.open = Some("toast".into())).build(k))
-        .child(Button::new("Show saved toast").build(k))
-        .child(Button::new("Show saving toast").build(k))
-        .child(Button::new("Show unsaved changes toast").build(k));
-    if is_open(s, "toast") {
-        let t = Toast::new("download", "Download started...")
-            .description("23% · 2 min left")
-            .icon(k, &DOWNLOAD)
-            .closable()
-            .action(k, "Run in background", true, |s: &mut G, _: &mut Tx| s.open = None)
-            .action(k, "Cancel", false, |s: &mut G, _: &mut Tx| s.open = None)
-            .build(k);
-        layer.push(ToastRegion::new().toast(t).build(k));
-    }
-    buttons
+        .flex_wrap()
+        .child(button("Download", Kind::Download))
+        .child(button("Saved", Kind::Saved))
+        .child(button("Saving, then saved", Kind::Saving))
+        .child(button("Unsaved changes", Kind::Unsaved))
 }

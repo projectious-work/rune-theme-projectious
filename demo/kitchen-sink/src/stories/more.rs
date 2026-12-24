@@ -5,6 +5,7 @@ use rune_kit::shell::{TabItem, TabOrientation};
 use rune_kit::*;
 use rune_theme_opencode::icons as ic;
 
+use super::notes::pressed;
 use super::helpers::{caption, flex};
 use crate::G;
 
@@ -113,11 +114,11 @@ pub(super) fn brand(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .child(box_("floating", k.radius.md, &k.elevation.floating))
         .child(box_("overlay", k.radius.xl, &k.elevation.overlay));
     let actions = flex(12.0)
-        .child(Button::new("Publish").variant(ButtonVariant::Submit).build(k))
-        .child(Button::new("Save").variant(ButtonVariant::Contrast).build(k))
-        .child(Button::new("Cancel").build(k))
-        .child(Button::new("Delete").variant(ButtonVariant::Danger).build(k))
-        .child(Button::new("More").variant(ButtonVariant::Ghost).build(k));
+        .child(Button::new("Publish").variant(ButtonVariant::Submit).on_press(pressed("Publish")).build(k))
+        .child(Button::new("Save").variant(ButtonVariant::Contrast).on_press(pressed("Save")).build(k))
+        .child(Button::new("Cancel").on_press(pressed("Cancel")).build(k))
+        .child(Button::new("Delete").variant(ButtonVariant::Danger).on_press(pressed("Delete")).build(k))
+        .child(Button::new("More").variant(ButtonVariant::Ghost).on_press(pressed("More")).build(k));
     col()
         .gap(24.0)
         .child(group(k, "Colours", colours))

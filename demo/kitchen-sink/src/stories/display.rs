@@ -1,39 +1,13 @@
-//! Card, List, Accordion, Collapsible, Badge, Keybind, Spinner, Loader, Progress and SegmentedControl.
+//! List, Accordion, Collapsible, Badge, Keybind, Spinner, Loader, Progress and SegmentedControl.
 
+use super::notes::pressed;
 use super::*;
 
 mod a11y;
 
 pub(super) use a11y::{a11y_aria_properties, list_delegated_a11y};
 
-// Card, List, Accordion, Collapsible
-
-fn card(k: &Kit, accent: Option<rune::Color>, icon: Option<&'static rune::Icon>) -> El {
-    let mut c = Card::new()
-        .title("Card title", icon)
-        .description("Small supporting text.")
-        .action(Button::new("Action").build(k));
-    if let Some(a) = accent {
-        c = c.accent(a);
-    }
-    c.build(k)
-}
-
-pub(super) fn card_normal(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    card(k, None, None)
-}
-pub(super) fn card_error(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    card(k, Some(k.c.danger.icon), Some(&ic::CIRCLE_BAN_SIGN_BOLD))
-}
-pub(super) fn card_warning(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    card(k, Some(k.c.warning.icon), Some(&ic::WARNING_BOLD))
-}
-pub(super) fn card_success(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    card(k, Some(k.c.success.icon), Some(&ic::CIRCLE_CHECK_BOLD))
-}
-pub(super) fn card_info(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    card(k, Some(k.c.info.icon), Some(&ic::HELP_BOLD))
-}
+// List, Accordion, Collapsible
 
 fn list(s: &G, items: &[&str], search: bool) -> List {
     let mut l = List::new();
@@ -80,9 +54,15 @@ pub(super) fn list_no_search(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     list(s, &["One", "Two", "Three"], false).build(k)
 }
 
-fn accordion_content(k: &Kit, s: &str, padded: bool) -> El {
-    let t = text(s).font(TextStyle::new(13.0, 440.0).lh(24.0));
-    if padded { row().py(8.0).child(t.color(k.c.text_weak)) } else { row().child(t.color(k.c.std_text)) }
+/// Rune's accordion gives its content no padding, so the content lines up with the header itself.
+fn accordion_content(k: &Kit, s: &str) -> El {
+    let header = k.metrics.accordion.unwrap_or_else(|| AccordionMetrics::kit(k));
+    row()
+        .w_full()
+        .px(header.header_padding_x)
+        .pt(header.header_padding_y + 4.0)
+        .pb(header.header_padding_y + 8.0)
+        .child(text(s).font(k.ty.body).color(k.c.text_weak).wrap())
 }
 
 /// The web story's `value="first"` arrives as a control arg and renders closed; so does this.
@@ -99,13 +79,13 @@ pub(super) fn accordion_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             .item(
                 AccordionItem::new("First")
                     .expanded(open == "first")
-                    .child(accordion_content(k, "Accordion content.", true))
+                    .child(accordion_content(k, "This section holds the text that belongs to its header. It opens and closes without leaving the page."))
                     .on_toggle(pick("first")),
             )
             .item(
                 AccordionItem::new("Second")
                     .expanded(open == "second")
-                    .child(accordion_content(k, "More content.", true))
+                    .child(accordion_content(k, "Another section, with its own text."))
                     .on_toggle(pick("second")),
             )
             .build(k),
@@ -117,13 +97,13 @@ pub(super) fn accordion_multiple(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .item(
             AccordionItem::new("First")
                 .expanded(!s.is("a1"))
-                .child(accordion_content(k, "Accordion content.", false))
+                .child(accordion_content(k, "This section holds the text that belongs to its header. It opens and closes without leaving the page."))
                 .on_toggle(flip("a1")),
         )
         .item(
             AccordionItem::new("Second")
                 .expanded(!s.is("a2"))
-                .child(accordion_content(k, "More content.", false))
+                .child(accordion_content(k, "Another section, with its own text."))
                 .on_toggle(flip("a2")),
         )
         .build(k)
@@ -132,7 +112,7 @@ pub(super) fn accordion_multiple(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// The web story passes `value="first"` without `multiple` or `collapsible` and renders closed.
 pub(super) fn accordion_single(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     Accordion::new()
-        .item(AccordionItem::new("First").expanded(false).child(accordion_content(k, "Accordion content.", false)))
+        .item(AccordionItem::new("First").expanded(false).child(accordion_content(k, "This section holds the text that belongs to its header. It opens and closes without leaving the page.")))
         .build(k)
 }
 
@@ -468,8 +448,8 @@ pub(super) fn rolling_text_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                         .build(k)
                         .key("roll"),
                 )
-                .child(Button::new(label.clone()).rolling("roll-button").build(k).key("rolling-button"))
-                .child(Button::new("Cancel").build(k).key("cancel")),
+                .child(Button::new(label.clone()).rolling("roll-button").on_press(pressed("The rolling button")).build(k).key("rolling-button"))
+                .child(Button::new("Cancel").on_press(pressed("Cancel")).build(k).key("cancel")),
         )
         .child(line("Sans", RollingText::new("roll-sans", label.clone()).font(k.ty.body).build(k)))
         .child(line("Mono", RollingText::new("roll-mono", label.clone()).font(k.ty.mono).build(k)))

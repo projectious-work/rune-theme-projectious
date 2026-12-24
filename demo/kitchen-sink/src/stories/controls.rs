@@ -1,40 +1,127 @@
 //! Button, IconButton, Switch, Checkbox and Radio.
 
+use super::notes::pressed;
 use super::*;
 
 // Button
 
-pub(super) fn button_playground(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    row().child(Button::new("Button").build(k))
+/// A row of a playground: the name of an option and its control.
+fn option(k: &Kit, name: &str, control: El) -> El {
+    row()
+        .w_full()
+        .gap(16.0)
+        .center_y()
+        .child(text(name.to_owned()).w(80.0).font(k.ty.text_small).color(k.c.text_muted))
+        .child(control)
+}
+
+fn choices(s: &G, k: &Kit, key: &'static str, label: &str, names: &'static [&'static str], first: usize) -> (usize, El) {
+    let at = s.pick.get(key).and_then(|i| i.parse().ok()).unwrap_or(first).min(names.len() - 1);
+    let control = SegmentedControl::new(names, Some(at))
+        .label(label)
+        .fit()
+        .on_pick(move |s: &mut G, i: usize, _: &mut rune::Tx| {
+            s.pick.insert(key.into(), i.to_string());
+        })
+        .build(k)
+        .key(key);
+    (at, control)
+}
+
+/// Shows the example in the middle, how often it was pressed, and its options below.
+fn playground(s: &G, k: &Kit, count: &'static str, example: El, options: El) -> El {
+    let n = s.value(count, 0.0);
+    let line = match n as u32 {
+        0 => "Not pressed yet".to_owned(),
+        1 => "Pressed once".to_owned(),
+        n => format!("Pressed {n} times"),
+    };
+    col()
+        .w_full()
+        .gap(24.0)
+        .child(
+            col()
+                .w_full()
+                .h(150.0)
+                .center()
+                .gap(14.0)
+                .radius(k.radius.lg)
+                .fill(k.c.page)
+                .child(example)
+                .child(text(line).key(format!("{count}-text")).font(k.ty.text_small).color(k.c.text_muted)),
+        )
+        .child(options)
+}
+
+fn count_up(key: &'static str) -> impl Fn(&mut G) + 'static {
+    move |s: &mut G| {
+        let n = s.value(key, 0.0);
+        s.set_value(key, n + 1.0);
+    }
+}
+
+fn check(s: &G, k: &Kit, key: &'static str, label: &str) -> El {
+    Checkbox::new(s.is(key)).label(label).on_toggle(move |s: &mut G| s.flip(key)).build(k).key(key)
+}
+
+const SIZES: [ControlSize; 5] =
+    [ControlSize::Mini, ControlSize::Small, ControlSize::Regular, ControlSize::Large, ControlSize::ExtraLarge];
+const SIZE_NAMES: [&str; 5] = ["Mini", "Small", "Regular", "Large", "Extra large"];
+
+pub(super) fn button_playground(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
+    use ButtonVariant::*;
+    const NAMES: [&str; 7] = ["Neutral", "Submit", "Contrast", "Outline", "Ghost", "Danger", "Warning"];
+    const VARIANTS: [ButtonVariant; 7] = [Neutral, Submit, Contrast, Outline, Ghost, Danger, Warning];
+    let (variant, variants) = choices(s, k, "pg-variant", "Variant", &NAMES, 1);
+    let (size, sizes) = choices(s, k, "pg-size", "Size", &SIZE_NAMES, 2);
+    let mut button = Button::new("Press me")
+        .variant(VARIANTS[variant])
+        .control_size(SIZES[size])
+        .disabled(s.is("pg-disabled"))
+        .on_press(count_up("pg-count"));
+    if s.is("pg-icon") {
+        button = button.icon(&ic::PLUS);
+    }
+    let options = col()
+        .w_full()
+        .gap(14.0)
+        .child(option(k, "Variant", variants))
+        .child(option(k, "Size", sizes))
+        .child(option(
+            k,
+            "More",
+            row().gap(24.0).child(check(s, k, "pg-icon", "With icon")).child(check(s, k, "pg-disabled", "Disabled")),
+        ));
+    playground(s, k, "pg-count", button.build(k).key("pg-button"), options)
 }
 
 pub(super) fn button_variants(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     use ButtonVariant::*;
     flex(12.0)
-        .child(Button::new("Neutral").variant(Neutral).build(k))
-        .child(Button::new("Danger").variant(Danger).build(k))
-        .child(Button::new("Warning").variant(Warning).build(k))
-        .child(Button::new("Contrast").variant(Contrast).build(k))
-        .child(Button::new("Submit").variant(Submit).build(k))
-        .child(Button::new("Ghost").variant(Ghost).build(k))
-        .child(Button::new("Ghost muted").variant(GhostMuted).icon(&ic::EDIT).build(k))
-        .child(Button::new("Ghost faint").variant(GhostFaint).icon(&ic::EDIT).build(k))
-        .child(Button::new("Loading").variant(Loading).build(k))
+        .child(Button::new("Neutral").variant(Neutral).on_press(pressed("Neutral")).build(k))
+        .child(Button::new("Danger").variant(Danger).on_press(pressed("Danger")).build(k))
+        .child(Button::new("Warning").variant(Warning).on_press(pressed("Warning")).build(k))
+        .child(Button::new("Contrast").variant(Contrast).on_press(pressed("Contrast")).build(k))
+        .child(Button::new("Submit").variant(Submit).on_press(pressed("Submit")).build(k))
+        .child(Button::new("Ghost").variant(Ghost).on_press(pressed("Ghost")).build(k))
+        .child(Button::new("Ghost muted").variant(GhostMuted).icon(&ic::EDIT).on_press(pressed("Ghost muted")).build(k))
+        .child(Button::new("Ghost faint").variant(GhostFaint).icon(&ic::EDIT).on_press(pressed("Ghost faint")).build(k))
+        .child(Button::new("Loading").variant(Loading).on_press(pressed("Loading")).build(k))
 }
 
 pub(super) fn button_sizes(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     flex(12.0)
-        .child(Button::new("Mini").control_size(ControlSize::Mini).build(k))
-        .child(Button::new("Small").control_size(ControlSize::Small).build(k))
-        .child(Button::new("Regular").build(k))
-        .child(Button::new("Large").control_size(ControlSize::Large).build(k))
-        .child(Button::new("Extra large").control_size(ControlSize::ExtraLarge).build(k))
+        .child(Button::new("Mini").control_size(ControlSize::Mini).on_press(pressed("Mini")).build(k))
+        .child(Button::new("Small").control_size(ControlSize::Small).on_press(pressed("Small")).build(k))
+        .child(Button::new("Regular").on_press(pressed("Regular")).build(k))
+        .child(Button::new("Large").control_size(ControlSize::Large).on_press(pressed("Large")).build(k))
+        .child(Button::new("Extra large").control_size(ControlSize::ExtraLarge).on_press(pressed("Extra large")).build(k))
 }
 
 pub(super) fn button_icon(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     flex(12.0)
-        .child(Button::new("Regular").icon(&ic::PLUS).build(k))
-        .child(Button::new("Large").variant(ButtonVariant::Contrast).control_size(ControlSize::Large).icon(&ic::PLUS).build(k))
+        .child(Button::new("Regular").icon(&ic::PLUS).on_press(pressed("Regular")).build(k))
+        .child(Button::new("Large").variant(ButtonVariant::Contrast).control_size(ControlSize::Large).icon(&ic::PLUS).on_press(pressed("Large")).build(k))
 }
 
 pub(super) fn button_shortcuts(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
@@ -43,18 +130,18 @@ pub(super) fn button_shortcuts(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .gap(12.0)
         .child(
             flex(12.0)
-                .child(Button::new("Save").shortcut("cmd+s").show_shortcut().build(k))
-                .child(Button::new("End it now").variant(Contrast).shortcut("⏎").show_shortcut().build(k))
-                .child(Button::new("Submit").variant(Submit).shortcut("cmd+enter").show_shortcut().build(k))
-                .child(Button::new("End run").variant(Danger).shortcut("cmd+d").show_shortcut().build(k))
-                .child(Button::new("Retry").variant(Warning).shortcut("cmd+r").show_shortcut().build(k)),
+                .child(Button::new("Save").shortcut("cmd+s").show_shortcut().on_press(pressed("Save")).build(k))
+                .child(Button::new("End it now").variant(Contrast).shortcut("⏎").show_shortcut().on_press(pressed("End it now")).build(k))
+                .child(Button::new("Submit").variant(Submit).shortcut("cmd+enter").show_shortcut().on_press(pressed("Submit")).build(k))
+                .child(Button::new("End run").variant(Danger).shortcut("cmd+d").show_shortcut().on_press(pressed("End run")).build(k))
+                .child(Button::new("Retry").variant(Warning).shortcut("cmd+r").show_shortcut().on_press(pressed("Retry")).build(k)),
         )
         .child(
             flex(12.0)
-                .child(Button::new("New").icon(&ic::PLUS).variant(Outline).shortcut("cmd+n").show_shortcut().build(k))
-                .child(Button::new("Stay").variant(Ghost).shortcut("esc").show_shortcut().build(k))
-                .child(Button::new("Edit").variant(GhostMuted).shortcut("E").show_shortcut().build(k))
-                .child(Button::new("More").variant(GhostFaint).shortcut("M").show_shortcut().build(k))
+                .child(Button::new("New").icon(&ic::PLUS).variant(Outline).shortcut("cmd+n").show_shortcut().on_press(pressed("New")).build(k))
+                .child(Button::new("Stay").variant(Ghost).shortcut("esc").show_shortcut().on_press(pressed("Stay")).build(k))
+                .child(Button::new("Edit").variant(GhostMuted).shortcut("E").show_shortcut().on_press(pressed("Edit")).build(k))
+                .child(Button::new("More").variant(GhostFaint).shortcut("M").show_shortcut().on_press(pressed("More")).build(k))
                 .child(Button::new("Disabled").shortcut("cmd+k").show_shortcut().disabled(true).build(k)),
         )
 }
@@ -101,6 +188,7 @@ pub(super) fn button_focus(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .gap(12.0)
                 .child(
                     Button::new("Pill ring")
+                        .on_press(pressed("Pill ring"))
                         .variant(ButtonVariant::Contrast)
                         .build(k)
                         .key("pill-ring-btn")
@@ -109,6 +197,7 @@ pub(super) fn button_focus(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 )
                 .child(
                     Button::new("4pt box, 8pt ring")
+                        .on_press(pressed("4pt box, 8pt ring"))
                         .variant(ButtonVariant::Outline)
                         .build(k)
                         .key("row-ring-btn")
@@ -118,6 +207,7 @@ pub(super) fn button_focus(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 )
                 .child(
                     Button::new("Square ring (0pt)")
+                        .on_press(pressed("Square ring (0pt)"))
                         .variant(ButtonVariant::Outline)
                         .build(k)
                         .key("square-ring-btn")
@@ -159,26 +249,45 @@ pub(super) fn button_all_states(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
 
 // IconButton
 
-pub(super) fn icon_button_playground(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    row().child(IconButton::new(&ic::PLUS).label("Add").build(k))
+pub(super) fn icon_button_playground(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
+    use IconButtonVariant::*;
+    const NAMES: [&str; 4] = ["Neutral", "Submit", "Contrast", "Ghost"];
+    const VARIANTS: [IconButtonVariant; 4] = [Neutral, Submit, Contrast, Ghost];
+    let (variant, variants) = choices(s, k, "pi-variant", "Variant", &NAMES, 1);
+    let (size, sizes) = choices(s, k, "pi-size", "Size", &SIZE_NAMES, 2);
+    let button = IconButton::new(&ic::PLUS)
+        .label("Add")
+        .variant(VARIANTS[variant])
+        .control_size(SIZES[size])
+        .disabled(s.is("pi-disabled"))
+        .on_press(count_up("pi-count"))
+        .build(k)
+        .key("pi-button");
+    let options = col()
+        .w_full()
+        .gap(14.0)
+        .child(option(k, "Variant", variants))
+        .child(option(k, "Size", sizes))
+        .child(option(k, "More", check(s, k, "pi-disabled", "Disabled")));
+    playground(s, k, "pi-count", button, options)
 }
 
 pub(super) fn icon_button_variants(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     use IconButtonVariant::*;
     flex(12.0)
-        .child(IconButton::new(&ic::PLUS).label("Add").variant(Neutral).build(k))
-        .child(IconButton::new(&ic::PLUS).label("Add").variant(Contrast).build(k))
-        .child(IconButton::new(&ic::ARROW_UP).label("Send").variant(Submit).build(k))
-        .child(IconButton::new(&ic::PLUS).label("Add").variant(Ghost).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").variant(Neutral).on_press(pressed("Neutral")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").variant(Contrast).on_press(pressed("Contrast")).build(k))
+        .child(IconButton::new(&ic::ARROW_UP).label("Send").variant(Submit).on_press(pressed("Submit")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").variant(Ghost).on_press(pressed("Ghost")).build(k))
 }
 
 pub(super) fn icon_button_sizes(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     flex(12.0)
-        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Mini).build(k))
-        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Small).build(k))
-        .child(IconButton::new(&ic::PLUS).label("Add").build(k))
-        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Large).build(k))
-        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::ExtraLarge).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Mini).on_press(pressed("Mini")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Small).on_press(pressed("Small")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").on_press(pressed("Regular")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Large).on_press(pressed("Large")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::ExtraLarge).on_press(pressed("ExtraLarge")).build(k))
 }
 
 pub(super) fn icon_button_all_states(_: &G, k: &Kit, _: &mut Vec<El>) -> El {

@@ -443,9 +443,31 @@ pub(crate) fn markdown_mermaid_plan(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     col().w(680.0).child(Markdown::new(plan_markdown()).style(style).build(k))
 }
 
-/// [`markdown_mermaid_plan`] magnified 3×, as a lightbox shows it to read.
-pub(crate) fn markdown_mermaid_plan_zoomed(g: &G, k: &Kit, o: &mut Vec<El>) -> El {
-    col().w(680.0).origin(0.0, 0.0).scale(3.0).child(markdown_mermaid_plan(g, k, o))
+/// [`markdown_mermaid_plan`] in a frame of its own, to zoom and to move with the wheel or by dragging.
+pub(crate) fn markdown_mermaid_plan_zoomed(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
+    use rune_kit::ScrollBar as _;
+    const NAMES: [&str; 3] = ["Whole", "200%", "300%"];
+    let at = s.pick.get("plan-zoom").and_then(|i| i.parse().ok()).unwrap_or(1_usize).min(2);
+    let width = 680.0 * (at + 1) as f32;
+    let style = MarkdownStyle::from_kit(k).diagram_max_width(width).diagram_min_scale(0.0);
+    let zoom = rune_kit::SegmentedControl::new(&NAMES, Some(at))
+        .label("Zoom")
+        .fit()
+        .on_pick(|s: &mut G, i: usize, _: &mut rune::Tx| {
+            s.pick.insert("plan-zoom".into(), i.to_string());
+        })
+        .build(k)
+        .key("plan-zoom");
+    let view = col()
+        .key("plan-view")
+        .w_full()
+        .h(480.0)
+        .scroll_xy()
+        .scroll_mouse_drag(true)
+        .child(col().w(width).child(Markdown::new(plan_markdown()).style(style).build(k)))
+        .scroll_bars_xy(k);
+    let frame = col().w_full().padding(1.0).radius(k.radius.lg).border(1.0, k.c.border_base).child(view);
+    col().w_full().gap(16.0).items_start().child(zoom).child(frame)
 }
 
 /// A 210-node, 209-edge (419-item) flowchart that falls back at the default 400-item cap and
