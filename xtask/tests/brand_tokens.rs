@@ -16,6 +16,16 @@ const FILES: [&str; 5] = [
     "src/brand.rs",
 ];
 
+/// Files whose hash alone is checked.
+const FONTS: [&str; 6] = [
+    "brand/fonts/plus-jakarta-sans-latin-variable.woff2",
+    "brand/fonts/source-sans-3-latin-variable.woff2",
+    "brand/fonts/ibm-plex-mono-latin-400.woff2",
+    "brand/fonts/licenses/plus-jakarta-sans-OFL.txt",
+    "brand/fonts/licenses/source-sans-3-OFL.txt",
+    "brand/fonts/licenses/ibm-plex-mono-OFL.txt",
+];
+
 /// A copy of the files that the generator reads and writes, removed when the test ends.
 struct Workspace(PathBuf);
 
@@ -23,11 +33,11 @@ impl Workspace {
     fn new(test: &str) -> Self {
         let root = Path::new(env!("CARGO_TARGET_TMPDIR")).join(test);
         fs::remove_dir_all(&root).ok();
-        for directory in ["brand", "src"] {
+        for directory in ["brand/fonts/licenses", "src"] {
             fs::create_dir_all(root.join(directory)).expect("create the copy");
         }
         let repository = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-        for file in FILES {
+        for file in FILES.into_iter().chain(FONTS) {
             fs::copy(repository.join(file), root.join(file)).expect("copy a file");
         }
         Self(root)

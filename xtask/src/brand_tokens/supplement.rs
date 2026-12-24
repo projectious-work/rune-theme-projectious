@@ -6,16 +6,19 @@ use super::error::Error;
 use super::source::is_relative_path;
 use super::values::in_range;
 
-/// The names the supplement must have, in the order in which they are checked.
-const NAMES: [&str; 2] = ["focus-ring.width", "focus-ring.offset"];
+/// The names the supplement must have, in the order in which they are checked, each with its constant in
+/// `brand.rs`.
+pub(crate) const NAMES: [(&str, &str); 5] = [
+    ("focus-ring.width", "FOCUS_RING_WIDTH"),
+    ("focus-ring.offset", "FOCUS_RING_OFFSET"),
+    ("control-height.regular", "CONTROL_HEIGHT_REGULAR"),
+    ("control-height.large", "CONTROL_HEIGHT_LARGE"),
+    ("control-height.extra-large", "CONTROL_HEIGHT_EXTRA_LARGE"),
+];
 const KEYS: [&str; 4] = ["name", "value", "path", "line"];
 
-/// The checked supplement, in Rune units.
-#[derive(Debug, PartialEq)]
-pub(crate) struct Supplement {
-    pub(crate) focus_ring_width: f64,
-    pub(crate) focus_ring_offset: f64,
-}
+/// The checked values in Rune units, in the order of [`NAMES`].
+pub(crate) type Supplement = [f64; NAMES.len()];
 
 /// Checks the known names first, then reports entries with another name or without one.
 pub(crate) fn read(supplement: &Table) -> Result<Supplement, Error> {
@@ -25,23 +28,20 @@ pub(crate) fn read(supplement: &Table) -> Result<Supplement, Error> {
         .map_or(&[], Vec::as_slice);
     let name = |entry: &Value| Some(entry.get("name")?.as_str()?.to_owned());
 
-    let [focus_ring_width, focus_ring_offset] = NAMES.map(|wanted| {
+    let mut supplement = [0.0; NAMES.len()];
+    for ((wanted, _), found) in NAMES.iter().zip(&mut supplement) {
         let mut matching = entries
             .iter()
             .filter(|entry| name(entry).as_deref() == Some(wanted));
-        match (matching.next().and_then(value), matching.next()) {
-            (Some(value), None) => Ok(value),
-            _ => Err(invalid(wanted)),
-        }
-    });
-    let supplement = Supplement {
-        focus_ring_width: focus_ring_width?,
-        focus_ring_offset: focus_ring_offset?,
-    };
+        *found = match (matching.next().and_then(value), matching.next()) {
+            (Some(value), None) => value,
+            _ => return Err(invalid(wanted)),
+        };
+    }
 
     for entry in entries {
         match name(entry) {
-            Some(known) if NAMES.contains(&known.as_str()) => {}
+            Some(known) if NAMES.iter().any(|(wanted, _)| *wanted == known) => {}
             Some(unknown) => return Err(invalid(&unknown)),
             None => return Err(invalid("value")),
         }
@@ -85,11 +85,8 @@ mod tests {
     }
 
     #[test]
-    fn the_committed_supplement_holds_both_values() {
-        let expected = Supplement {
-            focus_ring_width: 2.0,
-            focus_ring_offset: 2.0,
-        };
+    fn the_committed_supplement_holds_every_value() {
+        let expected = [2.0, 2.0, 32.0, 40.0, 48.0];
         assert_eq!(read(&SUPPLEMENT.parse().unwrap()).unwrap(), expected);
     }
 
@@ -126,6 +123,11 @@ mod tests {
             |name: &str| format!("[[value]]\n{name}\nvalue = 1.5\npath = \"a.md\"\nline = 1\n");
         let width = entry("name = \"focus-ring.width\"");
         let offset = entry("name = \"focus-ring.offset\"");
+        let heights: String = NAMES[2..]
+            .iter()
+            .map(|(name, _)| entry(&format!("name = \"{name}\"")))
+            .collect();
+        let offset = format!("{offset}{heights}");
         let other = entry("name = \"other\"");
         let nameless = entry("");
         assert_eq!(cause(&format!("{offset}{width}")), None);
@@ -133,6 +135,7 @@ mod tests {
             (width.clone(), "focus-ring.offset"),
             (format!("{width}{offset}{width}"), "focus-ring.width"),
             (format!("{other}{width}"), "focus-ring.offset"),
+            (format!("{width}{heights}"), "focus-ring.offset"),
             (format!("{other}{width}{offset}"), "other"),
             (format!("{nameless}{width}{offset}"), "value"),
         ] {

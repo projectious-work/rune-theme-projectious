@@ -421,57 +421,57 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "elevation.button_contrast"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.button_neutral"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.elements"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.floating"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.input"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.knob"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.md"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.overlay"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.raised"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.switch_off"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "elevation.switch_on"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
 path = "extensions"
@@ -909,7 +909,7 @@ against = "c.layer_01"
 appearances = ["light", "navy", "deep"]
 ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
 reason = "the brand's border colour is below 3:1 as the edge of a control"
-effect = "People with low vision may not see the edge of a field or an outlined control. Its label, text and focus ring stay visible."
+effect = "People with low vision may not see the edge of a card, a panel or a slider knob. Their content stays visible."
 
 [[deviation]]
 target = "c.border_base"
@@ -917,7 +917,39 @@ against = "c.page"
 appearances = ["light", "navy", "deep"]
 ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
 reason = "the brand's border colour is below 3:1 as the edge of a control"
-effect = "People with low vision may not see the edge of a field or an outlined control. Its label, text and focus ring stay visible."
+effect = "People with low vision may not see the edge of a card, a panel or a slider knob. Their content stays visible."
+
+[[deviation]]
+target = "c.border_muted"
+against = "c.layer_01"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+reason = "Rune draws outline buttons and dividers in one colour, and dividers keep the brand's quiet border"
+effect = "People with low vision may not see the edge of an outline button. Its label and focus ring stay visible."
+
+[[deviation]]
+target = "c.border_muted"
+against = "c.page"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+reason = "Rune draws outline buttons and dividers in one colour, and dividers keep the brand's quiet border"
+effect = "People with low vision may not see the edge of an outline button. Its label and focus ring stay visible."
+
+[[deviation]]
+target = "c.knob"
+against = "c.page"
+appearances = ["light"]
+ratio = { light = 1.05, navy = 15.50, deep = 18.07 }
+reason = "Rune's slider knob is white in every appearance"
+effect = "In Light, people with low vision may not see the white knob of a slider on the page. The filled part of its track shows the value."
+
+[[deviation]]
+target = "c.layer_03"
+against = "c.page"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.16, navy = 1.23, deep = 1.44 }
+reason = "Rune fills the empty part of a slider with a raised surface, and the brand's surfaces are close together"
+effect = "People with low vision may not see the empty part of a slider. Its filled part stays visible."
 
 [[deviation]]
 target = "c.std_border"
@@ -934,6 +966,14 @@ appearances = ["light", "navy", "deep"]
 ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
 reason = "the brand's border colour is below 3:1 as the edge of a control"
 effect = "People with low vision may not see the edge of a menu or popover, or of a standard switch that is off."
+
+[[deviation]]
+target = "c.std_icon_invert"
+against = "c.surface_base"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.11, navy = 1.23, deep = 1.25 }
+reason = "Rune draws the thumb of its standard switch in one colour, on and off"
+effect = "People with low vision may not see the thumb of a standard switch that is off. The edge of the switch stays visible, and its fill shows whether it is on."
 
 [[deviation]]
 target = "c.text_contrast"
@@ -960,6 +1000,12 @@ target = "glyph.*"
 appearances = ["light", "navy", "deep"]
 reason = "Tabler icons are not supplied yet (RM-4)"
 effect = "Icons inside controls have another drawing style than the brand's icons."
+
+[[deviation]]
+target = "motion.*"
+appearances = ["light", "navy", "deep"]
+reason = "Rune moves controls, overlays and disclosures with springs, which take a duration but no curve"
+effect = "Switches, dialogs and folding sections take the brand's time but slow down along a slightly different path."
 
 [[deviation]]
 target = "ty.*"

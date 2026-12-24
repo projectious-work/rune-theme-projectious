@@ -176,7 +176,7 @@ fn shadows_and_motion_have_the_brands_measures() {
 
 #[test]
 fn the_fonts_are_the_files_of_the_brand_with_their_licences() {
-    let fonts = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/fonts");
+    let fonts = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("brand/fonts");
     let mut files: Vec<_> = std::fs::read_dir(&fonts)
         .unwrap()
         .map(|entry| entry.unwrap().path())

@@ -83,13 +83,14 @@ requirements = ["TFN-004"]
 [[item]]
 path = "FONTS"
 signature = "pub const FONTS: &[&[u8]]"
-result = "the brand's font files, for AppSpec::fonts"
+result = "three WOFF2 files, Latin only, in this order: Plus Jakarta Sans (variable), Source Sans 3 (variable), IBM Plex Mono 400; for AppSpec::fonts"
 requirements = ["TFN-002", "TFN-033"]
 
 [[item]]
 path = "FAMILIES"
 signature = "pub const FAMILIES: (&str, &str)"
-value = "(Source Sans 3, IBM Plex Mono), for AppSpec::families"
+value = ["'Source Sans 3 ExtraLight', 'Source Sans 3'", "IBM Plex Mono"]
+result = "the sans and the mono family, for AppSpec::families; the variable file of Source Sans 3 has the first name"
 requirements = ["TFN-002", "TFN-033"]
 
 [packages]
@@ -97,7 +98,7 @@ versions = { rune-theme-projectious = "0.1.0", xtask = "0.1.0" }
 publish = false
 cargo_features = []
 targets = ["macOS", "Linux", "Windows"]
-rune_revision = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57"
+rune_revision = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a"
 requirements = ["TFN-001", "TFN-003"]
 
 [metrics]
@@ -106,11 +107,66 @@ field = { height = 32.0, large_height = 40.0, focus_width = 2.0, focus_offset = 
 control_heights = { mini = 20.0, small = 24.0, regular = 32.0, large = 40.0, extra_large = 48.0 }
 requirements = ["TFN-015"]
 
+# Kit::metrics.button for each size. radius is a field of Kit::radius.
+[metrics.button]
+mini = { height = 20.0, padding_x = 8.0, radius = "sm", icon = 12.0 }
+small = { height = 24.0, padding_x = 8.0, radius = "sm", icon = 14.0 }
+regular = { height = 32.0, padding_x = 12.0, radius = "md", icon = 16.0 }
+large = { height = 40.0, padding_x = 16.0, radius = "md", icon = 16.0 }
+extra_large = { height = 48.0, padding_x = 24.0, radius = "md", icon = 20.0 }
+
+[metrics.icon_button]
+mini = { size = 20.0, radius = "sm", icon = 12.0 }
+small = { size = 24.0, radius = "sm", icon = 16.0 }
+regular = { size = 32.0, radius = "md", icon = 16.0 }
+large = { size = 40.0, radius = "md", icon = 20.0 }
+extra_large = { size = 48.0, radius = "md", icon = 24.0 }
+
+# Each shadow list of Kit::elevation. drop is a [[measure]] of fixtures/brand-values.toml in black; edge
+# is a palette field, drawn as a shadow of spread 1 without offset and blur. The drop comes first, then the
+# edge. A list without either is empty.
+[elevation]
+raised = { drop = "SHADOW_1", edge = "border_base" }
+floating = { drop = "SHADOW_2", edge = "border_base" }
+md = { drop = "SHADOW_2", edge = "border_base" }
+overlay = { drop = "SHADOW_3", edge = "border_base" }
+button_neutral = { edge = "border_weak" }
+input = { edge = "border_weak" }
+elements = { drop = "SHADOW_1" }
+knob = { drop = "SHADOW_1" }
+button_contrast = {}
+switch_off = {}
+switch_on = {}
+
+# hover and press run for this [[measure]] on the curve EASE_OUT, in both directions. The others are
+# springs with this duration and no bounce.
+[motion]
+hover = "MICRO"
+press = "MICRO"
+control = "STANDARD"
+overlay = "STANDARD"
+disclosure = "EXPAND"
+
+# Each field of Kit::ty: size, weight and line height; family where it is not the application's sans slot.
+[type]
+ui = { size = 14.0, weight = 400.0, line_height = 20.0 }
+ui_compact = { size = 14.0, weight = 400.0, line_height = 16.0 }
+ui_medium = { size = 13.0, weight = 500.0, line_height = 20.0, family = "Plus Jakarta Sans" }
+small = { size = 12.0, weight = 400.0, line_height = 14.0 }
+small_medium = { size = 12.0, weight = 600.0, line_height = 14.0 }
+body = { size = 15.0, weight = 400.0, line_height = 22.0 }
+body_medium = { size = 14.0, weight = 600.0, line_height = 21.0, family = "Plus Jakarta Sans" }
+text_small = { size = 14.0, weight = 400.0, line_height = 20.0 }
+text_small_medium = { size = 14.0, weight = 600.0, line_height = 20.0 }
+text_xsmall = { size = 13.0, weight = 400.0, line_height = 18.0 }
+text_xsmall_medium = { size = 13.0, weight = 600.0, line_height = 18.0 }
+mono = { size = 13.0, weight = 400.0, line_height = 20.0, family = "mono slot" }
+
 # Normative test data.
 [[fixture]]
 path = "fixtures/brand-values.toml"
-content = "Kit field, token path and value for each appearance"
-requirements = ["TFN-011", "TFN-014", "TFN-025"]
+content = "Kit field, token path and value for each appearance; brand measures for shadows and motion"
+requirements = ["TFN-011", "TFN-014", "TFN-025", "TFN-032"]
 
 [[fixture]]
 path = "fixtures/contrast.toml"
@@ -125,10 +181,12 @@ requirements = ["TFN-025"]
 
 [snapshot]
 max_bytes = 1048576
-formats = { colour = "#rrggbb, lower or upper case", radius = "decimal number from 0 to 9999 followed by px", shadow = "0 <y>px <blur>px rgba(0,0,0,<alpha>)", duration = "decimal number followed by ms", curve = "cubic-bezier with four numbers from 0 to 1" }
+formats = { colour = "#rrggbb, lower or upper case", radius = "decimal number from 0 to 9999 followed by px", shadow = "0 <y>px <blur>px rgba(0,0,0,<alpha>), y and blur from 0 to 9999, alpha from 0 to 1", duration = "decimal number from 0 to 9999 followed by ms", curve = "cubic-bezier(<x1>, <y1>, <x2>, <y2>), each from 0 to 1, separated by a comma and one space" }
+numbers = "decimal digits, optionally a point and more digits; no sign, no exponent"
 requirements = ["TFN-021", "TFN-025", "TFN-028"]
 
-# Exact content of brand/source.toml: one [[source]] and one [[file]] with these keys.
+# Exact content of brand/source.toml: one [[source]] and one [[file]] for each entry here. name is the
+# path below brand/. The fonts and their licences are part of the snapshot; only their hash is checked.
 [[snapshot.source]]
 id = "brand"
 repository = "https://github.com/projectious-work/brand"
@@ -147,6 +205,42 @@ name = "tokens.json"
 path = "src/static/downloads/tokens/tokens.json"
 sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
 
+[[snapshot.file]]
+source = "brand"
+name = "fonts/plus-jakarta-sans-latin-variable.woff2"
+path = "src/static/fonts/brand/plus-jakarta-sans-latin-variable.woff2"
+sha256 = "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79"
+
+[[snapshot.file]]
+source = "brand"
+name = "fonts/source-sans-3-latin-variable.woff2"
+path = "src/static/fonts/brand/source-sans-3-latin-variable.woff2"
+sha256 = "7a19a7027e125257d310c6dbd78ae3a30b5ea1e3794d60b12bb28227a003bfda"
+
+[[snapshot.file]]
+source = "brand"
+name = "fonts/ibm-plex-mono-latin-400.woff2"
+path = "src/static/fonts/brand/ibm-plex-mono-latin-400.woff2"
+sha256 = "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+
+[[snapshot.file]]
+source = "brand"
+name = "fonts/licenses/plus-jakarta-sans-OFL.txt"
+path = "src/static/fonts/brand/licenses/plus-jakarta-sans-OFL.txt"
+sha256 = "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af"
+
+[[snapshot.file]]
+source = "brand"
+name = "fonts/licenses/source-sans-3-OFL.txt"
+path = "src/static/fonts/brand/licenses/source-sans-3-OFL.txt"
+sha256 = "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+
+[[snapshot.file]]
+source = "brand"
+name = "fonts/licenses/ibm-plex-mono-OFL.txt"
+path = "src/static/fonts/brand/licenses/ibm-plex-mono-OFL.txt"
+sha256 = "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+
 # Required format of each key in brand/source.toml.
 [snapshot.source_formats]
 "source.id" = "brand, exactly one entry"
@@ -154,7 +248,7 @@ sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
 "source.tag" = "v followed by three numbers separated by dots"
 "source.commit" = "40 lower-case hexadecimal digits"
 "file.source" = "brand"
-"file.name" = "brand.yaml and tokens.json, one entry each, in this order"
+"file.name" = "the names of [[snapshot.file]], one entry each, in this order"
 "file.path" = "relative path without .."
 "file.sha256" = "64 lower-case hexadecimal digits"
 
@@ -171,13 +265,31 @@ value = 2
 path = "src/content/docs/interface/accessibility.md"
 line = 126
 
+[[supplement.value]]
+name = "control-height.regular"
+value = 32
+path = "src/content/docs/interface/components.md"
+line = 27
+
+[[supplement.value]]
+name = "control-height.large"
+value = 40
+path = "src/content/docs/interface/components.md"
+line = 27
+
+[[supplement.value]]
+name = "control-height.extra-large"
+value = 48
+path = "src/content/docs/interface/components.md"
+line = 27
+
 [supplement_rules]
 keys = ["name", "value", "path", "line"]
 value = "number from 0 to 9999"
 path = "relative path without .."
 line = "whole number from 1"
 entry_without_name = "reported with <name> = value"
-names = "exactly the two above; a missing, repeated or unknown name is invalid"
+names = "exactly the five above; a missing, repeated or unknown name is invalid"
 requirements = ["TFN-021", "TFN-025"]
 
 [command]
@@ -258,7 +370,8 @@ when = "any other argument"
 # Order of work; the first cause found is reported, and only that one.
 # 1 usage. 2 source.toml: unreadable, invalid-toml, invalid-source, keys in the order of
 # snapshot.source_formats. 3 brand.yaml, then tokens.json: unreadable, too-large, hash-mismatch,
-# then invalid-yaml or invalid-json. 4 for each entry of fixtures/brand-values.toml in order, light
+# then invalid-yaml or invalid-json; then each other [[snapshot.file]]: unreadable, too-large,
+# hash-mismatch. 4 for each entry of fixtures/brand-values.toml in order, light
 # before navy before deep, then each [[measure]]: invalid-token in brand.yaml, invalid-token in tokens.json, mismatch.
 # 5 supplement.toml: unreadable, too-large, invalid-toml, invalid-supplement, names in the order
 # above, then unknown names. 6 with --check: unreadable if src/brand.rs exists but cannot be read,
@@ -292,7 +405,7 @@ rule = "FieldMetrics::kit with the brand's control heights and the width and off
 [[coverage.origins]]
 match = "elevation.*"
 origin = "derived"
-rule = "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[coverage.origins]]
 match = "ring"
@@ -340,6 +453,10 @@ target = "ty.*"
 reason = "Rune's control layouts need text smaller than the brand's body size"
 
 [[coverage.deviations]]
+target = "motion.*"
+reason = "Rune moves controls, overlays and disclosures with springs, which take a duration but no curve"
+
+[[coverage.deviations]]
 target = "elevation.*"
 appearances = ["navy", "deep"]
 reason = "Rune has one popup surface, so the brand's lighter surfaces and rims for higher levels have no place"
@@ -356,6 +473,10 @@ reason = "Rune's Kit has no field for code and terminal colours"
 # Reason text of the contrast deviations in fixtures/contrast.toml.
 [coverage.contrast_reasons]
 "c.border_base, c.std_border" = "the brand's border colour is below 3:1 as the edge of a control"
+"c.border_muted" = "Rune draws outline buttons and dividers in one colour, and dividers keep the brand's quiet border"
+"c.std_icon_invert" = "Rune draws the thumb of its standard switch in one colour, on and off"
+"c.knob" = "Rune's slider knob is white in every appearance"
+"c.layer_03" = "Rune fills the empty part of a slider with a raised surface, and the brand's surfaces are close together"
 "c.text_contrast" = "Rune uses one text colour on the accent and on pale contrast fills"
 
 [[example]]
@@ -375,7 +496,7 @@ schema = 1
 toolchain = "1.99.1"
 
 [[compatibility.combination]]
-rune = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57"
+rune = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a"
 extended = "none"
 brand = "v3.0.2"
 features = []

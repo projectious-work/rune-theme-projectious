@@ -15,15 +15,14 @@ use crate::brand::{self, Shades};
 /// The brand's family for headings, titles and button labels; `crate::FONTS` has its file.
 const HEADING_FAMILY: &str = "Plus Jakarta Sans";
 
-/// Heights of controls from mini to extra large. The brand has 32, 40 and 48, of which 32 is its
-/// compact height (`interface/components.md` and `interface/patterns.md` of the release); the two
-/// smaller steps are proposals for toolbars and dense rows.
+/// Heights of controls from mini to extra large. The two smallest are proposals for toolbars and dense
+/// rows, because the brand's smallest control is 32 high.
 const CONTROL_HEIGHTS: BySize<f32> = BySize {
     mini: 20.0,
     small: 24.0,
-    regular: 32.0,
-    large: 40.0,
-    extra_large: 48.0,
+    regular: brand::CONTROL_HEIGHT_REGULAR,
+    large: brand::CONTROL_HEIGHT_LARGE,
+    extra_large: brand::CONTROL_HEIGHT_EXTRA_LARGE,
 };
 
 /// The complete `Kit` of an appearance.
@@ -130,6 +129,7 @@ fn text_and_icons(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
 fn borders_and_accent(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
     let c = &mut kit.c;
 
+    // Rune draws dividers and outline buttons in `border_muted`, so both have the quiet border.
     let border = colour(brand::BORDER);
     c.border_base = border;
     c.std_border = border;
@@ -185,7 +185,7 @@ fn type_scale(kit: &mut Kit) {
         ..style
     };
     let ty = &mut kit.ty;
-    // Source Sans 3 is small for its size, so controls get the brand's 14 instead of Rune's 13.
+    // Source Sans 3 is small for its size, so controls get 14 instead of Rune's 13.
     ty.ui = TextStyle::new(14.0, 400.0).lh(20.0);
     ty.ui_compact = ty.ui.lh(16.0);
     ty.ui_medium = title(TextStyle::new(13.0, 500.0).lh(20.0));

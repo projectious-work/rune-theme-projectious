@@ -6,8 +6,10 @@ icon: palette
 ---
 
 {{< callout type="info" title="Not complete" >}}
-The theme sets only the values in the first table. Every other field keeps the
-value that Rune derives from the page, text and accent colours.
+The theme sets the values in the first table. It also turns off `ring`, because
+each shadow list has its own edge, and fills a checked box (`metrics.checkbox`)
+with the accent. Every other field keeps the value that Rune derives from the
+page, text and accent colours.
 {{< /callout >}}
 
 ## From the brand
@@ -72,6 +74,24 @@ list with the `Kit`, so it cannot become outdated.
 **Text on the accent in dark appearances.** It reaches 3.28:1 in Navy Dark and
 3.82:1 in Deep Dark; text needs 4.5:1. Rune uses one text colour on the accent
 and on pale contrast fills, so it cannot suit both.
+
+**Quiet borders.** The brand's border colour reaches 1.4:1 to 1.8:1. Neutral
+buttons and fields use a stronger step of the brand's scales with at least 3:1.
+Cards, popups, dividers and outline buttons keep the brand's border; Rune draws
+outline buttons and dividers in the same colour.
+
+**Sliders and standard switches.** The white knob of a slider on the light page,
+the empty part of its track, and the thumb of a standard switch that is off stay
+below 3:1.
+
+**Text in controls.** It is 12 to 15 instead of the brand's 16, because Rune's
+control layouts need smaller text.
+
+**Levels in dark appearances.** Popups do not become lighter with each level,
+because Rune has one popup surface. Their edge and shadow set them apart.
+
+**Motion.** Hover and press follow the brand's ease-out curve. Controls, popups
+and folding sections use Rune's springs with the brand's durations.
 
 **Not mapped yet.** The `Kit` has no field for code and terminal panels, which
 are planned with RM-3. Tabler icons are planned with RM-4.

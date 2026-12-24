@@ -16,13 +16,13 @@ name a commit.
 ## Add the crate
 
 The theme works with exactly one Rune revision,
-`24916ef18c1ff7f7a22ba55e9cbd963193b0bb57`. Name the same one in your
+`6e57ad774e94b3409cd24ba138678b43e7e9ff5a`. Name the same one in your
 `Cargo.toml`:
 
 ```toml
 [dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57" }
-rune-kit = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
 rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", rev = "<commit>" }
 ```
 
@@ -66,7 +66,7 @@ The fonts are WOFF2 files. Turn on the feature that reads them, in your
 `Cargo.toml`:
 
 ```toml
-rune = { git = "https://github.com/anomalyco/rune", rev = "24916ef18c1ff7f7a22ba55e9cbd963193b0bb57", features = ["woff2"] }
+rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", features = ["woff2"] }
 ```
 
 Then give the fonts to your application once, when you start it:

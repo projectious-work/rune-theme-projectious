@@ -25,7 +25,7 @@ let theme = ThemeOptions::new().with_appearance(AppearanceChoice::DeepDark).kit_
 ```
 
 Apply the theme with Rune's `with_kit`. Your application must use Rune revision
-`24916ef18c1ff7f7a22ba55e9cbd963193b0bb57`.
+`6e57ad774e94b3409cd24ba138678b43e7e9ff5a`.
 [Getting started](docs-site/content/docs/getting-started.md) has the complete
 steps, and `cargo run --example consumer-minimal` shows a small application.
 
@@ -39,14 +39,14 @@ colours in the application.
 
 Available now:
 
-- **Core brand values**, generated from a pinned brand release:
-  [which ones](docs-site/content/docs/token-mapping.md), with every known deviation.
+- **Brand values**: colours, corner radii, type, control sizes, shadows and motion, from a pinned brand release:
+  [which ones](docs-site/content/docs/token-mapping.md), with the known deviations.
+- **Fonts:** Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 
 Planned:
 
-- **Type, control sizes, shadows and motion**, and dark code and terminal panels.
-- **Fonts and icons:** Plus Jakarta Sans, Source Sans 3, IBM Plex Mono and Tabler outline icons.
+- **Tabler outline icons**, the brand's spacing, and dark code and terminal panels.
 - **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is already always on.
 - **Values for extended components** such as charts, data grids and planning views.
 

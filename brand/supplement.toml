@@ -12,3 +12,23 @@ name = "focus-ring.offset"
 value = 2
 path = "src/content/docs/interface/accessibility.md"
 line = 126
+
+# "Sizes — sm 32px · md 40px · lg 48px". Rune's regular size is the brand's compact height, 32, as
+# interface/patterns.md line 129 gives it for dense applications.
+[[value]]
+name = "control-height.regular"
+value = 32
+path = "src/content/docs/interface/components.md"
+line = 27
+
+[[value]]
+name = "control-height.large"
+value = 40
+path = "src/content/docs/interface/components.md"
+line = 27
+
+[[value]]
+name = "control-height.extra-large"
+value = 48
+path = "src/content/docs/interface/components.md"
+line = 27

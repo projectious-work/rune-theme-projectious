@@ -4,13 +4,26 @@ use toml::{Table, Value};
 
 use super::error::Error;
 
+/// The files of the snapshot in `brand/`, in the order of the record: the brand's source and its token
+/// export, then the fonts and their licences.
+pub(crate) const FILES: [&str; 8] = [
+    "brand.yaml",
+    "tokens.json",
+    "fonts/plus-jakarta-sans-latin-variable.woff2",
+    "fonts/source-sans-3-latin-variable.woff2",
+    "fonts/ibm-plex-mono-latin-400.woff2",
+    "fonts/licenses/plus-jakarta-sans-OFL.txt",
+    "fonts/licenses/source-sans-3-OFL.txt",
+    "fonts/licenses/ibm-plex-mono-OFL.txt",
+];
+
 /// The checked source record.
 #[derive(Debug)]
 pub(crate) struct Source {
     pub(crate) tag: String,
     pub(crate) commit: String,
-    /// SHA-256 of `brand.yaml` and `tokens.json`, in this order.
-    pub(crate) sha256: [String; 2],
+    /// SHA-256 of each of [`FILES`], in the same order.
+    pub(crate) sha256: [String; FILES.len()],
 }
 
 /// Checks the record, key by key in the order of the specification.
@@ -27,18 +40,20 @@ pub(crate) fn read(record: &Table) -> Result<Source, Error> {
     let commit = text(source, "source.commit", "commit", |t| is_hex(t, 40))?;
 
     each(&files, "file.source", "source", |id| id == "brand")?;
-    let [yaml, json] = files.as_slice() else {
+    let Ok(files) = <[Table; FILES.len()]>::try_from(files) else {
         return Err(Error::InvalidSource { key: "file.name" });
     };
-    text(yaml, "file.name", "name", |name| name == "brand.yaml")?;
-    text(json, "file.name", "name", |name| name == "tokens.json")?;
+    for (file, expected) in files.iter().zip(FILES) {
+        text(file, "file.name", "name", |name| name == expected)?;
+    }
     each(&files, "file.path", "path", is_relative_path)?;
-    let sha256 = |file| text(file, "file.sha256", "sha256", |t| is_hex(t, 64));
+    each(&files, "file.sha256", "sha256", |t| is_hex(t, 64))?;
+    let sha256 = files.map(|file| file["sha256"].as_str().unwrap_or_default().to_owned());
 
     Ok(Source {
         tag,
         commit,
-        sha256: [sha256(yaml)?, sha256(json)?],
+        sha256,
     })
 }
 
@@ -152,6 +167,7 @@ mod tests {
             ("\"src/data/", "\"/src/data/", "file.path"),
             ("\"src/data/", "\"src/../data/", "file.path"),
             ("\"6938a2", "\"6938A2", "file.sha256"),
+            ("\"fonts/ibm", "\"fonts/IBM", "file.name"),
         ] {
             assert_eq!(
                 cause(&RECORD.replacen(valid, invalid, 1)),

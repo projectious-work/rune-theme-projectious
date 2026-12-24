@@ -1,4 +1,4 @@
-//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v1`, TFN-021 to TFN-025, TFN-028).
+//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v2`, TFN-021 to TFN-025, TFN-028).
 //!
 //! Every test runs the program in its own temporary copy of the files it needs, never in the
 //! repository itself.
@@ -25,6 +25,13 @@ const YAML: &str = "brand/brand.yaml";
 const JSON: &str = "brand/tokens.json";
 const SUPPLEMENT: &str = "brand/supplement.toml";
 const OUTPUT: &str = "src/brand.rs";
+const SUPPLEMENT_NAMES: [&str; 5] = [
+    "focus-ring.width",
+    "focus-ring.offset",
+    "control-height.regular",
+    "control-height.large",
+    "control-height.extra-large",
+];
 const MARKER: &str = "// marker: the generator must not touch this file\n";
 const MAX_BYTES: usize = 1_048_576;
 const RUN: &[&str] = &["brand-tokens"];
@@ -373,10 +380,13 @@ struct Token {
 impl Token {
     /// A valid value that no brand token has.
     fn other_value(&self) -> &'static str {
-        if self.kind == "colour" {
-            "#010203"
-        } else {
-            "4321px"
+        match self.kind {
+            "colour" => "#010203",
+            "radius" => "4321px",
+            "shadow" => "0 7px 9px rgba(0,0,0,0.55)",
+            "duration" => "4321ms",
+            "curve" => "cubic-bezier(0.11, 0.22, 0.44, 0.88)",
+            other => panic!("unknown kind {other}"),
         }
     }
 
@@ -422,6 +432,18 @@ fn tokens() -> Vec<Token> {
                 });
             }
         }
+    }
+    for measure in entries(&fixture, "measure") {
+        let text = |key: &str| measure[key].as_str().expect("a text").to_owned();
+        let kind = ["shadow", "duration", "curve"]
+            .into_iter()
+            .find(|kind| *kind == text("kind"))
+            .expect("a kind of measure");
+        tokens.push(Token {
+            kind,
+            source: text("source"),
+            export: text("export"),
+        });
     }
     assert!(tokens.len() > 50, "the fixture names the brand values");
     tokens
@@ -570,8 +592,8 @@ fn tfn_025_a_new_brand_value_in_both_files_reaches_brand_rs() {
 }
 
 #[test]
-fn tfn_025_both_supplement_values_reach_brand_rs() {
-    for name in ["focus-ring.width", "focus-ring.offset"] {
+fn tfn_025_every_supplement_value_reaches_brand_rs() {
+    for name in SUPPLEMENT_NAMES {
         let workspace = Workspace::new();
         let before = code_lines(&workspace.read(OUTPUT));
         workspace.edit_table(SUPPLEMENT, |table| {
@@ -753,7 +775,7 @@ fn tfn_024_every_key_of_the_source_record_is_checked() {
     let workspace = Workspace::new();
     for &(table, key, invalid) in cases {
         let message = format!("error: brand/source.toml: {table}.{key} is missing or invalid");
-        for index in 0..if table == "file" { 2 } else { 1 } {
+        for index in 0..if table == "file" { 8 } else { 1 } {
             workspace.write(SOURCE, &original);
             workspace.edit_table(SOURCE, |record| {
                 entry_mut(record, table, index).remove(key).expect("a key");
@@ -773,7 +795,7 @@ fn tfn_024_every_key_of_the_source_record_is_checked() {
 }
 
 #[test]
-fn tfn_024_the_source_record_has_one_source_and_the_two_files_in_order() {
+fn tfn_024_the_source_record_has_one_source_and_the_files_in_order() {
     let original = Workspace::new().read(SOURCE);
     let workspace = Workspace::new();
     let check = |key: &str, edit: &dyn Fn(&mut Table)| {
@@ -844,6 +866,36 @@ fn tfn_024_unreadable_snapshot_files() {
         fs::create_dir(workspace.path(file)).expect("create folder");
         workspace.assert_input_error(&message);
     }
+}
+
+/// The fonts and their licences are only checked for their origin: size, then hash.
+#[test]
+fn tfn_024_each_font_file_is_checked_against_its_hash() {
+    let workspace = Workspace::new();
+    let record = workspace.table(SOURCE);
+    let names: Vec<String> = entries(&record, "file")[2..]
+        .iter()
+        .map(|file| file["name"].as_str().expect("a name").to_owned())
+        .collect();
+    assert_eq!(names.len(), 6, "three fonts and their licences");
+    for name in names {
+        let file = format!("brand/{name}");
+        let original = workspace.read(&file);
+        let recorded = sha256(&original);
+        let mut changed = original.clone();
+        changed.push(b' ');
+        workspace.write(&file, &changed);
+        let actual = sha256(&changed);
+        workspace.assert_input_error(&format!(
+            "error: {file}: SHA-256 is {actual}, but brand/source.toml has {recorded}"
+        ));
+        workspace.write(&file, vec![0; MAX_BYTES + 1]);
+        workspace.assert_input_error(&format!("error: {file}: larger than 1048576 bytes"));
+        workspace.remove(&file);
+        workspace.assert_input_error(&format!("error: {file}: cannot be read: <reason>"));
+        workspace.write(&file, &original);
+    }
+    workspace.assert_success(RUN);
 }
 
 /// Fills a file up to `size` bytes without changing its meaning.
@@ -1020,9 +1072,32 @@ fn tfn_024_values_without_the_required_format() {
     let radii = [
         "", "3", "px", "3em", "3 px", "-1px", "9999.5px", "10000px", "threepx", "3px 3px",
     ];
+    let shadows = [
+        "",
+        "none",
+        "1px 1px 3px rgba(0,0,0,0.06)",
+        "0 1px 3px rgba(9,0,0,0.06)",
+        "0 1px 3px rgba(0,0,0,1.5)",
+        "0 -1px 3px rgba(0,0,0,0.06)",
+        "0 1px 3px 1px rgba(0,0,0,0.06)",
+    ];
+    let durations = ["", "100", "0.1s", "-1ms", "10000ms", "100 ms"];
+    let curves = [
+        "",
+        "ease-out",
+        "cubic-bezier(0.33, 1, 0.68)",
+        "cubic-bezier(0.33, 1.5, 0.68, 1)",
+        "cubic-bezier(0.33, 1, 0.68, 1, 1)",
+    ];
     let workspace = Workspace::new();
     let originals = [YAML, JSON, SOURCE].map(|file| (file, workspace.read(file)));
-    for (kind, invalid) in [("colour", &colours[..]), ("radius", &radii[..])] {
+    for (kind, invalid) in [
+        ("colour", &colours[..]),
+        ("radius", &radii[..]),
+        ("shadow", &shadows[..]),
+        ("duration", &durations[..]),
+        ("curve", &curves[..]),
+    ] {
         let token = all
             .iter()
             .find(|token| token.kind == kind)
@@ -1147,7 +1222,7 @@ fn tfn_024_every_key_of_a_supplement_value_is_checked() {
     ];
     let workspace = Workspace::new();
     let original = workspace.read(SUPPLEMENT);
-    for name in ["focus-ring.width", "focus-ring.offset"] {
+    for name in SUPPLEMENT_NAMES {
         for (key, values) in &invalid {
             workspace.write(SUPPLEMENT, &original);
             workspace.edit_table(SUPPLEMENT, |table| {
@@ -1180,7 +1255,7 @@ fn tfn_024_supplement_values_at_the_limits_are_valid() {
 fn tfn_024_missing_repeated_and_unknown_supplement_names() {
     let workspace = Workspace::new();
     let original = workspace.read(SUPPLEMENT);
-    for name in ["focus-ring.width", "focus-ring.offset"] {
+    for name in SUPPLEMENT_NAMES {
         workspace.write(SUPPLEMENT, &original);
         workspace.edit_table(SUPPLEMENT, |table| {
             entries_mut(table, "value").retain(|entry| entry["name"].as_str() != Some(name));
@@ -1225,7 +1300,7 @@ fn tfn_024_the_focus_ring_width_is_checked_before_its_offset() {
     let workspace = Workspace::new();
     workspace.edit_table(SUPPLEMENT, |table| {
         entries_mut(table, "value").reverse();
-        for name in ["focus-ring.width", "focus-ring.offset"] {
+        for name in SUPPLEMENT_NAMES {
             supplement_entry(table, name).remove("value");
         }
     });

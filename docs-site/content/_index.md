@@ -1,7 +1,7 @@
 ---
 title: rune-theme-projectious
 eyebrow: Pre-release
-tagline: The projectious.work brand as a theme for Rune, the native Rust UI toolkit. There is no crate to install yet; these pages describe the design and the plan.
+tagline: The projectious.work brand as a theme for Rune, the native Rust UI toolkit. It is not released yet; applications can use it by naming a commit.
 cta:
   - label: Getting started
     href: /docs/getting-started/
@@ -10,10 +10,10 @@ cta:
     variant: secondary
 ---
 
-## What the theme will provide
+## What the theme provides
 
 {{< cards >}}
-  {{< card title="Brand tokens" subtitle="Colours, type, spacing, radii and motion, taken from a pinned brand release." link="/docs/token-mapping/" icon="palette" >}}
+  {{< card title="Brand tokens" subtitle="Colours, type, control sizes, radii, shadows and motion, taken from a pinned brand release." link="/docs/token-mapping/" icon="palette" >}}
   {{< card title="Three appearances" subtitle="Light, Navy Dark as the default dark, and Deep Dark as an explicit choice." link="/docs/appearances/" icon="moon" >}}
   {{< card title="No brand code in components" subtitle="Components stay neutral. The theme only supplies values." link="/docs/architecture/" icon="versions" >}}
 {{< /cards >}}

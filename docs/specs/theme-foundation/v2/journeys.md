@@ -32,19 +32,23 @@
    defines (`TFN-012`).
 3. Another system accent colour or text size changes no brand value (`TFN-013`).
 4. Tab to a button and to a Rune `TextInput`: a ring 2 units wide, 2 units outside, is visible in all
-   appearances (`TFN-015`,
-   `TFN-019`).
+   appearances (`TFN-015`, `TFN-019`).
+5. Neutral buttons and text fields have an edge of at least 3:1, also with increased contrast; a checked
+   checkbox is filled with the accent (`TFN-032`).
+6. With `FONTS`, `FAMILIES` and Rune's feature `woff2`, button labels are in Plus Jakarta Sans and other
+   text is in Source Sans 3. Without them the application works in its own fonts (`TFN-033`).
 
 ## F4 Keep brand values right
 
-1. `cargo run -p xtask -- brand-tokens --check` prints `brand values: ok` and exits 0 (`TFN-004`, `TFN-021`, `TFN-023`).
-2. Change a value in `brand.rs`, or delete the file: cause `stale`, status 1; running without options restores the file
-   byte for byte (`TFN-022`, `TFN-023`).
+1. `cargo run -p xtask -- brand-tokens --check` prints `brand values: ok` and exits 0 (`TFN-004`, `TFN-021`,
+   `TFN-023`).
+2. Change a value in `brand.rs`, or delete the file: cause `stale`, status 1; running without options
+   restores the file byte for byte (`TFN-022`, `TFN-023`).
 3. Trigger every other `[[error]]`: message and status match, and `brand.rs` is unchanged (`TFN-024`,
    `TFN-028`).
-4. Change a colour in `brand.yaml` that the fixture names and correct the hash: cause `mismatch`
-   names both paths (`TFN-025`). Remove a token that the fixture names and correct the hash: cause `invalid-token` names its path.
-   Remove a token it does not name instead: the generator succeeds (`TFN-025`).
+4. Change a colour in `brand.yaml` that the fixture names and correct the hash: cause `mismatch` names both
+   paths (`TFN-025`). Remove a token that the fixture names and correct the hash: cause `invalid-token`
+   names its path. Remove a token it does not name instead: the generator succeeds (`TFN-025`).
 
 ## F5 See what is missing
 
@@ -59,4 +63,4 @@
 1. Run `consumer-minimal`. Each control changes the appearance and the title bar follows where the platform
    supports it; the text and scroll position stay (`TFN-026`, `TFN-009`, `TFN-016`).
 2. Run `switch-cost`: it prints a median and a maximum time in milliseconds (`TFN-030`).
-3. `compatibility.toml` names Rune `24916ef`, no Extended, brand `v3.0.2` and Rust 1.99.1 (`TFN-031`).
+3. `compatibility.toml` names Rune `6e57ad7`, no Extended, brand `v3.0.2` and Rust 1.99.1 (`TFN-031`).

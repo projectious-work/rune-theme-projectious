@@ -157,7 +157,7 @@ fn tfn_021_source_record_has_exactly_the_specified_content() {
 fn tfn_021_snapshot_files_are_the_files_of_the_brand_release() {
     let interfaces = interfaces();
     let files = interfaces["snapshot"]["file"].as_array().expect("files");
-    assert_eq!(files.len(), 2);
+    assert_eq!(files.len(), 8);
     for file in files {
         let name = file["name"].as_str().expect("a name");
         let hash = Sha256::digest(read(&format!("brand/{name}"))).iter().fold(

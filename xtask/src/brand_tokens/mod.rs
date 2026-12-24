@@ -1,6 +1,6 @@
 //! Generates `src/brand.rs` from the brand snapshot (ADR-0002).
 //!
-//! The order of the steps and the causes of failure are those of `theme-foundation@v1`; only the
+//! The order of the steps and the causes of failure are those of `theme-foundation@v2`; only the
 //! first cause is reported.
 
 mod error;
@@ -26,6 +26,14 @@ const SOURCE: &str = "brand/source.toml";
 const SUPPLEMENT: &str = "brand/supplement.toml";
 const YAML: &str = "brand/brand.yaml";
 const JSON: &str = "brand/tokens.json";
+const FONTS: [&str; 6] = [
+    "brand/fonts/plus-jakarta-sans-latin-variable.woff2",
+    "brand/fonts/source-sans-3-latin-variable.woff2",
+    "brand/fonts/ibm-plex-mono-latin-400.woff2",
+    "brand/fonts/licenses/plus-jakarta-sans-OFL.txt",
+    "brand/fonts/licenses/source-sans-3-OFL.txt",
+    "brand/fonts/licenses/ibm-plex-mono-OFL.txt",
+];
 const OUTPUT: &str = "src/brand.rs";
 
 /// Reads the numbers of a [`tokens::Measure`] from its CSS text.
@@ -44,9 +52,13 @@ pub(crate) enum Mode {
 pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
     let source = source::read(&toml_file(root, SOURCE)?)?;
 
-    let [yaml_hash, json_hash] = &source.sha256;
+    let [yaml_hash, json_hash, font_hashes @ ..] = &source.sha256;
     let yaml = yaml(&verified(root, YAML, yaml_hash)?)?;
     let json = json(&verified(root, JSON, json_hash)?)?;
+    // The theme crate embeds the fonts itself; here only their origin is checked.
+    for (file, hash) in FONTS.into_iter().zip(font_hashes) {
+        verified(root, file, hash)?;
+    }
     let tokens = TOKENS
         .iter()
         .map(|token| Ok((token.name, value(&yaml, &json, &token.places)?)))

@@ -1,4 +1,4 @@
-//! Reads the frozen contract of `theme-foundation@v1`.
+//! Reads the contract of `theme-foundation@v2`.
 
 use std::fs;
 use std::path::Path;

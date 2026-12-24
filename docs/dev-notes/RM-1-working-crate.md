@@ -489,6 +489,26 @@ branch, the tests branch and the demo branch.
   because that crate fixes its theme and cannot be given another.
 - **Crash on the owner's Mac:** the kitchen sink stopped after 80 s with "index out of bounds" in Rune's
   `paint/build.rs`. At rest, Rune `24916ef` compacts its element slots and keeps the old paint order. Rune fixed
-  that in `a29d16a1a` (#11762), with more fixes for the same slots up to `60692252`. The tests
-  `switching_stories_keeps_running_*` reproduce the panic. The theme keeps the revision of rune-kit-extended
-  (`RTP-024`); only `demo/Cargo.toml` patches Rune to `60692252`. An application on `24916ef` can meet the panic.
+  that in `a29d16a1a` (#11762). The tests `switching_stories_keeps_running_*` reproduce the panic. For a few
+  commits only the demo used a later Rune (`60692252`).
+- **Rune moves to `6e57ad7`** for the theme, the demo and v2. The owner decided on 2026-12-24 that both repositories
+  leave `24916ef`. rune-kit-extended had already moved on its branch `feat/e1`, so this repository takes the same
+  revision (`RTP-024`, ADR-0003). Its `main` still names `24916ef` until that branch is merged.
+- **Approval:** the owner approved `theme-foundation@v2` and the implementation on 2026-12-24 in the
+  conversation with the agent.
+- **Reviews of v2 and of the implementation** by two agents that had written neither. They found 9 blocking points
+  in the draft and 5 in the implementation, and no wrong value in the theme. Applied: v2 states shadows, motion,
+  type and button sizes as tables; the fonts and the control heights belong to the brand snapshot and their hashes
+  and sources are checked; new contrast pairs and deviations; tests for all of it in `tests/acceptance/look.rs`.
+- **Outline buttons** keep the brand's quiet border. Rune draws them in `c.border_muted`, together with
+  dividers and table rules, and a stronger colour would make all of those heavier. v2 records the deviation.
+- **Traceability of v2:** TFN-015, TFN-032 and TFN-033 through `tests/acceptance/look.rs`; TFN-021, TFN-024 and TFN-025 for
+  fonts and heights through `xtask/tests/`. RTP-020 is covered except for the report of a font that could not
+  be registered, which v2 assigns to RM-4.
+- **Kitchen sink as a website:** the owner saw the first version on a Mac and asked for room for the window buttons,
+  pages with subpages, sizes as in a browser, and components together on a form. The header is now the window's
+  title bar (`App::titlebar`, `Cx::chrome_insets`), `pages.rs` puts every example on a page, the view starts at
+  115 %, and `stories/screens.rs` has a form, settings, a dashboard and an article.
+- **Tabler Icons** are the brand's only icon library. The kitchen sink has a selection of version 3.61.0 with the
+  brand's 1.5 unit stroke. The theme itself gets its icons with RM-4.
+- **`cargo deny` 0.22.3** `check licenses sources advisories`: passes, with the exception for `unicode-ident`.

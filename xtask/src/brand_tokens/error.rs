@@ -1,4 +1,4 @@
-//! The causes for which the generator stops, with the messages of `theme-foundation@v1`.
+//! The causes for which the generator stops, with the messages of `theme-foundation@v2`.
 
 /// Largest input file that the generator parses, in bytes.
 pub(crate) const MAX_BYTES: u64 = 1_048_576;

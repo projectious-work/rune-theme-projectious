@@ -1,7 +1,7 @@
 //! Writes the brand values as Rust source, formatted as rustfmt formats it.
 
 use super::source::Source;
-use super::supplement::Supplement;
+use super::supplement::{NAMES, Supplement};
 use super::tokens::{Kind, Measure};
 
 /// The checked value of one token.
@@ -23,7 +23,7 @@ pub(crate) fn brand_rs(
     let Source {
         tag,
         commit,
-        sha256: [yaml, json],
+        sha256: [yaml, json, ..],
     } = source;
     let mut text = format!(
         "//! Generated from the brand snapshot; do not edit. To change it, run
@@ -52,16 +52,9 @@ pub(crate) struct Shades {{
     for (measure, numbers) in measures {
         text.push_str(&numbers_of(measure, numbers));
     }
-    text.push_str(&supplement_value(
-        "FOCUS_RING_WIDTH",
-        "focus-ring.width",
-        supplement.focus_ring_width,
-    ));
-    text.push_str(&supplement_value(
-        "FOCUS_RING_OFFSET",
-        "focus-ring.offset",
-        supplement.focus_ring_offset,
-    ));
+    for ((entry, name), value) in NAMES.iter().zip(supplement) {
+        text.push_str(&number(name, &format!("supplement: {entry}"), *value));
+    }
     text
 }
 
@@ -103,10 +96,6 @@ fn numbers_of(measure: &Measure, numbers: &[f64]) -> String {
             )
         }
     }
-}
-
-fn supplement_value(name: &str, entry: &str, value: f64) -> String {
-    number(name, &format!("supplement: {entry}"), value)
 }
 
 fn number(name: &str, origin: &str, value: f64) -> String {

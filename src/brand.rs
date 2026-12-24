@@ -244,3 +244,12 @@ pub(crate) const FOCUS_RING_WIDTH: f32 = 2.0;
 
 /// `supplement: focus-ring.offset`
 pub(crate) const FOCUS_RING_OFFSET: f32 = 2.0;
+
+/// `supplement: control-height.regular`
+pub(crate) const CONTROL_HEIGHT_REGULAR: f32 = 32.0;
+
+/// `supplement: control-height.large`
+pub(crate) const CONTROL_HEIGHT_LARGE: f32 = 40.0;
+
+/// `supplement: control-height.extra-large`
+pub(crate) const CONTROL_HEIGHT_EXTRA_LARGE: f32 = 48.0;

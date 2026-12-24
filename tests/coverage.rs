@@ -149,7 +149,7 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
         "metrics.checkbox" => "checked in c.bg_accent with a mark in c.submit_icon",
         "ring" => "none, because each shadow list has its own edge",
         _ if path.starts_with("elevation.") => {
-            "the brand's shadows with an edge from c.border_base, or from c.border_weak for controls"
+            "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
         }
         _ if path.starts_with("motion.") => "the brand's durations and ease-out curve",
         _ if path.starts_with("ty.") => "the brand's families in sizes for controls",

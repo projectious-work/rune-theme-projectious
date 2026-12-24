@@ -288,7 +288,7 @@ fn commit_crate(repository_copy: &Path) -> String {
     for path in [
         "Cargo.toml",
         "Cargo.lock",
-        "assets",
+        "brand/fonts",
         "README.md",
         "src",
         "xtask",

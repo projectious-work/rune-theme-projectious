@@ -151,6 +151,42 @@ background = "c.layer_03"
 minimum = 4.5
 ratio = { light = 4.56, navy = 5.13, deep = 5.13 }
 
+[[pair]]
+foreground = "c.submit_icon"
+background = "c.bg_accent"
+minimum = 3.0
+ratio = { light = 4.71, navy = 4.71, deep = 4.71 }
+
+[[pair]]
+foreground = "c.knob_on"
+background = "c.bg_accent"
+minimum = 3.0
+ratio = { light = 4.71, navy = 4.71, deep = 4.71 }
+
+[[pair]]
+foreground = "c.text_invert_strong"
+background = "c.surface_float"
+minimum = 4.5
+ratio = { light = 15.68, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "c.border_active"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 3.67, navy = 4.00, deep = 4.66 }
+
+[[pair]]
+foreground = "c.border_active"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 3.87, navy = 3.71, deep = 4.34 }
+
+[[pair]]
+foreground = "c.text_base"
+background = "c.layer_03"
+minimum = 4.5
+ratio = { light = 12.82, navy = 8.73, deep = 8.73 }
+
 # Known deviations (TFN-020): below the minimum in the appearances listed. ratio lists all three.
 
 [[deviation]]
@@ -187,3 +223,38 @@ against = "c.bg_accent"
 minimum = 4.5
 appearances = ["navy", "deep"]
 ratio = { light = 4.71, navy = 3.28, deep = 3.82 }
+
+[[deviation]]
+target = "c.border_muted"
+against = "c.page"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+
+[[deviation]]
+target = "c.border_muted"
+against = "c.layer_01"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+
+[[deviation]]
+target = "c.std_icon_invert"
+against = "c.surface_base"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.11, navy = 1.23, deep = 1.25 }
+
+[[deviation]]
+target = "c.knob"
+against = "c.page"
+minimum = 3.0
+appearances = ["light"]
+ratio = { light = 1.05, navy = 15.50, deep = 18.07 }
+
+[[deviation]]
+target = "c.layer_03"
+against = "c.page"
+minimum = 3.0
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.16, navy = 1.23, deep = 1.44 }
