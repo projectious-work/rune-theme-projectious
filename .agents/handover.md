@@ -8,9 +8,11 @@ State of 2026-12-24, branch `feat/7-kitchen-sink`. It contains `feat/7-rm-1-work
 
 1. Try the kitchen sink on the Mac: `scripts/demo-macos.sh`. If a step fails, it prints a report.
 2. Approve `theme-foundation@v2`, or name changes. It is a draft; v1 stays frozen.
-3. The licence Unicode-3.0 (`unicode-ident`): SSC-008 does not list it, so `cargo deny` fails. Recommended:
-   a time-limited exception in `standards.toml` and an issue in projectious-work/standards.
-4. Merge approval.
+3. Merge approval.
+
+Decided on 2026-12-24: the licence Unicode-3.0 of `unicode-ident` has a time-limited exception to `SSC-011`
+until 2027-03-31 (`standards.toml`, `deny.toml`). projectious-work/standards#75 asks to classify it as
+permissive. Remove the exception when a release of the standards contains that.
 
 ## Next actions
 
