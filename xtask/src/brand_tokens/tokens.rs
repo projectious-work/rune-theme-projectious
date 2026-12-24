@@ -1,6 +1,6 @@
 //! The brand values that the generator reads, in the order in which it checks them.
 //!
-//! Paths in `brand.yaml` use the syntax of `theme-foundation@v1` `[source_paths]`.
+//! Paths in `brand.yaml` use the syntax of `theme-foundation@v2` `[source_paths]`.
 
 /// Where one value stands in the brand's source and in its export.
 #[derive(Debug)]

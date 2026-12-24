@@ -75,7 +75,7 @@ preferences (RM-5) and the values of `Design` in rune-kit-extended (RM-7) belong
 - **TFN-033** `FONTS` and `FAMILIES` SHALL supply Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono from
   the pinned brand release, with their licences in the repository, byte for byte as `[[snapshot.file]]`
   records them. `Kit::ty` SHALL have the values of `interfaces.toml` `[type]`; `ty.ui_medium` and
-  `ty.body_medium`, which Rune uses for button labels and titles, SHALL use Plus Jakarta Sans. The files are
+  `ty.body_medium`, which Rune uses for the labels of most buttons and for titles, SHALL use Plus Jakarta Sans. The files are
   WOFF2, which Rune reads only if the application turns on its feature `woff2` (`RTA-005` forbids the theme
   to do so); the documentation SHALL say so. Without the fonts the theme SHALL still work, in the
   application's own fonts.

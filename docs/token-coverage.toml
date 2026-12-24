@@ -940,7 +940,7 @@ target = "c.knob"
 against = "c.page"
 appearances = ["light"]
 ratio = { light = 1.05, navy = 15.50, deep = 18.07 }
-reason = "Rune's slider knob is white in every appearance"
+reason = "the theme gives the knobs of sliders and switches the brand's white in every appearance"
 effect = "In Light, people with low vision may not see the white knob of a slider on the page. The filled part of its track shows the value."
 
 [[deviation]]
@@ -957,7 +957,7 @@ against = "c.layer_01"
 appearances = ["light", "navy", "deep"]
 ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
 reason = "the brand's border colour is below 3:1 as the edge of a control"
-effect = "People with low vision may not see the edge of a menu or popover, or of a standard switch that is off."
+effect = "People with low vision may not see the edge of a menu or popover, or of the thumb of a standard switch that is off."
 
 [[deviation]]
 target = "c.std_border"
@@ -965,7 +965,7 @@ against = "c.page"
 appearances = ["light", "navy", "deep"]
 ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
 reason = "the brand's border colour is below 3:1 as the edge of a control"
-effect = "People with low vision may not see the edge of a menu or popover, or of a standard switch that is off."
+effect = "People with low vision may not see the edge of a menu or popover, or of the thumb of a standard switch that is off."
 
 [[deviation]]
 target = "c.std_icon_invert"

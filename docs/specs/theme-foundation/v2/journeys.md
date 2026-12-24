@@ -35,8 +35,9 @@
    appearances (`TFN-015`, `TFN-019`).
 5. Neutral buttons and text fields have an edge of at least 3:1, also with increased contrast; a checked
    checkbox is filled with the accent (`TFN-032`).
-6. With `FONTS`, `FAMILIES` and Rune's feature `woff2`, button labels are in Plus Jakarta Sans and other
-   text is in Source Sans 3. Without them the application works in its own fonts (`TFN-033`).
+6. With `FONTS`, `FAMILIES` and Rune's feature `woff2`, titles and the labels of buttons of regular size and
+   larger are in Plus Jakarta Sans, except muted ghost buttons. Running text is in Source Sans 3 and code in
+   IBM Plex Mono. Without them the application works in its own fonts (`TFN-033`).
 
 ## F4 Keep brand values right
 

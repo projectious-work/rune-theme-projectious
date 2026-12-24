@@ -66,7 +66,7 @@ requirements = ["TFN-010"]
 path = "ThemeOptions::kit"
 signature = "pub fn kit(&self, env: &rune_kit::KitEnv) -> rune_kit::Kit"
 errors = "none; never panics"
-requirements = ["TFN-010", "TFN-011", "TFN-012", "TFN-013", "TFN-014", "TFN-015"]
+requirements = ["TFN-010", "TFN-011", "TFN-012", "TFN-013", "TFN-014", "TFN-015", "TFN-032", "TFN-033"]
 
 [[item]]
 path = "ThemeOptions::kit_theme"
@@ -124,7 +124,7 @@ extra_large = { size = 48.0, radius = "md", icon = 24.0 }
 
 # Each shadow list of Kit::elevation. drop is a [[measure]] of fixtures/brand-values.toml in black; edge
 # is a palette field, drawn as a shadow of spread 1 without offset and blur. The drop comes first, then the
-# edge. A list without either is empty.
+# edge. A list without either is empty. Tests: TFN-032.
 [elevation]
 raised = { drop = "SHADOW_1", edge = "border_base" }
 floating = { drop = "SHADOW_2", edge = "border_base" }
@@ -139,15 +139,16 @@ switch_off = {}
 switch_on = {}
 
 # hover and press run for this [[measure]] on the curve EASE_OUT, in both directions. The others are
-# springs with this duration and no bounce.
+# springs with this duration and no bounce. The brand names 200 ms for hover and gives no duration for
+# press, which changes only colour here. Tests: TFN-032.
 [motion]
-hover = "MICRO"
+hover = "STANDARD"
 press = "MICRO"
 control = "STANDARD"
 overlay = "STANDARD"
 disclosure = "EXPAND"
 
-# Each field of Kit::ty: size, weight and line height; family where it is not the application's sans slot.
+# Each field of Kit::ty: size, weight and line height; family where it is not the application's sans slot. Tests: TFN-033.
 [type]
 ui = { size = 14.0, weight = 400.0, line_height = 20.0 }
 ui_compact = { size = 14.0, weight = 400.0, line_height = 16.0 }
@@ -368,7 +369,7 @@ message = "error: usage: xtask brand-tokens [--check]"
 when = "any other argument"
 
 # Order of work; the first cause found is reported, and only that one.
-# 1 usage. 2 source.toml: unreadable, invalid-toml, invalid-source, keys in the order of
+# 1 usage. 2 source.toml: unreadable, too-large, invalid-toml, invalid-source, keys in the order of
 # snapshot.source_formats. 3 brand.yaml, then tokens.json: unreadable, too-large, hash-mismatch,
 # then invalid-yaml or invalid-json; then each other [[snapshot.file]]: unreadable, too-large,
 # hash-mismatch. 4 for each entry of fixtures/brand-values.toml in order, light
@@ -475,7 +476,7 @@ reason = "Rune's Kit has no field for code and terminal colours"
 "c.border_base, c.std_border" = "the brand's border colour is below 3:1 as the edge of a control"
 "c.border_muted" = "Rune draws outline buttons and dividers in one colour, and dividers keep the brand's quiet border"
 "c.std_icon_invert" = "Rune draws the thumb of its standard switch in one colour, on and off"
-"c.knob" = "Rune's slider knob is white in every appearance"
+"c.knob" = "the theme gives the knobs of sliders and switches the brand's white in every appearance"
 "c.layer_03" = "Rune fills the empty part of a slider with a raised surface, and the brand's surfaces are close together"
 "c.text_contrast" = "Rune uses one text colour on the accent and on pale contrast fills"
 

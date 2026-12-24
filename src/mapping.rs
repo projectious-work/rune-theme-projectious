@@ -202,7 +202,8 @@ fn type_scale(kit: &mut Kit) {
 
 fn motion(kit: &mut Kit) {
     let [x1, y1, x2, y2] = brand::EASE_OUT;
-    let micro = Anim::new(Curve::tween(brand::MICRO, Easing::cubic(x1, y1, x2, y2)));
+    let ease = |duration| Anim::new(Curve::tween(duration, Easing::cubic(x1, y1, x2, y2)));
+    let (hover, press) = (ease(brand::STANDARD), ease(brand::MICRO));
     let settle = |duration| Spring {
         duration,
         bounce: 0.0,
@@ -213,7 +214,7 @@ fn motion(kit: &mut Kit) {
         disclosure: settle(brand::EXPAND),
         ..Motion::default()
     };
-    kit.motion = base.hover_motion(micro, micro).press_motion(micro, micro);
+    kit.motion = base.hover_motion(hover, hover).press_motion(press, press);
 }
 
 fn controls(kit: &mut Kit) {

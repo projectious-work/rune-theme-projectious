@@ -1,4 +1,4 @@
-//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v1`,
+//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v2`,
 //! TFN-001, TFN-003, TFN-021 and TFN-031). They only read the repository.
 
 #![expect(

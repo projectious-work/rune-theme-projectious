@@ -8,7 +8,7 @@ values to Rune.
 **Added requirements:** `TFN-032`, `TFN-033`.
 
 **Changed requirements:** `TFN-010`, `TFN-011`, `TFN-015`, `TFN-021`, `TFN-024`, `TFN-025`; through the
-catalog and fixtures also `TFN-002`, `TFN-003`, `TFN-014`, `TFN-018`, `TFN-019`, `TFN-020` and `TFN-031`.
+catalog and fixtures also `TFN-002`, `TFN-003`, `TFN-014`, `TFN-018`, `TFN-019`, `TFN-020`, `TFN-028` and `TFN-031`.
 
 **Retired requirements:** none.
 

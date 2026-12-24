@@ -186,10 +186,6 @@ fn tfn_032_motion_has_the_brands_durations_and_curve() {
 #[test]
 fn tfn_032_f3_5_a_checked_checkbox_is_filled_with_the_accent() {
     for (context, kit) in kits() {
-        // The theme sets these colours before Rune raises the contrast of the palette.
-        if kit.is_increased_contrast() {
-            continue;
-        }
         let expected = CheckboxColors {
             fill: kit.c.bg_accent,
             border: kit.c.bg_accent,

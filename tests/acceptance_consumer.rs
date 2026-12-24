@@ -1,4 +1,4 @@
-//! Acceptance tests of the crate as other projects see it (`theme-foundation@v1`): a consumer
+//! Acceptance tests of the crate as other projects see it (`theme-foundation@v2`): a consumer
 //! application (TFN-002, TFN-003, journey F1), the examples (TFN-026, TFN-030, journey F6) and
 //! facts that the documentation must state (TFN-027).
 //!
@@ -742,6 +742,7 @@ fn tfn_027_f5_3_the_documentation_names_the_facts() {
         "with_kit",
         "color_scheme",
         "token-coverage.toml",
+        "woff2",
         &revision[..7],
     ] {
         assert!(pages.contains(fact), "no page names {fact}");

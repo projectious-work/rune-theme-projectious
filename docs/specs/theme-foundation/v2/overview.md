@@ -42,12 +42,14 @@ let kit_theme = ThemeOptions::new().with_appearance(choice).kit_theme();
    warning role; `#e0a92a` belongs to the code colours.
 5. **White on accent works only in Light for now.** In the dark appearances Rune uses one text colour both
    on the accent, where white would be right, and on pale contrast buttons, where dark is right. This
-   feature keeps contrast buttons readable. An accent badge, the only component concerned, then reaches
+   feature keeps contrast buttons readable. Accent badges, also the count on rows that are dragged, then reach
    3.3:1 in Navy Dark and 3.8:1 in Deep Dark instead of 4.5:1. It is recorded as a deviation for RM-3 to
    solve.
 6. **The smallest radius.** Rune has a radius below the brand's smallest. Both use the brand's 3 units.
 7. **The system's accent colour is ignored.** A brand theme that turned green with the system setting
    would no longer be the brand's.
+8. **Rune's regular control is the brand's compact one.** It is 32 units high, as the brand's compact control;
+   the brand's default of 40 is Rune's `Large`. Rune's layouts are made for this height.
 
 ## Following the repository briefing
 

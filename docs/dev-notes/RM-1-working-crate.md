@@ -473,12 +473,12 @@ The owner asked on 2026-12-23 for the latest release of rune-kit-extended, a fin
 kitchen sink of all standard components to try on a Mac. Branch: `feat/7-kitchen-sink`, on the phase
 branch, the tests branch and the demo branch.
 
-- **rune-kit-extended has no release** (`main` at `af17f93`, only `spec/*` tags). Rune moves to the revision
-  that it pins, `24916ef`, because both repositories must use the same one (`RTP-024`).
+- **rune-kit-extended has no release** (`main` at `af17f93`, only `spec/*` tags). Rune first moved to the revision
+  that it pinned, `24916ef`, because both repositories must use the same one (`RTP-024`).
 - **Its `design-layer@v1`** was frozen on 2026-12-23 and has no code yet. It defines the types that
   Rune's `Kit` lacks (spacing, levels, states, density). Our values for them follow with RM-7. Its rule for
   Rune's own controls applies now: an edge of at least 3 to 1.
-- **`theme-foundation@v2`** is a draft that the owner has not approved. It covers what this branch
+- **`theme-foundation@v2`** was a draft without approval at that point; the approval is below. It covers what this branch
   assigns beyond v1, including parts planned for RM-10 (type, sizes, shadows, motion) and RM-4 (fonts). The
   acceptance tests now read v2; the same agent changed code and tests, so the information barrier of
   SDD-034 was not kept for v2.
@@ -500,6 +500,10 @@ branch, the tests branch and the demo branch.
   in the draft and 5 in the implementation, and no wrong value in the theme. Applied: v2 states shadows, motion,
   type and button sizes as tables; the fonts and the control heights belong to the brand snapshot and their hashes
   and sources are checked; new contrast pairs and deviations; tests for all of it in `tests/acceptance/look.rs`.
+- **Second check** by a third agent that had written neither: no wrong ratio, hash or table value. It found three
+  points in v2, all applied: hover now runs for the brand's 200 ms instead of 100, the reason for the white slider
+  knob names the theme's own choice, and F3.6 names the texts that each font really has. No test registers the
+  fonts and checks their family names yet; the names were read from the files once. That belongs to RM-4.
 - **Outline buttons** keep the brand's quiet border. Rune draws them in `c.border_muted`, together with
   dividers and table rules, and a stronger colour would make all of those heavier. v2 records the deviation.
 - **Traceability of v2:** TFN-015, TFN-032 and TFN-033 through `tests/acceptance/look.rs`; TFN-021, TFN-024 and TFN-025 for
