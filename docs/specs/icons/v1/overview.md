@@ -30,5 +30,5 @@ report for fonts only, which is question I2.
 | No. | Question | Recommendation (taken in this draft) |
 |---|---|---|
 | I1 | `theme-foundation@v2` says that the public interface is exactly its own items (`TFN-002`), fixes the content of the snapshot and lists the controls' signs as a deviation. May a `theme-foundation@v3` open these for later features? | Yes; it freezes together with this version |
-| I2 | Reporting a font that could not be registered (`RTP-020`) has no place here. Where? | A feature of its own; it needs a look at what Rune reports |
+| I2 | The owner put the report of fonts that could not be registered (`RTP-020`) into RM-4. May it come after the icons? | Yes; RM-4 stays open until then. It first needs a look at what Rune reports |
 | I3 | Is the selection of 138 icons right? | Yes; more follow when an application needs them |
