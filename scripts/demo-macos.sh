@@ -101,6 +101,8 @@ export PATH
 
 # A separate target folder: the dev container builds Linux files in the same checkout.
 export CARGO_TARGET_DIR="$out/build" CARGO_TERM_COLOR=never
+KITCHEN_SINK_COMMIT=$(git -C "$root" rev-parse --short HEAD 2>/dev/null || echo unknown)
+export KITCHEN_SINK_COMMIT
 cd "$root/demo" || exit 1
 
 run "install the Rust toolchain" rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown --no-self-update
@@ -132,10 +134,16 @@ run "sign the app for this Mac" codesign --force --sign - "$app"
 say "app: $app"
 
 if [ "$window" = kitchen-sink ]; then
-  printf '\nThe kitchen sink opens. Close its window to finish the report.\n'
-  run "kitchen sink" env KITCHEN_SINK_FRAMES=1 "$app/Contents/MacOS/kitchen-sink"
-  # How often the window drew, by page. Lines that repeat are counted.
-  grep '^frames: ' "$log" | sort | uniq -c | sort -rn | head -40 | tee -a "$report"
+  printf '\nThe kitchen sink opens and records what it draws and what that costs.\nPress "Measure" at the bottom left and leave mouse and keyboard alone for two minutes.\nLook around afterwards, then close the window to finish the report.\n'
+  # The app writes the logs of each start to a new folder beside itself.
+  run "kitchen sink" "$app/Contents/MacOS/kitchen-sink"
+  session=$(find "$out/logs" -mindepth 1 -maxdepth 1 -type d -name '20*' 2>/dev/null | sort | tail -n 1)
+  if [ -n "$session" ] && [ -s "$session/summary.md" ]; then
+    say "logs: $session"
+    tee -a "$report" <"$session/summary.md"
+  else
+    say "logs: none, the measurement did not start"
+  fi
 elif [ "$window" = measure ]; then
   printf '\nThe window opens and measures by itself for a few seconds. Keep it in front.\nLook around afterwards, then close it to finish the report.\n'
   run "window" env THEME_DEMO_AUTORUN=1 "$CARGO_TARGET_DIR/release/theme-demo"
