@@ -6,6 +6,19 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0-rc.1] - 2026-12-25
+
+First release candidate, for trying the theme on real machines. It is not for
+production: icons, the colours of code panels, accessibility preferences and
+the values for rune-kit-extended are still missing.
+
+- **Use:** depend on the tag `v0.1.0-rc.1` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`. The crate's own version is `0.1.0`.
+- **Tested:** all checks on Linux x86_64. For macOS (Apple silicon) and Windows
+  (x86_64) the crate only passed `cargo check` from Linux.
+- **Cost of an appearance change:** median 0.55 ms, at most 0.89 ms, without a
+  window, on a cloud machine with 4 cores of an Intel Xeon at 2.10 GHz.
+
 ### Added
 
 - The crate `rune-theme-projectious` with the core brand colours, corner radii
@@ -39,3 +52,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and the first feature, the theme foundation (`theme-foundation@v1` and
   `theme-foundation@v2`).
 - Documentation site built with the projectious.work Hugo theme.
+
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.1.0-rc.1...main
+[0.1.0-rc.1]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.1
