@@ -14,6 +14,10 @@ Decided on 2026-12-24: the licence Unicode-3.0 of `unicode-ident` has a time-lim
 until 2027-03-31 (`standards.toml`, `deny.toml`). projectious-work/standards#75 asks to classify it as
 permissive. Remove the exception when a release of the standards contains that.
 
+The demo workspace builds with Rune `60692252`, not the pinned `24916ef`: the pinned revision panics when a
+view gets much smaller (Rune #11762 fixed it). rune-kit-extended still pins `24916ef`. Both repositories should
+move together (`RTP-024`); then remove the `[patch]` in `demo/Cargo.toml`.
+
 ## Next actions
 
 1. Have a fresh agent verify conformance against the specifications, v2 included.

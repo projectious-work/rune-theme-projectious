@@ -25,6 +25,16 @@ rune-theme-projectious = { path = ".." }
 # Web entry point and browser name.
 wasm-bindgen = "=0.2.129"
 
+# Rune at the revision of the theme can panic after a view gets much smaller and comes to rest. Rune fixed
+# that in a29d16a1a (#11762). The demo therefore builds everything, the theme too, with a later revision,
+# until the theme and rune-kit-extended move together (RTP-024). Cargo refuses a patch from the same
+# address, so this one names the same repository with "www.".
+[patch."https://github.com/anomalyco/rune"]
+rune = { git = "https://www.github.com/anomalyco/rune", rev = "60692252b953373ac66b1322550544fcb3999d4f" }
+rune-kit = { git = "https://www.github.com/anomalyco/rune", rev = "60692252b953373ac66b1322550544fcb3999d4f" }
+rune-knobs = { git = "https://www.github.com/anomalyco/rune", rev = "60692252b953373ac66b1322550544fcb3999d4f" }
+rune-theme-opencode = { git = "https://www.github.com/anomalyco/rune", rev = "60692252b953373ac66b1322550544fcb3999d4f" }
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "deny"

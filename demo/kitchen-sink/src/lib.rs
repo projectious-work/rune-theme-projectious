@@ -433,6 +433,53 @@ mod tests {
         }
     }
 
+    /// One running application switches between stories of very different size, scrolls, comes to rest
+    /// and moves the pointer. Rune revision `24916ef` panicked here ("index out of bounds" in its
+    /// paint code): at rest it compacted its element slots and kept the old paint order.
+    /// `part` of 4, so that the parts run at the same time.
+    fn switch_stories(part: usize) {
+        let mut rt = build_app().headless_runtime((1280.0, 820.0), rune::Env::new(false, 2.0));
+        rt.update(|s, _| s.explorer = true);
+        rt.frame(0.0);
+        let scenes = &stories::SCENES[part * stories::SCENES.len() / 4..(part + 1) * stories::SCENES.len() / 4];
+        for (i, (id, _)) in scenes.iter().enumerate() {
+            // The index is the largest view; every story follows it or the story before.
+            let stops = if i % 4 == 0 { vec!["index", *id] } else { vec![*id] };
+            for stop in stops {
+                println!("{stop}");
+                rt.update(|s, _| explorer::select_story(s, stop));
+                rt.frame(0.016);
+                rt.wheel(800.0, 500.0, 600.0);
+                rt.frame(0.016);
+                // What a window does once nothing moves, then the pointer comes back.
+                rt.rest();
+                rt.pointer_move(800.0, 300.0 + (i % 40) as f32 * 10.0);
+                rt.frame(0.016);
+                rt.frame(0.4);
+            }
+        }
+    }
+
+    #[test]
+    fn switching_stories_keeps_running_1_of_4() {
+        switch_stories(0);
+    }
+
+    #[test]
+    fn switching_stories_keeps_running_2_of_4() {
+        switch_stories(1);
+    }
+
+    #[test]
+    fn switching_stories_keeps_running_3_of_4() {
+        switch_stories(2);
+    }
+
+    #[test]
+    fn switching_stories_keeps_running_4_of_4() {
+        switch_stories(3);
+    }
+
     /// Drives the `rune-menu--field-menu-fallback` story headless: opens the field menu,
     /// chooses Cut and Paste (through the modal `rune_kit::Menu` on platforms without native
     /// pop-ups, or `resolve_popup` on platforms with native pop-ups), and checks the edit.

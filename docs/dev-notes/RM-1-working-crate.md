@@ -487,3 +487,8 @@ branch, the tests branch and the demo branch.
   `FAMILIES` names. The brand's IBM Plex Mono 500 is another family for Rune, so it is left out.
 - **Kitchen sink:** a copy of Rune's `examples/kit-gallery` (MIT) with the changes listed in its README,
   because that crate fixes its theme and cannot be given another.
+- **Crash on the owner's Mac:** the kitchen sink stopped after 80 s with "index out of bounds" in Rune's
+  `paint/build.rs`. At rest, Rune `24916ef` compacts its element slots and keeps the old paint order. Rune fixed
+  that in `a29d16a1a` (#11762), with more fixes for the same slots up to `60692252`. The tests
+  `switching_stories_keeps_running_*` reproduce the panic. The theme keeps the revision of rune-kit-extended
+  (`RTP-024`); only `demo/Cargo.toml` patches Rune to `60692252`. An application on `24916ef` can meet the panic.
