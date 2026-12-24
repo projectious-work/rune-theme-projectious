@@ -82,7 +82,8 @@ pub static GROUPS: [Group; 8] = [
             page("page-switches", "Switches", "Turn a setting on or off at once.", &t::TOGGLE_LEFT, &["switch--"]),
             page("page-selects", "Selects", "Pick from a longer list, also by typing.", &t::LIST_CHECK, &["select--", "combobox--", "popup-list--"]),
             page("page-numbers", "Sliders and numbers", "Set a value or a range.", &t::ADJUSTMENTS, &["slider--", "range-slider--", "number-field--", "number-pad--"]),
-            page("page-dates", "Dates and colours", "Fields and pickers for special values.", &t::CALENDAR, &["date-picker--", "color-picker--"]),
+            page("page-dates", "Dates", "Fields and a calendar for days and times.", &t::CALENDAR, &["date-picker--"]),
+            page("page-colours", "Colours", "Choose a colour from a palette or by its exact values.", &t::PALETTE, &["colour-choice--", "color-picker--"]),
         ],
     },
     Group {

@@ -133,7 +133,9 @@ say "app: $app"
 
 if [ "$window" = kitchen-sink ]; then
   printf '\nThe kitchen sink opens. Close its window to finish the report.\n'
-  run "kitchen sink" "$app/Contents/MacOS/kitchen-sink"
+  run "kitchen sink" env KITCHEN_SINK_FRAMES=1 "$app/Contents/MacOS/kitchen-sink"
+  # How often the window drew, by page. Lines that repeat are counted.
+  grep '^frames: ' "$log" | sort | uniq -c | sort -rn | head -40 | tee -a "$report"
 elif [ "$window" = measure ]; then
   printf '\nThe window opens and measures by itself for a few seconds. Keep it in front.\nLook around afterwards, then close it to finish the report.\n'
   run "window" env THEME_DEMO_AUTORUN=1 "$CARGO_TARGET_DIR/release/theme-demo"

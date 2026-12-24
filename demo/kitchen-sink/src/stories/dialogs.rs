@@ -57,6 +57,7 @@ pub(super) fn popup_list_composer(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
 
 pub(super) fn dialog_basic(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
     Dialog::new("dialog", "Dialog").description("Description").open(is_open(s, "dialog"))
+        .body_padded(true)
         .on_close(close).child(body_text(k, "Dialog body content.")).build(k, layer);
     Button::new("Open dialog").on_press(toggle("dialog")).build(k).key("opener")
 }
@@ -89,11 +90,24 @@ pub(super) fn dialog_close_disabled(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
 }
 
 pub(super) fn motion_focus_modal(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    Dialog::new("motion-dialog", "Loading").open(is_open(s, "motion-dialog")).on_close(close)
-        .child(row().gap(16.0).child(Spinner::new().build(k).key("spinner"))
-            .child(Loader::new().build(k).key("loader")))
-        .child(Button::new("Done").on_press(close).build(k).key("done")).build(k, layer);
-    col().gap(16.0)
+    let line = |mark: El, name: &str, about: &str| {
+        row().w_full().gap(16.0).center_y()
+            .child(row().size(40.0, 40.0).center().radius(k.radius.md).fill(k.c.layer_02).child(mark))
+            .child(col().w(0.0).grow(1.0).gap(2.0)
+                .child(text(name.to_owned()).font(k.ty.body_medium).color(k.c.text_strong))
+                .child(text(about.to_owned()).font(k.ty.text_small).color(k.c.text_muted).wrap()))
+    };
+    let body = col().w_full().gap(16.0)
+        .child(line(Spinner::new().build(k).key("spinner"), "Loading projects", "The spinner turns while the time is unknown."))
+        .child(line(Loader::new().build(k).key("loader"), "Preparing the workspace", "The ring turns for work in the background."));
+    let actions = row().w_full().gap(8.0).justify_end()
+        .child(Button::new("Cancel").variant(ButtonVariant::Ghost).on_press(close).build(k).key("cancel"))
+        .child(Button::new("Done").variant(ButtonVariant::Submit).on_press(close).build(k).key("done"));
+    Dialog::new("motion-dialog", "Loading").description("Watch how the dialog opens and closes.")
+        .width(440.0).fit().body_padded(true)
+        .open(is_open(s, "motion-dialog")).on_close(close)
+        .child(body).footer(actions).build(k, layer);
+    col().gap(16.0).items_start()
         .child(Button::new("Open dialog").on_press(toggle("motion-dialog")).build(k).key("opener"))
         .child(Switch::new(s.is("switch")).label("Sync").on_toggle(|s: &mut G| s.flip("switch")).build(k).key("switch"))
         .child(Checkbox::new(s.is("check")).label("Remember").on_toggle(|s: &mut G| s.flip("check")).build(k).key("check"))

@@ -117,7 +117,7 @@ fn sample_column(s: &G, title: &str, prefix: &'static str, k: &Kit) -> El {
                     AccordionItem::new("Section")
                         .expanded(s.is(&acc_key))
                         .on_toggle(move |s: &mut G| s.flip(&acc_key))
-                        .child(row().py(6.0).child(text("Accordion body.").font(k.ty.small).color(k.c.text_muted))),
+                        .child(row().px(12.0).py(10.0).child(text("Accordion body.").font(k.ty.small).color(k.c.text_muted))),
                 )
                 .build(k),
         )

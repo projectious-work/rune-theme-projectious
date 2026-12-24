@@ -358,11 +358,24 @@ pub(super) fn settings(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
             switch("set-digest", "Weekly summary", false),
         ))
         .child(line(&t::MUSIC, "row-volume", "Volume", "For sounds of this application.", slider));
+    Dialog::new("set-delete-dialog", "Delete workspace?")
+        .description("All projects and files go. This is an example, so nothing is deleted.")
+        .width(440.0)
+        .fit()
+        .open(is_open(s, "set-delete-dialog"))
+        .on_close(close)
+        .footer(
+            row()
+                .gap(8.0)
+                .child(Button::new("Cancel").variant(ButtonVariant::Ghost).on_press(close).build(k).key("set-delete-no"))
+                .child(Button::new("Delete").variant(ButtonVariant::Danger).on_press(close).build(k).key("set-delete-yes")),
+        )
+        .build(k, layer);
     let danger = section(k, "Delete workspace", "Removes all projects and files. This cannot be undone.").child(
         row().child(
             Button::new("Delete workspace…")
                 .variant(ButtonVariant::Danger)
-                .on_press(|_: &mut G| {})
+                .on_press(toggle("set-delete-dialog"))
                 .build(k)
                 .key("set-delete"),
         ),

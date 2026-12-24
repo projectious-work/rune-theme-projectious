@@ -4,8 +4,10 @@ Rune's standard components in the projectious.work theme, as a small website: pa
 of a page as its subpage. The pages under "Examples" combine components: a form, settings, a dashboard and an
 article. `../../scripts/demo-macos.sh` builds and opens it.
 
-- A picture of one page, without a window: `kitchen-sink --snap out.png page=page-form light` (or `navy`, `deep`).
+- A picture of one page, without a window: `kitchen-sink --snap out.png page=page-form light` (or `navy`, `deep`).  
+  `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch.
 - A picture of one example, without header and navigation: `kitchen-sink --scene ui-button--all-states --snap out.png`.
+- With `KITCHEN_SINK_FRAMES=1` the window prints every five seconds how many frames it drew. A page at rest draws none.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
 
 `src/` is Rune's own component gallery, `examples/kit-gallery` of `anomalyco/rune` at
@@ -18,8 +20,14 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `tabler.rs`: new; a selection of Tabler Icons, the brand's icon library, under the MIT License in `LICENSE-TABLER`
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
 - `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page
+- `stories/colours.rs`: new; the colour choice with a palette and a dialog
+- `stories/cards.rs`: new; cards built from Rune's parts, in place of its plain `Card`
+- `stories/notes.rs`: new; the toasts, which also show that a button was pressed
+- `stories/overlays.rs`: tooltips and the hover card open under the pointer and on keyboard focus
+- `stories/controls.rs`, `stories/display.rs`, `stories/dialogs.rs`, `stories/metrics.rs`: playgrounds with options, buttons
+  that show their press, and room around the text of accordions and dialogs
 - `stories/images.rs`: also loads the drawings of the SVG page
-- `stories/markdown/mermaid.rs`: the path of its fixture
+- `stories/markdown/mermaid.rs`: the path of its fixture; the zoomed plan has a frame that scrolls
 - `stories/hard_breaks.rs`: its test expects a smaller difference, because the brand's font wraps elsewhere
 - `stories/table.rs`: two tables take the height of their frame; without it Rune `6e57ad7` shows no rows
 - `stories/link_hover.rs`, `stories/link_popover.rs`: their tests run without header and navigation
