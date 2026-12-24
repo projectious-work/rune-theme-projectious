@@ -107,7 +107,10 @@ pub(super) fn options(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
             s.table_menu = None;
         }))
         .on_close(|s: &mut G| s.table_menu = None)
-        .build(k, layer);
+        .build(k, layer)
+        // The wrapper of the menu passes the height of the frame on, or the rows have none.
+        .w_full()
+        .h_full();
 
     let last = s.pick.get("table-last").map(String::as_str);
     let status = match last {
@@ -258,7 +261,7 @@ pub(super) fn wide(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
             s.table_menu = None;
         }));
     }
-    let table_with_menu = menu.on_close(|s: &mut G| s.table_menu = None).build(k, layer);
+    let table_with_menu = menu.on_close(|s: &mut G| s.table_menu = None).build(k, layer).w_full().h_full();
 
     let visible = cols.iter().filter(|col| !s.table.is_column_hidden(col.id())).count();
     let hidden_count = cols.len() - visible;

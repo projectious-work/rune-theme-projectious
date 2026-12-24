@@ -21,7 +21,7 @@ mod hard_breaks;
 mod helpers;
 mod icons;
 pub(crate) mod images;
-mod index;
+pub(crate) mod index;
 mod inputs;
 mod link_hover;
 mod link_popover;
@@ -30,6 +30,7 @@ mod metrics;
 pub(crate) mod more;
 mod overlay_metrics;
 mod overlays;
+pub(crate) mod screens;
 mod scroll_bar;
 pub(crate) mod sidebar;
 mod split_view;
@@ -134,6 +135,9 @@ macro_rules! stories {
                 s.pick.remove("vc-last");
                 s.table_menu = None;
             }
+            if $id == "projectious-svg--drawings" {
+                s.images.enter(cfg!(not(target_arch = "wasm32")));
+            }
             if $id == "rune-image--decode" {
                 s.images.enter(cfg!(not(target_arch = "wasm32")));
             }
@@ -217,7 +221,13 @@ fn flip(key: &'static str) -> impl Fn(&mut G) {
 }
 
 stories! {
+    "projectious-form--sign-up" => screens::form,
+    "projectious-settings--page" => screens::settings,
+    "projectious-dashboard--projects" => screens::dashboard,
+    "projectious-article--text" => screens::article,
     "projectious-brand--overview" => more::brand,
+    "projectious-icons--tabler" => screens::icons,
+    "projectious-svg--drawings" => screens::svg,
     "rune-callout--variants" => more::callouts,
     "rune-code-view--basic" => more::code,
     "rune-color-picker--basic" => more::color_picker,
@@ -430,4 +440,9 @@ pub fn render(s: &G, k: &'static Kit, overlays: &mut Vec<El>) -> El {
         Some((_, f)) => f(s, k, overlays),
         None => index::index(s, k, overlays),
     }
+}
+
+/// One story by its name, whichever is open.
+pub fn render_one(s: &G, k: &'static Kit, id: &str, overlays: &mut Vec<El>) -> El {
+    STORIES.iter().find(|(other, _)| *other == id).map_or_else(rune::el, |(_, f)| f(s, k, overlays))
 }

@@ -1,4 +1,4 @@
-//! Interactive browser and desktop explorer shell for `kit-gallery`.
+//! The kitchen sink as a small website: a header, pages with subpages at the side, and the open page.
 //!
 //! Active by default on `wasm32` and on native when launched with `--explorer`. Plain native
 //! runs and `--scene` / `--snap` renders bypass this shell so headless golden diffs stay
@@ -10,7 +10,38 @@ pub use shell::view;
 
 use rune_theme_projectious::AppearanceChoice;
 
-use crate::{G, stories};
+use crate::{G, pages, stories};
+
+/// The view's size at the start. The theme's 14 unit text of controls then has the brand's 16.
+pub const ZOOM: f32 = 1.15;
+const ZOOM_STEPS: [f32; 7] = [0.8, 0.9, 1.0, ZOOM, 1.3, 1.5, 1.75];
+
+/// Height of the header, in units of the view.
+pub const BAR: f32 = 56.0;
+
+/// The next larger or smaller size.
+pub fn step_zoom(s: &mut G, larger: bool) {
+    let next = if larger {
+        ZOOM_STEPS.iter().find(|step| **step > s.zoom + 0.01)
+    } else {
+        ZOOM_STEPS.iter().rev().find(|step| **step < s.zoom - 0.01)
+    };
+    s.zoom = next.copied().unwrap_or(s.zoom);
+}
+
+/// The keys of a browser: Cmd or Ctrl with plus, minus and zero.
+pub fn zoom_key(s: &mut G, ev: &rune::KeyEvent) -> bool {
+    if ev.is_command('+') || ev.is_command('=') {
+        step_zoom(s, true);
+    } else if ev.is_command('-') {
+        step_zoom(s, false);
+    } else if ev.is_command('0') {
+        s.zoom = ZOOM;
+    } else {
+        return false;
+    }
+    true
+}
 
 /// What the toolbar offers: the choices of the theme.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -67,62 +98,57 @@ fn contains_ignore_ascii_case(haystack: &str, needle: &str) -> bool {
             .any(|w| w.eq_ignore_ascii_case(needle.as_bytes()))
 }
 
-/// Filters all gallery story IDs by whitespace-separated case-insensitive tokens.
-pub fn filtered_stories(query: &str) -> Vec<&'static str> {
-    let tokens: Vec<&str> = query.split_whitespace().collect();
-    if tokens.is_empty() {
-        return stories::STORIES.iter().map(|(id, _)| *id).collect();
-    }
-    stories::STORIES
-        .iter()
-        .map(|(id, _)| *id)
-        .filter(|id| {
-            if tokens.iter().all(|tok| contains_ignore_ascii_case(id, tok)) {
-                return true;
-            }
-            let pretty = format_story_label(id);
-            tokens
-                .iter()
-                .all(|tok| contains_ignore_ascii_case(id, tok) || contains_ignore_ascii_case(&pretty, tok))
+/// Whether every word of `query` is in one of the texts.
+fn matches(query: &str, texts: &[&str]) -> bool {
+    query.split_whitespace().all(|word| texts.iter().any(|text| contains_ignore_ascii_case(text, word)))
+}
+
+/// The pages that a search finds, each with the examples to list below it. A page whose own name matches lists
+/// none; without a search every page is found.
+pub fn found(query: &str) -> Vec<(&'static pages::Page, Vec<&'static str>)> {
+    pages::all()
+        .filter_map(|page| {
+            let own = matches(query, &[page.title, page.lead]);
+            let examples: Vec<_> = if own {
+                Vec::new()
+            } else {
+                page.stories().filter(|id| matches(query, &[id, &pages::label(id), page.title])).collect()
+            };
+            (own || !examples.is_empty()).then_some((page, examples))
         })
         .collect()
 }
 
-/// Switches the active story, running its scene initializer when isolating one story.
-pub fn select_story(s: &mut G, id: &'static str) {
-    if id == "index" {
-        s.story = "index";
-        s.open = None;
-        s.menu_at = None;
-        s.link_popover = None;
-        s.link_hover = None;
-        s.field_menu = None;
-        s.popup_menu = None;
-        s.tree_menu = None;
-        s.table_menu = None;
-        sync_hash("index");
-        return;
-    }
-    if let Some((_, setup)) = stories::SCENES.iter().find(|(scene_id, _)| *scene_id == id) {
-        setup(s);
-        sync_hash(id);
-    }
+/// The name of a page or an example, if there is one like it.
+pub fn known(id: &str) -> Option<&'static str> {
+    pages::all().map(|page| page.id).chain(stories::SCENES.iter().map(|(id, _)| *id)).find(|other| *other == id)
 }
 
-/// Steps to the previous or next story in `stories::STORIES`.
-pub fn step_story(s: &mut G, delta: isize) {
-    let total = stories::STORIES.len();
-    if total == 0 {
+/// Opens the start page (`index`), a page, or one example.
+pub fn select_story(s: &mut G, id: &'static str) {
+    if let Some((_, setup)) = stories::SCENES.iter().find(|(scene_id, _)| *scene_id == id) {
+        setup(s);
+    } else if id == "index" || pages::all().any(|page| page.id == id) {
+        s.story = id;
+    } else {
         return;
     }
-    let current = stories::STORIES.iter().position(|(id, _)| *id == s.story);
-    let next_idx = match current {
-        Some(idx) => (idx as isize + delta).rem_euclid(total as isize) as usize,
-        None => {
-            if delta >= 0 { 0 } else { total - 1 }
-        }
-    };
-    select_story(s, stories::STORIES[next_idx].0);
+    // A scene opens its popup for a picture. On a website the reader opens it.
+    s.open = None;
+    s.menu_at = None;
+    s.link_popover = None;
+    s.link_hover = None;
+    s.field_menu = None;
+    s.popup_menu = None;
+    s.tree_menu = None;
+    s.table_menu = None;
+    s.combo = Default::default();
+    s.combo_animated = Default::default();
+    s.combo_localized = Default::default();
+    for key in ["kp-tip", "kp-list", "fm-preview"] {
+        s.on.remove(key);
+    }
+    sync_hash(id);
 }
 
 /// Applies URL hash (`#<story-id>`) and query parameters (`?theme=light|navy|deep&kit=neutral`)
@@ -144,43 +170,14 @@ pub fn init_from_browser(s: &mut G) {
         }
         if let Some(hash) = browser_hash() {
             let trimmed = hash.trim();
-            if trimmed == "all" || trimmed == "index" {
-                s.story = "index";
-            } else if let Some((id, setup)) = stories::SCENES.iter().find(|(id, _)| *id == trimmed) {
-                setup(s);
-                s.story = *id;
+            if let Some(id) = known(trimmed) {
+                select_story(s, id);
             }
         }
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
         let _ = s;
-    }
-}
-
-/// Formats a story id such as `ui-button--variants` into `button · variants`.
-fn format_story_label(id: &str) -> String {
-    let stripped = id
-        .strip_prefix("ui-")
-        .or_else(|| id.strip_prefix("projectious-"))
-        .or_else(|| id.strip_prefix("rune-"))
-        .or_else(|| id.strip_prefix("components-"))
-        .unwrap_or(id);
-    let push_dashes = |out: &mut String, part: &str| {
-        for ch in part.chars() {
-            out.push(if ch == '-' { ' ' } else { ch });
-        }
-    };
-    if let Some((group, variant)) = stripped.split_once("--") {
-        let mut out = String::with_capacity(stripped.len() + 2);
-        push_dashes(&mut out, group);
-        out.push_str(" · ");
-        push_dashes(&mut out, variant);
-        out
-    } else {
-        let mut out = String::with_capacity(stripped.len());
-        push_dashes(&mut out, stripped);
-        out
     }
 }
 
@@ -242,4 +239,19 @@ fn sync_color_scheme(dark: bool) {
     js_gallery_set_color_scheme(dark);
     #[cfg(not(target_arch = "wasm32"))]
     let _ = dark;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_search_finds_pages_and_examples() {
+        assert_eq!(found("").len(), pages::all().count());
+        let dialogs = found("dialogs");
+        assert!(dialogs.iter().any(|(page, examples)| page.id == "page-dialogs" && examples.is_empty()));
+        let states = found("checkbox states");
+        assert!(states.iter().any(|(_, examples)| examples.contains(&"ui-checkbox--states")));
+        assert!(found("no such component").is_empty());
+    }
 }

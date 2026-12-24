@@ -37,6 +37,8 @@ pub struct ImageDemo {
     svg_default: Option<Image>,
     svg_scaled: Option<Image>,
     svg_capped: Option<Image>,
+    /// The drawings of `stories/screens.rs`.
+    drawings: Vec<Image>,
 }
 
 impl ImageDemo {
@@ -63,6 +65,9 @@ impl ImageDemo {
             self.svg_default = Some(cache.load(BADGE_SVG));
             self.svg_scaled = Some(cache.load_scaled(BADGE_SVG, 48.0, 2.0));
             self.svg_capped = Some(cache.load(WIDE_SVG));
+            // The largest size on the page at twice the density; smaller ones use its mips.
+            self.drawings =
+                super::screens::DRAWINGS.iter().map(|(_, _, svg)| cache.svg(svg.as_bytes(), 400.0, 2.0)).collect();
             self.png = Some(png);
             self.cache = Some(cache);
         }
@@ -78,11 +83,16 @@ impl ImageDemo {
             ]
             .into_iter()
             .flatten()
+            .chain(&self.drawings)
             {
                 // Story fixture assets decode synchronously before snapping; errors surface on the card.
                 let _decoded = img.wait();
             }
         }
+    }
+
+    pub(crate) fn drawing(&self, index: usize) -> Option<&Image> {
+        self.drawings.get(index)
     }
 
     pub(crate) fn pick_target(&mut self, idx: usize) {

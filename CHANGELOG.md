@@ -9,18 +9,20 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - The crate `rune-theme-projectious` with the core brand colours, corner radii
-  and the strong focus ring of brand v3.0.2, for Rune revision `24916ef`, the one that
-  rune-kit-extended uses. The
-  theme is not complete: `docs/token-coverage.toml` lists the origin of every
+  and the strong focus ring of brand v3.0.2, for Rune revision `6e57ad7`, the one that
+  rune-kit-extended moves to. The theme is not complete: `docs/token-coverage.toml` lists the origin of every
   `Kit` field and each known deviation.
 - The appearances Light, Navy Dark and Deep Dark. An application can follow the
   system or let the user choose, also while it runs.
 - The brand fonts as `FONTS` and `FAMILIES`, for the `AppSpec` of an application.
 - The brand's shadows, motion, control heights and text families, an accent
-  `Submit` button, and control edges with a contrast of at least 3 to 1
-  (`theme-foundation@v2`, a draft that is not approved yet).
+  `Submit` button, and edges of neutral buttons and fields with a contrast of at
+  least 3 to 1 (`theme-foundation@v2`). Outline buttons keep the brand's quiet
+  border.
 - A kitchen sink in `demo/kitchen-sink/`: Rune's own component gallery and more
-  components in this theme. `scripts/demo-macos.sh` builds it as a Mac app.
+  components in this theme, on pages with subpages. Whole screens show the
+  components together: a form, settings, a dashboard and an article.
+  `scripts/demo-macos.sh` builds it as a Mac app.
 - The examples `consumer-minimal` and `switch-cost`.
 - A demo application in `demo/` for macOS, Linux and the browser. It shows the
   theme and prints a report with checks and frame times. Build it with

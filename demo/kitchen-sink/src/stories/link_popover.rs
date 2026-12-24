@@ -138,6 +138,8 @@ mod tests {
             .find(|(id, _)| *id == "rune-markdown--link-popover")
             .expect("link-popover scene");
         setup(&mut g);
+        // The story alone, without header and navigation.
+        g.explorer = false;
 
         let mut rt = Runtime::new(g, view, (640.0, 360.0), Env::new(true, 1.0));
         rt.frame(0.0);

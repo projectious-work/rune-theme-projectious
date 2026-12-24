@@ -4,7 +4,9 @@
 #![forbid(unsafe_code)]
 
 pub mod explorer;
+pub mod pages;
 mod stories;
+mod tabler;
 
 use std::collections::{HashMap, HashSet};
 
@@ -78,6 +80,10 @@ pub struct G {
     pub neutral: bool,
     /// State of the stories in `stories/more.rs`.
     pub more: stories::more::More,
+    /// State of the screens in `stories/screens.rs`.
+    pub screens: stories::screens::Screens,
+    /// Size of the whole view, as the zoom of a browser.
+    pub zoom: f32,
     /// `--reduced-motion`: the runtime's reduced-motion mode.
     pub reduced: bool,
     /// Interactive explorer shell (enabled on wasm32 or with `--explorer`).
@@ -115,7 +121,19 @@ impl G {
     }
 }
 
+/// The start of the app: the start page, or the page or example after `page=`.
 fn init() -> G {
+    let mut s = state();
+    let asked = rune::extra_args().iter().find_map(|a| a.strip_prefix("page=").map(str::to_owned));
+    if let Some(id) = asked.and_then(|id| explorer::known(&id)) {
+        explorer::select_story(&mut s, id);
+        // A picture shows the first frame, so its images are decoded before.
+        s.images.enter(true);
+    }
+    s
+}
+
+fn state() -> G {
     G {
         story: "index",
         on: HashSet::new(),
@@ -182,6 +200,8 @@ fn init() -> G {
         images: stories::images::ImageDemo::default(),
         neutral: rune::extra_args().iter().any(|a| a == "neutral"),
         more: Default::default(),
+        screens: Default::default(),
+        zoom: explorer::ZOOM,
         reduced: rune::extra_args().iter().any(|a| a == "--reduced-motion"),
         // Pictures of one story are without the shell. Rune keeps `--scene` out of `extra_args`.
         explorer: !std::env::args().any(|a| a == "--scene"),
@@ -360,6 +380,9 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
 }
 
 fn on_key(s: &mut G, ev: &rune::KeyEvent, _tx: &mut rune::Tx) -> bool {
+    if s.explorer && explorer::zoom_key(s, ev) {
+        return true;
+    }
     rune_knobs::key(&mut s.knobs, ev)
 }
 
@@ -373,7 +396,7 @@ pub fn build_app() -> rune::App<G> {
             }
         }),
         poll: Some(|s, _, _| {
-            if (s.story == "index" || s.story == "rune-image--decode") && !s.images.is_loaded() {
+            if (s.explorer || s.story == "index" || s.story == "rune-image--decode") && !s.images.is_loaded() {
                 s.images.enter(false);
             }
             false
@@ -381,8 +404,9 @@ pub fn build_app() -> rune::App<G> {
         fonts: rune_theme_projectious::FONTS,
         families: rune_theme_projectious::FAMILIES,
         on_key: Some(on_key),
-        ..AppSpec::new("projectious.work kitchen sink", (1280.0, 820.0), init, view)
+        ..AppSpec::new("projectious.work kitchen sink", (1360.0, 900.0), init, view)
     })
+    .titlebar(rune::Titlebar::new(explorer::BAR))
     .on_field_menu(|s: &mut G, req, _| {
         s.field_menu = Some(req);
         s.on.remove("fm-preview");
@@ -443,8 +467,13 @@ mod tests {
         rt.frame(0.0);
         let scenes = &stories::SCENES[part * stories::SCENES.len() / 4..(part + 1) * stories::SCENES.len() / 4];
         for (i, (id, _)) in scenes.iter().enumerate() {
-            // The index is the largest view; every story follows it or the story before.
-            let stops = if i % 4 == 0 { vec!["index", *id] } else { vec![*id] };
+            // Every story follows the page with all its neighbours, or the story before.
+            let page = pages::page_of(id).expect("a page").id;
+            let stops = match i % 8 {
+                0 => vec!["index", page, *id],
+                4 => vec![page, *id],
+                _ => vec![*id],
+            };
             for stop in stops {
                 println!("{stop}");
                 rt.update(|s, _| explorer::select_story(s, stop));
@@ -578,5 +607,92 @@ mod tests {
             assert!(rt.state.popup_menu.is_none());
             assert_eq!(rt.state.popup_menu_last.as_deref(), Some("mail"));
         }
+    }
+    /// A Mac window reports the room of its buttons. The header starts after them at every size, also when the
+    /// person opens another page.
+    #[test]
+    fn the_header_keeps_clear_of_the_window_buttons() {
+        const LEADING: f32 = 78.0;
+        // Not `build_app`: a run without a window sets the room itself, to none outside a Mac.
+        let mut rt = rune::Runtime::new(init(), view, (1360.0, 900.0), rune::Env::new(false, 2.0));
+        for zoom in [0.8, 1.0, explorer::ZOOM, 1.75] {
+            for story in ["index", "page-form"] {
+                rt.update(|s, _| {
+                    s.explorer = true;
+                    s.zoom = zoom;
+                    explorer::select_story(s, story);
+                });
+                rt.set_chrome_insets(rune::ChromeInsets::new(LEADING, 0.0, explorer::BAR * zoom));
+                rt.frame(0.016);
+                rt.frame(0.016);
+                let (rect, _) = rt.presented("explorer-sidebar-toggle").expect("the first control");
+                assert!(rect[0] * zoom >= LEADING, "{story} at {zoom}: starts at {}", rect[0] * zoom);
+            }
+        }
+    }
+
+    /// Every page opens and scrolls in one running application.
+    #[test]
+    fn every_page_opens() {
+        let mut rt = build_app().headless_runtime((1360.0, 900.0), rune::Env::new(true, 1.0));
+        rt.update(|s, _| s.explorer = true);
+        for page in pages::all() {
+            println!("{}", page.id);
+            rt.update(|s, _| explorer::select_story(s, page.id));
+            rt.frame(0.016);
+            rt.wheel(800.0, 500.0, 900.0);
+            rt.frame(0.016);
+            rt.rest();
+            assert!(rt.find("page-title").is_some(), "{} has no title", page.id);
+        }
+    }
+
+    /// The form shows what is missing, and accepts complete entries.
+    #[test]
+    fn the_form_checks_its_entries() {
+        let mut rt = build_app().headless_runtime((1360.0, 2200.0), rune::Env::new(false, 1.0));
+        rt.update(|s, _| {
+            s.explorer = true;
+            explorer::select_story(s, "page-form");
+        });
+        rt.frame(0.0);
+        rt.click("form-send");
+        rt.frame(0.016);
+        assert!(rt.state.screens.shows_errors(), "an empty form was sent");
+        rt.click("form-terms");
+        rt.update(|s, _| {
+            s.screens.fill_in();
+            s.pick.insert("form-role".into(), "Design".into());
+        });
+        rt.frame(0.016);
+        rt.click("form-send");
+        rt.frame(0.016);
+        assert!(rt.state.screens.is_sent(), "a complete form was not sent");
+        rt.click("form-reset");
+        rt.frame(0.016);
+        assert!(!rt.state.screens.is_sent() && !rt.state.is("form-terms"));
+    }
+
+    /// The navigation opens a page and its subpages, and the size changes with the keys of a browser.
+    #[test]
+    fn the_navigation_opens_pages_and_subpages() {
+        let mut rt = build_app().headless_runtime((1360.0, 2600.0), rune::Env::new(false, 1.0));
+        rt.update(|s, _| s.explorer = true);
+        rt.frame(0.0);
+        rt.click("nav-page-choices");
+        rt.frame(0.016);
+        assert_eq!(rt.state.story, "page-choices");
+        rt.click("nav-ui-checkbox--states");
+        rt.frame(0.016);
+        assert_eq!(rt.state.story, "ui-checkbox--states");
+        rt.click("page-parent");
+        rt.frame(0.016);
+        assert_eq!(rt.state.story, "page-choices");
+        rt.key(rune::KeyEvent::from(rune::Key::Command('+')));
+        rt.frame(0.016);
+        assert!(rt.state.zoom > explorer::ZOOM);
+        rt.key(rune::KeyEvent::from(rune::Key::Command('0')));
+        rt.frame(0.016);
+        assert_eq!(rt.state.zoom, explorer::ZOOM);
     }
 }

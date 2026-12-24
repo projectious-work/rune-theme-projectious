@@ -42,7 +42,7 @@ pub(super) fn index(s: &G, k: &'static Kit, layer: &mut Vec<El>) -> El {
         .child(rows)
 }
 
-fn collect_open_overlays(s: &G, k: &Kit, layer: &mut Vec<El>) {
+pub(crate) fn collect_open_overlays(s: &G, k: &Kit, layer: &mut Vec<El>) {
     if s.combo.is_open() { let _ = combobox::searchable(s, k, layer); }
     if s.combo_animated.is_open() { let _ = combobox::animated_filter(s, k, layer); }
     if s.combo_localized.is_open() { let _ = combobox::localized(s, k, layer); }
