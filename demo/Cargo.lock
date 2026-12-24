@@ -59,7 +59,9 @@ dependencies = [
 name = "kitchen-sink"
 version = "0.1.0"
 dependencies = [
+ "procwatch",
  "rune",
+ "rune-json",
  "rune-kit",
  "rune-knobs",
  "rune-theme-opencode",

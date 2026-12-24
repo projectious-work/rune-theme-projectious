@@ -24,7 +24,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   components together: a form, settings, a dashboard and an article. A colour
   choice works like the one of office programs: a palette, a honeycomb and exact
   values as RGB, HSL and HSB.
-  `scripts/demo-macos.sh` builds it as a Mac app.
+  `scripts/demo-macos.sh` builds it as a Mac app, which records frames, GPU, CPU
+  and memory for a report.
 - The examples `consumer-minimal` and `switch-cost`.
 - A demo application in `demo/` for macOS, Linux and the browser. It shows the
   theme and prints a report with checks and frame times. Build it with

@@ -4,6 +4,8 @@
 #![forbid(unsafe_code)]
 
 pub mod explorer;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod measure;
 pub mod pages;
 mod stories;
 mod tabler;
@@ -85,6 +87,9 @@ pub struct G {
     pub colours: stories::colours::Colours,
     /// Short messages in the corner of the window.
     pub notes: stories::notes::Notes,
+    /// The guided measurement, while it runs.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub run: Option<measure::Run>,
     /// Size of the whole view, as the zoom of a browser.
     pub zoom: f32,
     /// `--reduced-motion`: the runtime's reduced-motion mode.
@@ -213,6 +218,8 @@ fn state() -> G {
         screens: Default::default(),
         colours: Default::default(),
         notes: Default::default(),
+        #[cfg(not(target_arch = "wasm32"))]
+        run: None,
         zoom: explorer::ZOOM,
         reduced: rune::extra_args().iter().any(|a| a == "--reduced-motion"),
         // Pictures of one story are without the shell. Rune keeps `--scene` out of `extra_args`.
@@ -335,7 +342,7 @@ pub fn kit(s: &G, dark: bool, contrast: bool) -> &'static Kit {
 
 fn view(s: &G, cx: &mut Cx<G>) -> El {
     #[cfg(not(target_arch = "wasm32"))]
-    frame_log::page(s.story);
+    measure::page(s.story, cx.window_size());
     if s.reduced {
         cx.reduced_motion(true);
     } else if s.explorer {
@@ -401,53 +408,6 @@ fn on_key(s: &mut G, ev: &rune::KeyEvent, _tx: &mut rune::Tx) -> bool {
     rune_knobs::key(&mut s.knobs, ev)
 }
 
-/// Counts for a report: with `KITCHEN_SINK_FRAMES` set, the window prints every five seconds how many frames it
-/// drew, and on which page. A page at rest draws none.
-#[cfg(not(target_arch = "wasm32"))]
-mod frame_log {
-    use std::sync::{Mutex, OnceLock};
-    use std::time::Duration;
-
-    static PAGE: Mutex<&str> = Mutex::new("");
-
-    pub fn on() -> bool {
-        static ON: OnceLock<bool> = OnceLock::new();
-        *ON.get_or_init(|| std::env::var_os("KITCHEN_SINK_FRAMES").is_some())
-    }
-
-    pub fn page(id: &'static str) {
-        if on() {
-            *PAGE.lock().expect("no panic while held") = id;
-        }
-    }
-
-    pub fn start(window: &rune::WindowHandle) {
-        static STARTED: OnceLock<()> = OnceLock::new();
-        if !on() || STARTED.set(()).is_err() {
-            return;
-        }
-        let window = window.clone();
-        std::thread::spawn(move || {
-            const SECONDS: u64 = 5;
-            let mut last = window.surface_stats().totals;
-            loop {
-                std::thread::sleep(Duration::from_secs(SECONDS));
-                let stats = window.surface_stats();
-                let now = stats.totals;
-                println!(
-                    "frames: {}/s, unpaced {}/s, wakes {}/s, {}, {}",
-                    (now.presents - last.presents) / SECONDS,
-                    (now.unpaced - last.unpaced) / SECONDS,
-                    (now.wakes - last.wakes) / SECONDS,
-                    stats.pacing,
-                    PAGE.lock().expect("no panic while held"),
-                );
-                last = now;
-            }
-        });
-    }
-}
-
 pub fn build_app() -> rune::App<G> {
     let app = rune::App::new(AppSpec {
         scenes: stories::SCENES,
@@ -461,7 +421,11 @@ pub fn build_app() -> rune::App<G> {
             if (s.explorer || s.story == "index" || s.story == "rune-image--decode") && !s.images.is_loaded() {
                 s.images.enter(false);
             }
-            s.notes.tick(now, tx)
+            #[cfg(not(target_arch = "wasm32"))]
+            let moved = measure::tick(s, now, tx);
+            #[cfg(target_arch = "wasm32")]
+            let moved = false;
+            s.notes.tick(now, tx) || moved
         }),
         fonts: rune_theme_projectious::FONTS,
         families: rune_theme_projectious::FAMILIES,
@@ -477,7 +441,7 @@ pub fn build_app() -> rune::App<G> {
         s.popup_menu = Some(req);
     });
     #[cfg(not(target_arch = "wasm32"))]
-    let app = app.on_ready(frame_log::start);
+    let app = app.on_ready(measure::start);
     app
 }
 
@@ -581,6 +545,21 @@ mod tests {
         assert_eq!(press("toast-Saving", 0.1), "Download started, Saving changes…");
         assert_eq!(press("toast-Unsaved", 3.0), "Download started, Unsaved changes, Changes saved");
         assert_eq!(press("toast-Unsaved", 6.0), "Download started, Unsaved changes");
+    }
+
+    #[test]
+    fn the_measurement_visits_its_pages() {
+        let mut rt = open_story("page-cards");
+        rt.update(|s, tx| measure::toggle_run(s, tx));
+        rt.frame(0.1);
+        for id in measure::PAGES {
+            assert_eq!(rt.state.story, id);
+            rt.frame(12.0);
+        }
+        assert_eq!(rt.state.story, "index");
+        assert!(rt.state.run.is_none());
+        rt.frame(0.1);
+        assert_eq!(rt.state.notes.titles(), ["Measurement is done"]);
     }
 
     #[test]
