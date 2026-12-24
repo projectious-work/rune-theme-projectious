@@ -32,7 +32,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A generator that writes the brand values from a pinned brand release, and
   `scripts/check.sh`, which runs all local checks.
 - Project documents and the MIT License.
-- Company standards v4.1.0 and a machine-readable `roadmap.yaml`.
+- Company standards v4.2.0 and a machine-readable `roadmap.yaml`.
 - Frozen specifications in `docs/specs/`: the concept
   (`rune-theme-projectious@v1`), the architecture (`rune-theme-architecture@v1`)
   and the first feature, the theme foundation (`theme-foundation@v1` and
