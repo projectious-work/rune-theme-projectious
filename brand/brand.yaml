@@ -1,0 +1,700 @@
+# Canonical brand values, synchronized from the projectious.work design system
+# v2.1.1 supplied on 2026-08-10.
+#
+# The docs render from this file, so a page can never drift from the value it
+# documents. When a token changes, change it here and in assets/scss (the SCSS
+# is what actually styles the site) — the two are checked against each other by
+# scripts/check-tokens.sh.
+
+# Radix-convention step roles. Only 11 and 12 are text roles.
+stepRoles:
+  - App bg
+  - Subtle bg
+  - Elem bg
+  - Hover bg
+  - Active bg
+  - Subtle brd
+  - Border
+  - Strong brd
+  - Solid bg
+  - Solid hvr
+  - Lo text
+  - Hi text
+
+scales:
+  midnight:
+    name: Midnight
+    note: Primary. Structure, text, and the calm end of the system.
+    light:
+      ["#f8f9fb","#f0f3f8","#e2e9f2","#d3deec","#c3d1e3","#b0c1d6",
+       "#96abc6","#7490b2","#1d3352","#162944","#3a5a82","#142438"]
+    dark:
+      ["#0e1720","#131e2b","#1a2b3e","#20354d","#263f5a","#2e4b68",
+       "#3a5c7e","#4d7098","#1d3352","#2b4d78","#8aacc8","#c5daf0"]
+  orange:
+    name: Orange
+    note: Accent. Calls to action, active states, and emphasis. Used sparingly.
+    light:
+      ["#fef9f7","#fef0ea","#fde0d5","#fccebd","#f8baa5","#f0a48c",
+       "#e58a6e","#d86e4e","#e05232","#cc4528","#c04424","#6e2714"]
+    dark:
+      ["#1c110d","#271610","#3d1e13","#522616","#643019","#7a3c20",
+       "#974b28","#b85c32","#e05232","#ea7558","#f09878","#fcddd2"]
+  slate:
+    name: Slate
+    note: Secondary. Supporting text, borders, and neutral surfaces.
+    light:
+      ["#f9f9fa","#f1f2f4","#e6e8eb","#dadce0","#cdd0d5","#bec2c8",
+       "#adb2ba","#9299a4","#546a82","#4a5e74","#5c6f82","#1e2b38"]
+    dark:
+      ["#111416","#171b1f","#20262c","#283038","#303a43","#3a454f",
+       "#47545f","#5a6a78","#546a82","#627a92","#97a8b8","#d5dee8"]
+
+core:
+  - name: Primary
+    token: --color-primary
+    hex: "#1d3352"
+    use: Text, headings, primary surfaces
+  - name: Primary Light
+    token: --color-primary-light
+    hex: "#2b4d78"
+    use: Hover states, dark-mode primary
+  - name: Primary Dark
+    token: --color-primary-dark
+    hex: "#132440"
+    use: Dark backgrounds, navbar, code blocks
+  - name: Accent
+    token: --color-accent
+    hex: "#e05232"
+    use: CTAs, highlights, active states
+  - name: Accent Light
+    token: --color-accent-light
+    hex: "#ea7558"
+    use: Accent hover on dark, syntax strings
+  - name: Accent Dark
+    token: --color-accent-dark
+    hex: "#b84228"
+    use: Accent pressed state
+  - name: Accent Solid
+    token: --color-accent-solid
+    hex: "#cc4528"
+    use: Fill for solid controls with white text (4.72:1)
+  - name: Secondary
+    token: --color-secondary
+    hex: "#546a82"
+    use: Supporting text, borders
+
+# Semantic colours. Mode-specific by necessity: the light values are tuned for
+# dark text on a light tint and measure 2.6-3.7:1 as foregrounds on the dark app
+# surface. `onTint` is the foreground to use on the matching tint, where the
+# solid value does not clear AA. Ratios are measured against `tint`.
+semantic:
+  - role: Success
+    lightSolid: "#17945f"
+    lightTint: "#d1ebe0"
+    lightOnTint: "#17734c"
+    lightContrast: "5.03:1"
+    darkSolid: "#6cc090"
+    darkTint: "#16302a"
+    darkContrast: "6.43:1"
+    use: A completed, evidenced check
+  - role: Warning
+    lightSolid: "#ef8b0b"
+    lightTint: "#fff1e0"
+    lightOnTint: "#b3520c"
+    lightContrast: "5.01:1"
+    darkSolid: "#eda44a"
+    darkTint: "#3a2611"
+    darkContrast: "6.81:1"
+    use: A condition to assess. Gold, never the accent
+  - role: Danger
+    lightSolid: "#d92d20"
+    lightTint: "#fce8e8"
+    lightOnTint: "#b3261e"
+    lightContrast: "5.32:1"
+    darkSolid: "#f08b80"
+    darkTint: "#3a1c19"
+    darkContrast: "6.40:1"
+    use: A failure needing a next action
+  - role: Info
+    lightSolid: "#2563c9"
+    lightTint: "#dae2ec"
+    lightOnTint: "#2f5fa8"
+    lightContrast: "4.73:1"
+    darkSolid: "#8aacc8"
+    darkTint: "#1a2b3e"
+    darkContrast: "6.04:1"
+    use: Neutral context, no judgement
+
+# App surface and text aliases. Every scale step is available on its own; these
+# name the handful a consumer reaches for first. Contrast is against the mode's
+# own `bg`.
+surfaces:
+  - token: --color-bg
+    light: "#f8f9fb"
+    navy: "#132440"
+    deep: "#0e1720"
+    dark: "#0e1720"
+    step: midnight 1
+    use: Page canvas
+  - token: --color-surface
+    light: "#ffffff"
+    navy: "#1a2b3e"
+    deep: "#131e2b"
+    dark: "#131e2b"
+    step: white / midnight-dark 2
+    use: Cards, panels, elevated surfaces
+  - token: --color-text-primary
+    light: "#142438"
+    navy: "#c5daf0"
+    deep: "#c5daf0"
+    dark: "#c5daf0"
+    step: midnight 12
+    contrast: "14.89:1 / 12.62:1"
+    use: Body and heading text
+  - token: --color-text-secondary
+    light: "#546a82"
+    navy: "#97a8b8"
+    deep: "#97a8b8"
+    dark: "#97a8b8"
+    step: slate 9 / slate-dark 11
+    contrast: "5.30:1 / 7.41:1"
+    use: Supporting text
+  - token: --color-text-muted
+    light: "#5c6f82"
+    navy: "#97a8b8"
+    deep: "#97a8b8"
+    dark: "#97a8b8"
+    step: slate 11 / slate-dark 11
+    contrast: "4.92:1 / 7.41:1"
+    use: Captions and low-emphasis text
+  - token: --color-border
+    light: "#cdd0d5"
+    navy: "#2e4b68"
+    deep: "#263f5a"
+    dark: "#263f5a"
+    step: slate 5 / midnight-dark 5
+    use: Dividers and component borders
+
+# Breakpoints. Below `sm` is the base, not a breakpoint — see
+# docs/foundations/responsive.
+breakpoints:
+  - name: sm
+    value: 640
+    use: Large phone, landscape phone
+  - name: md
+    value: 768
+    use: Small tablet — the first two-column layout
+  - name: lg
+    value: 1024
+    use: Tablet landscape, small laptop — sidebars appear
+  - name: xl
+    value: 1280
+    use: Desktop — the 1100px measure is fully margined
+
+
+type:
+  - style: Display
+    size: 48
+    weight: 800
+    lh: "1.1"
+    family: Plus Jakarta Sans
+    sample: Redesigning work
+  - style: H1
+    size: 36
+    weight: 700
+    lh: "1.15"
+    family: Plus Jakarta Sans
+    sample: Agent-first consulting
+  - style: H2
+    size: 28
+    weight: 700
+    lh: "1.2"
+    family: Plus Jakarta Sans
+    sample: Composable infrastructure
+  - style: H3
+    size: 24
+    weight: 600
+    lh: "1.25"
+    family: Plus Jakarta Sans
+    sample: How the system fits together
+  - style: H4
+    size: 20
+    weight: 600
+    lh: "1.3"
+    family: Plus Jakarta Sans
+    sample: Working in the open
+  - style: H5
+    size: 17
+    weight: 600
+    lh: "1.35"
+    family: Plus Jakarta Sans
+    sample: Supporting detail
+  - style: Body L
+    size: 18
+    weight: 400
+    lh: "1.65"
+    family: Source Sans 3
+    sample: Augmenting people's strengths through composable Cloud · Agile · Agentic AI infrastructure.
+  - style: Body
+    size: 16
+    weight: 400
+    lh: "1.6"
+    family: Source Sans 3
+    sample: Direct, technical, humanistic, and restrained.
+  - style: Caption
+    size: 13
+    weight: 400
+    lh: "1.5"
+    family: Source Sans 3
+    sample: Figure 1 — pipeline stages and their policy gates.
+  - style: Overline
+    size: 12
+    weight: 600
+    lh: "1.3"
+    family: Source Sans 3
+    sample: SECTION LABEL
+  - style: Code
+    size: 14
+    weight: 400
+    lh: "1.6"
+    family: IBM Plex Mono
+    sample: 'createPipeline({ policy: "strict" })'
+
+spacing:
+  base: 4
+  steps: [4, 8, 12, 16, 24, 32, 48, 64, 96]
+
+radius:
+  - name: sm
+    value: 3px
+    use: Tags, chips, small indicators
+  - name: md
+    value: 6px
+    use: Buttons, inputs, code blocks
+  - name: lg
+    value: 9px
+    use: Cards, panels
+  - name: xl
+    value: 13px
+    use: Large panels, modals
+  - name: full
+    value: 9999px
+    use: Pills, avatars
+
+elevation:
+  - name: shadow-0
+    value: none
+    use: Flat surfaces, default
+  - name: shadow-1
+    value: 0 1px 3px rgba(0,0,0,0.06)
+    use: Cards under hover
+  - name: shadow-2
+    value: 0 4px 12px rgba(0,0,0,0.08)
+    use: Popovers and dropdowns
+  - name: shadow-3
+    value: 0 8px 24px rgba(0,0,0,0.12)
+    use: Modals
+
+elevationAppearances:
+  light:
+    surfaces: ["#f8f9fb", "#ffffff", "#ffffff", "#ffffff"]
+    rims: [none, none, none, none]
+  navy:
+    surfaces: ["#132440", "#1a2b3e", "#263f5a", "#2e4b68"]
+    rims: [none, "inset 0 1px 0 rgba(255,255,255,0.05)", "inset 0 1px 0 rgba(255,255,255,0.09)", "inset 0 1px 0 rgba(255,255,255,0.14)"]
+  deep:
+    surfaces: ["#0e1720", "#131e2b", "#20354d", "#2e4b68"]
+    rims: [none, "inset 0 1px 0 rgba(255,255,255,0.05)", "inset 0 1px 0 rgba(255,255,255,0.09)", "inset 0 1px 0 rgba(255,255,255,0.14)"]
+
+motion:
+  durations:
+    - name: micro
+      value: 100ms
+      use: Colour and opacity changes
+    - name: standard
+      value: 200ms
+      use: Most transitions — hover, focus, small moves
+    - name: expand
+      value: 300ms
+      use: Height and width changes, accordions
+    - name: page
+      value: 400ms
+      use: Route and view transitions
+  easing:
+    - name: ease-out
+      value: cubic-bezier(0.33, 1, 0.68, 1)
+      use: Entering — elements arriving on screen
+    - name: ease-in
+      value: cubic-bezier(0.32, 0, 0.67, 0)
+      use: Exiting — elements leaving screen
+
+fonts:
+  - family: Plus Jakarta Sans
+    weights: 400 · 500 · 600 · 700 · 800
+    role: Headings, display, buttons, navigation, wordmark
+    license: SIL OFL 1.1
+  - family: Source Sans 3
+    weights: 400 · 500 · 600
+    role: Body copy, UI labels, captions
+    license: SIL OFL 1.1
+  - family: IBM Plex Mono
+    weights: 400 · 500 · 600 · 700, upright and italic
+    role: Code, terminal output, data
+    license: SIL OFL 1.1
+
+syntax:
+  - token: Plain
+    step: syntax-plain
+    hex: "#c5daf0"
+    contrast: "11.74:1"
+  - token: Keywords
+    step: terminal bright magenta
+    hex: "#d491b4"
+    contrast: "7.32:1"
+    weight: 700
+  - token: Types and classes
+    step: success-dark
+    hex: "#6cc090"
+    contrast: "8.24:1"
+    weight: 600
+  - token: Functions
+    step: midnight-dark-11
+    hex: "#8aacc8"
+    contrast: "7.59:1"
+    weight: 500
+  - token: Strings
+    step: accent-light
+    hex: "#ea7558"
+    contrast: "5.76:1"
+  - token: Numbers
+    step: warning-dark
+    hex: "#e0a92a"
+    contrast: "8.50:1"
+  - token: Macros and decorators
+    step: terminal bright cyan
+    hex: "#74c0c9"
+    contrast: "8.71:1"
+    style: italic
+  - token: Operators
+    step: slate-11
+    hex: "#97a8b8"
+    contrast: "6.90:1"
+  - token: Comments
+    step: code-comment
+    hex: "#7d90a3"
+    contrast: "5.19:1"
+    style: italic
+  - token: Invalid and deprecated
+    step: terminal red
+    hex: "#e55b5b"
+    contrast: "5.15:1"
+    weight: 600
+
+# Optional light-panel companion. Real code and terminal chrome remain dark by
+# default; a component must opt in to these values and neutralise the base
+# `<pre>` background explicitly.
+syntaxLight:
+  surface: "#f4f5f7"
+  floor: "4.5:1"
+  roles:
+    - {role: Plain, token: --syntax-plain-light, hex: "#0f1c2e"}
+    - {role: Comments, token: --syntax-comment-light, hex: "#5e7082"}
+    - {role: Operators, token: --syntax-operator-light, hex: "#54697f"}
+    - {role: Keywords, token: --syntax-keyword-light, hex: "#c2117f"}
+    - {role: Types and classes, token: --syntax-type-light, hex: "#08804e"}
+    - {role: Functions, token: --syntax-function-light, hex: "#1668d8"}
+    - {role: Strings, token: --syntax-string-light, hex: "#c94208"}
+    - {role: Numbers, token: --syntax-number-light, hex: "#94620a"}
+    - {role: Decorators and macros, token: --syntax-macro-light, hex: "#0d7d82"}
+    - {role: Invalid, token: --syntax-invalid-light, hex: "#d81420"}
+
+# The dark terminal palette is the default and is measured against its own
+# surface. The optional light companion below is a separate complete palette,
+# not an automatic interface-mode substitution. Neither palette is a ramp.
+#
+# The bright ramp is the brand: where a hue already exists in the system, the
+# bright slot takes that step verbatim. The normal ramp has no brand equivalent
+# (the scales define one value per semantic role, not a dim and a bright), so
+# each normal slot is that step darkened until it reads a step back while still
+# clearing 4.5:1. Magenta and cyan exist in neither half of the brand.
+#
+# Ratios are measured against `surface`. Everything except ANSI 0 clears 4.5:1;
+# the measured floor is 4.95:1.
+terminal:
+  surface: "#0e1720"
+  floor: "4.95:1"
+  ansi:
+    - slot: 0
+      name: black
+      normal: "#0e1720"
+      normalContrast: "—"
+      bright: "#2e4b68"
+      brightContrast: "2.00:1"
+      source: midnight-dark-1 / midnight-dark-6
+      note: Box drawing and rules, not text — deliberately below the floor.
+    - slot: 1
+      name: red
+      normal: "#e55b5b"
+      normalContrast: "5.15:1"
+      bright: "#f08b80"
+      brightContrast: "7.49:1"
+      source: bright = danger-dark
+      note: Never the accent — an error and the brand must not look alike.
+    - slot: 2
+      name: green
+      normal: "#3f9d74"
+      normalContrast: "5.41:1"
+      bright: "#6cc090"
+      brightContrast: "8.24:1"
+      source: bright = success-dark
+      note: ""
+    - slot: 3
+      name: yellow
+      normal: "#c08a1e"
+      normalContrast: "5.93:1"
+      bright: "#e0a92a"
+      brightContrast: "8.50:1"
+      source: bright = warning-dark
+      note: Gold, matching the warning role in the interface.
+    - slot: 4
+      name: blue
+      normal: "#6289b3"
+      normalContrast: "4.95:1"
+      bright: "#8aacc8"
+      brightContrast: "7.59:1"
+      source: bright = midnight-dark-11
+      note: ""
+    - slot: 5
+      name: magenta
+      normal: "#bd6d96"
+      normalContrast: "4.98:1"
+      bright: "#d491b4"
+      brightContrast: "7.32:1"
+      source: terminal-only
+      note: The brand defines no magenta; this slot exists only here.
+    - slot: 6
+      name: cyan
+      normal: "#3f97a3"
+      normalContrast: "5.31:1"
+      bright: "#74c0c9"
+      brightContrast: "8.71:1"
+      source: terminal-only
+      note: The brand defines no cyan; this slot exists only here.
+    - slot: 7
+      name: white
+      normal: "#97a8b8"
+      normalContrast: "7.41:1"
+      bright: "#c5daf0"
+      brightContrast: "12.62:1"
+      source: slate-dark-11 / midnight-dark-12
+      note: ""
+  chrome:
+    - role: Background
+      hex: "#0e1720"
+      contrast: the surface
+    - role: Foreground
+      hex: "#c5daf0"
+      contrast: "12.62:1"
+    - role: Cursor
+      hex: "#e05232"
+      contrast: "4.67:1"
+    - role: Cursor text
+      hex: "#0e1720"
+      contrast: "4.67:1 on the cursor"
+    - role: Selection background
+      hex: "#20354d"
+      contrast: "—"
+    - role: Selection text
+      hex: "#c5daf0"
+      contrast: "8.74:1"
+    - role: Dim / comment
+      hex: "#72889d"
+      contrast: "4.93:1"
+    - role: Status bar surface
+      hex: "#131e2b"
+      contrast: "—"
+    - role: Status bar text
+      hex: "#c5daf0"
+      contrast: "11.74:1"
+    - role: Inactive tab and pane label
+      hex: "#7b8da3"
+      contrast: "4.95:1"
+    - role: Active tab fill
+      hex: "#e05232"
+      contrast: "4.67:1 with #0e1720 text"
+    - role: Active pane border
+      hex: "#e05232"
+      contrast: "4.67:1"
+    - role: Inactive pane border
+      hex: "#7b8da3"
+      contrast: "5.32:1"
+
+# Optional light terminal companion for a deliberately light specimen. It does
+# not replace the dark terminal default and is never selected automatically.
+terminalLight:
+  surface: "#f4f5f7"
+  textFloor: "4.5:1 for the eight base tones"
+  uiFloor: "3:1 for bright slots, cursor, and chrome"
+  ansi:
+    - {slot: 0, name: black, hex: "#1e2b38"}
+    - {slot: 1, name: red, hex: "#b8352f"}
+    - {slot: 2, name: green, hex: "#276754"}
+    - {slot: 3, name: yellow, hex: "#8b6508"}
+    - {slot: 4, name: blue, hex: "#3a5a82"}
+    - {slot: 5, name: magenta, hex: "#8a3f6e"}
+    - {slot: 6, name: cyan, hex: "#1c6b6b"}
+    - {slot: 7, name: white, hex: "#546a82"}
+    - {slot: 8, name: bright-black, hex: "#4a5e74"}
+    - {slot: 9, name: bright-red, hex: "#a8261c"}
+    - {slot: 10, name: bright-green, hex: "#1f7a52"}
+    - {slot: 11, name: bright-yellow, hex: "#6f5106"}
+    - {slot: 12, name: bright-blue, hex: "#1d3352"}
+    - {slot: 13, name: bright-magenta, hex: "#752f5c"}
+    - {slot: 14, name: bright-cyan, hex: "#125555"}
+    - {slot: 15, name: bright-white, hex: "#142438"}
+  chrome:
+    background: "#f4f5f7"
+    foreground: "#142438"
+    cursor: "#e05232"
+    cursorText: "#f4f5f7"
+    selectionBackground: "#dae2ec"
+    selectionText: "#142438"
+    dimComment: "#5c6f82"
+    statusBarSurface: "#e6e8eb"
+    statusBarText: "#142438"
+    inactiveTabAndPaneLabel: "#4a5e74"
+    activeTabFill: "#e05232"
+    activeTabText: "#0e1720"
+    activePaneBorder: "#e05232"
+    inactivePaneBorder: "#adb2ba"
+
+# Syntax scopes.
+#
+# IDEs do not define six token types; the Language Server Protocol defines 22
+# semantic token types plus 10 modifiers, and TextMate — the grammar model
+# behind VS Code, Sublime and most highlighters — defines 11 root scopes with
+# a deep sub-scope tree beneath each.
+#
+# Hue assignment is set by perceptual distance, not by taste. Keywords and
+# operators once measured ΔE2000 5.2 apart — the same colour for reading
+# purposes — because both sat in the blue-grey band at the same lightness. Only
+# the three neutrals (plain, operators, comments) live in that band now,
+# separated by lightness alone; every chromatic role holds its own hue.
+#
+# A good theme does NOT answer that with 22 colours. It groups scopes into a
+# handful of *roles* and lets weight and slant carry the rest, because colour
+# stops being a signal once there is too much of it. This maps the two scope
+# vocabularies onto ten roles, each an existing brand or terminal value — no
+# new colour is introduced.
+#
+# Ratios are measured against the code surface, midnight-dark-2 (#131e2b).
+syntaxScopes:
+  surface: "#131e2b"
+  floor: "4.79:1"
+  roles:
+    - role: Plain and variables
+      hex: "#c5daf0"
+      contrast: "11.74:1"
+      step: midnight-dark-12
+      lsp: variable · parameter · property · enumMember
+      textmate: variable · variable.parameter · variable.other
+      chroma: .n .nv .nx .py .vc .vg .vi
+      note: The default. Anything the reader does not need to pick out.
+    - role: Keywords and modifiers
+      hex: "#d491b4"
+      contrast: "6.82:1"
+      step: terminal magenta (bright)
+      lsp: keyword · modifier
+      textmate: keyword.control · storage.modifier · storage.type
+      chroma: .k .kc .kd .kn .kp .kr .nt .na
+      note: Also structural keys — a YAML key is the keyword of its line.
+    - role: Types and classes
+      hex: "#6cc090"
+      contrast: "7.67:1"
+      step: terminal green (bright)
+      lsp: type · class · struct · interface · enum · typeParameter · namespace
+      textmate: entity.name.type · entity.name.class · support.class
+      chroma: .kt .nc .nn .ne .bp
+      note: Green, not cyan, because types are referenced on nearly every line
+        of typed code and the most frequent role should hold the best-separated
+        hue — 29.9 ΔE2000 from plain text, against cyan's 17.3.
+    - role: Functions and methods
+      hex: "#8aacc8"
+      contrast: "7.06:1"
+      step: midnight-dark-11 / terminal blue (bright)
+      lsp: function · method
+      textmate: entity.name.function · support.function
+      chroma: .nf .fm
+      note: Callables use the established informational blue, leaving yellow
+        exclusively to numbers and constants.
+    - role: Decorators and macros
+      hex: "#74c0c9"
+      contrast: "8.11:1"
+      step: terminal cyan (bright)
+      lsp: macro · decorator · event
+      textmate: entity.name.tag · meta.decorator · support.macro
+      chroma: .nd .ni .nl .cp .cpf
+      note: Cyan sits closer to plain text than green does, which is affordable
+        here because decorators are rare. Code that runs at a different time
+        from the code around it —
+        including C preprocessor directives and Rust attributes, which Chroma
+        files under Comment.Preproc but which are macros, not commentary.
+    - role: Strings
+      hex: "#ea7558"
+      contrast: "5.76:1"
+      step: orange-dark-10
+      lsp: string
+      textmate: string.quoted · string.interpolated · string.regexp
+      chroma: .s .s1 .s2 .sa .sb .sc .se .sh .si .sr .ss .sx .dl
+      note: Interpolation delimiters take the operator colour, so the
+        expression inside stays readable as code.
+    - role: Numbers and constants
+      hex: "#e0a92a"
+      contrast: "8.50:1"
+      step: warning-dark
+      lsp: number · regexp
+      textmate: constant.numeric · constant.language · constant.character
+      chroma: .m .mb .mf .mh .mi .mo .il .no
+      note: Literal values, including true/false/nil.
+    - role: Operators and punctuation
+      hex: "#97a8b8"
+      contrast: "6.90:1"
+      step: slate-dark-11
+      lsp: operator
+      textmate: keyword.operator · punctuation
+      chroma: .o .ow .p
+      note: Present but recessive — structure you read past, not at.
+    - role: Comments
+      hex: "#7d90a3"
+      contrast: "5.19:1"
+      step: code-comment
+      lsp: comment
+      textmate: comment.line · comment.block · comment.block.documentation
+      chroma: .c .ch .cm .c1 .cs .sd
+      note: Italic. The only role with no scale step of its own. Documentation
+        comments belong here even though Chroma files them under String.Doc —
+        a docstring is documentation, not data.
+    - role: Invalid and deprecated
+      hex: "#e55b5b"
+      contrast: "4.79:1"
+      step: terminal red (normal)
+      lsp: (modifier) deprecated
+      textmate: invalid.illegal · invalid.deprecated
+      chroma: .err
+      note: Deprecated is struck through as well as coloured — the state does
+        not depend on hue.
+  modifiers:
+    - modifier: declaration · definition
+      treatment: Weight 500
+      why: Where a name is introduced, distinguished from where it is used.
+    - modifier: deprecated
+      treatment: Line-through
+      why: A state, not a category — it must survive greyscale.
+    - modifier: documentation
+      treatment: Italic, comment colour
+      why: Doc comments are comments; they are not a separate hue.
+    - modifier: readonly · static · abstract · async · defaultLibrary
+      treatment: No distinct colour
+      why: Ten modifiers times ten roles is a hundred combinations. Colour
+        cannot carry that, and a theme that tries becomes unreadable.

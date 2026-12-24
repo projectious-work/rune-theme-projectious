@@ -1,0 +1,21 @@
+# An application outside the workspace that depends on the theme as consumers do (TFN-003).
+# tests/consumer.rs checks it. The Rune revision must equal the one in the root Cargo.toml.
+[workspace]
+
+[package]
+name = "consumer"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", default-features = false }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", default-features = false }
+rune-theme-projectious = { path = "../.." }
+
+# The same profile as the root Cargo.toml, so that both builds share the compiled Rune.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

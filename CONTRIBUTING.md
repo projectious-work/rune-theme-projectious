@@ -26,29 +26,72 @@ To work on the documentation without the container, install Hugo Extended
 ./scripts/build-docs.sh    # production build into docs-site/public/
 ```
 
-There is no Rust code yet. Build, test and lint commands will be added here
-with the crate.
+The theme needs the Rust toolchain in `rust-toolchain.toml`, which `rustup`
+installs by itself. The first build compiles Rune and takes 6 to 20 minutes;
+later builds take seconds. Python 3.11 or newer is needed for the checks.
+
+```sh
+cargo test                                # tests, without a window
+cargo run --example consumer-minimal      # a small application
+cargo run --release --example switch-cost # cost of an appearance change
+```
+
+### Demo application
+
+`demo/kitchen-sink/` shows every standard component of Rune in this theme, and
+`demo/` itself measures frame times. Both are in a separate Cargo workspace, so
+`check.sh` does not build them.
+
+```sh
+./scripts/demo-macos.sh          # on macOS: build, check and open the kitchen sink
+./scripts/demo-macos.sh --measure # the same, but open the measuring window
+./scripts/demo-web.sh            # in the dev container: build for the browser
+./scripts/demo-web.sh --serve    # on any machine: open the built page
+```
+
+`demo-macos.sh` needs only the Apple command line tools; without `rustup` it
+installs Rust inside `demo/target/`. If a step fails, the report names it and
+holds the error.
+
+## Brand values
+
+`src/brand.rs` is generated from the files in `brand/`; do not edit it. To adopt
+a brand release:
+
+1. Copy its `src/data/brand.yaml` and
+   `src/static/downloads/tokens/tokens.json` to `brand/`, unchanged.
+2. Update the tag, commit and SHA-256 in `brand/source.toml`.
+3. Compare `brand/supplement.toml` with the documentation of the release.
+4. Run `cargo run -p xtask -- brand-tokens`, and update `compatibility.toml`.
+
+`src/mapping.rs` assigns the values to the fields of Rune's `Kit`.
+`docs/token-coverage.toml` lists the origin of every field and each known
+deviation; the tests fail if it does not match.
 
 ## Standards
 
 This repository follows the projectious.work
 [standards](https://github.com/projectious-work/standards), vendored in
 `.standards/`. The choices made here are in `standards.toml`: the `library`
-profile covers the planned crate, and `documentation` covers `docs-site/`.
+profile covers the crate, and `documentation` covers `docs-site/`.
 
 Do not edit `.standards/`, the `s-*` skills or the marked block in `AGENTS.md`.
 They are generated. To update them, run `standards.py install` from a newer
 standards release.
 
-Before a pull request, run the checks for what you changed:
+Before a pull request, run the checks. `check.sh` needs no network once the
+dependencies are present; the other commands are for shell scripts and the site:
 
 ```sh
-python3 .standards/standards.py check
+./scripts/check.sh
 python3 .standards/standards.py check-specs --base main
 shellcheck scripts/*.sh
 shfmt -i 2 -ci -d scripts/*.sh
 ./scripts/build-docs.sh
 ```
+
+When dependencies change, also run `cargo deny check licenses advisories sources`,
+which may use the network.
 
 ## Rules for theme changes
 

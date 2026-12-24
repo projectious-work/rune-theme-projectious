@@ -1,0 +1,300 @@
+//! Assigns brand values to `Kit` fields, for one appearance.
+//!
+//! Every value is assigned by its purpose. `docs/token-coverage.toml` lists the origin of each
+//! field, also of those that keep the value Rune derives.
+
+use rune::{Anim, Color, Curve, Easing, Family, Shadow, Spring, TextStyle};
+use rune_kit::{
+    ButtonMetrics, BySize, CheckboxColors, FieldMetrics, FocusRingMetrics, IconButtonMetrics, Kit,
+    Motion, PaletteFocus, PaletteSeed, StateColors,
+};
+
+use crate::appearance::Appearance;
+use crate::brand::{self, Shades};
+
+/// The brand's family for headings, titles and button labels; `crate::FONTS` has its file.
+const HEADING_FAMILY: &str = "Plus Jakarta Sans";
+
+/// Heights of controls from mini to extra large. The two smallest are proposals for toolbars and dense
+/// rows, because the brand's smallest control is 32 high.
+const CONTROL_HEIGHTS: BySize<f32> = BySize {
+    mini: 20.0,
+    small: 24.0,
+    regular: brand::CONTROL_HEIGHT_REGULAR,
+    large: brand::CONTROL_HEIGHT_LARGE,
+    extra_large: brand::CONTROL_HEIGHT_EXTRA_LARGE,
+};
+
+/// The complete `Kit` of an appearance.
+///
+/// Rune derives translucent colours for the current blend mode, so call this inside
+/// `rune::theme::with_blend`.
+pub(crate) fn kit(appearance: Appearance) -> Kit {
+    let colour = |shades| shade(appearance, shades);
+    let seed = PaletteSeed {
+        bg: colour(brand::PAGE),
+        fg: colour(brand::TEXT_PRIMARY),
+        accent: colour(brand::ACCENT),
+    };
+    let focus = PaletteFocus::Custom(colour(brand::FOCUS));
+
+    let mut kit = Kit::from_palette_focus(seed, focus);
+    kit.dark = appearance.is_dark();
+    surfaces(&mut kit, colour);
+    text_and_icons(&mut kit, colour);
+    borders_and_accent(&mut kit, colour);
+    states(&mut kit, colour);
+    radii(&mut kit);
+    type_scale(&mut kit);
+    motion(&mut kit);
+    controls(&mut kit);
+    focus_ring(&mut kit);
+    elevation(&mut kit);
+    kit
+}
+
+fn shade(appearance: Appearance, shades: Shades) -> Color {
+    Color::srgb(match appearance {
+        Appearance::Light => shades.light,
+        Appearance::NavyDark => shades.navy,
+        Appearance::DeepDark => shades.deep,
+    })
+}
+
+fn surfaces(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
+    let c = &mut kit.c;
+
+    let page = colour(brand::PAGE);
+    c.page = page;
+    c.bg_base = page;
+    c.bg_deep = page;
+
+    let surface = colour(brand::SURFACE);
+    c.layer_01 = surface;
+    c.surface_raised = surface;
+    c.surface_raised_base = surface;
+    c.surface_weak = surface;
+    c.bg_button_neutral = surface;
+
+    let second = colour(brand::LAYER_02);
+    c.layer_02 = second;
+    c.surface_base = second;
+    c.surface_disabled = second;
+
+    let third = colour(brand::LAYER_03);
+    c.layer_03 = third;
+    c.surface_raised_hover = third;
+}
+
+fn text_and_icons(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
+    let c = &mut kit.c;
+
+    let primary = colour(brand::TEXT_PRIMARY);
+    c.text_base = primary;
+    c.text_strong = primary;
+    c.icon_base = primary;
+    c.std_text = primary;
+    c.std_icon_strong = primary;
+    // Contrast fills carry the page or surface colour as their text.
+    c.bg_contrast = primary;
+    c.bg_inverse = primary;
+    c.surface_float = primary;
+
+    let secondary = colour(brand::TEXT_SECONDARY);
+    c.text_muted = secondary;
+    c.text_weak = secondary;
+    c.icon_muted = secondary;
+    c.std_icon = secondary;
+
+    let muted = colour(brand::TEXT_MUTED);
+    c.text_faint = muted;
+    c.icon_faint = muted;
+    c.icon_weaker = muted;
+
+    let on_contrast = colour(brand::ON_CONTRAST);
+    c.text_contrast = on_contrast;
+    c.text_inverse = on_contrast;
+    c.text_invert_strong = on_contrast;
+    c.icon_contrast = on_contrast;
+    c.icon_inverse = on_contrast;
+    c.std_icon_invert = on_contrast;
+
+    let on_accent = colour(brand::ON_ACCENT);
+    c.submit_fg = on_accent;
+    c.submit_icon = on_accent;
+    c.knob = on_accent;
+    c.knob_on = on_accent;
+}
+
+fn borders_and_accent(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
+    let c = &mut kit.c;
+
+    // Rune draws dividers and outline buttons in `border_muted`, so both have the quiet border.
+    let border = colour(brand::BORDER);
+    c.border_base = border;
+    c.std_border = border;
+    c.border_muted = border;
+    c.border_disabled = border;
+
+    // The brand's border is too weak for the edge of a control (design-layer@v1 of
+    // rune-kit-extended: at least 3 to 1). Rune draws a switch that is off in `layer_04`.
+    let edge = colour(brand::CONTROL_EDGE);
+    c.border_weak = edge;
+    c.border_strong = edge;
+    c.border_hover = edge;
+    c.layer_04 = edge;
+
+    c.border_focus = colour(brand::FOCUS);
+
+    c.border_active = colour(brand::ACCENT);
+
+    // Rune fills submit buttons with `bg_icon_button_contrast`.
+    c.bg_accent = colour(brand::ACCENT_SOLID);
+    c.bg_icon_button_contrast = colour(brand::ACCENT_SOLID);
+    c.icon_accent = colour(brand::ACCENT);
+    c.text_accent = colour(brand::ACCENT_TEXT);
+}
+
+fn states(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
+    let assign = |state: &mut StateColors, tint, on_tint| {
+        state.bg = colour(tint);
+        state.fg = colour(on_tint);
+        state.icon = colour(on_tint);
+    };
+    let c = &mut kit.c;
+    assign(&mut c.success, brand::SUCCESS_TINT, brand::SUCCESS_ON_TINT);
+    assign(&mut c.warning, brand::WARNING_TINT, brand::WARNING_ON_TINT);
+    assign(&mut c.danger, brand::DANGER_TINT, brand::DANGER_ON_TINT);
+    assign(&mut c.info, brand::INFO_TINT, brand::INFO_ON_TINT);
+}
+
+fn radii(kit: &mut Kit) {
+    // The brand has four steps for Rune's five; its smallest serves both xs and sm.
+    kit.radius.xs = brand::RADIUS_SM;
+    kit.radius.sm = brand::RADIUS_SM;
+    kit.radius.md = brand::RADIUS_MD;
+    kit.radius.lg = brand::RADIUS_LG;
+    kit.radius.xl = brand::RADIUS_XL;
+}
+
+/// The brand's families. Text without a family of its own is in the application's sans or mono
+/// slot, which [`crate::FAMILIES`] fills; a missing heading family falls back to the sans slot.
+fn type_scale(kit: &mut Kit) {
+    let title = |style: TextStyle| TextStyle {
+        family: Family::Named(HEADING_FAMILY),
+        ..style
+    };
+    let ty = &mut kit.ty;
+    // Source Sans 3 is small for its size, so controls get 14 instead of Rune's 13.
+    ty.ui = TextStyle::new(14.0, 400.0).lh(20.0);
+    ty.ui_compact = ty.ui.lh(16.0);
+    ty.ui_medium = title(TextStyle::new(13.0, 500.0).lh(20.0));
+    ty.small = TextStyle::new(12.0, 400.0).lh(14.0);
+    ty.small_medium = TextStyle::new(12.0, 600.0).lh(14.0);
+    ty.body = TextStyle::new(15.0, 400.0).lh(22.0);
+    ty.body_medium = title(TextStyle::new(14.0, 600.0).lh(21.0));
+    ty.text_small = TextStyle::new(14.0, 400.0).lh(20.0);
+    ty.text_small_medium = TextStyle::new(14.0, 600.0).lh(20.0);
+    ty.text_xsmall = TextStyle::new(13.0, 400.0).lh(18.0);
+    ty.text_xsmall_medium = TextStyle::new(13.0, 600.0).lh(18.0);
+    ty.mono = TextStyle::new(13.0, 400.0).mono().lh(20.0);
+}
+
+fn motion(kit: &mut Kit) {
+    let [x1, y1, x2, y2] = brand::EASE_OUT;
+    let ease = |duration| Anim::new(Curve::tween(duration, Easing::cubic(x1, y1, x2, y2)));
+    let (hover, press) = (ease(brand::STANDARD), ease(brand::MICRO));
+    let settle = |duration| Spring {
+        duration,
+        bounce: 0.0,
+    };
+    let base = Motion {
+        control: settle(brand::STANDARD),
+        overlay: settle(brand::STANDARD),
+        disclosure: settle(brand::EXPAND),
+        ..Motion::default()
+    };
+    kit.motion = base.hover_motion(hover, hover).press_motion(press, press);
+}
+
+fn controls(kit: &mut Kit) {
+    let h = CONTROL_HEIGHTS;
+    let (small, medium) = (kit.radius.sm, kit.radius.md);
+    let button = |height, padding_x, radius, icon| ButtonMetrics {
+        height,
+        padding_x,
+        radius,
+        icon,
+    };
+    kit.metrics.button = Some(BySize {
+        mini: button(h.mini, 8.0, small, 12.0),
+        small: button(h.small, 8.0, small, 14.0),
+        regular: button(h.regular, 12.0, medium, 16.0),
+        large: button(h.large, 16.0, medium, 16.0),
+        extra_large: button(h.extra_large, 24.0, medium, 20.0),
+    });
+    let icon_button = |size, radius, icon| IconButtonMetrics { size, radius, icon };
+    kit.metrics.icon_button = Some(BySize {
+        mini: icon_button(h.mini, small, 12.0),
+        small: icon_button(h.small, small, 16.0),
+        regular: icon_button(h.regular, medium, 16.0),
+        large: icon_button(h.large, medium, 20.0),
+        extra_large: icon_button(h.extra_large, medium, 24.0),
+    });
+    // Checked like a radio button or switch; Rune's own checked box is paler than an empty one.
+    kit.metrics.checkbox = Some(CheckboxColors {
+        fill: kit.c.bg_accent,
+        border: kit.c.bg_accent,
+        mark: kit.c.submit_icon,
+        ..CheckboxColors::kit(kit)
+    });
+}
+
+/// The brand's shadows. Rune draws the edge of cards, popups, buttons and fields as part of their
+/// shadow, so each list has an edge from the palette of `kit`: call this again when it changes.
+pub(crate) fn elevation(kit: &mut Kit) {
+    let black = kit.c.black;
+    let drop = |[y, blur, alpha]: [f32; 3]| Shadow {
+        y,
+        blur,
+        color: black.alpha(alpha),
+        ..Shadow::default()
+    };
+    let edge = |color| Shadow {
+        spread: 1.0,
+        color,
+        ..Shadow::default()
+    };
+    let quiet = edge(kit.c.border_base);
+    let control = edge(kit.c.border_weak);
+
+    // Rune would paint every edge in one colour; here controls have a stronger one.
+    kit.ring = None;
+    let e = &mut kit.elevation;
+    e.raised = vec![drop(brand::SHADOW_1), quiet];
+    e.floating = vec![drop(brand::SHADOW_2), quiet];
+    e.overlay = vec![drop(brand::SHADOW_3), quiet];
+    e.md = vec![drop(brand::SHADOW_2), quiet];
+    e.button_neutral = vec![control];
+    e.button_contrast = Vec::new();
+    e.elements = vec![drop(brand::SHADOW_1)];
+    e.switch_off = Vec::new();
+    e.switch_on = Vec::new();
+    e.knob = vec![drop(brand::SHADOW_1)];
+    kit.elevation = std::mem::take(&mut kit.elevation).with_input(vec![control]);
+}
+
+/// The brand's strong focus ring. The field takes the radii of `kit`, so assign those first.
+fn focus_ring(kit: &mut Kit) {
+    kit.metrics.focus_ring = Some(FocusRingMetrics {
+        width: brand::FOCUS_RING_WIDTH,
+        offset: brand::FOCUS_RING_OFFSET,
+    });
+    kit.metrics.field = Some(FieldMetrics {
+        height: CONTROL_HEIGHTS.regular,
+        large_height: CONTROL_HEIGHTS.large,
+        focus_width: brand::FOCUS_RING_WIDTH,
+        focus_offset: brand::FOCUS_RING_OFFSET,
+        ..FieldMetrics::kit(kit)
+    });
+}

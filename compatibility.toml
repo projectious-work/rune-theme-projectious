@@ -1,0 +1,11 @@
+# Combinations that were tested together (RTA-044). scripts/check.sh compares this file with
+# Cargo.lock, rust-toolchain.toml and brand/source.toml.
+schema = 1
+toolchain = "1.99.1"
+
+[[combination]]
+rune = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a"
+extended = "none"
+brand = "v3.0.2"
+features = []
+status = "tested on Linux"

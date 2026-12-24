@@ -59,5 +59,5 @@ a decision about what to ship.
 
 | Source | Revision |
 |---|---|
-| Rune | [`834d403`](https://github.com/anomalyco/rune/commit/834d403ecb1afe59c8ede55881e1de23bc844483) |
+| Rune | [`6e57ad7`](https://github.com/anomalyco/rune/commit/6e57ad774e94b3409cd24ba138678b43e7e9ff5a) |
 | Brand | [v3.0.2](https://github.com/projectious-work/brand/releases/tag/v3.0.2) (`b8b6b4e`) |

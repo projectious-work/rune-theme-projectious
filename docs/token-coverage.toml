@@ -1,0 +1,1014 @@
+# The origin of every field of Rune's Kit in this theme, and every known deviation (RTA-020, RTA-036).
+#
+# [[value]]: origin "brand" with the token, a path in brand/brand.yaml or an entry of
+# brand/supplement.toml; or origin "derived" with the rule. A derived value is a proposal until the
+# brand owner approves it. Sorted by path.
+# [[deviation]]: where the theme breaks a brand rule or a WCAG 2.2 contrast minimum. ratio gives the
+# measured contrast, rounded down. Sorted by target and against.
+#
+# tests/coverage.rs compares this file with the Kit and the specification theme-foundation@v2.
+
+[[value]]
+path = "blend_over"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.bg_accent"
+origin = "brand"
+token = { light = "core[name=Accent Solid].hex", navy = "core[name=Accent Solid].hex", deep = "core[name=Accent Solid].hex" }
+
+[[value]]
+path = "c.bg_base"
+origin = "brand"
+token = { light = "surfaces[token=--color-bg].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.bg_button_neutral"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].navy", deep = "surfaces[token=--color-surface].deep" }
+
+[[value]]
+path = "c.bg_contrast"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.bg_deep"
+origin = "brand"
+token = { light = "surfaces[token=--color-bg].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.bg_icon_button_contrast"
+origin = "brand"
+token = { light = "core[name=Accent Solid].hex", navy = "core[name=Accent Solid].hex", deep = "core[name=Accent Solid].hex" }
+
+[[value]]
+path = "c.bg_inverse"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.black"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.border_active"
+origin = "brand"
+token = { light = "core[name=Accent].hex", navy = "core[name=Accent].hex", deep = "core[name=Accent].hex" }
+
+[[value]]
+path = "c.border_base"
+origin = "brand"
+token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token=--color-border].navy", deep = "surfaces[token=--color-border].deep" }
+
+[[value]]
+path = "c.border_disabled"
+origin = "brand"
+token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token=--color-border].navy", deep = "surfaces[token=--color-border].deep" }
+
+[[value]]
+path = "c.border_focus"
+origin = "brand"
+token = { light = "scales.midnight.light.9", navy = "scales.midnight.dark.12", deep = "scales.midnight.dark.12" }
+
+[[value]]
+path = "c.border_hover"
+origin = "brand"
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+
+[[value]]
+path = "c.border_muted"
+origin = "brand"
+token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token=--color-border].navy", deep = "surfaces[token=--color-border].deep" }
+
+[[value]]
+path = "c.border_strong"
+origin = "brand"
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+
+[[value]]
+path = "c.border_weak"
+origin = "brand"
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+
+[[value]]
+path = "c.contrast_hover"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.contrast_pressed"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.danger.bg"
+origin = "brand"
+token = { light = "semantic[role=Danger].lightTint", navy = "semantic[role=Danger].darkTint", deep = "semantic[role=Danger].darkTint" }
+
+[[value]]
+path = "c.danger.border"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.danger.fg"
+origin = "brand"
+token = { light = "semantic[role=Danger].lightOnTint", navy = "semantic[role=Danger].darkSolid", deep = "semantic[role=Danger].darkSolid" }
+
+[[value]]
+path = "c.danger.icon"
+origin = "brand"
+token = { light = "semantic[role=Danger].lightOnTint", navy = "semantic[role=Danger].darkSolid", deep = "semantic[role=Danger].darkSolid" }
+
+[[value]]
+path = "c.depth_bottom"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.depth_top"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.hover"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.icon_accent"
+origin = "brand"
+token = { light = "core[name=Accent].hex", navy = "core[name=Accent].hex", deep = "core[name=Accent].hex" }
+
+[[value]]
+path = "c.icon_base"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.icon_contrast"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.icon_faint"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-muted].light", navy = "surfaces[token=--color-text-muted].navy", deep = "surfaces[token=--color-text-muted].deep" }
+
+[[value]]
+path = "c.icon_inverse"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.icon_muted"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-secondary].light", navy = "surfaces[token=--color-text-secondary].navy", deep = "surfaces[token=--color-text-secondary].deep" }
+
+[[value]]
+path = "c.icon_weaker"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-muted].light", navy = "surfaces[token=--color-text-muted].navy", deep = "surfaces[token=--color-text-muted].deep" }
+
+[[value]]
+path = "c.info.bg"
+origin = "brand"
+token = { light = "semantic[role=Info].lightTint", navy = "semantic[role=Info].darkTint", deep = "semantic[role=Info].darkTint" }
+
+[[value]]
+path = "c.info.border"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.info.fg"
+origin = "brand"
+token = { light = "semantic[role=Info].lightOnTint", navy = "semantic[role=Info].darkSolid", deep = "semantic[role=Info].darkSolid" }
+
+[[value]]
+path = "c.info.icon"
+origin = "brand"
+token = { light = "semantic[role=Info].lightOnTint", navy = "semantic[role=Info].darkSolid", deep = "semantic[role=Info].darkSolid" }
+
+[[value]]
+path = "c.knob"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
+
+[[value]]
+path = "c.knob_on"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
+
+[[value]]
+path = "c.layer_01"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].navy", deep = "surfaces[token=--color-surface].deep" }
+
+[[value]]
+path = "c.layer_02"
+origin = "brand"
+token = { light = "scales.midnight.light.2", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.3" }
+
+[[value]]
+path = "c.layer_03"
+origin = "brand"
+token = { light = "scales.midnight.light.3", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.4" }
+
+[[value]]
+path = "c.layer_04"
+origin = "brand"
+token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+
+[[value]]
+path = "c.page"
+origin = "brand"
+token = { light = "surfaces[token=--color-bg].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.pressed"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.scrim"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.std_border"
+origin = "brand"
+token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token=--color-border].navy", deep = "surfaces[token=--color-border].deep" }
+
+[[value]]
+path = "c.std_icon"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-secondary].light", navy = "surfaces[token=--color-text-secondary].navy", deep = "surfaces[token=--color-text-secondary].deep" }
+
+[[value]]
+path = "c.std_icon_invert"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.std_icon_strong"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.std_text"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.submit_fg"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
+
+[[value]]
+path = "c.submit_highlight"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.submit_hover"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.submit_icon"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].light", deep = "surfaces[token=--color-surface].light" }
+
+[[value]]
+path = "c.success.bg"
+origin = "brand"
+token = { light = "semantic[role=Success].lightTint", navy = "semantic[role=Success].darkTint", deep = "semantic[role=Success].darkTint" }
+
+[[value]]
+path = "c.success.border"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.success.fg"
+origin = "brand"
+token = { light = "semantic[role=Success].lightOnTint", navy = "semantic[role=Success].darkSolid", deep = "semantic[role=Success].darkSolid" }
+
+[[value]]
+path = "c.success.icon"
+origin = "brand"
+token = { light = "semantic[role=Success].lightOnTint", navy = "semantic[role=Success].darkSolid", deep = "semantic[role=Success].darkSolid" }
+
+[[value]]
+path = "c.surface_base"
+origin = "brand"
+token = { light = "scales.midnight.light.2", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.3" }
+
+[[value]]
+path = "c.surface_disabled"
+origin = "brand"
+token = { light = "scales.midnight.light.2", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.3" }
+
+[[value]]
+path = "c.surface_float"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.surface_hover"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.surface_raised"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].navy", deep = "surfaces[token=--color-surface].deep" }
+
+[[value]]
+path = "c.surface_raised_base"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].navy", deep = "surfaces[token=--color-surface].deep" }
+
+[[value]]
+path = "c.surface_raised_hover"
+origin = "brand"
+token = { light = "scales.midnight.light.3", navy = "scales.midnight.dark.4", deep = "scales.midnight.dark.4" }
+
+[[value]]
+path = "c.surface_weak"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-surface].navy", deep = "surfaces[token=--color-surface].deep" }
+
+[[value]]
+path = "c.text_accent"
+origin = "brand"
+token = { light = "scales.orange.light.11", navy = "scales.orange.dark.11", deep = "scales.orange.dark.11" }
+
+[[value]]
+path = "c.text_base"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.text_contrast"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.text_faint"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-muted].light", navy = "surfaces[token=--color-text-muted].navy", deep = "surfaces[token=--color-text-muted].deep" }
+
+[[value]]
+path = "c.text_inverse"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.text_invert_strong"
+origin = "brand"
+token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[token=--color-bg].navy", deep = "surfaces[token=--color-bg].deep" }
+
+[[value]]
+path = "c.text_muted"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-secondary].light", navy = "surfaces[token=--color-text-secondary].navy", deep = "surfaces[token=--color-text-secondary].deep" }
+
+[[value]]
+path = "c.text_strong"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-primary].light", navy = "surfaces[token=--color-text-primary].navy", deep = "surfaces[token=--color-text-primary].deep" }
+
+[[value]]
+path = "c.text_weak"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-secondary].light", navy = "surfaces[token=--color-text-secondary].navy", deep = "surfaces[token=--color-text-secondary].deep" }
+
+[[value]]
+path = "c.warning.bg"
+origin = "brand"
+token = { light = "semantic[role=Warning].lightTint", navy = "semantic[role=Warning].darkTint", deep = "semantic[role=Warning].darkTint" }
+
+[[value]]
+path = "c.warning.border"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "c.warning.fg"
+origin = "brand"
+token = { light = "semantic[role=Warning].lightOnTint", navy = "semantic[role=Warning].darkSolid", deep = "semantic[role=Warning].darkSolid" }
+
+[[value]]
+path = "c.warning.icon"
+origin = "brand"
+token = { light = "semantic[role=Warning].lightOnTint", navy = "semantic[role=Warning].darkSolid", deep = "semantic[role=Warning].darkSolid" }
+
+[[value]]
+path = "c.white"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "dark"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "elevation.button_contrast"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.button_neutral"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.elements"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.floating"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.input"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.knob"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.md"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.overlay"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.raised"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.switch_off"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "elevation.switch_on"
+origin = "derived"
+rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "extensions"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "forced"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.caret_right"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.check"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.check_small"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.chevron_down"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.chevron_up"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.circle_x"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.clear"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.close"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.copy"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.dash"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.eye"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.eye_off"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.lock"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.search"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.triangle_down"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "glyph.triangle_right"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "invalid_text"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.accordion"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.badge"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.button"
+origin = "derived"
+rule = "the brand's control heights, with two smaller steps"
+
+[[value]]
+path = "metrics.callout"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.checkbox"
+origin = "derived"
+rule = "checked in c.bg_accent with a mark in c.submit_icon"
+
+[[value]]
+path = "metrics.checkbox_metrics"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.dialog"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.disclosure_header_height"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.divider_thickness"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.field"
+origin = "derived"
+rule = "FieldMetrics::kit with the brand's control heights and the width and offset of supplement:focus-ring"
+
+[[value]]
+path = "metrics.fill_fields"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.focus_ring"
+origin = "brand"
+token = "supplement:focus-ring"
+
+[[value]]
+path = "metrics.hour_cycle"
+origin = "derived"
+rule = "KitEnv"
+
+[[value]]
+path = "metrics.icon_button"
+origin = "derived"
+rule = "the brand's control heights, with two smaller steps"
+
+[[value]]
+path = "metrics.icon_button_look"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.image_zoom"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.increased_contrast"
+origin = "derived"
+rule = "Kit::increased_contrast while KitEnv asks for it"
+
+[[value]]
+path = "metrics.keybind"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.menu"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.popover"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.popover_arrow_inset"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.popup_backdrop"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.popup_row"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.progress"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.radio_look"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.segmented"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.segmented_look"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.select"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.standard_switch"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.switch"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.switch_look"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.tab_strip"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.text_area"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.text_area_min_height"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.text_scale"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "metrics.touch_controls"
+origin = "derived"
+rule = "KitEnv"
+
+[[value]]
+path = "motion.control"
+origin = "derived"
+rule = "the brand's durations and ease-out curve"
+
+[[value]]
+path = "motion.disclosure"
+origin = "derived"
+rule = "the brand's durations and ease-out curve"
+
+[[value]]
+path = "motion.hover"
+origin = "derived"
+rule = "the brand's durations and ease-out curve"
+
+[[value]]
+path = "motion.overlay"
+origin = "derived"
+rule = "the brand's durations and ease-out curve"
+
+[[value]]
+path = "motion.press"
+origin = "derived"
+rule = "the brand's durations and ease-out curve"
+
+[[value]]
+path = "popover_escape"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "radius.lg"
+origin = "brand"
+token = "radius[name=lg].value"
+
+[[value]]
+path = "radius.md"
+origin = "brand"
+token = "radius[name=md].value"
+
+[[value]]
+path = "radius.sm"
+origin = "brand"
+token = "radius[name=sm].value"
+
+[[value]]
+path = "radius.xl"
+origin = "brand"
+token = "radius[name=xl].value"
+
+[[value]]
+path = "radius.xs"
+origin = "brand"
+token = "radius[name=sm].value"
+
+[[value]]
+path = "ring"
+origin = "derived"
+rule = "none, because each shadow list has its own edge"
+
+[[value]]
+path = "roles.added"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "roles.code"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "roles.error"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "roles.link"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "roles.meta"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "roles.removed"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "segments_fit_labels"
+origin = "derived"
+rule = "Kit::from_palette_focus"
+
+[[value]]
+path = "ty.body"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.body_medium"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.mono"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.small"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.small_medium"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.text_small"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.text_small_medium"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.text_xsmall"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.text_xsmall_medium"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.ui"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.ui_compact"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[value]]
+path = "ty.ui_medium"
+origin = "derived"
+rule = "the brand's families in sizes for controls"
+
+[[deviation]]
+target = "c.border_base"
+against = "c.layer_01"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+reason = "the brand's border colour is below 3:1 as the edge of a control"
+effect = "People with low vision may not see the edge of a card, a panel or a slider knob. Their content stays visible."
+
+[[deviation]]
+target = "c.border_base"
+against = "c.page"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+reason = "the brand's border colour is below 3:1 as the edge of a control"
+effect = "People with low vision may not see the edge of a card, a panel or a slider knob. Their content stays visible."
+
+[[deviation]]
+target = "c.border_muted"
+against = "c.layer_01"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+reason = "Rune draws outline buttons and dividers in one colour, and dividers keep the brand's quiet border"
+effect = "People with low vision may not see the edge of an outline button. Its label and focus ring stay visible."
+
+[[deviation]]
+target = "c.border_muted"
+against = "c.page"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+reason = "Rune draws outline buttons and dividers in one colour, and dividers keep the brand's quiet border"
+effect = "People with low vision may not see the edge of an outline button. Its label and focus ring stay visible."
+
+[[deviation]]
+target = "c.knob"
+against = "c.page"
+appearances = ["light"]
+ratio = { light = 1.05, navy = 15.50, deep = 18.07 }
+reason = "the theme gives the knobs of sliders and switches the brand's white in every appearance"
+effect = "In Light, people with low vision may not see the white knob of a slider on the page. The filled part of its track shows the value."
+
+[[deviation]]
+target = "c.layer_03"
+against = "c.page"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.16, navy = 1.23, deep = 1.44 }
+reason = "Rune fills the empty part of a slider with a raised surface, and the brand's surfaces are close together"
+effect = "People with low vision may not see the empty part of a slider. Its filled part stays visible."
+
+[[deviation]]
+target = "c.std_border"
+against = "c.layer_01"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.54, navy = 1.59, deep = 1.55 }
+reason = "the brand's border colour is below 3:1 as the edge of a control"
+effect = "People with low vision may not see the edge of a menu or popover, or of the thumb of a standard switch that is off."
+
+[[deviation]]
+target = "c.std_border"
+against = "c.page"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.46, navy = 1.71, deep = 1.67 }
+reason = "the brand's border colour is below 3:1 as the edge of a control"
+effect = "People with low vision may not see the edge of a menu or popover, or of the thumb of a standard switch that is off."
+
+[[deviation]]
+target = "c.std_icon_invert"
+against = "c.surface_base"
+appearances = ["light", "navy", "deep"]
+ratio = { light = 1.11, navy = 1.23, deep = 1.25 }
+reason = "Rune draws the thumb of its standard switch in one colour, on and off"
+effect = "People with low vision may not see the thumb of a standard switch that is off. The edge of the switch stays visible, and its fill shows whether it is on."
+
+[[deviation]]
+target = "c.text_contrast"
+against = "c.bg_accent"
+appearances = ["navy", "deep"]
+ratio = { light = 4.71, navy = 3.28, deep = 3.82 }
+reason = "Rune uses one text colour on the accent and on pale contrast fills"
+effect = "In the dark appearances, text on an accent fill, such as an accent badge, is hard to read for people with low vision."
+
+[[deviation]]
+target = "code and terminal panels"
+appearances = ["light"]
+reason = "Rune's Kit has no field for code and terminal colours"
+effect = "In Light, code and terminal panels are light, where the brand shows them dark."
+
+[[deviation]]
+target = "elevation.*"
+appearances = ["navy", "deep"]
+reason = "Rune has one popup surface, so the brand's lighter surfaces and rims for higher levels have no place"
+effect = "In the dark appearances, popups and dialogs do not become lighter with each level; their edge and shadow set them apart."
+
+[[deviation]]
+target = "glyph.*"
+appearances = ["light", "navy", "deep"]
+reason = "Tabler icons are not supplied yet (RM-4)"
+effect = "Icons inside controls have another drawing style than the brand's icons."
+
+[[deviation]]
+target = "motion.*"
+appearances = ["light", "navy", "deep"]
+reason = "Rune moves controls, overlays and disclosures with springs, which take a duration but no curve"
+effect = "Switches, dialogs and folding sections take the brand's time but slow down along a slightly different path."
+
+[[deviation]]
+target = "ty.*"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's control layouts need text smaller than the brand's body size"
+effect = "Text in controls is 12 to 15 instead of 16, so an application sets running text itself."

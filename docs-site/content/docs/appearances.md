@@ -5,12 +5,12 @@ weight: 30
 icon: moon
 ---
 
-The theme will support the three appearances of the projectious.work brand.
+The theme has the three appearances of the projectious.work brand.
 
-| Appearance | Planned use |
+| Appearance | Shown |
 |---|---|
-| **Light** | When the system is in light mode |
-| **Navy Dark** | When the system is in dark mode |
+| **Light** | While the system is light, or when it is chosen |
+| **Navy Dark** | While the system is dark, or when it is chosen |
 | **Deep Dark** | Only when the user or the application chooses it |
 
 ## Core colours
@@ -31,16 +31,37 @@ darker accent-solid `#cc4528`, which has enough contrast.
 The [brand token file](https://github.com/projectious-work/brand/blob/v3.0.2/src/data/brand.yaml)
 is the authority if a value here differs.
 
-## Selecting Deep Dark
+## Choosing an appearance
 
-Rune describes a window's environment with `KitEnv`, which only distinguishes
-light from dark. Deep Dark therefore cannot come from the system setting. The
-theme needs its own preference for it.
+An application passes an `AppearanceChoice` to `ThemeOptions`:
 
-## Accessibility preferences
+| Choice | System light | System dark | Scheme of the window |
+|---|---|---|---|
+| `System` (default) | Light | Navy Dark | `System` |
+| `Light` | Light | Light | `Light` |
+| `NavyDark` | Navy Dark | Navy Dark | `Dark` |
+| `DeepDark` | Deep Dark | Deep Dark | `Dark` |
 
-Appearances combine with preferences for contrast, text size up to 200%,
-spacing, reduced motion and reduced transparency. The brand's strong focus ring
-is always on, because its quiet ring is too faint to rely on. `KitEnv` already
-reports increased contrast and text scale. How the theme receives the others is
-still to be designed.
+The last column is what `AppearanceChoice::color_scheme` returns. Set it on the
+window, so that the title bar matches.
+
+Rune tells a theme only whether the system is light or dark. Deep Dark can
+therefore not follow a system setting; the user or the application chooses it.
+
+A change takes effect in the next frame; by default Rune fades to the new
+colours. Scroll positions and the keyboard focus stay,
+if the elements have a key. See
+[Getting started](/docs/getting-started.md#offer-the-choice) for the code.
+
+## Contrast, accent and text size
+
+- When the system asks for increased contrast, the theme applies Rune's rule for
+  it: muted text and borders move towards the text colour.
+- The system's accent colour does not replace the brand's.
+- The theme does not follow the system's text size yet. An application can call
+  `KitTheme::with_text_scale`.
+- The brand's strong focus ring is always on: 2 units wide, 2 units outside the
+  control.
+
+Preferences for contrast, text size, text spacing, underlined links, motion and
+transparency are planned (RM-5 in the [roadmap](/roadmap.md)).

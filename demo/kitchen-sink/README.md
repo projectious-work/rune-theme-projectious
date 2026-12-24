@@ -1,0 +1,29 @@
+# Kitchen sink
+
+Rune's standard components in the projectious.work theme, as a small website: pages in groups, and every example
+of a page as its subpage. The pages under "Examples" combine components: a form, settings, a dashboard and an
+article. `../../scripts/demo-macos.sh` builds and opens it.
+
+- A picture of one page, without a window: `kitchen-sink --snap out.png page=page-form light` (or `navy`, `deep`).
+- A picture of one example, without header and navigation: `kitchen-sink --scene ui-button--all-states --snap out.png`.
+- Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
+
+`src/` is Rune's own component gallery, `examples/kit-gallery` of `anomalyco/rune` at
+`24916ef18c1ff7f7a22ba55e9cbd963193b0bb57`, under the MIT License in `LICENSE-RUNE`. Changes here:
+
+- `lib.rs`: the theme, its fonts and the start; the tests for Rune's own look are left out
+- `explorer.rs`, `explorer/shell.rs`: rewritten; the website around the stories, the choices System, Light, Navy
+  Dark and Deep Dark, and Rune's neutral look to compare
+- `pages.rs`: new; which page an example belongs to
+- `tabler.rs`: new; a selection of Tabler Icons, the brand's icon library, under the MIT License in `LICENSE-TABLER`
+- `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
+- `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page
+- `stories/images.rs`: also loads the drawings of the SVG page
+- `stories/markdown/mermaid.rs`: the path of its fixture
+- `stories/hard_breaks.rs`: its test expects a smaller difference, because the brand's font wraps elsewhere
+- `stories/table.rs`: two tables take the height of their frame; without it Rune `6e57ad7` shows no rows
+- `stories/link_hover.rs`, `stories/link_popover.rs`: their tests run without header and navigation
+- `stories/icons.rs`: the colour of the file tree icons
+- `stories/more.rs`: new; the brand overview and components that Rune's gallery does not show
+
+To update Rune, copy the folder again and repeat these changes.

@@ -1,0 +1,36 @@
+# Licence, advisory and source policy (RTA-038):
+#   cargo deny check licenses advisories sources
+# May use the network, so it is not part of scripts/check.sh.
+
+[graph]
+all-features = true
+
+[licenses]
+# The "permissive" row of SSC-008 in .standards/software-supply-chain.md.
+allow = [
+  "0BSD",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CC-BY-4.0",
+  "CC0-1.0",
+  "ISC",
+  "MIT",
+  "OFL-1.1",
+  "PSF-2.0",
+  "Zlib",
+]
+unused-allowed-license = "allow"
+# Until 2027-03-31, see the exception to SSC-011 in standards.toml:
+# https://github.com/projectious-work/standards/issues/75
+exceptions = [{ crate = "unicode-ident", allow = ["Unicode-3.0"] }]
+
+[advisories]
+ignore = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = ["https://github.com/anomalyco/rune"]

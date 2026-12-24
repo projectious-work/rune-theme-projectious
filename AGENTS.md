@@ -6,12 +6,18 @@ configuration.
 ## About
 
 The projectious.work brand theme for the Rust UI toolkit Rune: brand token
-values, appearances, fonts and icons. There is no Rust code yet.
+values and appearances now, fonts and icons later. The crate is at the root, its
+generator in `xtask/`.
 
 - Generic components and token types belong in `rune-kit-extended`, which must
   never depend on this repository.
 - Brand values come from a pinned release of `projectious-work/brand`. Never
   invent one; label missing values as proposals for the owner.
+- Run `./scripts/check.sh` before committing. The first run compiles Rune and
+  takes several minutes.
+- `src/brand.rs` is generated: change `brand/` and run
+  `cargo run -p xtask -- brand-tokens`. Only `src/mapping.rs` assigns `Kit`
+  fields; a changed field also needs its entry in `docs/token-coverage.toml`.
 - Contribution rules are in `CONTRIBUTING.md`; design documentation is in
   `docs-site/content/docs/`.
 

@@ -3,7 +3,7 @@ title: Roadmap
 description: Planned work, in order. Nothing here is a delivery date.
 ---
 
-Only the project documents and this site exist today.
+The theme works and is not complete. There is no release yet.
 
 {{% roadmap %}}
 
