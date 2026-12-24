@@ -19,12 +19,10 @@ allow = [
   "MIT",
   "OFL-1.1",
   "PSF-2.0",
+  "Unicode-3.0",
   "Zlib",
 ]
 unused-allowed-license = "allow"
-# Until 2027-03-31, see the exception to SSC-011 in standards.toml:
-# https://github.com/projectious-work/standards/issues/75
-exceptions = [{ crate = "unicode-ident", allow = ["Unicode-3.0"] }]
 
 [advisories]
 ignore = []
