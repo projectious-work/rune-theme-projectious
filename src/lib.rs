@@ -33,17 +33,20 @@
 //!
 //! For the brand's fonts, give [`FONTS`] and [`FAMILIES`] to the application's `AppSpec`.
 //!
-//! With the Cargo feature `extended`, each `Kit` also carries the brand's values for the components of
-//! rune-kit-extended. Name that crate by the same tag as this one does.
+//! [`icons`] has a selection of the brand's icons, which the controls of Rune Kit show too.
 //!
-//! Icons and the colours of code panels are still Rune's own. `docs/token-coverage.toml` in the repository lists for each `Kit`
-//! field whether its value comes from the brand, and every known deviation.
+//! With the Cargo feature `extended`, each `Kit` also carries the brand's values for the components of
+//! rune-kit-extended, and with `charts` also colours for charts. Name that crate by the same tag as this one does.
+//!
+//! The colours of code panels are still Rune's own. `docs/token-coverage.toml` in the repository lists
+//! for each `Kit` field whether its value comes from the brand, and every known deviation.
 
 mod appearance;
 mod brand;
 #[cfg(feature = "extended")]
 mod extended;
 mod fonts;
+pub mod icons;
 mod mapping;
 mod theme;
 
@@ -51,3 +54,6 @@ pub use appearance::{Appearance, AppearanceChoice};
 pub use brand::BRAND_RELEASE;
 pub use fonts::{FAMILIES, FONTS};
 pub use theme::ThemeOptions;
+
+/// The release of Tabler Icons that [`icons`] comes from.
+pub const TABLER_RELEASE: &str = icons::RELEASE;

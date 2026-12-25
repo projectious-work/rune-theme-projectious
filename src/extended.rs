@@ -1,7 +1,7 @@
-//! The brand's values for `Design`, the design layer of rune-kit-extended.
+//! The brand's values for `Design`, the design layer of rune-kit-extended, and for its charts.
 //!
-//! The colours of its grids, charts, plans, documents and diagrams need no values here: they derive from
-//! the theme's `Kit`.
+//! The colours of its grids, plans, documents and diagrams need no values here: they derive from the
+//! theme's `Kit`.
 
 use rune::{Color, Easing, Shadow};
 use rune_kit::{Kit, KitExt as _};
@@ -9,10 +9,14 @@ use rune_kit_extended::view::tokens::{
     Breakpoint, Design, Families, FontPurpose, Level, MotionRoles, Space, TextRoles, TypeStyle,
 };
 
+#[cfg(feature = "charts")]
+use rune_kit_extended::view::tokens::ChartTokens;
+
 use crate::appearance::Appearance;
 use crate::brand::{self, Shades};
 
-/// The finished `kit` of `appearance` with the brand's design layer attached, and otherwise unchanged.
+/// The finished `kit` of `appearance` with the brand's design layer and chart colours attached, and
+/// otherwise unchanged.
 ///
 /// `Design::apply` is not used: it would assign edges, corners and the focus ring to the `Kit`, where
 /// `mapping` has already put the brand's.
@@ -38,6 +42,11 @@ pub(crate) fn attach(kit: Kit, appearance: Appearance) -> Kit {
             leave: easing(brand::EASE_IN),
         },
         ..neutral
+    };
+    #[cfg(feature = "charts")]
+    let kit = {
+        let chart = chart(&kit, appearance);
+        kit.with_ext(chart)
     };
     kit.with_ext(design)
 }
@@ -89,14 +98,9 @@ fn text(families: Families) -> TextRoles {
 
 /// Page, card, floating and dialog: the brand's surfaces and light edges, with the shadows of `kit`.
 fn levels(kit: &Kit, appearance: Appearance) -> [Level; 4] {
-    let index = match appearance {
-        Appearance::Light => 0,
-        Appearance::NavyDark => 1,
-        Appearance::DeepDark => 2,
-    };
     let level = |surface: Shades, rims: [f32; 3], shadow: &[Shadow]| Level {
-        surface: Color::srgb([surface.light, surface.navy, surface.deep][index]),
-        rim: rim(kit.c.white, rims[index]),
+        surface: shade(appearance, surface),
+        rim: rim(kit.c.white, pick(appearance, rims)),
         shadow: shadow.to_vec(),
     };
     let e = &kit.elevation;
@@ -106,6 +110,35 @@ fn levels(kit: &Kit, appearance: Appearance) -> [Level; 4] {
         level(brand::LEVEL_FLOATING, brand::RIM_FLOATING, &e.floating),
         level(brand::LEVEL_DIALOG, brand::RIM_DIALOG, &e.overlay),
     ]
+}
+
+/// Series, gains, losses and the coloured ends of ramps; axes, labels and the rest follow `kit`.
+#[cfg(feature = "charts")]
+fn chart(kit: &Kit, appearance: Appearance) -> ChartTokens {
+    let colour = |shades| shade(appearance, shades);
+    let series = brand::CHART_SERIES.map(colour);
+    ChartTokens {
+        series,
+        sequential_high: series[0],
+        diverging_low: series[1],
+        diverging_high: series[0],
+        gain: colour(brand::CHART_GAIN),
+        loss: colour(brand::CHART_LOSS),
+        ..ChartTokens::derive(kit)
+    }
+}
+
+fn shade(appearance: Appearance, shades: Shades) -> Color {
+    Color::srgb(pick(appearance, [shades.light, shades.navy, shades.deep]))
+}
+
+/// The value for `appearance` from those for Light, Navy Dark and Deep Dark.
+fn pick<T: Copy>(appearance: Appearance, [light, navy, deep]: [T; 3]) -> T {
+    match appearance {
+        Appearance::Light => light,
+        Appearance::NavyDark => navy,
+        Appearance::DeepDark => deep,
+    }
 }
 
 /// A light edge of one unit along the top, or none where the brand has none.
@@ -128,12 +161,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_kit_without_its_layer_is_the_kit_before() {
+    fn the_kit_without_its_layers_is_the_kit_before() {
         for appearance in Appearance::all() {
             let kit = crate::mapping::kit(*appearance);
             let mut attached = attach(kit.clone(), *appearance);
             assert_ne!(format!("{attached:?}"), format!("{kit:?}"));
             assert!(attached.remove_ext::<Design>());
+            #[cfg(feature = "charts")]
+            assert!(attached.remove_ext::<ChartTokens>());
             // Debug shows every field.
             assert_eq!(format!("{attached:?}"), format!("{kit:?}"));
         }

@@ -8,9 +8,9 @@
 ## Status
 
 **Pre-release: the theme works, but it is not complete.** It sets the brand's
-colours, fonts, control heights, shadows, motion, corner radii and focus ring in
+colours, fonts, icons, control heights, shadows, motion, corner radii and focus ring in
 three appearances, and an application can change the appearance while it runs.
-Icons and the colours of code panels are still Rune's own. There is no
+The colours of code panels are still Rune's own. There is no
 release yet; the [roadmap](roadmap.yaml) lists what comes next.
 
 ## Use it
@@ -42,15 +42,16 @@ Available now:
 - **Brand values**: colours, corner radii, type, control sizes, shadows and motion, from a pinned brand release:
   [which ones](docs-site/content/docs/token-mapping.md), with the known deviations.
 - **Fonts:** Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono.
+- **Icons:** 138 [Tabler](https://tabler.io/icons) icons in the module `icons`; Rune's controls show them too.
 - **Values for extended components** such as charts, data grids and planning views of
   [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended), with the Cargo feature `extended`.
+  The feature `charts` adds five colours for series and colours for gains and losses.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 
 Planned:
 
-- **Tabler outline icons**, and dark code and terminal panels.
+- **Dark code and terminal panels.**
 - **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is already always on.
-- **Chart colours** of the brand, in place of status colours.
 
 Not in scope: components and their behaviour. Generic components and the token
 types they need belong in
@@ -98,4 +99,6 @@ Code, documentation and token values in this repository are under the
 [MIT License](LICENSE). The projectious.work name and logos are not: the brand
 repository's [license](https://github.com/projectious-work/brand/blob/main/LICENSE.md)
 and [trademark guidelines](https://github.com/projectious-work/brand/blob/main/TRADEMARK.md)
-cover them. Fonts and icons keep their own licenses.
+cover them. Fonts and icons keep their own licenses: the SIL Open Font License
+([`brand/fonts/licenses/`](brand/fonts/licenses/)) for the fonts, and the MIT License of
+[Tabler Icons](brand/icons/LICENSE) for the icons.

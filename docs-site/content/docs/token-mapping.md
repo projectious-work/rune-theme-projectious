@@ -36,6 +36,7 @@ page, text and accent colours.
 | Durations 100, 200 and 300 ms, ease-out | `motion` |
 | Control heights 32, 40 and 48; 20 and 24 are proposals | `metrics.button`, `metrics.icon_button`, `metrics.field` |
 | Plus Jakarta Sans, Source Sans 3, IBM Plex Mono | `ty`, with `FONTS` and `FAMILIES` |
+| Tabler icons | `glyph`, the signs in Rune's controls; the module `icons` has more |
 
 A program generates the values from brand release v3.0.2 and compares the
 brand's source file with its token export. Building the crate downloads nothing
@@ -54,8 +55,22 @@ layer of `rune-kit-extended`:
 | Durations and curves | `motion` |
 | Surfaces and light edges of the levels page, card, floating and dialog | `level` |
 
-The other fields, and the colours of grids, charts, plans, documents and
-diagrams, derive from the `Kit` and so from the brand's colours.
+With the Cargo feature `charts`, which includes `extended`, it also carries
+`ChartTokens` with colours for charts. The brand has none yet, so
+the owner chose them for this theme; they are in `brand/charts.toml`.
+
+| | Light | Navy Dark and Deep Dark |
+|---|---|---|
+| Series 1 to 5 | `#2664c2` `#928721` `#a776e7` `#10999e` `#8d1a74` | `#3073f4` `#93770a` `#9c8fe6` `#119d94` `#b745c0` |
+| Gain | `#17734c` | `#6cc090` |
+| Loss | `#d91e6f` | `#ee3774` |
+
+Ramps end in the first series colour; a ramp with a middle starts in the second.
+Every colour reaches 3:1 against page and surface. Text needs 4.5:1, so do not
+set text in them.
+
+The other fields, and the colours of grids, plans, documents and diagrams,
+derive from the `Kit` and so from the brand's colours.
 [Getting started](/docs/getting-started.md) shows how to turn it on.
 
 ## Read the coverage list
@@ -77,7 +92,8 @@ rule = "Kit::from_palette_focus"
 
 - `origin = "brand"`: `token` is the path of the value in the brand's
   [`brand.yaml`](https://github.com/projectious-work/brand/blob/v3.0.2/src/data/brand.yaml).
-  `supplement:` marks a value that the brand states only in its documentation.
+  `supplement:` marks a value that the brand states only in its documentation, and
+  `tabler:` an icon.
 - `origin = "derived"`: `rule` says how the value is made. It is a proposal
   until the brand owner approves it.
 
@@ -111,11 +127,7 @@ because Rune has one popup surface. Their edge and shadow set them apart.
 and folding sections use Rune's springs with the brand's durations.
 
 **Not mapped yet.** The `Kit` has no field for code and terminal panels, which
-are planned with RM-3. Tabler icons are planned with RM-4.
-
-**Chart colours.** The brand has no palette for data series. With the feature
-`extended`, charts therefore show ordinary series in status colours, which the
-brand forbids. A proposal is planned (RM-11).
+are planned with RM-3.
 
 **Larger text in charts and documents.** Rune's text scale changes the text of
 controls, but not the type scale for `rune-kit-extended`.

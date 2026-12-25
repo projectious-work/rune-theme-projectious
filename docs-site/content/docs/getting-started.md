@@ -6,8 +6,8 @@ icon: player-play
 ---
 
 {{< callout type="warning" title="Not complete, not released" >}}
-The theme sets colours, fonts, control heights, shadows, motion, corner radii
-and the focus ring. Icons and the colours of code panels are still Rune's own.
+The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii
+and the focus ring. The colours of code panels are still Rune's own.
 The [token mapping](/docs/token-mapping.md) shows what is missing, and
 the [roadmap](/roadmap.md) shows what comes next. There is no release yet, so
 name a commit.
@@ -71,8 +71,9 @@ rune-kit-extended = { git = "https://github.com/projectious-work/rune-kit-extend
 rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", rev = "<commit>", features = ["extended"] }
 ```
 
-Choose the features of `rune-kit-extended` that you need; the theme turns none
-on.
+If you draw charts, write `features = ["charts"]` for the theme instead: it
+includes `extended` and adds the chart colours. Choose the other features of
+`rune-kit-extended` that you need; the theme turns none of them on.
 
 {{< callout type="warning" title="Name the same tag" >}}
 Write `tag = "v0.1.0"` and not the hash of the commit. Cargo treats a tag and a
@@ -103,6 +104,22 @@ rune::AppSpec {
 ```
 
 Without the feature or the fonts, text appears in the system's fonts.
+
+## Use the icons
+
+The module `icons` has 138 icons of [Tabler](https://tabler.io/icons), the
+brand's icon library. An icon takes the colour of its element:
+
+```rust
+use rune::icon;
+use rune_theme_projectious::icons;
+
+icon(&icons::CHART_CANDLE, 16.0).color(kit.c.icon_base)
+```
+
+The constants have Tabler's names in capitals, so `chart-candle` is
+`CHART_CANDLE`. `icons::all()` lists them, and `icons::by_name("chart-candle")`
+finds one by its name.
 
 ## Offer the choice
 

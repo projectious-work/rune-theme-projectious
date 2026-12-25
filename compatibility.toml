@@ -7,5 +7,5 @@ toolchain = "1.99.1"
 rune = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a"
 extended = "930d9712ed1567829d48d46b46c8d43e3aa01de1" # tag v0.1.0
 brand = "v3.0.2"
-features = ["extended"]
+features = ["charts", "extended"]
 status = "tested on Linux"

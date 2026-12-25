@@ -33,7 +33,8 @@ groups:
       - id: RM-4
         title: Brand fonts and icons
         summary: Applications get the brand fonts and Tabler icons offline, with their license notices.
-        status: planned
+        status: in_progress
+        specs: [icons@v1]
         dependencies: [RM-1]
   - id: base-theme
     title: All base components
@@ -65,7 +66,8 @@ groups:
       - id: RM-11
         title: Chart palette proposal
         summary: The brand owner can approve a data palette for charts, with its contrast and colour-vision evidence.
-        status: planned
+        status: in_progress
+        specs: [chart-colours@v2]
         dependencies: [RM-7]
       - id: RM-12
         title: Broader extended coverage

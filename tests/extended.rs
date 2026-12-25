@@ -1,6 +1,7 @@
-//! The values for rune-kit-extended (`extended-values@v1`: EXV-005 to EXV-008, EXV-010, EXV-011).
+//! The values for rune-kit-extended (`extended-values@v1`: EXV-005 to EXV-008, EXV-010, EXV-011)
+//! and its colours of charts (`chart-colours@v2`: CHC-010, CHC-011).
 
-#![cfg(feature = "extended")]
+#![cfg(feature = "charts")]
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
 
 mod common;
@@ -151,7 +152,7 @@ fn each_level_has_the_surface_edge_and_shadow_of_its_appearance() {
 }
 
 #[test]
-fn the_kit_has_the_layer_and_nothing_else_attached() {
+fn the_kit_has_the_layer_and_the_chart_colours_and_nothing_else_attached() {
     for (_, choice) in APPEARANCES {
         for bits in 0..16_u8 {
             let env = KitEnv::new(bits & 1 != 0)
@@ -159,8 +160,9 @@ fn the_kit_has_the_layer_and_nothing_else_attached() {
                 .increased_contrast(bits & 4 != 0)
                 .touch_controls(bits & 8 != 0);
             let mut kit = ThemeOptions::new().with_appearance(choice).kit(&env);
-            assert!(format!("{kit:?}").contains("KitExtensions { len: 1 }"));
+            assert!(format!("{kit:?}").contains("KitExtensions { len: 2 }"));
             assert!(kit.remove_ext::<Design>());
+            assert!(kit.remove_ext::<ChartTokens>());
             assert!(format!("{kit:?}").contains("KitExtensions { len: 0 }"));
         }
     }
@@ -259,7 +261,7 @@ fn is_extended(entry: &Table) -> bool {
 }
 
 #[test]
-fn the_coverage_list_has_exactly_the_entries_of_the_specification() {
+fn the_coverage_list_has_exactly_the_entries_of_the_specifications() {
     let (coverage, interfaces) = (toml("docs/token-coverage.toml"), spec("interfaces.toml"));
     let entries = |name| {
         let all = list(&coverage, name).into_iter().filter(|e| is_extended(e));
@@ -269,15 +271,25 @@ fn the_coverage_list_has_exactly_the_entries_of_the_specification() {
         entries.sort_by_key(|entry| string(entry, key).to_owned());
         entries
     };
-    let expected = |name| list(&interfaces, name).into_iter().cloned().collect();
-    assert_eq!(entries("value"), sorted(expected("coverage"), "path"));
+    let charts = toml("docs/specs/chart-colours/v2/interfaces.toml");
+    let specifications = [&interfaces, &charts].into_iter();
+    let values = specifications.flat_map(|spec| list(spec, "coverage"));
+    let values: Vec<Table> = values.cloned().collect();
+    assert_eq!(entries("value"), sorted(values, "path"));
+
+    let resolved = charts["resolved"]["deviation"].as_str();
+    let mut known: Vec<Table> = list(&interfaces, "deviation")
+        .into_iter()
+        .cloned()
+        .collect();
+    known.retain(|deviation| Some(string(deviation, "target")) != resolved);
 
     let mut deviations = entries("deviation");
     for deviation in &mut deviations {
         let effect = deviation.remove("effect");
         assert!(effect.is_some_and(|text| text.as_str().is_some_and(|text| !text.is_empty())));
     }
-    assert_eq!(deviations, sorted(expected("deviation"), "target"));
+    assert_eq!(deviations, sorted(known, "target"));
 }
 
 #[test]

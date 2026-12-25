@@ -6,6 +6,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The module `icons` with 138 icons of Tabler v3.62.0, the brand's icon library.
+  Rune's controls show them too, for example as check marks and arrows
+  (`icons@v1`).
+- Colours for charts with the Cargo feature `charts`: five for series, and one
+  each for gains and losses, in every appearance (`chart-colours@v2`). They meet
+  3 to 1 against page and surface and can be told apart with red-green colour
+  blindness.
+
 ## [0.1.0-rc.1] - 2026-12-25
 
 First release candidate, for trying the theme on real machines. It is not for

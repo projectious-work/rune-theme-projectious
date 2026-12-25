@@ -126,6 +126,14 @@ fn missing_and_unknown_paths_are_named() {
     );
 }
 
+/// The Tabler name of the icon that `icons@v1` gives the field at `path`, in place of Rune's.
+fn icon(path: &str) -> Option<String> {
+    let field = path.strip_prefix("glyph.")?;
+    let icons = common::toml("docs/specs/icons/v1/interfaces.toml");
+    let constant = icons["glyph"][field].as_str().unwrap();
+    Some(constant.to_ascii_lowercase().replace('_', "-"))
+}
+
 /// Origin and token or rule of a path, as the specification decides them.
 fn expected_origin(path: &str, brand: &[&Table]) -> Table {
     let mut entry = Table::new();
@@ -148,6 +156,11 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
     if path == "metrics.focus_ring" {
         set("origin", "brand".into());
         set("token", "supplement:focus-ring".into());
+        return entry;
+    }
+    if let Some(name) = icon(path) {
+        set("origin", "brand".into());
+        set("token", format!("tabler:{name}").into());
         return entry;
     }
     set("origin", "derived".into());
@@ -198,6 +211,8 @@ fn expected_deviations() -> Vec<Table> {
     let all = || Value::from(APPEARANCES.map(|(name, _)| name).to_vec());
 
     let mut deviations: Vec<Table> = list(coverage, "deviations").into_iter().cloned().collect();
+    // icons@v1 resolves this one.
+    deviations.retain(|deviation| string(deviation, "target") != "glyph.*");
     for deviation in &mut deviations {
         deviation.entry("appearances").or_insert_with(all);
     }

@@ -3,9 +3,10 @@
 //! The order of the steps and the causes of failure are those of `theme-foundation@v3`; only the
 //! first cause is reported.
 
+mod charts;
 mod error;
 mod render;
-mod source;
+pub(crate) mod source;
 mod supplement;
 mod tokens;
 mod values;
@@ -17,8 +18,7 @@ use std::path::Path;
 use sha2::{Digest as _, Sha256};
 use yaml_rust2::{Yaml, YamlLoader};
 
-pub(crate) use error::Error;
-use error::MAX_BYTES;
+pub(crate) use error::{Error, MAX_BYTES, one_line};
 use render::Value;
 use tokens::{
     EXTENDED_LISTS, EXTENDED_MEASURES, EXTENDED_TOKENS, Kind, List, MEASURES, Measure, Place,
@@ -27,6 +27,7 @@ use tokens::{
 
 const SOURCE: &str = "brand/source.toml";
 const SUPPLEMENT: &str = "brand/supplement.toml";
+const CHARTS: &str = "brand/charts.toml";
 const YAML: &str = "brand/brand.yaml";
 const JSON: &str = "brand/tokens.json";
 const FONTS: [&str; 6] = [
@@ -45,9 +46,9 @@ type Parse = fn(&str) -> Option<Vec<f64>>;
 /// What to do with the generated text.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Mode {
-    /// Write it to `src/brand.rs`.
+    /// Write it to the generated file.
     Write,
-    /// Compare it with `src/brand.rs` and write nothing.
+    /// Compare it with the generated file and write nothing.
     Check,
 }
 
@@ -65,6 +66,7 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
     let tokens = colours_and_radii(&yaml, &json, TOKENS)?;
     let measures = measured(&yaml, &json, MEASURES)?;
     let supplement = supplement::read(&toml_file(root, SUPPLEMENT)?)?;
+    let charts = charts::read(&toml_file(root, CHARTS)?)?;
 
     let extended = render::Extended {
         tokens: colours_and_radii(&yaml, &json, EXTENDED_TOKENS)?,
@@ -73,6 +75,7 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
             .map(|list| Ok((list, numbers(&yaml, &json, list)?)))
             .collect::<Result<Vec<_>, Error>>()?,
         measures: measured(&yaml, &json, EXTENDED_MEASURES)?,
+        charts,
     };
 
     let text = render::brand_rs(&source, &tokens, &measures, &supplement, &extended);
@@ -132,7 +135,7 @@ fn check(output: &Path, text: &str) -> Result<(), Error> {
 }
 
 /// Replaces the file in one step, so that a failure leaves the old one unchanged.
-fn write(output: &Path, text: &str) -> io::Result<()> {
+pub(crate) fn write(output: &Path, text: &str) -> io::Result<()> {
     // A rename would also replace a file that is write-protected.
     match OpenOptions::new().write(true).open(output) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => return Err(error),
@@ -177,10 +180,7 @@ fn toml_file(root: &Path, file: &'static str) -> Result<toml::Table, Error> {
 /// The bytes of a snapshot file whose SHA-256 is the recorded one.
 fn verified(root: &Path, file: &'static str, recorded: &str) -> Result<Vec<u8>, Error> {
     let bytes = bytes(root, file)?;
-    let actual: String = Sha256::digest(&bytes)
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect();
+    let actual = sha256(&bytes);
     if actual != recorded {
         return Err(Error::HashMismatch {
             file,
@@ -189,6 +189,12 @@ fn verified(root: &Path, file: &'static str, recorded: &str) -> Result<Vec<u8>, 
         });
     }
     Ok(bytes)
+}
+
+/// The SHA-256 of `bytes` in lower-case digits.
+pub(crate) fn sha256(bytes: &[u8]) -> String {
+    let digest = Sha256::digest(bytes);
+    digest.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
 fn yaml(bytes: &[u8]) -> Result<Yaml, Error> {

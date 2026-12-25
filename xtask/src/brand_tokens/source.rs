@@ -17,6 +17,9 @@ pub(crate) const FILES: [&str; 8] = [
     "fonts/licenses/ibm-plex-mono-OFL.txt",
 ];
 
+/// The source of the icons in `brand/icons/`. Its entries are read by `brand_icons` and skipped here.
+pub(crate) const TABLER: &str = "tabler";
+
 /// The checked source record.
 #[derive(Debug)]
 pub(crate) struct Source {
@@ -28,8 +31,10 @@ pub(crate) struct Source {
 
 /// Checks the record, key by key in the order of the specification.
 pub(crate) fn read(record: &Table) -> Result<Source, Error> {
-    let sources = tables(record, "source");
-    let files = tables(record, "file");
+    let mut sources = tables(record, "source");
+    sources.retain(|source| source.get("id").and_then(Value::as_str) != Some(TABLER));
+    let mut files = tables(record, "file");
+    files.retain(|file| file.get("source").and_then(Value::as_str) != Some(TABLER));
 
     each(&sources, "source.id", "id", |id| id == "brand")?;
     let [source] = sources.as_slice() else {
@@ -59,7 +64,7 @@ pub(crate) fn read(record: &Table) -> Result<Source, Error> {
 
 /// The entries of the list `name`. An entry that is no table becomes an empty one, which lacks
 /// every key.
-fn tables(record: &Table, name: &str) -> Vec<Table> {
+pub(crate) fn tables(record: &Table, name: &str) -> Vec<Table> {
     let entries = record.get(name).and_then(Value::as_array);
     entries
         .into_iter()
@@ -97,13 +102,13 @@ fn text(
         .ok_or(Error::InvalidSource { key })
 }
 
-fn is_https_url(text: &str) -> bool {
+pub(crate) fn is_https_url(text: &str) -> bool {
     text.strip_prefix("https://").is_some_and(|rest| {
         !rest.is_empty() && !rest.starts_with('/') && rest.chars().all(|c| c.is_ascii_graphic())
     })
 }
 
-fn is_tag(text: &str) -> bool {
+pub(crate) fn is_tag(text: &str) -> bool {
     text.strip_prefix('v').is_some_and(|version| {
         let parts: Vec<_> = version.split('.').collect();
         parts.len() == 3
@@ -113,7 +118,7 @@ fn is_tag(text: &str) -> bool {
     })
 }
 
-fn is_hex(text: &str, length: usize) -> bool {
+pub(crate) fn is_hex(text: &str, length: usize) -> bool {
     text.len() == length && text.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 

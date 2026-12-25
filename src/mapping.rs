@@ -11,6 +11,7 @@ use rune_kit::{
 
 use crate::appearance::Appearance;
 use crate::brand::{self, Shades};
+use crate::icons;
 
 /// The brand's family for headings, titles and button labels; `crate::FONTS` has its file.
 const HEADING_FAMILY: &str = "Plus Jakarta Sans";
@@ -50,6 +51,7 @@ pub(crate) fn kit(appearance: Appearance) -> Kit {
     controls(&mut kit);
     focus_ring(&mut kit);
     elevation(&mut kit);
+    glyphs(&mut kit);
     kit
 }
 
@@ -297,4 +299,25 @@ fn focus_ring(kit: &mut Kit) {
         focus_offset: brand::FOCUS_RING_OFFSET,
         ..FieldMetrics::kit(kit)
     });
+}
+
+/// The signs that Rune draws in its controls, as icons of the brand's library.
+fn glyphs(kit: &mut Kit) {
+    let glyph = &mut kit.glyph;
+    glyph.check = &icons::CHECK;
+    glyph.check_small = &icons::CHECK;
+    glyph.chevron_down = &icons::CHEVRON_DOWN;
+    glyph.chevron_up = &icons::CHEVRON_UP;
+    glyph.caret_right = &icons::CHEVRON_RIGHT;
+    glyph.triangle_down = &icons::CARET_DOWN_FILLED;
+    glyph.triangle_right = &icons::CARET_RIGHT_FILLED;
+    glyph.close = &icons::X;
+    glyph.clear = &icons::X;
+    glyph.copy = &icons::COPY;
+    glyph.search = &icons::SEARCH;
+    glyph.lock = &icons::LOCK;
+    glyph.eye = &icons::EYE;
+    glyph.eye_off = &icons::EYE_OFF;
+    glyph.circle_x = &icons::CIRCLE_X;
+    glyph.dash = &icons::MINUS;
 }

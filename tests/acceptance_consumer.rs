@@ -409,6 +409,7 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
     let pages = output.join("rune_theme_projectious");
     let page = |name: &str| fs::read_to_string(pages.join(name)).expect("a page");
     assert_no_other_items(&pages, &page("index.html"));
+    assert_icons(&pages.join("icons"));
     for name in ["Appearance", "AppearanceChoice", "ThemeOptions"] {
         let kind = if name == "ThemeOptions" {
             "struct"
@@ -426,31 +427,54 @@ fn is_public_module(folder: &Path) -> bool {
     folder.join("index.html").exists()
 }
 
-fn assert_no_other_items(pages: &Path, index: &str) {
-    let mut items = BTreeSet::new();
+/// The items with a page in the folder of a module, and its public modules.
+fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
+    let (mut items, mut modules) = (BTreeSet::new(), BTreeSet::new());
     for entry in fs::read_dir(pages).expect("read the pages") {
         let entry = entry.expect("read folder entry");
         let name = entry.file_name().to_str().expect("a UTF-8 name").to_owned();
-        assert!(!is_public_module(&entry.path()), "public module {name}");
-        if let Some(item) = name.strip_suffix(".html")
+        if is_public_module(&entry.path()) {
+            modules.insert(name);
+        } else if let Some(item) = name.strip_suffix(".html")
             && !["index", "all"].contains(&item)
         {
             items.insert(item.to_owned());
         }
     }
+    (items, modules)
+}
+
+/// The items of this contract and those that `icons@v1` adds (TFN-034).
+fn assert_no_other_items(pages: &Path, index: &str) {
+    let (items, modules) = items(pages);
+    assert_eq!(modules, BTreeSet::from(["icons".to_owned()]));
     let expected = [
         "constant.BRAND_RELEASE",
         "constant.FAMILIES",
         "constant.FONTS",
+        "constant.TABLER_RELEASE",
         "enum.Appearance",
         "enum.AppearanceChoice",
         "struct.ThemeOptions",
     ];
     assert_eq!(items, BTreeSet::from(expected.map(str::to_owned)));
-    for section in ["modules", "reexports"] {
-        let id = format!("id=\"{section}\"");
-        assert!(!index.contains(&id), "the crate has public {section}");
+    assert!(
+        !index.contains("id=\"reexports\""),
+        "the crate has public reexports"
+    );
+}
+
+/// The module `icons` has exactly the items of `icons@v1`.
+fn assert_icons(pages: &Path) {
+    let spec = spec::table("docs/specs/icons/v1/interfaces.toml");
+    let mut expected = BTreeSet::from(["fn.all".to_owned(), "fn.by_name".to_owned()]);
+    for (style, ending) in [("outline", ""), ("filled", "_FILLED")] {
+        for name in list(&spec[style]["names"]) {
+            let name = text(name).replace('-', "_").to_ascii_uppercase();
+            expected.insert(format!("static.{name}{ending}"));
+        }
     }
+    assert_eq!(items(pages), (expected, BTreeSet::new()));
 }
 
 /// Compares variants, functions and traits of a type with the contract.

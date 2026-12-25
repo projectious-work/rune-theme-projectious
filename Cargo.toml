@@ -42,13 +42,15 @@ publish.workspace = true
 default = []
 # The brand's values for the components of rune-kit-extended.
 extended = ["dep:rune-kit-extended"]
+# The colours of its charts. ChartTokens exists only with its feature charts-core.
+charts = ["extended", "rune-kit-extended/charts-core"]
 
 [dependencies]
 # Colours, the window's colour scheme and the blend mode.
 rune = { workspace = true }
 # Kit, KitTheme and KitEnv: the types that this theme fills.
 rune-kit = { workspace = true }
-# The type `Design`. It needs no feature; the application turns on the components that it uses.
+# The type `Design`. It needs no feature, and `charts` turns on one; the application turns on the components that it uses.
 rune-kit-extended = { workspace = true, optional = true }
 
 [dev-dependencies]

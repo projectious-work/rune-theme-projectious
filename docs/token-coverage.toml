@@ -6,7 +6,8 @@
 # [[deviation]]: where the theme breaks a brand rule or a WCAG 2.2 contrast minimum. ratio gives the
 # measured contrast, rounded down. Sorted by target and against.
 #
-# Entries with "extended." are about rune-kit-extended (extended-values@v1) and need the feature `extended`.
+# Entries with "extended." are about rune-kit-extended (extended-values@v1) and need the feature
+# `extended`; those with "extended.chart." have these values with the feature `charts` (chart-colours@v2).
 #
 # tests/coverage.rs and tests/extended.rs compare this file with the Kit and the specifications.
 
@@ -481,6 +482,41 @@ origin = "derived"
 rule = "the neutral derivation of each token group of rune-kit-extended from the Kit"
 
 [[value]]
+path = "extended.chart.*"
+origin = "derived"
+rule = "ChartTokens::derive of rune-kit-extended"
+
+[[value]]
+path = "extended.chart.diverging_high"
+origin = "derived"
+rule = "the first series colour of chart-colours"
+
+[[value]]
+path = "extended.chart.diverging_low"
+origin = "derived"
+rule = "the second series colour of chart-colours"
+
+[[value]]
+path = "extended.chart.gain"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[value]]
+path = "extended.chart.loss"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[value]]
+path = "extended.chart.sequential_high"
+origin = "derived"
+rule = "the first series colour of chart-colours"
+
+[[value]]
+path = "extended.chart.series"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[value]]
 path = "extended.design.*"
 origin = "derived"
 rule = "Design::derive of rune-kit-extended"
@@ -522,83 +558,83 @@ rule = "Kit::from_palette_focus"
 
 [[value]]
 path = "glyph.caret_right"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:chevron-right"
 
 [[value]]
 path = "glyph.check"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:check"
 
 [[value]]
 path = "glyph.check_small"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:check"
 
 [[value]]
 path = "glyph.chevron_down"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:chevron-down"
 
 [[value]]
 path = "glyph.chevron_up"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:chevron-up"
 
 [[value]]
 path = "glyph.circle_x"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:circle-x"
 
 [[value]]
 path = "glyph.clear"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:x"
 
 [[value]]
 path = "glyph.close"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:x"
 
 [[value]]
 path = "glyph.copy"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:copy"
 
 [[value]]
 path = "glyph.dash"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:minus"
 
 [[value]]
 path = "glyph.eye"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:eye"
 
 [[value]]
 path = "glyph.eye_off"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:eye-off"
 
 [[value]]
 path = "glyph.lock"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:lock"
 
 [[value]]
 path = "glyph.search"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:search"
 
 [[value]]
 path = "glyph.triangle_down"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:caret-down-filled"
 
 [[value]]
 path = "glyph.triangle_right"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = "tabler:caret-right-filled"
 
 [[value]]
 path = "invalid_text"
@@ -1041,22 +1077,10 @@ reason = "Rune has one popup surface, so the brand's lighter surfaces and rims f
 effect = "In the dark appearances, popups and dialogs do not become lighter with each level; their edge and shadow set them apart."
 
 [[deviation]]
-target = "extended.chart.series"
-appearances = ["light", "navy", "deep"]
-reason = "the brand has no chart colours yet (RM-11), so series take status colours"
-effect = "The lines of a chart look like warnings and errors, and the first two are hard to tell apart by colour. Their dash patterns differ."
-
-[[deviation]]
 target = "extended.design.text"
 appearances = ["light", "navy", "deep"]
 reason = "Rune's text scale does not reach an attached Design (RM-5)"
 effect = "Chart titles and the text of documents keep their size when a person asks for larger text; the text of controls grows."
-
-[[deviation]]
-target = "glyph.*"
-appearances = ["light", "navy", "deep"]
-reason = "Tabler icons are not supplied yet (RM-4)"
-effect = "Icons inside controls have another drawing style than the brand's icons."
 
 [[deviation]]
 target = "motion.*"
