@@ -13,6 +13,31 @@ usage() {
   echo "Run all local checks. Exits with a status other than 0 if one fails."
 }
 
+# Prints how much the checks below cover, and fails if a part is empty: a check that found nothing
+# to check has not passed (VER-045).
+check_selection() {
+  local packages rust_files brand_files
+  packages="$(cargo tree --locked --workspace --depth 0 --prefix none --format '{p}' | grep -c .)" || true
+  rust_files="$(git ls-files -- '*.rs' | grep -c .)" || true
+  brand_files="$(git ls-files -- brand/ | grep -c .)" || true
+  echo "${packages} packages, ${rust_files} Rust files, ${brand_files} brand files"
+  if ((packages == 0 || rust_files == 0 || brand_files == 0)); then
+    echo "error: a part of the repository to check is empty" >&2
+    return 1
+  fi
+}
+
+# Runs all tests, prints how many ran, and fails if there were none.
+check_tests() {
+  cargo test --locked --workspace --all-features 2>&1 | awk '
+    { print; fflush() }
+    /^test result: / { ran += $4 + $6 }
+    END {
+      print ran + 0 " tests ran"
+      if (ran == 0) { print "error: no test ran"; exit 1 }
+    }'
+}
+
 # Fails unless `rune` and `rune-kit` come from the one revision that the root Cargo.toml names, and
 # the theme crate with default features has only the dependencies it may have.
 check_one_rune() {
@@ -39,6 +64,7 @@ check_one_rune() {
     echo "error: the theme crate turns on a default feature of rune-kit" >&2
     return 1
   fi
+  echo "2 packages checked in 2 dependency trees"
 }
 
 # Fails unless the package tree $3 has package $1 from revision $2 only.
@@ -94,6 +120,7 @@ wrong = [key for key, (actual, recorded) in expected.items() if actual != record
 for key in wrong:
     actual, recorded = expected[key]
     print(f"error: compatibility.toml: {key} is {recorded}, but the repository has {actual}", file=sys.stderr)
+print(f"{len(expected)} entries checked")
 sys.exit(bool(wrong))
 PYTHON
 }
@@ -120,12 +147,13 @@ main() {
   esac
   cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+  run selection check_selection
   run format cargo fmt --all --check
   run brand-values cargo run --locked -p xtask -- brand-tokens --check
   run brand-icons cargo run --locked -p xtask -- brand-icons --check
   run lint cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
   run documentation env RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps
-  run tests cargo test --locked --workspace --all-features
+  run tests check_tests
   run default-build cargo check --locked -p rune-theme-projectious
   # Without the tests, whose dependencies turn on more features of rune-kit-extended.
   run extended-build cargo check --locked -p rune-theme-projectious --features extended
