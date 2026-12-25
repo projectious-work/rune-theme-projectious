@@ -1,4 +1,5 @@
-//! The causes for which the generator stops, with the messages of `theme-foundation@v3`.
+//! The causes for which the generator stops, with the messages of `theme-foundation@v3`
+//! and `chart-colours@v2`.
 
 /// Largest input file that the generator parses, in bytes.
 pub(crate) const MAX_BYTES: u64 = 1_048_576;
@@ -43,6 +44,8 @@ pub(crate) enum Error {
     },
     #[error("brand/supplement.toml: {} is missing or invalid", one_line(.name))]
     InvalidSupplement { name: String },
+    #[error("brand/charts.toml: {} is missing or invalid", one_line(.name))]
+    InvalidCharts { name: String },
     #[error("src/brand.rs: cannot be written: {}", one_line(.reason))]
     Unwritable { reason: String },
     #[error("usage: xtask brand-tokens [--check]")]
@@ -60,7 +63,7 @@ impl Error {
 }
 
 /// Parser messages can span lines and quote the input; the generator prints one line.
-fn one_line(text: &str) -> String {
+pub(crate) fn one_line(text: &str) -> String {
     text.split(|c: char| c.is_whitespace() || c.is_control())
         .filter(|word| !word.is_empty())
         .collect::<Vec<_>>()

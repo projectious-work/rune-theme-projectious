@@ -8,11 +8,12 @@ use std::process::{Command, Output};
 
 use sha2::{Digest as _, Sha256};
 
-const FILES: [&str; 5] = [
+const FILES: [&str; 6] = [
     "brand/source.toml",
     "brand/brand.yaml",
     "brand/tokens.json",
     "brand/supplement.toml",
+    "brand/charts.toml",
     "src/brand.rs",
 ];
 
@@ -198,7 +199,7 @@ fn any_other_argument_is_wrong_usage() {
 
 #[test]
 fn an_unreadable_file_is_named() {
-    for (index, file) in FILES[..4].iter().enumerate() {
+    for (index, file) in FILES[..5].iter().enumerate() {
         let workspace = Workspace::new(&format!("unreadable-{index}"));
         fs::remove_file(workspace.0.join(file)).expect("delete a file");
         workspace.fails(&format!("error: {file}: cannot be read:"));
@@ -244,7 +245,7 @@ fn a_write_protected_output_is_unwritable_and_unchanged() {
 
 #[test]
 fn a_file_over_the_limit_is_refused_before_its_content_is_read() {
-    for (index, file) in FILES[..4].iter().enumerate() {
+    for (index, file) in FILES[..5].iter().enumerate() {
         let workspace = Workspace::new(&format!("too-large-{index}"));
         // Invalid in every format, so only a check of the size gives this cause.
         workspace.write(file, vec![b'\t'; 1_048_577]);
@@ -262,11 +263,13 @@ fn a_file_of_exactly_the_limit_is_accepted() {
 }
 
 #[test]
-fn invalid_toml_is_reported_for_both_files() {
-    for (index, file) in ["brand/source.toml", "brand/supplement.toml"]
-        .iter()
-        .enumerate()
-    {
+fn invalid_toml_is_reported_for_each_file() {
+    let files = [
+        "brand/source.toml",
+        "brand/supplement.toml",
+        "brand/charts.toml",
+    ];
+    for (index, file) in files.iter().enumerate() {
         for (case, content) in [&b"[[value"[..], b"a = 1\na = 2\n", b"a = \"\xff\"\n"]
             .iter()
             .enumerate()
@@ -388,4 +391,16 @@ fn a_supplement_value_is_written_and_a_wrong_one_is_named() {
         "\"focus\"",
     );
     workspace.fails("error: brand/supplement.toml: focus-ring.offset is missing or invalid");
+}
+
+#[test]
+fn a_chart_colour_is_written_and_a_wrong_one_is_named() {
+    let workspace = Workspace::new("charts");
+    workspace.edit("brand/charts.toml", "#17734c", "#17734d");
+    workspace.fails_with(&["brand-tokens", "--check"], 1, STALE);
+    workspace.succeeds(&["brand-tokens"]);
+    assert!(workspace.read("src/brand.rs").contains("light: 0x17734d,"));
+
+    workspace.edit("brand/charts.toml", "gain = \"#17734d\"\n", "");
+    workspace.fails("error: brand/charts.toml: light.gain is missing or invalid");
 }

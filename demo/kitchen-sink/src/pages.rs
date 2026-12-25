@@ -2,7 +2,9 @@
 
 use rune::Icon;
 
-use crate::{stories, tabler as t};
+use rune_theme_projectious::icons as t;
+
+use crate::stories;
 
 /// One page: a component family with its examples, or one screen made of many components.
 pub struct Page {

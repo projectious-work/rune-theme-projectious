@@ -6,7 +6,9 @@ use rune_kit::*;
 
 use super::notes::pressed;
 use super::screens::heading;
-use crate::{G, tabler as t};
+use rune_theme_projectious::icons as t;
+
+use crate::G;
 
 fn card(k: &Kit) -> El {
     let surface = col().role("group").radius(k.radius.xl).fill(k.c.surface_raised);

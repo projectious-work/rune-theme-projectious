@@ -122,10 +122,14 @@ main() {
 
   run format cargo fmt --all --check
   run brand-values cargo run --locked -p xtask -- brand-tokens --check
+  run brand-icons cargo run --locked -p xtask -- brand-icons --check
   run lint cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
   run documentation env RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps
   run tests cargo test --locked --workspace --all-features
   run default-build cargo check --locked -p rune-theme-projectious
+  # Without the tests, whose dependencies turn on more features of rune-kit-extended.
+  run extended-build cargo check --locked -p rune-theme-projectious --features extended
+  run charts-build cargo check --locked -p rune-theme-projectious --features charts
   run one-rune check_one_rune
   run compatibility check_compatibility
   run standards python3 .standards/standards.py check

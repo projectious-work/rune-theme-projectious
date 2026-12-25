@@ -7,7 +7,9 @@ use rune_kit::*;
 
 use super::helpers::flex;
 use super::{close, is_open, toggle};
-use crate::{G, tabler as t};
+use rune_theme_projectious::icons as t;
+
+use crate::G;
 
 /// State of the screens.
 pub struct Screens {
@@ -616,7 +618,7 @@ pub(super) fn svg(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 
 /// The brand's icon library.
 pub(super) fn icons(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    row().w_full().flex_wrap().gap(8.0).children(t::ALL.iter().map(|icon| {
+    row().w_full().flex_wrap().gap(8.0).children(t::all().iter().map(|icon| {
         col()
             .w(104.0)
             .h(88.0)

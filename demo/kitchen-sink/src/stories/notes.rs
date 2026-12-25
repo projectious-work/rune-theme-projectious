@@ -3,7 +3,9 @@
 use rune::{Color, El, Tx, row};
 use rune_kit::*;
 
-use crate::{G, tabler as t};
+use rune_theme_projectious::icons as t;
+
+use crate::G;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Kind {

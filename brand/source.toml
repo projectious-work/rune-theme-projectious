@@ -55,3 +55,846 @@ source = "brand"
 name = "fonts/licenses/ibm-plex-mono-OFL.txt"
 path = "src/static/fonts/brand/licenses/ibm-plex-mono-OFL.txt"
 sha256 = "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+
+# Icons, adopted in the same way: replace the copies, update these entries, then run
+#   cargo run -p xtask -- brand-icons
+
+[[source]]
+id = "tabler"
+repository = "https://github.com/tabler/tabler-icons"
+tag = "v3.62.0"
+commit = "169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621"
+
+[[file]]
+source = "tabler"
+name = "icons/LICENSE"
+path = "LICENSE"
+sha256 = "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/accessible.svg"
+path = "icons/outline/accessible.svg"
+sha256 = "93b2b5184c0af0334717c488aa68a97b00c8b7993a6064b2a861dc899ee054ae"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/adjustments.svg"
+path = "icons/outline/adjustments.svg"
+sha256 = "46ee742d7cdec46bacd05374a8322f6dae1ccca41b4e09e3c52456ef70af014d"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/alert-circle.svg"
+path = "icons/outline/alert-circle.svg"
+sha256 = "7aff9be6b14daf212f982513de43ad7784752c021995719d00006cad8a75bef0"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/alert-triangle.svg"
+path = "icons/outline/alert-triangle.svg"
+sha256 = "25b1f0c39f34647017df84a0cdc9e691c697737094a5956c360ab448a7fd5bef"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/app-window.svg"
+path = "icons/outline/app-window.svg"
+sha256 = "9bf85294c75627d8628c431a3ed67bf84f8f137b20d4c303b9fd4d551602ff84"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/arrow-down-right.svg"
+path = "icons/outline/arrow-down-right.svg"
+sha256 = "b4aa0dd1f2d8566c6fcb0d91859ab4d8ed77162b54429434107b5a80969e9749"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/arrow-left.svg"
+path = "icons/outline/arrow-left.svg"
+sha256 = "12af90f1bb49b7ae62792ecf38d2fa8b39daa4753e39ebc3520d07482a90704f"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/arrow-right.svg"
+path = "icons/outline/arrow-right.svg"
+sha256 = "7e602a26d53e78ceb788f38cb89ec1d1091130c56d7829ca294b7ed0642277c6"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/arrow-up-right.svg"
+path = "icons/outline/arrow-up-right.svg"
+sha256 = "b7d952b0b6fbd089b110d85639ffffc001bb41fe53040e5e7f3e3f65ddc22595"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/article.svg"
+path = "icons/outline/article.svg"
+sha256 = "dc991fd11d206f7e88ab9762a7ca19bccc35d22b81f82305288b926c9959e36f"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/bell.svg"
+path = "icons/outline/bell.svg"
+sha256 = "7ef4f0c56a58fc7ea27ded1c2ee5bc753d63f8851ce85b33da48ddeefe53faf8"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/bookmark.svg"
+path = "icons/outline/bookmark.svg"
+sha256 = "772d149644dd8889190361cb5e25715737146225a97d3f1871c1faed3577b19e"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/briefcase.svg"
+path = "icons/outline/briefcase.svg"
+sha256 = "66fb45dd412e45ad436bb88702c047c3bf883ba4b4c6859ae140fb6a3599130b"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/brush.svg"
+path = "icons/outline/brush.svg"
+sha256 = "3067f83bfe52f9e09b631b0ef414b4c7c072cab6dd8bb5f4aed167de5d37ab97"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/building.svg"
+path = "icons/outline/building.svg"
+sha256 = "023a6b0aa318d0983884ae9429b8594f09a1d9359d9914e53850943b8ee20d8f"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/bulb.svg"
+path = "icons/outline/bulb.svg"
+sha256 = "4f4688352f60a3d65ca9abb8cebc9fc3c3d3b9f2fbc47784b44b22008a69f0fc"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/calendar.svg"
+path = "icons/outline/calendar.svg"
+sha256 = "8cf9ec1649b01832c5130ab6938012d101beed21ddca33a78f55a6bf2ef943b6"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/camera.svg"
+path = "icons/outline/camera.svg"
+sha256 = "a87eae819b9c5a98b07e635c5a52fd2aaed392000ce62bb8724cd5f5baba4bc7"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chart-bar.svg"
+path = "icons/outline/chart-bar.svg"
+sha256 = "ca1d3717da5007a46a2cf7521f9df558fd6e159874696dd400626809ead41162"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chart-candle.svg"
+path = "icons/outline/chart-candle.svg"
+sha256 = "74565140ef036d3c3429e91d9a4b3a69428cf09277684aa5f4075b191c58cf04"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chart-line.svg"
+path = "icons/outline/chart-line.svg"
+sha256 = "91ae4d96cfc8926df2c715438bd539da2703dc158828336c227ce23e62ca7cb4"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chart-pie.svg"
+path = "icons/outline/chart-pie.svg"
+sha256 = "cf800f8dc1b3d6474dc79f6914c168b299e67752d1ff6e6bf653774d185e5f1f"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/check.svg"
+path = "icons/outline/check.svg"
+sha256 = "e206067a7d570997b5b3a7d30ab287c0b15a492787649a8b96dff8fad2862fbe"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/checks.svg"
+path = "icons/outline/checks.svg"
+sha256 = "e05bd1e582a03addb763cf62b5c0031caed1ca4fa68a992e25b00117c318d67d"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chevron-down.svg"
+path = "icons/outline/chevron-down.svg"
+sha256 = "5a2e5c2a155ce06264a3f7299073ed636142dfd0b324b747387d9cfbf9fb5e3e"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chevron-left.svg"
+path = "icons/outline/chevron-left.svg"
+sha256 = "889174801ca4213379fe4e6a574546793a72ab22be35bc2f177e3d8d24576dbd"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chevron-right.svg"
+path = "icons/outline/chevron-right.svg"
+sha256 = "83733bb6e03e1d20fd2674d06a493642c8ea6eef76c44ebb2239b9ef17dedff7"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/chevron-up.svg"
+path = "icons/outline/chevron-up.svg"
+sha256 = "b9a66bccd34ae897a255a38af9e66a1149adf6549f60108907ea3066e5d0e740"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/circle-check.svg"
+path = "icons/outline/circle-check.svg"
+sha256 = "c4cb2e026be5f4c217c3ff9b0ccefb9a26b7a135bc82eef28a8bead0cc02a958"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/circle-x.svg"
+path = "icons/outline/circle-x.svg"
+sha256 = "aaa9501a0ad80eb2620a1c6a01203425f3f0021b68e4788199b906ccfe82471d"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/click.svg"
+path = "icons/outline/click.svg"
+sha256 = "209f6cb1a29da22c181bea966041967459bcce78b8ba441ca1c2fc3aff794f68"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/clipboard.svg"
+path = "icons/outline/clipboard.svg"
+sha256 = "46bcd71c2d4a42d8ad6c59ef07a9cfce09af42843aac908a0829c3bdfb44d8ae"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/clock.svg"
+path = "icons/outline/clock.svg"
+sha256 = "971b0b2d3b5b17ae240cd3aac1a09710ab680d8c41900f1a37a0e430994d7fda"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/cloud.svg"
+path = "icons/outline/cloud.svg"
+sha256 = "abbbc58eb9bdd3e5b1f41b28b1d9743274d79762d248c88d72455c47f674f8e2"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/cloud-upload.svg"
+path = "icons/outline/cloud-upload.svg"
+sha256 = "550140ff0374e9ef66ee534a7a432dcfa8f1d9832cb79873b5469fa8d73d1cdf"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/code.svg"
+path = "icons/outline/code.svg"
+sha256 = "ff3d40c83c1a908bc3aa173671232e5015dba2f7f3538edc23fa2218a3d329e2"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/coin.svg"
+path = "icons/outline/coin.svg"
+sha256 = "af519ba6ee6150b8854041d7cb80830828983dbe771568bda7d4059a95c1cf05"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/copy.svg"
+path = "icons/outline/copy.svg"
+sha256 = "3a455a299db4ec939fd0473d15c81c1d3f30f65dec81a7de816317c989b06073"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/cpu.svg"
+path = "icons/outline/cpu.svg"
+sha256 = "d9ecd8e0f4a140f8a0c272d3cb6d7e380c6a57f2d5e823980dc40024fa7387ac"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/credit-card.svg"
+path = "icons/outline/credit-card.svg"
+sha256 = "09493e923408fa6ab3fc19f84f6ca4ab221c937e19265b3723f9ac9cb04253f5"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/cursor-text.svg"
+path = "icons/outline/cursor-text.svg"
+sha256 = "3400eacd7569d554fcdef3c4ecc5d9f32af3ecd6d0b0b47590d599154aef9fdd"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/database.svg"
+path = "icons/outline/database.svg"
+sha256 = "7cdcca11c1555d48e19c2fcd2fce4420cbec734f3fa3d28274f8167a796ee0d6"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/device-laptop.svg"
+path = "icons/outline/device-laptop.svg"
+sha256 = "2a0fffa65ddefd1017cbd7bd71675d72b5ca0748176cc39cda17600108665ed9"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/device-mobile.svg"
+path = "icons/outline/device-mobile.svg"
+sha256 = "2f9d4b1a140f3b9c9057efa5964bc8a7a135ce5d32dfe4752ebdad9d086d5413"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/dots.svg"
+path = "icons/outline/dots.svg"
+sha256 = "798ff2bd35fdb045535872ed5d5e93e39a289c6fd0faaf01639ae84180e54dae"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/download.svg"
+path = "icons/outline/download.svg"
+sha256 = "c13f6f9cf87deee99e331622169efd59cd764b376994540347e50d6bb5e2e0ef"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/edit.svg"
+path = "icons/outline/edit.svg"
+sha256 = "0881791f500a9e4a6a791f7798ae0d31d303f978167505e0e1adbe4ac5a965b5"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/external-link.svg"
+path = "icons/outline/external-link.svg"
+sha256 = "95de8d4e3e77d34b39a94e157ff26b5a860015c6ce3056794f63dd3a55805bbc"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/eye.svg"
+path = "icons/outline/eye.svg"
+sha256 = "45bdbd35bb18e9997a86dad8db6eb90931d1d53884484baf2c65e34d6f6e4f93"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/eye-off.svg"
+path = "icons/outline/eye-off.svg"
+sha256 = "7fd56939026b76c23b64597bab2ad0b6aab824eef4e0edd772626126b8b20433"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/file.svg"
+path = "icons/outline/file.svg"
+sha256 = "c3995cdcfc6b74ff439efd5a8817c14ac4f821ae4435c0d2e6c021e3f39a6808"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/file-text.svg"
+path = "icons/outline/file-text.svg"
+sha256 = "afc807ae397fc2419ac5cbca6a1e085a5f761277397682cbad3d907ca78693f5"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/files.svg"
+path = "icons/outline/files.svg"
+sha256 = "ef444c8a7c4945e0be33c9f93cb6118fd2fcaaee0100f017339e57e6a620747e"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/filter.svg"
+path = "icons/outline/filter.svg"
+sha256 = "69bbcca665588bd0b64c44c42ced4538b3e3c75a59e3fc46e58b1f10d99d15ec"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/fingerprint.svg"
+path = "icons/outline/fingerprint.svg"
+sha256 = "cd1ff19081e56af42bd183a98eec4ba68d7a7affbfc37775b10604824489a96b"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/flag.svg"
+path = "icons/outline/flag.svg"
+sha256 = "91c224b828fd0716ef8617633a714ef6764a16618fe222becbcf0a4b83b35b9e"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/folder.svg"
+path = "icons/outline/folder.svg"
+sha256 = "acdf398775addb8104673e5a8ef29d01d40184c6a5b3c62a93f10309cf9ef253"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/forms.svg"
+path = "icons/outline/forms.svg"
+sha256 = "6e1328243e1ba0c89234a329131d818ecc7490ff445e3ddae4ca15818dd8dfb8"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/git-branch.svg"
+path = "icons/outline/git-branch.svg"
+sha256 = "7c45a13d2b0e6a6915730471345ebf7fbe0374bcd61d19679d59c5ffa38a234b"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/git-merge.svg"
+path = "icons/outline/git-merge.svg"
+sha256 = "e6d8c06c5430d314df1295046760d8515dc553c420680bc1b8e1f2fd57a8756c"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/grip-vertical.svg"
+path = "icons/outline/grip-vertical.svg"
+sha256 = "d26d200e02c6d18fce0932230220d1988ab2fdea3f99342c7044e05ca34267a6"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/hand-click.svg"
+path = "icons/outline/hand-click.svg"
+sha256 = "833922a29f43ff0aeabadf7bd49cac5995e95008b3c6a5dd2bd581ff56f49fb3"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/heart.svg"
+path = "icons/outline/heart.svg"
+sha256 = "332be1c5c3a67df766c69da053a0eb29a11aa74a262f4422b82bceaaf098b1e8"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/help-circle.svg"
+path = "icons/outline/help-circle.svg"
+sha256 = "c2ceac099c2cc1387661b0ddfb5be7fc8bc062d4b2f18c69ab9f07c7a72c5de9"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/history.svg"
+path = "icons/outline/history.svg"
+sha256 = "8fe3225c0de8beee1e65edecda21a613fddbf47bddd5e33f82af7dcb32b29479"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/home.svg"
+path = "icons/outline/home.svg"
+sha256 = "069600f461f3e967685765723a851af7b35f24b715e03d41a2928152cf75644c"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/info-circle.svg"
+path = "icons/outline/info-circle.svg"
+sha256 = "48b7dddf34a6b87e93843a42b14781ce01794cf69274c458249ed8bfc01b6e4d"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/key.svg"
+path = "icons/outline/key.svg"
+sha256 = "2aed9dbae011d377c94cfee3ea68326fa98a7510964a9995dfe59c6610219046"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/keyboard.svg"
+path = "icons/outline/keyboard.svg"
+sha256 = "9e290c3ff26878fad5fcf338eb5c8dc203651a20cc1806fd6d6f40625668c90b"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/layout-dashboard.svg"
+path = "icons/outline/layout-dashboard.svg"
+sha256 = "8210661405d0e6b7b5ea671a136c59e3e8fcc5e708a9fa332601bbf4a3d2b91a"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/layout-sidebar.svg"
+path = "icons/outline/layout-sidebar.svg"
+sha256 = "52ada36bb39b40e45be8f14750af4b4881df326fa9ff796b622dd494de412074"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/link.svg"
+path = "icons/outline/link.svg"
+sha256 = "27e34930284da308ed31c4ddc9c14fc333db08be5b6c42bcbf99f77ec5bad626"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/list.svg"
+path = "icons/outline/list.svg"
+sha256 = "79565264d22054914ebbe856931325cb5118fabd6fc75409628d7f4bd2f623a0"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/list-check.svg"
+path = "icons/outline/list-check.svg"
+sha256 = "4cfa2fdc8047843508e96ac637e758911359be76142ca492bbc02cf2727ddd18"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/lock.svg"
+path = "icons/outline/lock.svg"
+sha256 = "407856048124fdd63239f75a3640ca8f20a9acbc1f49cac9de0bcdb1cb42ec5f"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/lock-open.svg"
+path = "icons/outline/lock-open.svg"
+sha256 = "f1b1ef8aa7cdaad103e0062298ba5bf26c698b9f8a5c142cddeff19ab20b271c"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/mail.svg"
+path = "icons/outline/mail.svg"
+sha256 = "94ca7eed1a9b89c7d3345e7c62a622060a502645b4ae10b7ed160294583d3c33"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/map-pin.svg"
+path = "icons/outline/map-pin.svg"
+sha256 = "682a0c629579341afd218175d96489747a35bf0a75e3177616f819320cb69f67"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/menu-2.svg"
+path = "icons/outline/menu-2.svg"
+sha256 = "bcef199c5e53082a56c7bf33d4c48181b71373eb5d923cce8884aca09d106842"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/message.svg"
+path = "icons/outline/message.svg"
+sha256 = "0797af3ec861f73e60d4b98ac974ac2cbcfbe7240c97c5ec639a52815f075de3"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/messages.svg"
+path = "icons/outline/messages.svg"
+sha256 = "eb7841d7719e9b16fdad1810dbe15ddc9f247f69becbb5ee13299e46bd997c84"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/microphone.svg"
+path = "icons/outline/microphone.svg"
+sha256 = "21aacc5c6cc7b28b03a179053a7aaf69eb6d23d333ab4b40504f2873fb07a5f8"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/minus.svg"
+path = "icons/outline/minus.svg"
+sha256 = "a6556d9c556316b946c28af277be016b4d56ad8618dc2a731ce455100438c0ea"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/moon.svg"
+path = "icons/outline/moon.svg"
+sha256 = "7cabaae40eea65310da478d3cad30b23cf1d7e99adad56378f82824338079668"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/music.svg"
+path = "icons/outline/music.svg"
+sha256 = "afd2fe98e580e1d4e9bf45d88165894b0e683e9141f63c312585d778b73d02c5"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/notebook.svg"
+path = "icons/outline/notebook.svg"
+sha256 = "7230c7c41218940e2d1521ac29f0aacb196329dbfa6752eb07bede82169a3990"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/package.svg"
+path = "icons/outline/package.svg"
+sha256 = "b489f941e44e8208631608bdcd0ec89d252455ada2f29cf0318fa14abfb86c69"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/palette.svg"
+path = "icons/outline/palette.svg"
+sha256 = "d9c39bf1ce00d10694015d9d736ae6006a7e7b2f0df776dd206e1058a9a700a7"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/paperclip.svg"
+path = "icons/outline/paperclip.svg"
+sha256 = "f1ede65f6ee259b7d754d8d77d67cb1029bb7d96d7d92f8b469847a641d394ed"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/pencil.svg"
+path = "icons/outline/pencil.svg"
+sha256 = "422796681dab2177b958836952b0a581025013a78d8a8c9df9c1af43f62d0e97"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/phone.svg"
+path = "icons/outline/phone.svg"
+sha256 = "4659f9041061912c6382c6fde8d2455105ce2f29145df862d81d22f3a73f83e6"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/photo.svg"
+path = "icons/outline/photo.svg"
+sha256 = "67d9b3ec02867e98ad17739380919a2d82287d15d3463161f450e17047ed319b"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/player-pause.svg"
+path = "icons/outline/player-pause.svg"
+sha256 = "d9be9ab25e52cdcae17def18d41edc0855fa44caa8492cde2b5b8cd085e8c5a6"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/player-play.svg"
+path = "icons/outline/player-play.svg"
+sha256 = "e2bff69284f1dc77224c47c03798017206a29d4ef665549db724b0a4534d8e5c"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/plus.svg"
+path = "icons/outline/plus.svg"
+sha256 = "9cc497d4cc1eb38cf9daae18f41ffdc1a5e2a8431d70247b0854978f303f28d6"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/receipt.svg"
+path = "icons/outline/receipt.svg"
+sha256 = "9110d664d9a6d5aa81041e106e495ca29ea29424df2a0f9be26404fb50cb10d2"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/refresh.svg"
+path = "icons/outline/refresh.svg"
+sha256 = "9dd8ab8cac268489501cbb0a106d93cc3f367add493d20c47ec1e1d9804c760a"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/robot.svg"
+path = "icons/outline/robot.svg"
+sha256 = "c42ca8773a82b2bbcfc041fbfef2e207753c9f4e6ab2e5521c173c0497092458"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/rocket.svg"
+path = "icons/outline/rocket.svg"
+sha256 = "ea5f8a0922691d4c36d56c61c6e5c1dab1ae11ff5856a1036430f26d0eb23214"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/rotate.svg"
+path = "icons/outline/rotate.svg"
+sha256 = "0e636ebe8fd2edef0bb3efcff307b02a597839252b670ead43b9b55c8a4c986e"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/ruler-2.svg"
+path = "icons/outline/ruler-2.svg"
+sha256 = "d7024458069cdabbdd59a8c21e279bdd42c7e8e2400f95196259c32800a223b2"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/scale.svg"
+path = "icons/outline/scale.svg"
+sha256 = "3db02384be027e58baa34455172f29b5b7ccc9aa27b1d260890873adc3e9270e"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/search.svg"
+path = "icons/outline/search.svg"
+sha256 = "3dd53b9606283dfa0adcb0b10a7d9a4432369d4bebcfacf67f80fbe358381c34"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/send.svg"
+path = "icons/outline/send.svg"
+sha256 = "b4e589d1ed7ad6f20045017728cf8d4504db5870b38214deefa03ed01fea1f57"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/server.svg"
+path = "icons/outline/server.svg"
+sha256 = "6c4aa71ca6fd11a738abf7972ad893f808e2e25d6181b5b329784050f95490d2"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/settings.svg"
+path = "icons/outline/settings.svg"
+sha256 = "ef9cf42d822c00b4fad5bc5eeceddd4e1ec3774bb7ddd09891d0fba274bc3e95"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/shield.svg"
+path = "icons/outline/shield.svg"
+sha256 = "254faf50fe337be66083b5292d7a1d548bb24289a26a3496e367ea341c7869da"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/shield-check.svg"
+path = "icons/outline/shield-check.svg"
+sha256 = "7d12a28bb5b8ba69445a94118aa96b57a513f8d45e23974665f25c597eaccc30"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/shopping-cart.svg"
+path = "icons/outline/shopping-cart.svg"
+sha256 = "01e6dbbc101a0e84c59831992b97838cf932f3007d6fa0dbc8c0c954fcbec233"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/sparkles.svg"
+path = "icons/outline/sparkles.svg"
+sha256 = "fb229226d919ddddc8c09d3269b748f437b5f0dd46072209cb8f3046e84b38fe"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/stack-2.svg"
+path = "icons/outline/stack-2.svg"
+sha256 = "fbe45033ef093505d88dd56cc421290aebc51a5e9dd6c49b68bda588f4d952d9"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/star.svg"
+path = "icons/outline/star.svg"
+sha256 = "c0b4afc60d311585f7c79c2ffd68d58eb5c1e3a3cd6d626cdc7792c5d3bbb49b"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/sun.svg"
+path = "icons/outline/sun.svg"
+sha256 = "6677490605af8987d55d6e4185b1f6c241eced65b63ccfece68cadb7ce90fbb5"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/svg.svg"
+path = "icons/outline/svg.svg"
+sha256 = "6a167f87a57666c4ec4a21c3a183144165c3af05556a865ee9d0174cdd6391c1"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/table.svg"
+path = "icons/outline/table.svg"
+sha256 = "4e5361445165142336fe34566d43906a323765906bfc3bb26571121807ace3f7"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/tag.svg"
+path = "icons/outline/tag.svg"
+sha256 = "549475168a00217ffa356cb09abbb38840ae0899a4c498e1265f6145d68f9bad"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/target.svg"
+path = "icons/outline/target.svg"
+sha256 = "1874e1180c0fbe2a570c59986adfbed4e4eb9e839f7dd100bc871e08f5aabb1d"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/terminal-2.svg"
+path = "icons/outline/terminal-2.svg"
+sha256 = "ea232ff7461f39a6c65c5919c0f9b28de29d2586730a9eeef2b2428526ceb069"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/test-pipe.svg"
+path = "icons/outline/test-pipe.svg"
+sha256 = "0acc3e96eb73d353b4805b16f3fc81c2e5424ad7ccccb0338d689e7a28745b73"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/toggle-left.svg"
+path = "icons/outline/toggle-left.svg"
+sha256 = "cce4d62ceb1d91ce69a7d4f083d0427cd3ec01ca7291f7f9fe1a4fbbb4c93116"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/trash.svg"
+path = "icons/outline/trash.svg"
+sha256 = "4b90fa07a6d980736951d9e83b91432972b2bcecf81be4578608a0983f2ebc9d"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/trending-down.svg"
+path = "icons/outline/trending-down.svg"
+sha256 = "7899ddc54071313218d054d633490eb7431e8c757a8da90a19f6d9ff5f4a4fc8"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/trending-up.svg"
+path = "icons/outline/trending-up.svg"
+sha256 = "df5ab21c69d17e8d1a978ca86273b3390c109ae7b66fbe1016362ab279b9feb0"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/truck.svg"
+path = "icons/outline/truck.svg"
+sha256 = "3d29f880c0fb71ae772e5354bc2f1e116de91060ee1d8039e912d1792bd2b27a"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/typography.svg"
+path = "icons/outline/typography.svg"
+sha256 = "dbd02a0c7c4794f692ee17139b9c1b9672a9bf873bcf28d14caa5f2a3dbab896"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/upload.svg"
+path = "icons/outline/upload.svg"
+sha256 = "8e6f247503da3f943a6751c2859c63cac81d8f2f6b66cf3baac6beb57a33ca01"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/user.svg"
+path = "icons/outline/user.svg"
+sha256 = "63554429f551522ea578a9bf72d1d350bd0ffdb8ede3af92a05e92d71cab6b9c"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/users.svg"
+path = "icons/outline/users.svg"
+sha256 = "a9892bcba1adad20184c0b50641b1a96a56fb9ef5135ff60462c664874021cc3"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/video.svg"
+path = "icons/outline/video.svg"
+sha256 = "dd2b56843d8eb7cca074e63a74f6394a787f55bc2f19d0500d2c496d877bd567"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/volume.svg"
+path = "icons/outline/volume.svg"
+sha256 = "1c2d4ffadf15616b7d27fcc66d28df9d5a43f34537ffc4da35c9d4c84c406450"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/volume-off.svg"
+path = "icons/outline/volume-off.svg"
+sha256 = "2cb9e81af317a9884c5fdc059f55dba2ec67a55b471a5448fe5a381eefc02156"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/wallet.svg"
+path = "icons/outline/wallet.svg"
+sha256 = "1cfac2833c5f65a9e3d3309ccc21c6c1cebec4fabf49a30ab75987cf09fb9a38"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/world.svg"
+path = "icons/outline/world.svg"
+sha256 = "d0dfc538f966d03b72a9fe872fbb567d5e84db9d24b95af032305404ef71f587"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/x.svg"
+path = "icons/outline/x.svg"
+sha256 = "9350785360414c39450c3505f17d1745e55a7534edace8548e30cf49e3727d43"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/zoom-in.svg"
+path = "icons/outline/zoom-in.svg"
+sha256 = "b361e358c8d0035b2b822b2b497f83b60a00c31a6300b502838292c706070c4e"
+
+[[file]]
+source = "tabler"
+name = "icons/outline/zoom-out.svg"
+path = "icons/outline/zoom-out.svg"
+sha256 = "ada8ed3ab671ad3161e032a0f2f0e8c57b75632cc7c03d0fef270b44c81baeed"
+
+[[file]]
+source = "tabler"
+name = "icons/filled/caret-down.svg"
+path = "icons/filled/caret-down.svg"
+sha256 = "a9a42c3633b7167acca9203be4c2c68b002fdc64b0a7d304ae381789724339b0"
+
+[[file]]
+source = "tabler"
+name = "icons/filled/caret-right.svg"
+path = "icons/filled/caret-right.svg"
+sha256 = "6e59cdfdcfad8d1736912d3eb18460864fee361a44164950ec1435de7b2fe5a3"

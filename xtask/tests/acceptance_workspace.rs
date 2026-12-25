@@ -101,8 +101,12 @@ fn tfn_001_the_workspace_is_the_theme_crate_and_xtask() {
     );
     assert_eq!(
         theme["features"],
-        serde_json::json!({"default": [], "extended": ["dep:rune-kit-extended"]}),
-        "only the feature of extended-values, off by default (TFN-034, EXV-001)"
+        serde_json::json!({
+            "default": [],
+            "extended": ["dep:rune-kit-extended"],
+            "charts": ["extended", "rune-kit-extended/charts-core"],
+        }),
+        "only the features of extended-values and chart-colours, off by default (EXV-001, CHC-013)"
     );
     let targets = |package: &Json, kind: &str| -> Vec<String> {
         package["targets"]
@@ -150,7 +154,13 @@ fn tfn_021_source_record_has_exactly_the_specified_content() {
     for key in ["source", "file"] {
         expected.insert(key.into(), snapshot[key].clone());
     }
-    assert_eq!(table("brand/source.toml"), expected);
+    // icons@v1 adds the entries of Tabler (TFN-034); xtask/tests/brand_icons.rs checks them.
+    let mut actual = table("brand/source.toml");
+    for (list, key) in [("source", "id"), ("file", "source")] {
+        let entries = actual[list].as_array_mut().expect("a list");
+        entries.retain(|entry| entry[key].as_str() != Some("tabler"));
+    }
+    assert_eq!(actual, expected);
 }
 
 #[test]
@@ -189,5 +199,8 @@ fn tfn_031_f6_3_compatibility_record_has_exactly_the_specified_content() {
     for key in ["extended", "features"] {
         expected["combination"][0][key] = extended["compatibility"][key].clone();
     }
+    // chart-colours adds its feature (CHC-013).
+    let charts = table("docs/specs/chart-colours/v2/interfaces.toml");
+    expected["combination"][0]["features"] = charts["compatibility"]["features"].clone();
     assert_eq!(Value::Table(table("compatibility.toml")), expected);
 }

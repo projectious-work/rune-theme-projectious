@@ -817,7 +817,8 @@ fn tfn_024_the_source_record_has_one_source_and_the_files_in_order() {
         entries_mut(record, "file").reverse();
     });
     check("file.name", &|record| {
-        entries_mut(record, "file").pop();
+        // The last file of the brand; those of Tabler follow (icons@v1, TFN-034).
+        entries_mut(record, "file").remove(7);
     });
     check("file.name", &|record| {
         let copy = entries(record, "file")[1].clone();
@@ -876,6 +877,8 @@ fn tfn_024_each_font_file_is_checked_against_its_hash() {
     let record = workspace.table(SOURCE);
     let names: Vec<String> = entries(&record, "file")[2..]
         .iter()
+        // brand-icons checks the files of Tabler (icons@v1, TFN-034).
+        .filter(|file| file["source"].as_str() == Some("brand"))
         .map(|file| file["name"].as_str().expect("a name").to_owned())
         .collect();
     assert_eq!(names.len(), 6, "three fonts and their licences");

@@ -7,7 +7,9 @@ use rune_kit::{
 use super::{Appearance, BAR, ZOOM, found, select_story, step_zoom, sync_color_scheme};
 use crate::pages::{self, GROUPS, Page};
 use crate::stories::screens::heading;
-use crate::{G, stories, tabler as t};
+use rune_theme_projectious::icons as t;
+
+use crate::{G, stories};
 
 /// Width of a page of examples, and of a screen that needs more room.
 const PAGE: f32 = 880.0;

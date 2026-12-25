@@ -12,7 +12,8 @@ fn whole_list() -> Table {
     spec::table("docs/token-coverage.toml")
 }
 
-/// The entries of this specification: all but those of `extended-values`, which TFN-034 allows.
+/// The entries of this specification: all but those of `extended-values` and `chart-colours`, which
+/// TFN-034 allows.
 fn coverage() -> Table {
     let mut coverage = whole_list();
     for name in ["value", "deviation"] {
@@ -82,6 +83,13 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
         "metrics.button" | "metrics.icon_button" => derived("metrics.button, metrics.icon_button"),
         "metrics.checkbox" => derived("metrics.checkbox"),
         "ring" => derived("ring"),
+        // Added by icons@v1 (TFN-034, ICO-011).
+        _ if path.starts_with("glyph.") => {
+            let icons = spec::table("docs/specs/icons/v1/interfaces.toml");
+            let constant = text(&icons["glyph"][&path["glyph.".len()..]]);
+            let name = constant.to_ascii_lowercase().replace('_', "-");
+            brand(format!("tabler:{name}").into())
+        }
         _ if path.starts_with("elevation.") => derived("elevation.*"),
         _ if path.starts_with("motion.") => derived("motion.*"),
         _ if path.starts_with("ty.") => derived("ty.*"),
@@ -243,7 +251,12 @@ fn expected_deviations() -> BTreeMap<(String, String), (String, BTreeSet<String>
         let key = (target, against(deviation));
         expected.insert(key, (reason, appearances(deviation)));
     }
+    let icons = spec::table("docs/specs/icons/v1/interfaces.toml");
+    let resolved = text(&icons["coverage"]["removed_deviation"]);
     for deviation in list(&coverage["deviations"]) {
+        if target(deviation) == resolved {
+            continue;
+        }
         let reason = text(&deviation["reason"]).to_owned();
         let key = (target(deviation), String::new());
         expected.insert(key, (reason, appearances(deviation)));

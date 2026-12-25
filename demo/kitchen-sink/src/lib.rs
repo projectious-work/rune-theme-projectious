@@ -8,7 +8,6 @@ pub mod explorer;
 pub mod measure;
 pub mod pages;
 mod stories;
-mod tabler;
 
 use std::collections::{HashMap, HashSet};
 

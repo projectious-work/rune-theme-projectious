@@ -1,0 +1,18 @@
+# Colours of charts that no brand release has yet: decided by the owner for this theme (chart-colours@v2). When a
+# brand release contains them, they move to its snapshot. After a change, run
+#   cargo run -p xtask -- brand-tokens
+
+[light]
+series = ["#2664c2", "#928721", "#a776e7", "#10999e", "#8d1a74"]
+gain = "#17734c"
+loss = "#d91e6f"
+
+[navy]
+series = ["#3073f4", "#93770a", "#9c8fe6", "#119d94", "#b745c0"]
+gain = "#6cc090"
+loss = "#ee3774"
+
+[deep]
+series = ["#3073f4", "#93770a", "#9c8fe6", "#119d94", "#b745c0"]
+gain = "#6cc090"
+loss = "#ee3774"

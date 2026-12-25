@@ -387,3 +387,49 @@ pub(crate) const PAGE_CHANGE: f32 = 0.4;
 /// The curve `cubic-bezier(x1, y1, x2, y2)`: `motion.easing[name=ease-in].value`
 #[cfg(feature = "extended")]
 pub(crate) const EASE_IN: [f32; 4] = [0.32, 0.0, 0.67, 0.0];
+
+/// `charts: series`
+#[cfg(feature = "charts")]
+pub(crate) const CHART_SERIES: [Shades; 5] = [
+    Shades {
+        light: 0x2664c2,
+        navy: 0x3073f4,
+        deep: 0x3073f4,
+    },
+    Shades {
+        light: 0x928721,
+        navy: 0x93770a,
+        deep: 0x93770a,
+    },
+    Shades {
+        light: 0xa776e7,
+        navy: 0x9c8fe6,
+        deep: 0x9c8fe6,
+    },
+    Shades {
+        light: 0x10999e,
+        navy: 0x119d94,
+        deep: 0x119d94,
+    },
+    Shades {
+        light: 0x8d1a74,
+        navy: 0xb745c0,
+        deep: 0xb745c0,
+    },
+];
+
+/// `charts: gain`
+#[cfg(feature = "charts")]
+pub(crate) const CHART_GAIN: Shades = Shades {
+    light: 0x17734c,
+    navy: 0x6cc090,
+    deep: 0x6cc090,
+};
+
+/// `charts: loss`
+#[cfg(feature = "charts")]
+pub(crate) const CHART_LOSS: Shades = Shades {
+    light: 0xd91e6f,
+    navy: 0xee3774,
+    deep: 0xee3774,
+};

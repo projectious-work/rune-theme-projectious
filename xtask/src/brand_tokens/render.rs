@@ -1,5 +1,6 @@
 //! Writes the brand values as Rust source, formatted as rustfmt formats it.
 
+use super::charts::{Chart, Charts, SERIES};
 use super::source::Source;
 use super::supplement::{NAMES, Supplement};
 use super::tokens::{Kind, List, Measure, Unit};
@@ -19,6 +20,7 @@ pub(crate) struct Extended {
     pub(crate) tokens: Vec<(&'static str, Value)>,
     pub(crate) lists: Vec<(&'static List, Vec<f64>)>,
     pub(crate) measures: Vec<(&'static Measure, Vec<f64>)>,
+    pub(crate) charts: Charts,
 }
 
 /// The complete text of `src/brand.rs`.
@@ -68,9 +70,52 @@ pub(crate) struct Shades {{
     let lists = extended.lists.iter().map(|(list, n)| list_of(list, n));
     let measures = extended.measures.iter().map(|(m, n)| numbers_of(m, n));
     for constant in tokens.chain(lists).chain(measures) {
-        text.push_str(&constant.replacen("\npub", "\n#[cfg(feature = \"extended\")]\npub", 1));
+        text.push_str(&only_with("extended", &constant));
+    }
+    for constant in chart_constants(&extended.charts) {
+        text.push_str(&only_with("charts", &constant));
     }
     text
+}
+
+/// The constant, compiled only with a Cargo feature.
+fn only_with(feature: &str, constant: &str) -> String {
+    let attribute = format!("\n#[cfg(feature = \"{feature}\")]\npub");
+    constant.replacen("\npub", &attribute, 1)
+}
+
+fn chart_constants(charts: &Charts) -> [String; 3] {
+    let shades = |of: &dyn Fn(&Chart) -> String, indent: &str| {
+        let [light, navy, deep] = charts.each_ref().map(of);
+        format!(
+            "Shades {{
+{indent}    light: 0x{light},
+{indent}    navy: 0x{navy},
+{indent}    deep: 0x{deep},
+{indent}}}"
+        )
+    };
+    let series: String = (0..SERIES)
+        .map(|place| {
+            let shades = shades(&|chart| chart.series[place].clone(), "    ");
+            format!("    {shades},\n")
+        })
+        .collect();
+    let gain = shades(&|chart| chart.gain.clone(), "");
+    let loss = shades(&|chart| chart.loss.clone(), "");
+    let constant = |name: &str, kind: &str, value: &str| {
+        let key = name.to_ascii_lowercase();
+        format!("\n/// `charts: {key}`\npub(crate) const CHART_{name}: {kind} = {value};\n")
+    };
+    [
+        constant(
+            "SERIES",
+            &format!("[Shades; {SERIES}]"),
+            &format!("[\n{series}]"),
+        ),
+        constant("GAIN", "Shades", &gain),
+        constant("LOSS", "Shades", &loss),
+    ]
 }
 
 fn list_of(list: &List, numbers: &[f64]) -> String {

@@ -19,7 +19,6 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `explorer.rs`, `explorer/shell.rs`: rewritten; the website around the stories, the choices System, Light, Navy
   Dark and Deep Dark, and Rune's neutral look to compare
 - `pages.rs`: new; which page an example belongs to
-- `tabler.rs`: new; a selection of Tabler Icons, the brand's icon library, under the MIT License in `LICENSE-TABLER`
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
 - `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page
 - `measure.rs`: new; the measurement, off outside the Mac app

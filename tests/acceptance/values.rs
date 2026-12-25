@@ -119,7 +119,7 @@ fn tfn_011_every_other_value_is_runes_own_derivation() {
     let brand = brand_values();
     let is_assigned = |path: &str| {
         brand.iter().any(|value| value.path == path)
-            || ["elevation.", "motion.", "ty."]
+            || ["elevation.", "motion.", "ty.", "glyph."] // glyph: ICO-010
                 .iter()
                 .any(|group| path.starts_with(group))
             || [
@@ -131,7 +131,7 @@ fn tfn_011_every_other_value_is_runes_own_derivation() {
                 "metrics.field",
                 "metrics.hour_cycle",
                 "metrics.touch_controls",
-                // Holds the layer of extended-values (EXV-005).
+                // Holds the layers of extended-values (EXV-005) and chart-colours (CHC-001).
                 "extensions",
             ]
             .contains(&path)
