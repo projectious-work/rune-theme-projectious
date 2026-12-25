@@ -225,4 +225,29 @@ number: 3
             assert_eq!(curve(text), None, "{text}");
         }
     }
+
+    #[test]
+    fn numbers_are_read_with_and_without_quotes_and_unit() {
+        let yaml = "{a: 48, b: '1.15', c: 1.5, d: -1, e: x, f: [1]}";
+        let yaml = yaml_rust2::YamlLoader::load_from_str(yaml).unwrap();
+        let at = |path| number_in_yaml(&yaml[0], path);
+        assert_eq!(["a", "b", "c"].map(at), [Some(48.0), Some(1.15), Some(1.5)]);
+        assert_eq!(["d", "e", "f", "g"].map(at), [None; 4]);
+        assert_eq!(number("48px"), Some(48.0));
+        assert_eq!(number("1.15"), Some(1.15));
+        assert_eq!(["px", "-1px", "1em", "1e3"].map(number), [None; 4]);
+    }
+
+    #[test]
+    fn a_light_edge_is_read_as_its_opacity() {
+        assert_eq!(rim("none"), Some(0.0));
+        assert_eq!(rim("inset 0 1px 0 rgba(255,255,255,0.05)"), Some(0.05));
+        for text in [
+            "inset 0 1px 0 rgba(255,255,255,1.5)",
+            "inset 0 2px 0 rgba(255,255,255,0.05)",
+            "0 1px 0 rgba(255,255,255,0.05)",
+        ] {
+            assert_eq!(rim(text), None, "{text}");
+        }
+    }
 }

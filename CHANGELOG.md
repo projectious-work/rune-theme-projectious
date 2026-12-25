@@ -26,6 +26,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   values as RGB, HSL and HSB.
   `scripts/demo-macos.sh` builds it as a Mac app, which records frames, GPU, CPU
   and memory for a report.
+- The Cargo feature `extended`, off by default: the brand's type scale, spacing,
+  breakpoints, motion and levels of depth for the components of
+  rune-kit-extended v0.1.0 (`extended-values@v1`). Charts still show ordinary
+  series in status colours. The kitchen sink has pages for these components.
 - The examples `consumer-minimal` and `switch-cost`.
 - A demo application in `demo/` for macOS, Linux and the browser. It shows the
   theme and prints a report with checks and frame times. Build it with

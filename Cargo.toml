@@ -55,7 +55,7 @@ rune-kit-extended = { workspace = true, optional = true }
 # Rune with its default features: the headless runtime for tests, and windows for the examples.
 rune = { workspace = true, features = ["default"] }
 # Every component with values of its own, for tests of the feature `extended`.
-rune-kit-extended = { workspace = true, features = ["data-grid", "charts-core", "planning", "document-view", "diagrams", "stories", "workbench"] }
+rune-kit-extended = { workspace = true, features = ["data-grid", "charts-core", "planning", "document-view", "diagrams"] }
 # Reads the coverage list, the fixtures and the specification catalogues in tests.
 toml = { workspace = true }
 

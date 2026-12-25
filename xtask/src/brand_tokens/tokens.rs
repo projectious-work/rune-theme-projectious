@@ -1,6 +1,6 @@
 //! The brand values that the generator reads, in the order in which it checks them.
 //!
-//! Paths in `brand.yaml` use the syntax of `theme-foundation@v2` `[source_paths]`.
+//! Paths in `brand.yaml` use the syntax of `theme-foundation@v3` `[source_paths]`.
 
 /// Where one value stands in the brand's source and in its export.
 #[derive(Debug)]
@@ -929,7 +929,7 @@ mod tests {
     use super::*;
 
     const FIXTURE: &str =
-        include_str!("../../../docs/specs/theme-foundation/v2/fixtures/brand-values.toml");
+        include_str!("../../../docs/specs/theme-foundation/v3/fixtures/brand-values.toml");
 
     #[test]
     fn the_list_names_exactly_the_places_of_the_fixture_in_its_order() {
@@ -980,6 +980,64 @@ mod tests {
             .map(|m| {
                 let kind = format!("{:?}", m.kind).to_lowercase();
                 [m.name, &kind, m.place.source, m.place.export].join(" ")
+            })
+            .collect();
+        assert_eq!(actual, expected);
+    }
+
+    #[test]
+    fn the_values_for_extended_are_those_of_its_fixture_in_its_order() {
+        const EXTENDED: &str =
+            include_str!("../../../docs/specs/extended-values/v1/fixtures/brand-values.toml");
+        let fixture: toml::Table = EXTENDED.parse().unwrap();
+        let place = |place: &toml::Value| {
+            let text = |key: &str| place[key].as_str().unwrap().to_owned();
+            (text("source"), text("export"))
+        };
+        let entries = |list: &str| fixture[list].as_array().unwrap().clone();
+        let name = |entry: &toml::Value| entry["name"].as_str().unwrap().to_owned();
+        let own = |p: &Place| (p.source.to_owned(), p.export.to_owned());
+
+        let expected: Vec<_> = entries("colour")
+            .iter()
+            .map(|e| (name(e), ["light", "navy", "deep"].map(|key| place(&e[key]))))
+            .collect();
+        let actual: Vec<_> = EXTENDED_TOKENS
+            .iter()
+            .map(|token| match &token.places {
+                Places::Colours(places) => (token.name.to_owned(), places.each_ref().map(own)),
+                Places::Radius(_) => panic!("{} is no colour", token.name),
+            })
+            .collect();
+        assert_eq!(actual, expected);
+
+        let expected: Vec<_> = entries("list")
+            .iter()
+            .map(|e| {
+                let places = e["places"].as_array().unwrap().iter().map(place);
+                let unit = e["unit"].as_str().unwrap().to_owned();
+                (name(e), unit, places.collect::<Vec<_>>())
+            })
+            .collect();
+        let actual: Vec<_> = EXTENDED_LISTS
+            .iter()
+            .map(|list| {
+                let unit = format!("{:?}", list.unit).to_lowercase();
+                let places = list.places.iter().map(own).collect::<Vec<_>>();
+                (list.name.to_owned(), unit, places)
+            })
+            .collect();
+        assert_eq!(actual, expected);
+
+        let expected: Vec<_> = entries("measure")
+            .iter()
+            .map(|e| (name(e), e["kind"].as_str().unwrap().to_owned(), place(e)))
+            .collect();
+        let actual: Vec<_> = EXTENDED_MEASURES
+            .iter()
+            .map(|m| {
+                let kind = format!("{:?}", m.kind).to_lowercase();
+                (m.name.to_owned(), kind, own(&m.place))
             })
             .collect();
         assert_eq!(actual, expected);

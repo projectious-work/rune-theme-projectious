@@ -122,3 +122,20 @@ fn rim(white: Color, opacity: f32) -> Vec<Shadow> {
 fn easing([x1, y1, x2, y2]: [f32; 4]) -> Easing {
     Easing::cubic(x1, y1, x2, y2)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_kit_without_its_layer_is_the_kit_before() {
+        for appearance in Appearance::all() {
+            let kit = crate::mapping::kit(*appearance);
+            let mut attached = attach(kit.clone(), *appearance);
+            assert_ne!(format!("{attached:?}"), format!("{kit:?}"));
+            assert!(attached.remove_ext::<Design>());
+            // Debug shows every field.
+            assert_eq!(format!("{attached:?}"), format!("{kit:?}"));
+        }
+    }
+}

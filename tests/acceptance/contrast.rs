@@ -22,7 +22,7 @@ pub fn kits() -> [Kit; 3] {
 }
 
 pub fn fixture() -> toml::Table {
-    spec::table("docs/specs/theme-foundation/v2/fixtures/contrast.toml")
+    spec::table("docs/specs/theme-foundation/v3/fixtures/contrast.toml")
 }
 
 /// WCAG 2.2 relative luminance of an opaque colour.
