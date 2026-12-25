@@ -55,7 +55,7 @@ pub(crate) enum Unit {
     Rim,
 }
 
-/// One constant with several numbers, which only the feature `extended` uses.
+/// One constant with several numbers, which no `Kit` field holds.
 #[derive(Debug)]
 pub(crate) struct List {
     pub(crate) name: &'static str,
@@ -546,7 +546,7 @@ pub(crate) const MEASURES: &[Measure] = &[
     },
 ];
 
-/// The colours that only the feature `extended` uses.
+/// The colours that no `Kit` field holds.
 pub(crate) const EXTENDED_TOKENS: &[Token] = &[
     Token {
         name: "LEVEL_FLOATING",
@@ -584,7 +584,7 @@ pub(crate) const EXTENDED_TOKENS: &[Token] = &[
     },
 ];
 
-/// The numbers that only the feature `extended` uses.
+/// The numbers that no `Kit` field holds.
 pub(crate) const EXTENDED_LISTS: &[List] = &[
     List {
         name: "RIM_CARD",
@@ -904,7 +904,7 @@ pub(crate) const EXTENDED_LISTS: &[List] = &[
     },
 ];
 
-/// The measures that only the feature `extended` uses.
+/// The measures that no `Kit` field holds.
 pub(crate) const EXTENDED_MEASURES: &[Measure] = &[
     Measure {
         name: "PAGE_CHANGE",

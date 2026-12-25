@@ -8,6 +8,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The module `values` with the brand's spacing, text styles, breakpoints, motion,
+  surfaces and chart colours for one appearance. It needs no Cargo feature.
 - The module `icons` with 138 icons of Tabler v3.62.0, the brand's icon library.
   Rune's controls show them too, for example as check marks and arrows
   (`icons@v1`).

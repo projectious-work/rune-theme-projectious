@@ -35,6 +35,8 @@
 //!
 //! [`icons`] has a selection of the brand's icons, which the controls of Rune Kit show too.
 //!
+//! [`values`] has the brand's values that no `Kit` field holds, for libraries with components of their own.
+//!
 //! With the Cargo feature `extended`, each `Kit` also carries the brand's values for the components of
 //! rune-kit-extended, and with `charts` also colours for charts. Name that crate by the same tag as this one does.
 //!
@@ -49,6 +51,7 @@ mod fonts;
 pub mod icons;
 mod mapping;
 mod theme;
+pub mod values;
 
 pub use appearance::{Appearance, AppearanceChoice};
 pub use brand::BRAND_RELEASE;
