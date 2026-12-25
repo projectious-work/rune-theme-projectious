@@ -90,8 +90,14 @@ shfmt -i 2 -ci -d scripts/*.sh
 ./scripts/build-docs.sh
 ```
 
-When dependencies change, also run `cargo deny check licenses advisories sources`,
-which may use the network. Look up a new crate on crates.io before you add it, and
+When dependencies change, and before every release, also run
+`./scripts/check-licenses.sh`. It needs `cargo-deny` and the network, and checks the
+Rust crates with `deny.toml` and the npm packages of the documentation site. A new
+license outside the permissive row needs a recorded review first (`SSC-009` to
+`SSC-011`). The script reads what a package declares. After an update of Rune, the
+fonts or the icons, compare [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) by hand.
+
+Look up a new crate on crates.io before you add it, and
 use only versions that have been public for at least seven days, unless one fixes a
 known vulnerability (`SSC-031`, `SSC-032`). Put the release date and the result of
 the lookup in the pull request.

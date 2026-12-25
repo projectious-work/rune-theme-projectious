@@ -20,6 +20,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - In the kitchen sink, the texts of a page can be selected together and copied as text,
   HTML or Markdown. The page "Documents" shows a working document instead of a picture.
 - The measurement of the kitchen sink also puts its files into one ZIP file.
+- `THIRD_PARTY_NOTICES.md` lists the fonts, the icons and the parts of Rune that an application
+  built with the theme contains, and the notices that it has to ship.
+- `scripts/check-licenses.sh` checks the licenses of all Rust crates and of the npm packages of
+  the documentation site.
 
 ### Changed
 

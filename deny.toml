@@ -1,6 +1,9 @@
 # Licence, advisory and source policy (RTA-038):
-#   cargo deny check licenses advisories sources
+#   ./scripts/check-licenses.sh
 # May use the network, so it is not part of scripts/check.sh.
+#
+# cargo-deny reads what a crate declares, not what it contains: rune-el declares MIT and also contains
+# cursor pictures from Chromium (BSD-3-Clause). THIRD_PARTY_NOTICES.md lists such parts.
 
 [graph]
 all-features = true
