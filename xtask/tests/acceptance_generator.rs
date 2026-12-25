@@ -1,4 +1,4 @@
-//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v3`, TFN-021 to TFN-025, TFN-028).
+//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v4`, TFN-021 to TFN-025, TFN-028).
 //!
 //! Every test runs the program in its own temporary copy of the files it needs, never in the
 //! repository itself.
@@ -106,7 +106,7 @@ impl Workspace {
             "Cargo.toml",
             "brand",
             "src",
-            "docs/specs/theme-foundation/v3",
+            "docs/specs/theme-foundation/v4",
         ] {
             copy_tree(&repository.join(path), &root.join(path));
         }
@@ -411,7 +411,7 @@ impl Token {
 }
 
 fn tokens() -> Vec<Token> {
-    let path = repository().join("docs/specs/theme-foundation/v3/fixtures/brand-values.toml");
+    let path = repository().join("docs/specs/theme-foundation/v4/fixtures/brand-values.toml");
     let fixture: Table =
         toml::from_str(&fs::read_to_string(path).expect("read fixture")).expect("fixture");
     let mut tokens = Vec::new();
