@@ -38,6 +38,8 @@
 
 mod appearance;
 mod brand;
+#[cfg(feature = "extended")]
+mod extended;
 mod fonts;
 mod mapping;
 mod theme;

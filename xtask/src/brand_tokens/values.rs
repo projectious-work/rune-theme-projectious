@@ -5,6 +5,19 @@ use yaml_rust2::Yaml;
 /// The value at `path` in `brand.yaml`: keys separated by dots, `[key=value]` for the one list
 /// entry whose key has that value, a number for a list entry counted from 1.
 pub(crate) fn in_yaml<'a>(root: &'a Yaml, path: &str) -> Option<&'a str> {
+    node_in_yaml(root, path)?.as_str()
+}
+
+/// The number at `path` in `brand.yaml`, which may be written as a number or as text.
+pub(crate) fn number_in_yaml(root: &Yaml, path: &str) -> Option<f64> {
+    match node_in_yaml(root, path)? {
+        Yaml::Integer(number) => fraction(&number.to_string()),
+        Yaml::Real(text) | Yaml::String(text) => fraction(text),
+        _ => None,
+    }
+}
+
+fn node_in_yaml<'a>(root: &'a Yaml, path: &str) -> Option<&'a Yaml> {
     path.split('.')
         .try_fold(root, |node, step| match step.split_once('[') {
             None => match node {
@@ -20,8 +33,7 @@ pub(crate) fn in_yaml<'a>(root: &'a Yaml, path: &str) -> Option<&'a str> {
                 let entry = matching.next()?;
                 matching.next().is_none().then_some(entry)
             }
-        })?
-        .as_str()
+        })
 }
 
 fn member<'a>(node: &'a Yaml, key: &str) -> Option<&'a Yaml> {
@@ -81,6 +93,20 @@ pub(crate) fn curve(text: &str) -> Option<Vec<f64>> {
         .map(|number| fraction(number).filter(|value| *value <= 1.0))
         .collect::<Option<_>>()?;
     (numbers.len() == 4).then_some(numbers)
+}
+
+/// A number of the export: a decimal number, with `px` if it is a length.
+pub(crate) fn number(text: &str) -> Option<f64> {
+    fraction(text.strip_suffix("px").unwrap_or(text))
+}
+
+/// The opacity of the light edge `inset 0 1px 0 rgba(255,255,255,<alpha>)`; 0 for `none`.
+pub(crate) fn rim(text: &str) -> Option<f64> {
+    if text == "none" {
+        return Some(0.0);
+    }
+    let alpha = text.strip_prefix("inset 0 1px 0 rgba(255,255,255,")?;
+    fraction(alpha.strip_suffix(')')?).filter(|alpha| *alpha <= 1.0)
 }
 
 /// A decimal number without a sign or exponent, in the accepted range.
