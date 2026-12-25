@@ -39,7 +39,7 @@ others = "Design::derive"
 rim_shape = "inset shadow, 1 unit down, no blur, c.white with the opacity; no entry where the opacity is 0"
 requirements = ["EXV-005", "EXV-007"]
 
-# Entries of docs/token-coverage.toml, after those of theme-foundation@v3, in this order.
+# Entries of docs/token-coverage.toml, sorted with those of theme-foundation@v3.
 [[coverage]]
 path = "extended.design.breakpoint"
 origin = "brand"
@@ -75,7 +75,7 @@ path = "extended.*"
 origin = "derived"
 rule = "the neutral derivation of each token group of rune-kit-extended from the Kit"
 
-# Further entries of docs/token-coverage.toml, after those of theme-foundation@v3, in this order. Each has an effect too.
+# Deviations in docs/token-coverage.toml, sorted with those of theme-foundation@v3. Each has an effect too.
 [[deviation]]
 target = "c.text_muted"
 against = "extended.design.level.floating"
