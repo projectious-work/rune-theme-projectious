@@ -1,7 +1,7 @@
 slug = "rune-theme-architecture"
 kind = "architecture"
 version = 2
-status = "draft"
+status = "frozen"
 supersedes = "rune-theme-architecture@v1"
 basis = ["rune-theme-projectious@v2"]
 roadmap = ["RM-1", "RM-2", "RM-3", "RM-4", "RM-5", "RM-6", "RM-7", "RM-8"]
