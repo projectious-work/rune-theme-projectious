@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs every local check, in the order of rune-theme-architecture@v1, and stops at the first
+# Runs every local check, in the order of rune-theme-architecture@v2, and stops at the first
 # failure. It needs no network once the toolchain and the dependencies are present.
 #
 # The first run compiles Rune and takes several minutes; later runs reuse the build.

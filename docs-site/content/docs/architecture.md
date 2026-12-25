@@ -19,8 +19,8 @@ flowchart TD
 {{< /mermaid >}}
 
 Solid arrows mean "depends on". The theme's dependency on `rune-kit-extended`
-is planned to be optional, so that an application can use the theme with
-Rune Kit alone.
+is optional: it needs the Cargo feature `extended`, which is off by default, so
+an application can use the theme with Rune Kit alone.
 
 ## Types, values and defaults
 

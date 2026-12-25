@@ -8,8 +8,23 @@ use crate::contrast;
 use crate::kit::{APPEARANCES, brand_values, fields};
 use crate::spec::{self, list, text};
 
-fn coverage() -> Table {
+fn whole_list() -> Table {
     spec::table("docs/token-coverage.toml")
+}
+
+/// The entries of this specification: all but those of `extended-values`, which TFN-034 allows.
+fn coverage() -> Table {
+    let mut coverage = whole_list();
+    for name in ["value", "deviation"] {
+        let entries = coverage[name].as_array_mut().expect("a list");
+        entries.retain(|entry| {
+            !["path", "target", "against"]
+                .iter()
+                .filter_map(|key| entry.get(key))
+                .any(|name| text(name).starts_with("extended."))
+        });
+    }
+    coverage
 }
 
 /// The rule text of the origin with this `match` in `[[coverage.origins]]`.
@@ -144,7 +159,7 @@ fn tfn_018_every_entry_has_the_specified_origin_and_keys() {
 
 #[test]
 fn tfn_018_the_entries_are_sorted_and_each_occurs_once() {
-    let coverage = coverage();
+    let coverage = whole_list();
     let mut keys: Vec<&str> = coverage.keys().map(String::as_str).collect();
     keys.sort_unstable();
     assert_eq!(keys, ["deviation", "value"]);

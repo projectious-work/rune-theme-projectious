@@ -1,0 +1,8 @@
+slug = "theme-foundation"
+kind = "feature"
+version = 3
+status = "frozen"
+supersedes = "theme-foundation@v2"
+basis = ["rune-theme-architecture@v2"]
+roadmap = ["RM-1", "RM-2", "RM-10", "RM-4"]
+decisions = ["ADR-0001", "ADR-0002", "ADR-0003"]

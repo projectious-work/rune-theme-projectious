@@ -45,6 +45,11 @@ impl Notes {
         self.0.push(Note { key, title: title.into(), about: about.into(), kind, until });
     }
 
+    /// A plain message that goes by itself.
+    pub fn tell(&mut self, title: &str, about: &str, tx: &mut Tx) {
+        self.show("press", title, about, Kind::Plain, Some(SHORT), tx);
+    }
+
     /// Takes away what had its time. Saving ends with a message that it is done.
     pub fn tick(&mut self, now: f64, tx: &mut Tx) -> bool {
         let due = |note: &Note| note.until.is_some_and(|until| until <= now + 1e-6);

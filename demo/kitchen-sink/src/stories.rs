@@ -14,6 +14,7 @@ mod combobox;
 mod controls;
 mod diff;
 mod display;
+mod extended;
 mod dialogs;
 pub(crate) mod field_menu;
 pub(crate) mod popup_menu;
@@ -438,6 +439,12 @@ stories! {
     "rune-diff--custom" => diff::custom,
     "rune-diff--scroll-bars" => diff::scroll_bars,
     "rune-image--decode" => images::decode,
+    "projectious-extended-patterns--all" => extended::patterns,
+    "projectious-extended-grids--all" => extended::grids,
+    "projectious-extended-charts--all" => extended::charts,
+    "projectious-extended-planning--all" => extended::planning,
+    "projectious-extended-documents--all" => extended::documents,
+    "projectious-extended-values--all" => extended::values,
 }
 
 pub fn render(s: &G, k: &'static Kit, overlays: &mut Vec<El>) -> El {

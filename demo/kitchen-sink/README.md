@@ -7,7 +7,9 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - A picture of one page, without a window: `kitchen-sink --snap out.png page=page-form light` (or `navy`, `deep`).  
   `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch.
 - A picture of one example, without header and navigation: `kitchen-sink --scene ui-button--all-states --snap out.png`.
-- With `KITCHEN_SINK_FRAMES=1` the window prints every five seconds how many frames it drew. A page at rest draws none.
+- The Mac app records what it draws, why, and the GPU, CPU and memory that takes. "Measure" at the bottom left opens
+  ten pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
+  folder for each start and at most five of them. `src/measure.rs` describes the files. Nothing leaves the computer.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
 
 `src/` is Rune's own component gallery, `examples/kit-gallery` of `anomalyco/rune` at
@@ -20,9 +22,11 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `tabler.rs`: new; a selection of Tabler Icons, the brand's icon library, under the MIT License in `LICENSE-TABLER`
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
 - `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page
+- `measure.rs`: new; the measurement, off outside the Mac app
 - `stories/colours.rs`: new; the colour choice with a palette and a dialog
 - `stories/cards.rs`: new; cards built from Rune's parts, in place of its plain `Card`
 - `stories/notes.rs`: new; the toasts, which also show that a button was pressed
+- `stories/extended.rs`: new; the catalogue of `rune-kit-extended`, as pictures without a state
 - `stories/overlays.rs`: tooltips and the hover card open under the pointer and on keyboard focus
 - `stories/controls.rs`, `stories/display.rs`, `stories/dialogs.rs`, `stories/metrics.rs`: playgrounds with options, buttons
   that show their press, and room around the text of accordions and dialogs

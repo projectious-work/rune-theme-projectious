@@ -41,6 +41,23 @@ A program generates the values from brand release v3.0.2 and compares the
 brand's source file with its token export. Building the crate downloads nothing
 from the brand.
 
+## For rune-kit-extended
+
+With the Cargo feature `extended`, the `Kit` also carries `Design`, the design
+layer of `rune-kit-extended`:
+
+| Brand values | Fields of `Design` |
+|---|---|
+| Type scale, from Display to Code | `text` |
+| Spacing steps 4 to 96 | `space.s1` to `space.s9` |
+| Breakpoints 640, 768, 1024 and 1280 | `breakpoint` |
+| Durations and curves | `motion` |
+| Surfaces and light edges of the levels page, card, floating and dialog | `level` |
+
+The other fields, and the colours of grids, charts, plans, documents and
+diagrams, derive from the `Kit` and so from the brand's colours.
+[Getting started](/docs/getting-started.md) shows how to turn it on.
+
 ## Read the coverage list
 
 [`docs/token-coverage.toml`](https://github.com/projectious-work/rune-theme-projectious/blob/main/docs/token-coverage.toml)
@@ -96,8 +113,15 @@ and folding sections use Rune's springs with the brand's durations.
 **Not mapped yet.** The `Kit` has no field for code and terminal panels, which
 are planned with RM-3. Tabler icons are planned with RM-4.
 
-**Chart colours.** The brand has no palette for data series, and status colours
-must not be reused for ordinary series. A proposal is planned (RM-11).
+**Chart colours.** The brand has no palette for data series. With the feature
+`extended`, charts therefore show ordinary series in status colours, which the
+brand forbids. A proposal is planned (RM-11).
+
+**Larger text in charts and documents.** Rune's text scale changes the text of
+controls, but not the type scale for `rune-kit-extended`.
+
+**Tooltips of charts.** Their title reaches 4.43:1 in Navy Dark, a little below
+4.5:1.
 
 ## Rules
 

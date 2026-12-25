@@ -5,6 +5,19 @@ use yaml_rust2::Yaml;
 /// The value at `path` in `brand.yaml`: keys separated by dots, `[key=value]` for the one list
 /// entry whose key has that value, a number for a list entry counted from 1.
 pub(crate) fn in_yaml<'a>(root: &'a Yaml, path: &str) -> Option<&'a str> {
+    node_in_yaml(root, path)?.as_str()
+}
+
+/// The number at `path` in `brand.yaml`, which may be written as a number or as text.
+pub(crate) fn number_in_yaml(root: &Yaml, path: &str) -> Option<f64> {
+    match node_in_yaml(root, path)? {
+        Yaml::Integer(number) => fraction(&number.to_string()),
+        Yaml::Real(text) | Yaml::String(text) => fraction(text),
+        _ => None,
+    }
+}
+
+fn node_in_yaml<'a>(root: &'a Yaml, path: &str) -> Option<&'a Yaml> {
     path.split('.')
         .try_fold(root, |node, step| match step.split_once('[') {
             None => match node {
@@ -20,8 +33,7 @@ pub(crate) fn in_yaml<'a>(root: &'a Yaml, path: &str) -> Option<&'a str> {
                 let entry = matching.next()?;
                 matching.next().is_none().then_some(entry)
             }
-        })?
-        .as_str()
+        })
 }
 
 fn member<'a>(node: &'a Yaml, key: &str) -> Option<&'a Yaml> {
@@ -81,6 +93,20 @@ pub(crate) fn curve(text: &str) -> Option<Vec<f64>> {
         .map(|number| fraction(number).filter(|value| *value <= 1.0))
         .collect::<Option<_>>()?;
     (numbers.len() == 4).then_some(numbers)
+}
+
+/// A number of the export: a decimal number, with `px` if it is a length.
+pub(crate) fn number(text: &str) -> Option<f64> {
+    fraction(text.strip_suffix("px").unwrap_or(text))
+}
+
+/// The opacity of the light edge `inset 0 1px 0 rgba(255,255,255,<alpha>)`; 0 for `none`.
+pub(crate) fn rim(text: &str) -> Option<f64> {
+    if text == "none" {
+        return Some(0.0);
+    }
+    let alpha = text.strip_prefix("inset 0 1px 0 rgba(255,255,255,")?;
+    fraction(alpha.strip_suffix(')')?).filter(|alpha| *alpha <= 1.0)
 }
 
 /// A decimal number without a sign or exponent, in the accepted range.
@@ -197,6 +223,31 @@ number: 3
             "cubic-bezier(0, 2, 1, 1)",
         ] {
             assert_eq!(curve(text), None, "{text}");
+        }
+    }
+
+    #[test]
+    fn numbers_are_read_with_and_without_quotes_and_unit() {
+        let yaml = "{a: 48, b: '1.15', c: 1.5, d: -1, e: x, f: [1]}";
+        let yaml = yaml_rust2::YamlLoader::load_from_str(yaml).unwrap();
+        let at = |path| number_in_yaml(&yaml[0], path);
+        assert_eq!(["a", "b", "c"].map(at), [Some(48.0), Some(1.15), Some(1.5)]);
+        assert_eq!(["d", "e", "f", "g"].map(at), [None; 4]);
+        assert_eq!(number("48px"), Some(48.0));
+        assert_eq!(number("1.15"), Some(1.15));
+        assert_eq!(["px", "-1px", "1em", "1e3"].map(number), [None; 4]);
+    }
+
+    #[test]
+    fn a_light_edge_is_read_as_its_opacity() {
+        assert_eq!(rim("none"), Some(0.0));
+        assert_eq!(rim("inset 0 1px 0 rgba(255,255,255,0.05)"), Some(0.05));
+        for text in [
+            "inset 0 1px 0 rgba(255,255,255,1.5)",
+            "inset 0 2px 0 rgba(255,255,255,0.05)",
+            "0 1px 0 rgba(255,255,255,0.05)",
+        ] {
+            assert_eq!(rim(text), None, "{text}");
         }
     }
 }

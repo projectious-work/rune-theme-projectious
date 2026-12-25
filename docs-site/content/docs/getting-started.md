@@ -60,6 +60,27 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 To style only a part of the window, wrap only that part. Elements outside it
 keep Rune's neutral values.
 
+## Use it with rune-kit-extended
+
+If your application uses the charts, grids, plans, documents or forms of
+[rune-kit-extended](https://github.com/projectious-work/rune-kit-extended), turn
+on the feature `extended` of the theme:
+
+```toml
+rune-kit-extended = { git = "https://github.com/projectious-work/rune-kit-extended", tag = "v0.1.0", features = ["charts-core"] }
+rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", rev = "<commit>", features = ["extended"] }
+```
+
+Choose the features of `rune-kit-extended` that you need; the theme turns none
+on.
+
+{{< callout type="warning" title="Name the same tag" >}}
+Write `tag = "v0.1.0"` and not the hash of the commit. Cargo treats a tag and a
+hash as two crates. Your application would compile, but its charts and documents
+would not get the brand's type scale. `cargo tree -d` must not list
+`rune-kit-extended`.
+{{< /callout >}}
+
 ## Add the brand fonts
 
 The fonts are WOFF2 files. Turn on the feature that reads them, in your

@@ -33,11 +33,16 @@
 //!
 //! For the brand's fonts, give [`FONTS`] and [`FAMILIES`] to the application's `AppSpec`.
 //!
+//! With the Cargo feature `extended`, each `Kit` also carries the brand's values for the components of
+//! rune-kit-extended. Name that crate by the same tag as this one does.
+//!
 //! Icons and the colours of code panels are still Rune's own. `docs/token-coverage.toml` in the repository lists for each `Kit`
 //! field whether its value comes from the brand, and every known deviation.
 
 mod appearance;
 mod brand;
+#[cfg(feature = "extended")]
+mod extended;
 mod fonts;
 mod mapping;
 mod theme;

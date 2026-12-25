@@ -42,7 +42,7 @@ fn number(value: &Value) -> f32 {
 
 /// The numbers in the text of a `[[measure]]`, in order.
 fn measure(name: &str) -> Vec<f32> {
-    let fixture = spec::table("docs/specs/theme-foundation/v2/fixtures/brand-values.toml");
+    let fixture = spec::table("docs/specs/theme-foundation/v3/fixtures/brand-values.toml");
     let entry = list(&fixture["measure"])
         .iter()
         .find(|entry| text(&entry["name"]) == name)
