@@ -39,7 +39,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Project documents and the MIT License.
 - Company standards v4.2.0 and a machine-readable `roadmap.yaml`.
 - Frozen specifications in `docs/specs/`: the concept
-  (`rune-theme-projectious@v1`), the architecture (`rune-theme-architecture@v1`)
-  and the first feature, the theme foundation (`theme-foundation@v1` and
-  `theme-foundation@v2`).
+  (`rune-theme-projectious@v2`), the architecture (`rune-theme-architecture@v2`),
+  the theme foundation (`theme-foundation@v3`) and the values for
+  rune-kit-extended (`extended-values@v1`), with their earlier versions. They
+  promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
