@@ -8,8 +8,9 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
   `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch.
 - A picture of one example, without header and navigation: `kitchen-sink --scene ui-button--all-states --snap out.png`.
 - The Mac app records what it draws, why, and the GPU, CPU and memory that takes. "Measure" at the bottom left opens
-  ten pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
-  folder for each start and at most five of them. `src/measure.rs` describes the files. Nothing leaves the computer.
+  sixteen pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
+  folder for each start and at most five of them. A ZIP file in it holds the other files, for sending.
+  `src/measure.rs` describes the files. Nothing leaves the computer.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
 - The texts of a page are one selection: drag across them, or click into one and press Cmd+A. Cmd+C copies the text,
   with HTML beside it for programs that paste formatted text; Shift+Cmd+C copies the HTML source, and
