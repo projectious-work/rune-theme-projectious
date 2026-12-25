@@ -378,7 +378,7 @@ pub fn start(_: &rune::WindowHandle) {
 }
 
 /// The guided run: opens these pages one after the other, while nobody touches the computer.
-pub const PAGES: [&str; 10] = [
+pub const PAGES: [&str; 16] = [
     "index",
     "page-buttons",
     "page-text-fields",
@@ -388,6 +388,12 @@ pub const PAGES: [&str; 10] = [
     "page-tables",
     "page-diagrams",
     "page-images",
+    "page-extended-patterns",
+    "page-extended-grids",
+    "page-extended-charts",
+    "page-extended-planning",
+    "page-extended-documents",
+    "page-extended-values",
     "page-progress",
 ];
 const STAY: f64 = 12.0;
@@ -410,7 +416,7 @@ pub fn toggle_run(s: &mut G, tx: &mut Tx) {
         s.notes.tell("Measurement stopped", "What it recorded so far is kept.", tx);
     } else {
         stay(s, 0, tx);
-        s.notes.tell("Measurement runs", "Please do not touch the mouse or keyboard for two minutes.", tx);
+        s.notes.tell("Measurement runs", "Please do not touch the mouse or keyboard for four minutes.", tx);
     }
     now().guided = s.run.is_some();
 }

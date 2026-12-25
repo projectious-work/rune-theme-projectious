@@ -134,7 +134,7 @@ run "sign the app for this Mac" codesign --force --sign - "$app"
 say "app: $app"
 
 if [ "$window" = kitchen-sink ]; then
-  printf '\nThe kitchen sink opens and records what it draws and what that costs.\nPress "Measure" at the bottom left and leave mouse and keyboard alone for two minutes.\nLook around afterwards, then close the window to finish the report.\n'
+  printf '\nThe kitchen sink opens and records what it draws and what that costs.\nPress "Measure" at the bottom left and leave mouse and keyboard alone for four minutes.\nLook around afterwards, then close the window to finish the report.\n'
   # The app writes the logs of each start to a new folder beside itself.
   run "kitchen sink" "$app/Contents/MacOS/kitchen-sink"
   session=$(find "$out/logs" -mindepth 1 -maxdepth 1 -type d -name '20*' 2>/dev/null | sort | tail -n 1)

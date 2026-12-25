@@ -15,6 +15,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   each for gains and losses, in every appearance (`chart-colours@v2`). They meet
   3 to 1 against page and surface and can be told apart with red-green colour
   blindness.
+- The guided measurement of the kitchen sink also visits the six pages for
+  rune-kit-extended. It takes a little over three minutes.
 
 ## [0.1.0-rc.1] - 2026-12-25
 
