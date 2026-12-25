@@ -1,8 +1,8 @@
 # icons: requirements (feature, v1)
 
 Normative, *EARS* style. IDs `ICO-NNN` are unique in this slug and never reused. Basis:
-`rune-theme-architecture@v1` (`RTA-NNN`) and through it `rune-theme-projectious@v1` (`RTP-NNN`). Names are in
-`interfaces.toml`, which prevails for them.
+`rune-theme-architecture@v2` (`RTA-NNN`) and through it `rune-theme-projectious@v2` (`RTP-NNN`). This feature adds to
+`theme-foundation@v3` as its `TFN-034` allows. Names are in `interfaces.toml`, which prevails for them.
 
 ## Icons for applications
 
@@ -17,8 +17,8 @@ Normative, *EARS* style. IDs `ICO-NNN` are unique in this slug and never reused.
 
 - **ICO-010** In every appearance, also with increased contrast, each field of `Kit::glyph` SHALL hold the icon that
   `glyph` names.
-- **ICO-011** The coverage list SHALL give the 16 fields of `Kit::glyph` the origin `brand` with the Tabler name, and the
-  deviation `glyph.*` SHALL be removed (`RTA-020`, `RTA-036`).
+- **ICO-011** The coverage list SHALL give the 16 fields of `Kit::glyph` the entries of `interfaces.toml` `[coverage]` in
+  place of those of `theme-foundation@v3`, and SHALL NOT have the deviation `glyph.*` (`RTA-020`, `RTA-036`).
 
 ## Source
 

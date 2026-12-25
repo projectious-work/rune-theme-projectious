@@ -85,15 +85,23 @@ circle_x = "CIRCLE_X"
 dash = "MINUS"
 requirements = ["ICO-010"]
 
+# Entries of docs/token-coverage.toml for the fields of [glyph].
+[coverage]
+path = "glyph.<field>"
+origin = "brand"
+token = "tabler: and the field name of the icon, for example tabler:check or tabler:caret-down-filled"
+removed_deviation = "glyph.*"
+requirements = ["ICO-011"]
+
 [drawing]
 view_box = "24 by 24"
 stroke_width = 1.5
 stroke_ends = "round caps and round joins"
-colour = "currentColor, so that the element's colour applies"
-background = "Tabler's invisible 24 by 24 path is left out"
+colour = "currentColor, so that the element's colour applies; a path of an outline icon with its own fill keeps it"
 requirements = ["ICO-002", "ICO-003"]
 
-# Added to brand/source.toml.
+# Added to brand/source.toml. The [[file]] entries have source = "tabler" and stand after those of the brand: the
+# licence, the outline icons, then the filled ones, each in the order above; path is the path in the Tabler repository.
 [snapshot.source]
 id = "tabler"
 repository = "https://github.com/tabler/tabler-icons"
@@ -105,8 +113,11 @@ outline = "icons/outline/<name>.svg, copied to brand/icons/outline/<name>.svg"
 filled = "icons/filled/<name>.svg, copied to brand/icons/filled/<name>.svg"
 licence = "LICENSE, copied to brand/icons/LICENSE"
 max_bytes_each = 16384
+allowed_comment = "one, before the svg element; it is left out"
 allowed_elements = ["svg", "path"]
-allowed_path_attributes = ["d", "fill", "stroke"]
+allowed_path_attributes = ["d", "fill"]
+allowed_path_fill = "currentColor"
+svg_attributes = "exactly those that Tabler gives every icon of the style"
 path_characters = "letters of SVG path commands, digits, space, comma, point, minus"
 requirements = ["ICO-005", "ICO-006"]
 
@@ -115,5 +126,7 @@ run = "cargo run --locked -p xtask -- brand-icons [--check]"
 output = "src/icons.rs"
 success = { status = 0, stdout = "brand icons: ok" }
 stale = { status = 1, stderr = "error: src/icons.rs: does not match brand/icons; fix: cargo run -p xtask -- brand-icons" }
-invalid = { status = 1, stderr = "error: brand/icons/<path>: <reason>", effect = "no file is written" }
+invalid = { status = 1, stderr = "error: brand/<file>: <reason>", effect = "no file is written" }
+unwritable = { status = 1, stderr = "error: src/icons.rs: <reason>" }
+usage = { status = 2, stderr = "error: usage: xtask brand-icons [--check]" }
 requirements = ["ICO-005", "ICO-006"]

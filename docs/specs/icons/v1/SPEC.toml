@@ -2,6 +2,6 @@ slug = "icons"
 kind = "feature"
 version = 1
 status = "draft"
-basis = ["rune-theme-architecture@v1"]
+basis = ["rune-theme-architecture@v2"]
 roadmap = ["RM-4"]
 decisions = ["ADR-0001", "ADR-0002"]
