@@ -5,6 +5,7 @@
 //! - `samples.jsonl`: two seconds each, with the page, frames, input, GPU, CPU and memory
 //! - `summary.md`: both by page, at rest and in use
 //! - `gpu-check.txt`: the lines of `ioreg` that the GPU values come from
+//! - `kitchen-sink-….zip`: these four files in one, for sending
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -88,6 +89,21 @@ fn remove_old(logs: &Path) -> std::io::Result<()> {
     sessions.iter().take(extra).try_for_each(std::fs::remove_dir_all)
 }
 
+const FILES: [&str; 4] = ["summary.md", "samples.jsonl", "frames.jsonl", "gpu-check.txt"];
+
+/// Puts the files of the session into one ZIP file beside them, for sending. A later call brings it up to date.
+/// `scripts/demo-macos.sh` does the same once the window is closed.
+fn pack(folder: &Path) -> std::io::Result<()> {
+    let session = folder.file_name().unwrap_or_default().to_string_lossy();
+    let files = FILES.iter().filter(|name| folder.join(name).is_file());
+    let output =
+        Command::new("/usr/bin/zip").current_dir(folder).args(["-q", "-X", &format!("kitchen-sink-{session}.zip")]).args(files).output()?;
+    if output.status.success() {
+        return Ok(());
+    }
+    Err(std::io::Error::other(format!("zip: {}", String::from_utf8_lossy(&output.stderr).trim())))
+}
+
 /// What the window tells the thread that writes.
 struct Now {
     page: &'static str,
@@ -95,9 +111,11 @@ struct Now {
     marks: u32,
     marked: bool,
     guided: bool,
+    /// The ZIP file is wanted.
+    pack: bool,
 }
 
-static NOW: Mutex<Now> = Mutex::new(Now { page: "", window: String::new(), marks: 0, marked: false, guided: false });
+static NOW: Mutex<Now> = Mutex::new(Now { page: "", window: String::new(), marks: 0, marked: false, guided: false, pack: false });
 
 fn now() -> std::sync::MutexGuard<'static, Now> {
     NOW.lock().unwrap_or_else(|broken| broken.into_inner())
@@ -334,9 +352,9 @@ fn record(folder: &Path, every: Duration, turns: u64) -> std::io::Result<()> {
             std::fs::OpenOptions::new().write(true).open(&log)?.set_len(0)?;
             kept_from = at;
         }
-        let (page, window, mark, marks, guided) = {
+        let (page, window, mark, marks, guided, wanted) = {
             let mut now = now();
-            (now.page, now.window.clone(), std::mem::take(&mut now.marked), now.marks, now.guided)
+            (now.page, now.window.clone(), std::mem::take(&mut now.marked), now.marks, now.guided, std::mem::take(&mut now.pack))
         };
         let shares: Shares = [
             share(last_gpu.app, gpu.app, seconds),
@@ -359,6 +377,9 @@ fn record(folder: &Path, every: Duration, turns: u64) -> std::io::Result<()> {
         });
         writeln!(samples, "{line}")?;
         std::fs::write(folder.join("summary.md"), summary.text(&window))?;
+        if wanted && let Err(error) = pack(folder) {
+            eprintln!("no ZIP file: {error}");
+        }
         (last, last_gpu, last_cpu) = (time, gpu, cpu);
         (last_page, was_quiet) = (page, quiet);
     }
@@ -429,9 +450,13 @@ pub fn tick(s: &mut G, time: f64, tx: &mut Tx) -> bool {
         stay(s, next, tx);
     } else {
         s.run = None;
-        now().guided = false;
+        {
+            let mut now = now();
+            now.guided = false;
+            now.pack = true;
+        }
         explorer::select_story(s, "index");
-        s.notes.tell("Measurement is done", "Close the window to finish the report.", tx);
+        s.notes.tell("Measurement is done", "\"Logs\" shows the report, also as one ZIP file.", tx);
     }
     true
 }
@@ -457,6 +482,7 @@ pub fn controls(s: &G, k: &Kit) -> Option<El> {
         .child(
             small("Logs")
                 .on_press(move |s: &mut G, tx: &mut Tx| {
+                    now().pack = true;
                     if Command::new("/usr/bin/open").arg(folder).spawn().is_err() {
                         s.notes.tell("The folder does not open", &folder.display().to_string(), tx);
                     }
@@ -573,6 +599,16 @@ mod tests {
         assert!(samples.iter().all(|sample| !sample["cpu_app"].is_null() && sample.get("gpu_app").is_some()), "{samples:?}");
         assert_eq!(read("gpu-check.txt").matches("after ").count(), 3);
         assert!(read("summary.md").contains("At rest"));
+        // Every Mac has this program; a Linux computer may not.
+        if Path::new("/usr/bin/zip").is_file() {
+            pack(&folder).expect("packs");
+            pack(&folder).expect("packs again");
+            let session = folder.file_name().and_then(|name| name.to_str()).expect("a name");
+            let zip = std::fs::read(folder.join(format!("kitchen-sink-{session}.zip"))).expect("the ZIP file");
+            for name in FILES {
+                assert!(zip.windows(name.len()).any(|part| part == name.as_bytes()), "{name}");
+            }
+        }
         std::fs::remove_dir_all(&folder).expect("goes");
     }
 
