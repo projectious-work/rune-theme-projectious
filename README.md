@@ -42,13 +42,15 @@ Available now:
 - **Brand values**: colours, corner radii, type, control sizes, shadows and motion, from a pinned brand release:
   [which ones](docs-site/content/docs/token-mapping.md), with the known deviations.
 - **Fonts:** Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono.
+- **Values for extended components** such as charts, data grids and planning views of
+  [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended), with the Cargo feature `extended`.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 
 Planned:
 
-- **Tabler outline icons**, the brand's spacing, and dark code and terminal panels.
+- **Tabler outline icons**, and dark code and terminal panels.
 - **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is already always on.
-- **Values for extended components** such as charts, data grids and planning views.
+- **Chart colours** of the brand, in place of status colours.
 
 Not in scope: components and their behaviour. Generic components and the token
 types they need belong in

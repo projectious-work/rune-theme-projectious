@@ -135,7 +135,7 @@ fn field_assignments(code: &str) -> Vec<&str> {
 
 #[test]
 fn modules_and_their_dependencies_match_the_architecture() {
-    let architecture = common::toml("docs/specs/rune-theme-architecture/v1/interfaces.toml");
+    let architecture = common::toml("docs/specs/rune-theme-architecture/v2/interfaces.toml");
     let mut sources = modules();
     sources.remove("lib").expect("src/lib.rs");
 

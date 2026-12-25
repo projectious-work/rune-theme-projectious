@@ -12,13 +12,20 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # The same revision as the theme (ADR-0003). The default features open the window; `woff2` reads the brand
-# fonts.
-rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", features = ["keys-overlay", "woff2"] }
+# fonts, and `frame-profile` logs why the window drew each frame while a measurement runs.
+rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", features = ["frame-profile", "keys-overlay", "woff2"] }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", features = ["markdown", "mermaid"] }
 rune-knobs = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", features = ["panel"] }
 # Only the sample icons of the stories; colours and fonts come from the theme.
 rune-theme-opencode = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
-rune-theme-projectious = { path = "../.." }
+# Its components, and its catalogue of stories for the pages under "Extended".
+rune-kit-extended = { git = "https://github.com/projectious-work/rune-kit-extended", tag = "v0.1.0", features = ["data-grid", "charts-core", "planning", "document-view", "diagrams", "workbench", "stories"] }
+rune-theme-projectious = { path = "../..", features = ["extended"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# For the measurement: CPU time and memory of this process, and reading Rune's frame log.
+procwatch = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
+rune-json = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "=0.2.129"

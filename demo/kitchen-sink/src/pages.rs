@@ -45,7 +45,7 @@ const fn page(
     Page { id, title, lead, icon, stories }
 }
 
-pub static GROUPS: [Group; 8] = [
+pub static GROUPS: [Group; 9] = [
     Group {
         title: "Examples",
         pages: &[
@@ -115,6 +115,17 @@ pub static GROUPS: [Group; 8] = [
             page("page-markdown", "Markdown", "Formatted text from Markdown, also while it arrives.", &t::TYPOGRAPHY, &["markdown--"]),
             page("page-diagrams", "Diagrams", "Mermaid diagrams, drawn by Rune.", &t::GIT_BRANCH, &["markdown--mermaid", "markdown--diagrams"]),
             page("page-code", "Code and differences", "Source text, terminal output and comparisons.", &t::CODE, &["code-view--", "diff--", "find-bar--"]),
+        ],
+    },
+    Group {
+        title: "Extended",
+        pages: &[
+            page("page-extended-patterns", "Forms and states", "Forms, steps, empty and failed states of rune-kit-extended.", &t::FORMS, &["extended-patterns--"]),
+            page("page-extended-grids", "Dashboards and grids", "A dashboard, and blocks of a grid that did not load.", &t::TABLE, &["extended-grids--"]),
+            page("page-extended-charts", "Extended charts", "Lines with axes and legend, live data and sparklines.", &t::CHART_BAR, &["extended-charts--"]),
+            page("page-extended-planning", "Planning", "Gantt chart, calendar, roadmap and resources.", &t::CALENDAR, &["extended-planning--"]),
+            page("page-extended-documents", "Documents", "A document with outline and search.", &t::ARTICLE, &["extended-documents--"]),
+            page("page-extended-values", "Values", "Every value that the theme gives to rune-kit-extended.", &t::PALETTE, &["extended-values--"]),
         ],
     },
     Group {

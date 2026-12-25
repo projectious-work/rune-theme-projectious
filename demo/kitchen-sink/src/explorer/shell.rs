@@ -279,6 +279,8 @@ fn sidebar(s: &G, k: &'static Kit, compact: bool) -> El {
                 .build(k)
                 .key("explorer-reduced"),
         ));
+    #[cfg(not(target_arch = "wasm32"))]
+    let options = options.children(crate::measure::controls(s, k));
 
     col()
         .key("explorer-sidebar")

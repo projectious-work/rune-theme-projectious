@@ -1,6 +1,6 @@
 //! The brand values that the generator reads, in the order in which it checks them.
 //!
-//! Paths in `brand.yaml` use the syntax of `theme-foundation@v2` `[source_paths]`.
+//! Paths in `brand.yaml` use the syntax of `theme-foundation@v3` `[source_paths]`.
 
 /// Where one value stands in the brand's source and in its export.
 #[derive(Debug)]
@@ -44,6 +44,23 @@ pub(crate) struct Measure {
     pub(crate) name: &'static str,
     pub(crate) kind: Kind,
     pub(crate) place: Place,
+}
+
+/// The form of each number of a [`List`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Unit {
+    /// A decimal number: a length in Rune units, a weight or a ratio.
+    Number,
+    /// The opacity of a light edge, `inset 0 1px 0 rgba(255,255,255,<alpha>)`; 0 for `none`.
+    Rim,
+}
+
+/// One constant with several numbers, which only the feature `extended` uses.
+#[derive(Debug)]
+pub(crate) struct List {
+    pub(crate) name: &'static str,
+    pub(crate) unit: Unit,
+    pub(crate) places: &'static [Place],
 }
 
 /// Every colour and radius that the generator reads from the snapshot.
@@ -529,12 +546,390 @@ pub(crate) const MEASURES: &[Measure] = &[
     },
 ];
 
+/// The colours that only the feature `extended` uses.
+pub(crate) const EXTENDED_TOKENS: &[Token] = &[
+    Token {
+        name: "LEVEL_FLOATING",
+        places: Places::Colours([
+            Place {
+                source: "elevationAppearances.light.surfaces.3",
+                export: "elevation.appearance.light.surface.2",
+            },
+            Place {
+                source: "elevationAppearances.navy.surfaces.3",
+                export: "elevation.appearance.navy.surface.2",
+            },
+            Place {
+                source: "elevationAppearances.deep.surfaces.3",
+                export: "elevation.appearance.deep.surface.2",
+            },
+        ]),
+    },
+    Token {
+        name: "LEVEL_DIALOG",
+        places: Places::Colours([
+            Place {
+                source: "elevationAppearances.light.surfaces.4",
+                export: "elevation.appearance.light.surface.3",
+            },
+            Place {
+                source: "elevationAppearances.navy.surfaces.4",
+                export: "elevation.appearance.navy.surface.3",
+            },
+            Place {
+                source: "elevationAppearances.deep.surfaces.4",
+                export: "elevation.appearance.deep.surface.3",
+            },
+        ]),
+    },
+];
+
+/// The numbers that only the feature `extended` uses.
+pub(crate) const EXTENDED_LISTS: &[List] = &[
+    List {
+        name: "RIM_CARD",
+        unit: Unit::Rim,
+        places: &[
+            Place {
+                source: "elevationAppearances.light.rims.2",
+                export: "elevation.appearance.light.rim.1",
+            },
+            Place {
+                source: "elevationAppearances.navy.rims.2",
+                export: "elevation.appearance.navy.rim.1",
+            },
+            Place {
+                source: "elevationAppearances.deep.rims.2",
+                export: "elevation.appearance.deep.rim.1",
+            },
+        ],
+    },
+    List {
+        name: "RIM_FLOATING",
+        unit: Unit::Rim,
+        places: &[
+            Place {
+                source: "elevationAppearances.light.rims.3",
+                export: "elevation.appearance.light.rim.2",
+            },
+            Place {
+                source: "elevationAppearances.navy.rims.3",
+                export: "elevation.appearance.navy.rim.2",
+            },
+            Place {
+                source: "elevationAppearances.deep.rims.3",
+                export: "elevation.appearance.deep.rim.2",
+            },
+        ],
+    },
+    List {
+        name: "RIM_DIALOG",
+        unit: Unit::Rim,
+        places: &[
+            Place {
+                source: "elevationAppearances.light.rims.4",
+                export: "elevation.appearance.light.rim.3",
+            },
+            Place {
+                source: "elevationAppearances.navy.rims.4",
+                export: "elevation.appearance.navy.rim.3",
+            },
+            Place {
+                source: "elevationAppearances.deep.rims.4",
+                export: "elevation.appearance.deep.rim.3",
+            },
+        ],
+    },
+    List {
+        name: "SPACING",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "spacing.steps.1",
+                export: "spacing.1",
+            },
+            Place {
+                source: "spacing.steps.2",
+                export: "spacing.2",
+            },
+            Place {
+                source: "spacing.steps.3",
+                export: "spacing.3",
+            },
+            Place {
+                source: "spacing.steps.4",
+                export: "spacing.4",
+            },
+            Place {
+                source: "spacing.steps.5",
+                export: "spacing.5",
+            },
+            Place {
+                source: "spacing.steps.6",
+                export: "spacing.6",
+            },
+            Place {
+                source: "spacing.steps.7",
+                export: "spacing.7",
+            },
+            Place {
+                source: "spacing.steps.8",
+                export: "spacing.8",
+            },
+            Place {
+                source: "spacing.steps.9",
+                export: "spacing.9",
+            },
+        ],
+    },
+    List {
+        name: "BREAKPOINTS",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "breakpoints[name=sm].value",
+                export: "breakpoint.sm",
+            },
+            Place {
+                source: "breakpoints[name=md].value",
+                export: "breakpoint.md",
+            },
+            Place {
+                source: "breakpoints[name=lg].value",
+                export: "breakpoint.lg",
+            },
+            Place {
+                source: "breakpoints[name=xl].value",
+                export: "breakpoint.xl",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_DISPLAY",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=Display].size",
+                export: "type.display.size",
+            },
+            Place {
+                source: "type[style=Display].weight",
+                export: "type.display.weight",
+            },
+            Place {
+                source: "type[style=Display].lh",
+                export: "type.display.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_H1",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=H1].size",
+                export: "type.h1.size",
+            },
+            Place {
+                source: "type[style=H1].weight",
+                export: "type.h1.weight",
+            },
+            Place {
+                source: "type[style=H1].lh",
+                export: "type.h1.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_H2",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=H2].size",
+                export: "type.h2.size",
+            },
+            Place {
+                source: "type[style=H2].weight",
+                export: "type.h2.weight",
+            },
+            Place {
+                source: "type[style=H2].lh",
+                export: "type.h2.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_H3",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=H3].size",
+                export: "type.h3.size",
+            },
+            Place {
+                source: "type[style=H3].weight",
+                export: "type.h3.weight",
+            },
+            Place {
+                source: "type[style=H3].lh",
+                export: "type.h3.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_H4",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=H4].size",
+                export: "type.h4.size",
+            },
+            Place {
+                source: "type[style=H4].weight",
+                export: "type.h4.weight",
+            },
+            Place {
+                source: "type[style=H4].lh",
+                export: "type.h4.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_H5",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=H5].size",
+                export: "type.h5.size",
+            },
+            Place {
+                source: "type[style=H5].weight",
+                export: "type.h5.weight",
+            },
+            Place {
+                source: "type[style=H5].lh",
+                export: "type.h5.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_BODY_LARGE",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=Body L].size",
+                export: "type.bodyL.size",
+            },
+            Place {
+                source: "type[style=Body L].weight",
+                export: "type.bodyL.weight",
+            },
+            Place {
+                source: "type[style=Body L].lh",
+                export: "type.bodyL.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_BODY",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=Body].size",
+                export: "type.body.size",
+            },
+            Place {
+                source: "type[style=Body].weight",
+                export: "type.body.weight",
+            },
+            Place {
+                source: "type[style=Body].lh",
+                export: "type.body.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_CAPTION",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=Caption].size",
+                export: "type.caption.size",
+            },
+            Place {
+                source: "type[style=Caption].weight",
+                export: "type.caption.weight",
+            },
+            Place {
+                source: "type[style=Caption].lh",
+                export: "type.caption.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_OVERLINE",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=Overline].size",
+                export: "type.overline.size",
+            },
+            Place {
+                source: "type[style=Overline].weight",
+                export: "type.overline.weight",
+            },
+            Place {
+                source: "type[style=Overline].lh",
+                export: "type.overline.lineHeight",
+            },
+        ],
+    },
+    List {
+        name: "TYPE_CODE",
+        unit: Unit::Number,
+        places: &[
+            Place {
+                source: "type[style=Code].size",
+                export: "type.code.size",
+            },
+            Place {
+                source: "type[style=Code].weight",
+                export: "type.code.weight",
+            },
+            Place {
+                source: "type[style=Code].lh",
+                export: "type.code.lineHeight",
+            },
+        ],
+    },
+];
+
+/// The measures that only the feature `extended` uses.
+pub(crate) const EXTENDED_MEASURES: &[Measure] = &[
+    Measure {
+        name: "PAGE_CHANGE",
+        kind: Kind::Duration,
+        place: Place {
+            source: "motion.durations[name=page].value",
+            export: "motion.duration.page",
+        },
+    },
+    Measure {
+        name: "EASE_IN",
+        kind: Kind::Curve,
+        place: Place {
+            source: "motion.easing[name=ease-in].value",
+            export: "motion.easing.easeIn",
+        },
+    },
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     const FIXTURE: &str =
-        include_str!("../../../docs/specs/theme-foundation/v2/fixtures/brand-values.toml");
+        include_str!("../../../docs/specs/theme-foundation/v3/fixtures/brand-values.toml");
 
     #[test]
     fn the_list_names_exactly_the_places_of_the_fixture_in_its_order() {
@@ -585,6 +980,64 @@ mod tests {
             .map(|m| {
                 let kind = format!("{:?}", m.kind).to_lowercase();
                 [m.name, &kind, m.place.source, m.place.export].join(" ")
+            })
+            .collect();
+        assert_eq!(actual, expected);
+    }
+
+    #[test]
+    fn the_values_for_extended_are_those_of_its_fixture_in_its_order() {
+        const EXTENDED: &str =
+            include_str!("../../../docs/specs/extended-values/v1/fixtures/brand-values.toml");
+        let fixture: toml::Table = EXTENDED.parse().unwrap();
+        let place = |place: &toml::Value| {
+            let text = |key: &str| place[key].as_str().unwrap().to_owned();
+            (text("source"), text("export"))
+        };
+        let entries = |list: &str| fixture[list].as_array().unwrap().clone();
+        let name = |entry: &toml::Value| entry["name"].as_str().unwrap().to_owned();
+        let own = |p: &Place| (p.source.to_owned(), p.export.to_owned());
+
+        let expected: Vec<_> = entries("colour")
+            .iter()
+            .map(|e| (name(e), ["light", "navy", "deep"].map(|key| place(&e[key]))))
+            .collect();
+        let actual: Vec<_> = EXTENDED_TOKENS
+            .iter()
+            .map(|token| match &token.places {
+                Places::Colours(places) => (token.name.to_owned(), places.each_ref().map(own)),
+                Places::Radius(_) => panic!("{} is no colour", token.name),
+            })
+            .collect();
+        assert_eq!(actual, expected);
+
+        let expected: Vec<_> = entries("list")
+            .iter()
+            .map(|e| {
+                let places = e["places"].as_array().unwrap().iter().map(place);
+                let unit = e["unit"].as_str().unwrap().to_owned();
+                (name(e), unit, places.collect::<Vec<_>>())
+            })
+            .collect();
+        let actual: Vec<_> = EXTENDED_LISTS
+            .iter()
+            .map(|list| {
+                let unit = format!("{:?}", list.unit).to_lowercase();
+                let places = list.places.iter().map(own).collect::<Vec<_>>();
+                (list.name.to_owned(), unit, places)
+            })
+            .collect();
+        assert_eq!(actual, expected);
+
+        let expected: Vec<_> = entries("measure")
+            .iter()
+            .map(|e| (name(e), e["kind"].as_str().unwrap().to_owned(), place(e)))
+            .collect();
+        let actual: Vec<_> = EXTENDED_MEASURES
+            .iter()
+            .map(|m| {
+                let kind = format!("{:?}", m.kind).to_lowercase();
+                (m.name.to_owned(), kind, own(&m.place))
             })
             .collect();
         assert_eq!(actual, expected);
