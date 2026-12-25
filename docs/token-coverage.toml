@@ -6,7 +6,9 @@
 # [[deviation]]: where the theme breaks a brand rule or a WCAG 2.2 contrast minimum. ratio gives the
 # measured contrast, rounded down. Sorted by target and against.
 #
-# tests/coverage.rs compares this file with the Kit and the specification theme-foundation@v2.
+# Entries with "extended." are about rune-kit-extended (extended-values@v1) and need the feature `extended`.
+#
+# tests/coverage.rs and tests/extended.rs compare this file with the Kit and the specifications.
 
 [[value]]
 path = "blend_over"
@@ -472,6 +474,41 @@ rule = "the brand's shadows and edges as [elevation] of theme-foundation gives t
 path = "elevation.switch_on"
 origin = "derived"
 rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
+
+[[value]]
+path = "extended.*"
+origin = "derived"
+rule = "the neutral derivation of each token group of rune-kit-extended from the Kit"
+
+[[value]]
+path = "extended.design.*"
+origin = "derived"
+rule = "Design::derive of rune-kit-extended"
+
+[[value]]
+path = "extended.design.breakpoint"
+origin = "brand"
+token = "breakpoints"
+
+[[value]]
+path = "extended.design.level"
+origin = "brand"
+token = "elevationAppearances"
+
+[[value]]
+path = "extended.design.motion"
+origin = "brand"
+token = "motion"
+
+[[value]]
+path = "extended.design.space.s1 to s9"
+origin = "brand"
+token = "spacing.steps"
+
+[[value]]
+path = "extended.design.text"
+origin = "brand"
+token = "type"
 
 [[value]]
 path = "extensions"
@@ -984,6 +1021,14 @@ reason = "Rune uses one text colour on the accent and on pale contrast fills"
 effect = "In the dark appearances, text on an accent fill, such as an accent badge, is hard to read for people with low vision."
 
 [[deviation]]
+target = "c.text_muted"
+against = "extended.design.level.floating"
+appearances = ["navy"]
+ratio = { light = 5.58, navy = 4.43, deep = 5.13 }
+reason = "the brand's floating surface in Navy Dark is slightly too light for its secondary text"
+effect = "In Navy Dark, the title of a chart tooltip is slightly too pale for people with low vision. Its values are in the stronger text colour."
+
+[[deviation]]
 target = "code and terminal panels"
 appearances = ["light"]
 reason = "Rune's Kit has no field for code and terminal colours"
@@ -994,6 +1039,18 @@ target = "elevation.*"
 appearances = ["navy", "deep"]
 reason = "Rune has one popup surface, so the brand's lighter surfaces and rims for higher levels have no place"
 effect = "In the dark appearances, popups and dialogs do not become lighter with each level; their edge and shadow set them apart."
+
+[[deviation]]
+target = "extended.chart.series"
+appearances = ["light", "navy", "deep"]
+reason = "the brand has no chart colours yet (RM-11), so series take status colours"
+effect = "The lines of a chart look like warnings and errors, and the first two are hard to tell apart by colour. Their dash patterns differ."
+
+[[deviation]]
+target = "extended.design.text"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's text scale does not reach an attached Design (RM-5)"
+effect = "Chart titles and the text of documents keep their size when a person asks for larger text; the text of controls grows."
 
 [[deviation]]
 target = "glyph.*"

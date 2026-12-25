@@ -39,6 +39,10 @@ the values for rune-kit-extended are still missing.
   values as RGB, HSL and HSB.
   `scripts/demo-macos.sh` builds it as a Mac app, which records frames, GPU, CPU
   and memory for a report.
+- The Cargo feature `extended`, off by default: the brand's type scale, spacing,
+  breakpoints, motion and levels of depth for the components of
+  rune-kit-extended v0.1.0 (`extended-values@v1`). Charts still show ordinary
+  series in status colours. The kitchen sink has pages for these components.
 - The examples `consumer-minimal` and `switch-cost`.
 - A demo application in `demo/` for macOS, Linux and the browser. It shows the
   theme and prints a report with checks and frame times. Build it with
@@ -48,9 +52,10 @@ the values for rune-kit-extended are still missing.
 - Project documents and the MIT License.
 - Company standards v4.2.0 and a machine-readable `roadmap.yaml`.
 - Frozen specifications in `docs/specs/`: the concept
-  (`rune-theme-projectious@v1`), the architecture (`rune-theme-architecture@v1`)
-  and the first feature, the theme foundation (`theme-foundation@v1` and
-  `theme-foundation@v2`).
+  (`rune-theme-projectious@v2`), the architecture (`rune-theme-architecture@v2`),
+  the theme foundation (`theme-foundation@v3`) and the values for
+  rune-kit-extended (`extended-values@v1`), with their earlier versions. They
+  promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
 [Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.1.0-rc.1...main

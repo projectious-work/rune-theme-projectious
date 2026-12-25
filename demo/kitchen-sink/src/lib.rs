@@ -610,7 +610,7 @@ mod tests {
         assert_eq!(rt.state.open, None);
     }
 
-    /// Pages come to rest and draw nothing then, apart from the one that shows running work. Anything else would
+    /// Pages come to rest and draw nothing then, apart from the two that show running work. Anything else would
     /// keep the graphics processor busy for nothing. The window is high enough for all examples of a page.
     /// `part` of 4, so that the parts run at the same time.
     fn come_to_rest(part: usize) {
@@ -626,7 +626,8 @@ mod tests {
             }
             let moving = rt.frame(0.016);
             let soon = rt.next_wake().is_some_and(|wait| wait.as_secs_f64() < 0.1);
-            assert_eq!(moving || soon, id == "page-progress", "{id}: moving {moving}, next {:?}", rt.next_wake());
+            let works = ["page-progress", "page-extended-patterns"].contains(&id);
+            assert_eq!(moving || soon, works, "{id}: moving {moving}, next {:?}", rt.next_wake());
         }
     }
 

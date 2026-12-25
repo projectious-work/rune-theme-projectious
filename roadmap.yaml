@@ -59,7 +59,8 @@ groups:
       - id: RM-7
         title: Brand values for extended components
         summary: Data grids, charts, planning, document and graph components from rune-kit-extended match the brand when the application turns on the extended feature.
-        status: planned
+        status: in_progress
+        specs: [extended-values@v1]
         dependencies: [RM-3]
       - id: RM-11
         title: Chart palette proposal

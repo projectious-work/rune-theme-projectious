@@ -1,4 +1,4 @@
-//! Acceptance tests of the crate as other projects see it (`theme-foundation@v2`): a consumer
+//! Acceptance tests of the crate as other projects see it (`theme-foundation@v3`): a consumer
 //! application (TFN-002, TFN-003, journey F1), the examples (TFN-026, TFN-030, journey F6) and
 //! facts that the documentation must state (TFN-027).
 //!

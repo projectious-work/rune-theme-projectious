@@ -34,7 +34,7 @@ pub fn toml(file: &str) -> Table {
 }
 
 pub fn feature(file: &str) -> Table {
-    toml(&format!("docs/specs/theme-foundation/v2/{file}"))
+    toml(&format!("docs/specs/theme-foundation/v3/{file}"))
 }
 
 /// The tables of a list such as `[[pair]]`.

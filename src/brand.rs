@@ -253,3 +253,137 @@ pub(crate) const CONTROL_HEIGHT_LARGE: f32 = 40.0;
 
 /// `supplement: control-height.extra-large`
 pub(crate) const CONTROL_HEIGHT_EXTRA_LARGE: f32 = 48.0;
+
+/// `elevationAppearances.light.surfaces.3`
+/// `elevationAppearances.navy.surfaces.3`
+/// `elevationAppearances.deep.surfaces.3`
+#[cfg(feature = "extended")]
+pub(crate) const LEVEL_FLOATING: Shades = Shades {
+    light: 0xffffff,
+    navy: 0x263f5a,
+    deep: 0x20354d,
+};
+
+/// `elevationAppearances.light.surfaces.4`
+/// `elevationAppearances.navy.surfaces.4`
+/// `elevationAppearances.deep.surfaces.4`
+#[cfg(feature = "extended")]
+pub(crate) const LEVEL_DIALOG: Shades = Shades {
+    light: 0xffffff,
+    navy: 0x2e4b68,
+    deep: 0x2e4b68,
+};
+
+/// Opacity of the light edge:
+/// `elevationAppearances.light.rims.2`
+/// `elevationAppearances.navy.rims.2`
+/// `elevationAppearances.deep.rims.2`
+#[cfg(feature = "extended")]
+pub(crate) const RIM_CARD: [f32; 3] = [0.0, 0.05, 0.05];
+
+/// Opacity of the light edge:
+/// `elevationAppearances.light.rims.3`
+/// `elevationAppearances.navy.rims.3`
+/// `elevationAppearances.deep.rims.3`
+#[cfg(feature = "extended")]
+pub(crate) const RIM_FLOATING: [f32; 3] = [0.0, 0.09, 0.09];
+
+/// Opacity of the light edge:
+/// `elevationAppearances.light.rims.4`
+/// `elevationAppearances.navy.rims.4`
+/// `elevationAppearances.deep.rims.4`
+#[cfg(feature = "extended")]
+pub(crate) const RIM_DIALOG: [f32; 3] = [0.0, 0.14, 0.14];
+
+/// `spacing.steps.1`
+/// `spacing.steps.2`
+/// `spacing.steps.3`
+/// `spacing.steps.4`
+/// `spacing.steps.5`
+/// `spacing.steps.6`
+/// `spacing.steps.7`
+/// `spacing.steps.8`
+/// `spacing.steps.9`
+#[cfg(feature = "extended")]
+pub(crate) const SPACING: [f32; 9] = [4.0, 8.0, 12.0, 16.0, 24.0, 32.0, 48.0, 64.0, 96.0];
+
+/// `breakpoints[name=sm].value`
+/// `breakpoints[name=md].value`
+/// `breakpoints[name=lg].value`
+/// `breakpoints[name=xl].value`
+#[cfg(feature = "extended")]
+pub(crate) const BREAKPOINTS: [f32; 4] = [640.0, 768.0, 1024.0, 1280.0];
+
+/// `type[style=Display].size`
+/// `type[style=Display].weight`
+/// `type[style=Display].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_DISPLAY: [f32; 3] = [48.0, 800.0, 1.1];
+
+/// `type[style=H1].size`
+/// `type[style=H1].weight`
+/// `type[style=H1].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_H1: [f32; 3] = [36.0, 700.0, 1.15];
+
+/// `type[style=H2].size`
+/// `type[style=H2].weight`
+/// `type[style=H2].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_H2: [f32; 3] = [28.0, 700.0, 1.2];
+
+/// `type[style=H3].size`
+/// `type[style=H3].weight`
+/// `type[style=H3].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_H3: [f32; 3] = [24.0, 600.0, 1.25];
+
+/// `type[style=H4].size`
+/// `type[style=H4].weight`
+/// `type[style=H4].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_H4: [f32; 3] = [20.0, 600.0, 1.3];
+
+/// `type[style=H5].size`
+/// `type[style=H5].weight`
+/// `type[style=H5].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_H5: [f32; 3] = [17.0, 600.0, 1.35];
+
+/// `type[style=Body L].size`
+/// `type[style=Body L].weight`
+/// `type[style=Body L].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_BODY_LARGE: [f32; 3] = [18.0, 400.0, 1.65];
+
+/// `type[style=Body].size`
+/// `type[style=Body].weight`
+/// `type[style=Body].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_BODY: [f32; 3] = [16.0, 400.0, 1.6];
+
+/// `type[style=Caption].size`
+/// `type[style=Caption].weight`
+/// `type[style=Caption].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_CAPTION: [f32; 3] = [13.0, 400.0, 1.5];
+
+/// `type[style=Overline].size`
+/// `type[style=Overline].weight`
+/// `type[style=Overline].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_OVERLINE: [f32; 3] = [12.0, 600.0, 1.3];
+
+/// `type[style=Code].size`
+/// `type[style=Code].weight`
+/// `type[style=Code].lh`
+#[cfg(feature = "extended")]
+pub(crate) const TYPE_CODE: [f32; 3] = [14.0, 400.0, 1.6];
+
+/// `motion.durations[name=page].value`
+#[cfg(feature = "extended")]
+pub(crate) const PAGE_CHANGE: f32 = 0.4;
+
+/// The curve `cubic-bezier(x1, y1, x2, y2)`: `motion.easing[name=ease-in].value`
+#[cfg(feature = "extended")]
+pub(crate) const EASE_IN: [f32; 4] = [0.32, 0.0, 0.67, 0.0];
