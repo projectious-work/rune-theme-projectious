@@ -9,8 +9,8 @@ icon: player-play
 The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii
 and the focus ring. The colours of code panels are still Rune's own.
 The [token mapping](/docs/token-mapping.md) shows what is missing, and
-the [roadmap](/roadmap.md) shows what comes next. The first
-release candidate, `v0.1.0-rc.1`, is for trying the theme, not for production.
+the [roadmap](/roadmap.md) shows what comes next. The latest
+version is `v0.1.0-rc.2`.
 {{< /callout >}}
 
 ## Add the crate
@@ -23,12 +23,10 @@ The theme works with exactly one Rune revision,
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.1.0-rc.1" }
+rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.1.0-rc.2" }
 ```
 
-The release candidate has neither the icons nor the chart colours. To use them,
-write `rev` with the full hash of a commit on `main` in place of `tag`. You need the Rust
-version that Rune uses, 1.99.1. The file
+You need the Rust version that Rune uses, 1.99.1. The file
 [`compatibility.toml`](https://github.com/projectious-work/rune-theme-projectious/blob/main/compatibility.toml)
 lists the versions that were tested together.
 
@@ -69,11 +67,11 @@ on the feature `extended` of the theme:
 
 ```toml
 rune-kit-extended = { git = "https://github.com/projectious-work/rune-kit-extended", tag = "v0.1.0", features = ["charts-core"] }
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.1.0-rc.1", features = ["extended"] }
+rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.1.0-rc.2", features = ["extended"] }
 ```
 
-If you draw charts, name a commit on `main` instead of the tag and write
-`features = ["charts"]` for the theme: it includes `extended` and adds the chart colours. Choose the other features of
+If you draw charts, write `features = ["charts"]` for the theme instead: it
+includes `extended` and adds the chart colours. Choose the other features of
 `rune-kit-extended` that you need; the theme turns none of them on.
 
 {{< callout type="warning" title="Name the same tag" >}}
