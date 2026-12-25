@@ -1,0 +1,97 @@
+# Everything extended-values@v2 makes observable.
+catalog_version = 1
+
+[cargo_feature]
+name = "extended"
+default = "off"
+enables = "the optional dependency rune-kit-extended, with none of its features"
+requirements = ["EXV-001", "EXV-002"]
+
+[dependency]
+name = "rune-kit-extended"
+repository = "https://github.com/projectious-work/rune-kit-extended"
+tag = "v0.1.0"
+commit = "930d9712ed1567829d48d46b46c8d43e3aa01de1"
+requirements = ["EXV-002", "EXV-003", "EXV-004"]
+
+# Replaces extended, features and status in [compatibility] of theme-foundation@v5.
+[compatibility]
+extended = "930d9712ed1567829d48d46b46c8d43e3aa01de1"
+features = ["extended"]
+requirements = ["EXV-003"]
+
+# How an application reads the layer: kit.ext::<rune_kit_extended::view::tokens::Design>().
+# Capital names are constants of fixtures/brand-values.toml or of theme-foundation@v5.
+[design]
+"space.s1 to space.s9" = "SPACING"
+"text.display, text.h1 to text.h5" = "TYPE_*, family Heading"
+"text.body_large, text.body, text.caption, text.overline" = "TYPE_*, family Body"
+"text.code" = "TYPE_CODE, family Code"
+"text.*.line_height" = "size times the third number"
+"text.*.letter_spacing" = "0"
+"level.surface" = ["PAGE", "SURFACE", "LEVEL_FLOATING", "LEVEL_DIALOG"]
+"level.rim" = ["none", "RIM_CARD", "RIM_FLOATING", "RIM_DIALOG"]
+"level.shadow" = ["none", "elevation.raised", "elevation.floating", "elevation.overlay"]
+"breakpoint.small, medium, large, wide" = "BREAKPOINTS"
+"motion.micro, standard, expand, page" = ["MICRO", "STANDARD", "EXPAND", "PAGE_CHANGE"]
+"motion.enter, motion.leave" = ["EASE_OUT", "EASE_IN"]
+others = "Design::derive"
+rim_shape = "inset shadow, 1 unit down, no blur, c.white with the opacity; no entry where the opacity is 0"
+requirements = ["EXV-005", "EXV-007"]
+
+# Entries of docs/token-coverage.toml, sorted with those of theme-foundation@v5.
+[[coverage]]
+path = "extended.design.breakpoint"
+origin = "brand"
+token = "breakpoints"
+
+[[coverage]]
+path = "extended.design.level"
+origin = "brand"
+token = "elevationAppearances"
+
+[[coverage]]
+path = "extended.design.motion"
+origin = "brand"
+token = "motion"
+
+[[coverage]]
+path = "extended.design.space.s1 to s9"
+origin = "brand"
+token = "spacing.steps"
+
+[[coverage]]
+path = "extended.design.text"
+origin = "brand"
+token = "type"
+
+[[coverage]]
+path = "extended.design.*"
+origin = "derived"
+rule = "Design::derive of rune-kit-extended"
+
+[[coverage]]
+path = "extended.*"
+origin = "derived"
+rule = "the neutral derivation of each token group of rune-kit-extended from the Kit"
+
+# Deviations in docs/token-coverage.toml, sorted with those of theme-foundation@v5. Each has an effect too.
+[[deviation]]
+target = "extended.chart.series"
+appearances = ["light", "navy", "deep"]
+reason = "the brand has no chart colours yet (RM-11), so series take status colours"
+
+[[deviation]]
+target = "extended.design.text"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's text scale does not reach an attached Design (RM-5)"
+
+[[fixture]]
+path = "fixtures/brand-values.toml"
+content = "constants with their paths and values"
+requirements = ["EXV-005", "EXV-009"]
+
+[[fixture]]
+path = "fixtures/contrast.toml"
+content = "contrast pairs with minimums"
+requirements = ["EXV-010"]

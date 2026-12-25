@@ -1,0 +1,34 @@
+slug = "theme-foundation"
+kind = "feature"
+version = 5
+status = "draft"
+supersedes = "theme-foundation@v4"
+basis = ["rune-theme-architecture@v2"]
+roadmap = ["RM-1", "RM-2", "RM-10", "RM-4"]
+decisions = ["ADR-0001", "ADR-0002", "ADR-0003"]
+
+[answers]
+figures = true
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "No module is added or removed."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications that use the theme's own names for the fonts and colours need no change."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "A form in Navy Dark"
+file = "design/form.png"
+caption = "Hints, placeholders and descriptions are lighter; everything else keeps its colour"
+alt = "Part of a form in the appearance Navy Dark, from the trial build with the new brand release. The descriptions under the headings, the placeholders in the fields and the hints under them are light grey-blue."
+before = "design/form-before.png"
+before_alt = "The same form with the present theme. The descriptions, placeholders and hints are a darker grey-blue."

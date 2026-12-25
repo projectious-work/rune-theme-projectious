@@ -1,0 +1,181 @@
+# Brand values of Design. Normative (EXV-005, EXV-009). source: path in brand.yaml of release v4.1.0; export: path in
+# tokens.json whose member "value" must be equal. Syntax: theme-foundation@v5 [source_paths].
+
+[[colour]]
+name = "LEVEL_FLOATING"
+light = { source = "elevationAppearances.light.surfaces.3", export = "elevation.appearance.light.surface.2", value = "#ffffff" }
+navy = { source = "elevationAppearances.navy.surfaces.3", export = "elevation.appearance.navy.surface.2", value = "#263f5a" }
+deep = { source = "elevationAppearances.deep.surfaces.3", export = "elevation.appearance.deep.surface.2", value = "#20354d" }
+
+[[colour]]
+name = "LEVEL_DIALOG"
+light = { source = "elevationAppearances.light.surfaces.4", export = "elevation.appearance.light.surface.3", value = "#ffffff" }
+navy = { source = "elevationAppearances.navy.surfaces.4", export = "elevation.appearance.navy.surface.3", value = "#2e4b68" }
+deep = { source = "elevationAppearances.deep.surfaces.4", export = "elevation.appearance.deep.surface.3", value = "#2e4b68" }
+
+# Opacity of the light edge along the top: Light, Navy Dark, Deep Dark. "none" is 0.
+[[list]]
+name = "RIM_CARD"
+unit = "rim"
+places = [
+  { source = "elevationAppearances.light.rims.2", export = "elevation.appearance.light.rim.1", value = 0.0 },
+  { source = "elevationAppearances.navy.rims.2", export = "elevation.appearance.navy.rim.1", value = 0.05 },
+  { source = "elevationAppearances.deep.rims.2", export = "elevation.appearance.deep.rim.1", value = 0.05 },
+]
+
+[[list]]
+name = "RIM_FLOATING"
+unit = "rim"
+places = [
+  { source = "elevationAppearances.light.rims.3", export = "elevation.appearance.light.rim.2", value = 0.0 },
+  { source = "elevationAppearances.navy.rims.3", export = "elevation.appearance.navy.rim.2", value = 0.09 },
+  { source = "elevationAppearances.deep.rims.3", export = "elevation.appearance.deep.rim.2", value = 0.09 },
+]
+
+[[list]]
+name = "RIM_DIALOG"
+unit = "rim"
+places = [
+  { source = "elevationAppearances.light.rims.4", export = "elevation.appearance.light.rim.3", value = 0.0 },
+  { source = "elevationAppearances.navy.rims.4", export = "elevation.appearance.navy.rim.3", value = 0.14 },
+  { source = "elevationAppearances.deep.rims.4", export = "elevation.appearance.deep.rim.3", value = 0.14 },
+]
+
+[[list]]
+name = "SPACING"
+unit = "number"
+places = [
+  { source = "spacing.steps.1", export = "spacing.1", value = 4.0 },
+  { source = "spacing.steps.2", export = "spacing.2", value = 8.0 },
+  { source = "spacing.steps.3", export = "spacing.3", value = 12.0 },
+  { source = "spacing.steps.4", export = "spacing.4", value = 16.0 },
+  { source = "spacing.steps.5", export = "spacing.5", value = 24.0 },
+  { source = "spacing.steps.6", export = "spacing.6", value = 32.0 },
+  { source = "spacing.steps.7", export = "spacing.7", value = 48.0 },
+  { source = "spacing.steps.8", export = "spacing.8", value = 64.0 },
+  { source = "spacing.steps.9", export = "spacing.9", value = 96.0 },
+]
+
+[[list]]
+name = "BREAKPOINTS"
+unit = "number"
+places = [
+  { source = "breakpoints[name=sm].value", export = "breakpoint.sm", value = 640.0 },
+  { source = "breakpoints[name=md].value", export = "breakpoint.md", value = 768.0 },
+  { source = "breakpoints[name=lg].value", export = "breakpoint.lg", value = 1024.0 },
+  { source = "breakpoints[name=xl].value", export = "breakpoint.xl", value = 1280.0 },
+]
+
+# Size, weight, and line height as a multiple of the size.
+[[list]]
+name = "TYPE_DISPLAY"
+unit = "number"
+places = [
+  { source = "type[style=Display].size", export = "type.display.size", value = 48.0 },
+  { source = "type[style=Display].weight", export = "type.display.weight", value = 800.0 },
+  { source = "type[style=Display].lh", export = "type.display.lineHeight", value = 1.1 },
+]
+
+[[list]]
+name = "TYPE_H1"
+unit = "number"
+places = [
+  { source = "type[style=H1].size", export = "type.h1.size", value = 36.0 },
+  { source = "type[style=H1].weight", export = "type.h1.weight", value = 700.0 },
+  { source = "type[style=H1].lh", export = "type.h1.lineHeight", value = 1.15 },
+]
+
+[[list]]
+name = "TYPE_H2"
+unit = "number"
+places = [
+  { source = "type[style=H2].size", export = "type.h2.size", value = 28.0 },
+  { source = "type[style=H2].weight", export = "type.h2.weight", value = 700.0 },
+  { source = "type[style=H2].lh", export = "type.h2.lineHeight", value = 1.2 },
+]
+
+[[list]]
+name = "TYPE_H3"
+unit = "number"
+places = [
+  { source = "type[style=H3].size", export = "type.h3.size", value = 24.0 },
+  { source = "type[style=H3].weight", export = "type.h3.weight", value = 600.0 },
+  { source = "type[style=H3].lh", export = "type.h3.lineHeight", value = 1.25 },
+]
+
+[[list]]
+name = "TYPE_H4"
+unit = "number"
+places = [
+  { source = "type[style=H4].size", export = "type.h4.size", value = 20.0 },
+  { source = "type[style=H4].weight", export = "type.h4.weight", value = 600.0 },
+  { source = "type[style=H4].lh", export = "type.h4.lineHeight", value = 1.3 },
+]
+
+[[list]]
+name = "TYPE_H5"
+unit = "number"
+places = [
+  { source = "type[style=H5].size", export = "type.h5.size", value = 17.0 },
+  { source = "type[style=H5].weight", export = "type.h5.weight", value = 600.0 },
+  { source = "type[style=H5].lh", export = "type.h5.lineHeight", value = 1.35 },
+]
+
+[[list]]
+name = "TYPE_BODY_LARGE"
+unit = "number"
+places = [
+  { source = "type[style=Body L].size", export = "type.bodyL.size", value = 18.0 },
+  { source = "type[style=Body L].weight", export = "type.bodyL.weight", value = 400.0 },
+  { source = "type[style=Body L].lh", export = "type.bodyL.lineHeight", value = 1.65 },
+]
+
+[[list]]
+name = "TYPE_BODY"
+unit = "number"
+places = [
+  { source = "type[style=Body].size", export = "type.body.size", value = 16.0 },
+  { source = "type[style=Body].weight", export = "type.body.weight", value = 400.0 },
+  { source = "type[style=Body].lh", export = "type.body.lineHeight", value = 1.6 },
+]
+
+[[list]]
+name = "TYPE_CAPTION"
+unit = "number"
+places = [
+  { source = "type[style=Caption].size", export = "type.caption.size", value = 13.0 },
+  { source = "type[style=Caption].weight", export = "type.caption.weight", value = 400.0 },
+  { source = "type[style=Caption].lh", export = "type.caption.lineHeight", value = 1.5 },
+]
+
+[[list]]
+name = "TYPE_OVERLINE"
+unit = "number"
+places = [
+  { source = "type[style=Overline].size", export = "type.overline.size", value = 12.0 },
+  { source = "type[style=Overline].weight", export = "type.overline.weight", value = 600.0 },
+  { source = "type[style=Overline].lh", export = "type.overline.lineHeight", value = 1.3 },
+]
+
+[[list]]
+name = "TYPE_CODE"
+unit = "number"
+places = [
+  { source = "type[style=Code].size", export = "type.code.size", value = 14.0 },
+  { source = "type[style=Code].weight", export = "type.code.weight", value = 400.0 },
+  { source = "type[style=Code].lh", export = "type.code.lineHeight", value = 1.6 },
+]
+
+[[measure]]
+name = "PAGE_CHANGE"
+kind = "duration"
+source = "motion.durations[name=page].value"
+export = "motion.duration.page"
+value = "400ms"
+
+[[measure]]
+name = "EASE_IN"
+kind = "curve"
+source = "motion.easing[name=ease-in].value"
+export = "motion.easing.easeIn"
+value = "cubic-bezier(0.32, 0, 0.67, 0)"
