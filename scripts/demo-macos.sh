@@ -140,6 +140,10 @@ if [ "$window" = kitchen-sink ]; then
   session=$(find "$out/logs" -mindepth 1 -maxdepth 1 -type d -name '20*' 2>/dev/null | sort | tail -n 1)
   if [ -n "$session" ] && [ -s "$session/summary.md" ]; then
     say "logs: $session"
+    # One file for sending; the app may have made it before its last lines.
+    zip="kitchen-sink-$(basename "$session").zip"
+    (cd "$session" && /usr/bin/zip -q -X "$zip" summary.md samples.jsonl frames.jsonl gpu-check.txt)
+    if [ -s "$session/$zip" ]; then say "zip: $session/$zip"; fi
     tee -a "$report" <"$session/summary.md"
   else
     say "logs: none, the measurement did not start"
