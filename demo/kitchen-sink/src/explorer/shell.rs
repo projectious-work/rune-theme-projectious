@@ -308,26 +308,35 @@ fn sidebar(s: &G, k: &'static Kit, compact: bool) -> El {
         .child(options)
 }
 
-/// Title and one sentence of a page.
+/// Title and one sentence of a page. A drag selects across both.
 fn title(k: &Kit, name: &str, lead: &str) -> El {
     col()
+        .selection_group(true)
         .w_full()
         .gap(8.0)
         .child(
-            text(name.to_owned()).key("page-title").role("heading").font(heading(k, 34.0, 700.0)).color(k.c.text_strong).wrap(),
+            text(name.to_owned()).key("page-title").role("heading").font(heading(k, 34.0, 700.0)).color(k.c.text_strong).wrap()
+                .selectable(true).selection_color(k.selection()),
         )
         .child(
             text(lead.to_owned())
                 .font(TextStyle { size: 18.0, line_height: 28.0, ..k.ty.body })
                 .color(k.c.text_muted)
-                .wrap(),
+                .wrap()
+                .selectable(true)
+                .selection_color(k.selection()),
         )
 }
 
 /// An example in its frame, below its name.
 fn example(k: &Kit, id: &'static str, body: El, link: bool) -> El {
     let mut head = row().w_full().gap(12.0).center_y().justify_between().child(
-        text(pages::label(id)).role("heading").font(heading(k, 18.0, 600.0)).color(k.c.text_strong),
+        text(pages::label(id))
+            .role("heading")
+            .font(heading(k, 18.0, 600.0))
+            .color(k.c.text_strong)
+            .selectable(true)
+            .selection_color(k.selection()),
     );
     if link {
         head = head.child(
@@ -369,7 +378,10 @@ fn examples(s: &G, k: &'static Kit, page: &'static Page, overlays: &mut Vec<El>)
         ids.len(),
         220.0,
         move |_: &G, i| format!("example-{}", keys[i]).into(),
-        move |s: &G, i| example(k, ids[i], stories::render_one(s, k, ids[i], &mut Vec::new()), true),
+        move |s: &G, i| {
+            let body = stories::render_one(s, k, ids[i], &mut Vec::new());
+            crate::copying::selectable(example(k, ids[i], body, true), k)
+        },
     )
 }
 
@@ -524,7 +536,7 @@ fn stage(s: &G, k: &'static Kit, overlays: &mut Vec<El>) -> El {
             .py(40.0)
             .items_center()
             .scroll(ScrollSpec { stick_bottom: false })
-            .child(col().key("page").w_full().max_w(width).child(body))
+            .child(crate::copying::page(col().key("page").w_full().max_w(width).child(body), k))
             .scroll_bar(k),
     )
 }

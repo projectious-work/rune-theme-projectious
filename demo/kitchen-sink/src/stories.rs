@@ -14,7 +14,7 @@ mod combobox;
 mod controls;
 mod diff;
 mod display;
-mod extended;
+pub(crate) mod extended;
 mod dialogs;
 pub(crate) mod field_menu;
 pub(crate) mod popup_menu;

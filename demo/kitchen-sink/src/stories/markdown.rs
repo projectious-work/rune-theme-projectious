@@ -11,7 +11,7 @@ Links are styled now and become clickable with rich-text spans.\n\n## Lists\n\n-
 1. One\n2. Two\n\n### Quote and rule\n\n> Quoted text sits behind a rule.\n\n---\n\n#### A muted heading\n\n```rust\nfn main() {\n    println!(\"hello\");\n}\n```\n";
 
 pub(super) fn markdown_basic(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    col().w(560.0).child(Markdown::new(MARKDOWN).on_link(|_: &mut G, _| {}).build(k))
+    col().w(560.0).child(Markdown::new(MARKDOWN).selectable(true).on_link(|_: &mut G, _| {}).build(k))
 }
 
 /// Every Mermaid v11 flowchart shape, four to a row.
@@ -93,7 +93,7 @@ pub(super) fn markdown_table_styles(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .table_outline(None)
         .table_header_text(k.c.text_muted)
         .diff_text_tint(0.5);
-    col().w(560.0).child(Markdown::new(TABLE_STYLES).style(style).build(k))
+    col().w(560.0).child(Markdown::new(TABLE_STYLES).selectable(true).style(style).build(k))
 }
 
 /// Fenced code in each language family the highlighter knows.
@@ -162,7 +162,7 @@ jobs:
 "#;
 
 pub(super) fn markdown_code(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    col().w(620.0).child(Markdown::new(CODE).build(k))
+    col().w(620.0).child(Markdown::new(CODE).selectable(true).build(k))
 }
 
 /// Editorial prose measure, accent-tinted inline code, tighter margins, and square code/diff cards.
@@ -181,7 +181,7 @@ Top-level paragraphs stay capped at a comfortable reading width (`prose_width`) 
 
 ```rust
 pub fn render(style: &MarkdownStyle, src: &str) -> El {
-    Markdown::new(src).style(style.clone()).build(&Kit::neutral(false))
+    Markdown::new(src).selectable(true).style(style.clone()).build(&Kit::neutral(false))
 }
 ```
 
@@ -213,11 +213,11 @@ pub(super) fn markdown_styled(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .image_margin(12.0, 12.0)
         .code_block_radius(0.0)
         .table_full_width(true);
-    col().w(680.0).child(Markdown::new(STYLED_MARKDOWN).style(style).on_link(|_: &mut G, _| {}).build(k))
+    col().w(680.0).child(Markdown::new(STYLED_MARKDOWN).selectable(true).style(style).on_link(|_: &mut G, _| {}).build(k))
 }
 
 pub(super) fn markdown_walkthrough(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    col().w(680.0).child(Markdown::new(WALKTHROUGH).on_link(|_: &mut G, _| {}).build(k))
+    col().w(680.0).child(Markdown::new(WALKTHROUGH).selectable(true).on_link(|_: &mut G, _| {}).build(k))
 }
 
 pub(super) fn markdown_streaming(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
@@ -232,7 +232,7 @@ pub(super) fn markdown_streaming(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .build(k)
                 .key("stream-more"),
         )
-        .child(Markdown::new(&MARKDOWN[..end]).reveal(0.18).streaming(end < MARKDOWN.len()).build(k))
+        .child(Markdown::new(&MARKDOWN[..end]).selectable(true).reveal(0.18).streaming(end < MARKDOWN.len()).build(k))
 }
 
 /// A reply streaming in a chunk a press, each ending inside markup: an open emphasis, code or
@@ -258,7 +258,7 @@ pub(super) fn markdown_stream_tail(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .build(k)
                 .key("stream-more"),
         )
-        .child(Markdown::new(src).streaming(n < TAIL_STREAM.len()).build(k))
+        .child(Markdown::new(src).selectable(true).streaming(n < TAIL_STREAM.len()).build(k))
 }
 
 /// Narrow column comparing default overflow vs `wrap_anywhere(true)` and custom `diff_frame` headers.
@@ -271,7 +271,7 @@ const WRAP_SAMPLE: &str = concat!(
 
 const DIFF_FRAME_SAMPLE: &str = concat!(
     "```diff\n@@ -1,2 +1,2 @@\n-let wrap = false;\n+let wrap = true;\n```\n\n",
-    "```rust\nlet view = Markdown::new(src).wrap_anywhere(true).build(&kit);\n```\n\n",
+    "```rust\nlet view = Markdown::new(src).selectable(true).wrap_anywhere(true).build(&kit);\n```\n\n",
     "```patch\n-old_name()\n+new_name()\n```\n",
 );
 
@@ -282,10 +282,10 @@ pub(super) fn markdown_wrap_and_frames(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         col().w(240.0).gap(6.0)
             .child(caption(k, label))
             .child(col().w_full().padding(10.0).radius(k.radius.md).fill(c.layer_01).border(1.0, c.border_weak).clip_soft(k.radius.md)
-                .child(Markdown::new(WRAP_SAMPLE).style(style.clone()).wrap_anywhere(wrap).build(k)))
+                .child(Markdown::new(WRAP_SAMPLE).selectable(true).style(style.clone()).wrap_anywhere(wrap).build(k)))
     };
     let (hdr_font, weak, kit) = (k.ty.small_medium, c.text_weak, k.clone());
-    let framed = Markdown::new(DIFF_FRAME_SAMPLE)
+    let framed = Markdown::new(DIFF_FRAME_SAMPLE).selectable(true)
         .code_frame(move |card, cf| {
             let lang = cf.language.unwrap_or("text");
             col().key(format!("code-{}", cf.index)).w_full().gap(4.0)

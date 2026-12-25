@@ -12,6 +12,11 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
   folder for each start and at most five of them. A ZIP file in it holds the other files, for sending.
   `src/measure.rs` describes the files. Nothing leaves the computer.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
+- The texts of a page are one selection: drag across them, or click into one and press Cmd+A. Cmd+C copies the text,
+  with HTML beside it for programs that paste formatted text; Shift+Cmd+C copies the HTML source, and
+  Option+Shift+Cmd+C Markdown. HTML and Markdown keep headings, lists, tables, code and links, but no colours or
+  positions. Drawn diagrams, trees, menus, dialogs and the Gantt charts have no text to select, and a selection
+  that reaches rows of a long list outside the view copies as text only.
 
 `src/` is Rune's own component gallery, `examples/kit-gallery` of `anomalyco/rune` at
 `24916ef18c1ff7f7a22ba55e9cbd963193b0bb57`, under the MIT License in `LICENSE-RUNE`. Changes here:
@@ -19,6 +24,7 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `lib.rs`: the theme, its fonts and the start; the tests for Rune's own look are left out
 - `explorer.rs`, `explorer/shell.rs`: rewritten; the website around the stories, the choices System, Light, Navy
   Dark and Deep Dark, and Rune's neutral look to compare
+- `copying.rs`, `copying/markdown.rs`: new; selecting a whole page, and copying it as HTML or Markdown
 - `pages.rs`: new; which page an example belongs to
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
 - `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page
@@ -26,11 +32,12 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `stories/colours.rs`: new; the colour choice with a palette and a dialog
 - `stories/cards.rs`: new; cards built from Rune's parts, in place of its plain `Card`
 - `stories/notes.rs`: new; the toasts, which also show that a button was pressed
-- `stories/extended.rs`: new; the catalogue of `rune-kit-extended`, as pictures without a state
+- `stories/extended.rs`: new; the catalogue of `rune-kit-extended`, as pictures without a state, and a document that works
 - `stories/overlays.rs`: tooltips and the hover card open under the pointer and on keyboard focus
 - `stories/controls.rs`, `stories/display.rs`, `stories/dialogs.rs`, `stories/metrics.rs`: playgrounds with options, buttons
   that show their press, and room around the text of accordions and dialogs
 - `stories/images.rs`: also loads the drawings of the SVG page
+- `stories/markdown.rs`, `stories/markdown/mermaid.rs`, `stories/table.rs`: their text can be selected and copied
 - `stories/markdown/mermaid.rs`: the path of its fixture; the zoomed plan has a frame that scrolls
 - `stories/hard_breaks.rs`: its test expects a smaller difference, because the brand's font wraps elsewhere
 - `stories/table.rs`: two tables take the height of their frame; without it Rune `6e57ad7` shows no rows
