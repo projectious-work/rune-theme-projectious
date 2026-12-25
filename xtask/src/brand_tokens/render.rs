@@ -14,7 +14,7 @@ pub(crate) enum Value {
     Radius(&'static str, f64),
 }
 
-/// The checked values that only the feature `extended` uses.
+/// The checked values that no `Kit` field holds.
 #[derive(Debug)]
 pub(crate) struct Extended {
     pub(crate) tokens: Vec<(&'static str, Value)>,
@@ -69,19 +69,9 @@ pub(crate) struct Shades {{
     let tokens = extended.tokens.iter().map(|(n, v)| constant(n, v));
     let lists = extended.lists.iter().map(|(list, n)| list_of(list, n));
     let measures = extended.measures.iter().map(|(m, n)| numbers_of(m, n));
-    for constant in tokens.chain(lists).chain(measures) {
-        text.push_str(&only_with("extended", &constant));
-    }
-    for constant in chart_constants(&extended.charts) {
-        text.push_str(&only_with("charts", &constant));
-    }
+    text.extend(tokens.chain(lists).chain(measures));
+    text.extend(chart_constants(&extended.charts));
     text
-}
-
-/// The constant, compiled only with a Cargo feature.
-fn only_with(feature: &str, constant: &str) -> String {
-    let attribute = format!("\n#[cfg(feature = \"{feature}\")]\npub");
-    constant.replacen("\npub", &attribute, 1)
 }
 
 fn chart_constants(charts: &Charts) -> [String; 3] {
