@@ -378,7 +378,10 @@ fn examples(s: &G, k: &'static Kit, page: &'static Page, overlays: &mut Vec<El>)
         ids.len(),
         220.0,
         move |_: &G, i| format!("example-{}", keys[i]).into(),
-        move |s: &G, i| example(k, ids[i], stories::render_one(s, k, ids[i], &mut Vec::new()), true),
+        move |s: &G, i| {
+            let body = stories::render_one(s, k, ids[i], &mut Vec::new());
+            crate::copying::selectable(example(k, ids[i], body, true), k)
+        },
     )
 }
 
@@ -533,7 +536,7 @@ fn stage(s: &G, k: &'static Kit, overlays: &mut Vec<El>) -> El {
             .py(40.0)
             .items_center()
             .scroll(ScrollSpec { stick_bottom: false })
-            .child(col().key("page").w_full().max_w(width).child(body))
+            .child(crate::copying::page(col().key("page").w_full().max_w(width).child(body), k))
             .scroll_bar(k),
     )
 }

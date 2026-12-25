@@ -11,6 +11,11 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
   ten pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
   folder for each start and at most five of them. `src/measure.rs` describes the files. Nothing leaves the computer.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
+- The texts of a page are one selection: drag across them, or click into one and press Cmd+A. Cmd+C copies the text,
+  with HTML beside it for programs that paste formatted text; Shift+Cmd+C copies the HTML source, and
+  Option+Shift+Cmd+C Markdown. HTML and Markdown keep headings, lists, tables, code and links, but no colours or
+  positions. Drawn diagrams, trees, menus, dialogs and the Gantt charts have no text to select, and a selection
+  that reaches rows of a long list outside the view copies as text only.
 
 `src/` is Rune's own component gallery, `examples/kit-gallery` of `anomalyco/rune` at
 `24916ef18c1ff7f7a22ba55e9cbd963193b0bb57`, under the MIT License in `LICENSE-RUNE`. Changes here:
@@ -18,6 +23,7 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `lib.rs`: the theme, its fonts and the start; the tests for Rune's own look are left out
 - `explorer.rs`, `explorer/shell.rs`: rewritten; the website around the stories, the choices System, Light, Navy
   Dark and Deep Dark, and Rune's neutral look to compare
+- `copying.rs`, `copying/markdown.rs`: new; selecting a whole page, and copying it as HTML or Markdown
 - `pages.rs`: new; which page an example belongs to
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
 - `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page

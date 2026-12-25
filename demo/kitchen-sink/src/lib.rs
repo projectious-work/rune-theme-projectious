@@ -3,6 +3,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod copying;
 pub mod explorer;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod measure;
@@ -83,6 +84,8 @@ pub struct G {
     pub more: stories::more::More,
     /// The document of the page "Documents".
     pub document: rune_kit_extended::view::document::DocumentState,
+    /// A copy as HTML or Markdown on its way to the clipboard.
+    pub copying: Option<copying::Pending>,
     /// State of the screens in `stories/screens.rs`.
     pub screens: stories::screens::Screens,
     pub colours: stories::colours::Colours,
@@ -217,6 +220,7 @@ fn state() -> G {
         neutral: rune::extra_args().iter().any(|a| a == "neutral"),
         more: Default::default(),
         document: stories::extended::document(),
+        copying: None,
         screens: Default::default(),
         colours: Default::default(),
         notes: Default::default(),
@@ -403,7 +407,10 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
     rune_kit::root(frame, overlays)
 }
 
-fn on_key(s: &mut G, ev: &rune::KeyEvent, _tx: &mut rune::Tx) -> bool {
+fn on_key(s: &mut G, ev: &rune::KeyEvent, tx: &mut rune::Tx) -> bool {
+    if copying::key(s, ev, tx) {
+        return true;
+    }
     if s.explorer && explorer::zoom_key(s, ev) {
         return true;
     }
@@ -427,7 +434,8 @@ pub fn build_app() -> rune::App<G> {
             let moved = measure::tick(s, now, tx);
             #[cfg(target_arch = "wasm32")]
             let moved = false;
-            s.notes.tick(now, tx) || moved
+            let copies = copying::tick(s, tx);
+            s.notes.tick(now, tx) || moved || copies
         }),
         fonts: rune_theme_projectious::FONTS,
         families: rune_theme_projectious::FAMILIES,
@@ -588,6 +596,55 @@ mod tests {
         rt.pointer_up(x + w / 2.0, y + h / 2.0);
         rt.frame(0.1);
         assert!(rt.state.screens.projects.is_selected("Mobile app"));
+    }
+
+    /// Selects the whole page and presses the copy keys; what is on the clipboard then.
+    fn copy_page(id: &'static str, shift: bool, alt: bool) -> rune::ClipboardContent {
+        let mut rt = open_story_in(id, 9000.0);
+        let board = rune::clipboard::memory();
+        rt.use_clipboard(&board);
+        rt.click("page-title");
+        let mut all = rune::KeyEvent::from(rune::Key::Command('a'));
+        all.mods.cmd = true;
+        rt.key(all);
+        rt.frame(0.1);
+        let mut key = rune::KeyEvent::from(rune::Key::Command('c'));
+        key.mods.cmd = true;
+        key.mods.shift = shift;
+        key.mods.alt = alt;
+        rt.key(key);
+        for _ in 0..8 {
+            rt.frame(0.05);
+        }
+        board.content().expect("a copy")
+    }
+
+    #[test]
+    fn a_whole_page_copies_as_text_html_and_markdown() {
+        let plain = copy_page("page-dashboard", false, false);
+        assert!(plain.text().contains("Mobile app\tTom Berger\tAt risk"), "{}", plain.text());
+        assert!(plain.html().is_some_and(|html| html.contains("<td>Tom Berger</td>")));
+        let html = copy_page("page-dashboard", true, false);
+        assert!(html.text().contains("<h2>Dashboard</h2>") && html.html().is_some(), "{}", html.text());
+        let markdown = copy_page("page-dashboard", true, true);
+        assert!(markdown.text().contains("## Dashboard\n"), "{}", markdown.text());
+        assert!(markdown.text().contains("| Mobile app | Tom Berger | At risk | 41% | 2 Feb |"), "{}", markdown.text());
+    }
+
+    /// The label of a button can be selected, a click still presses it, and it keeps the arrow.
+    #[test]
+    fn a_button_with_selectable_text_still_works() {
+        let mut rt = open_story_in("ui-toast--all-examples", 9000.0);
+        let label = rt.elements().into_iter().find(|e| e.path.contains("toast-Saved/")).expect("the label");
+        let [x, y, w, h] = label.visible;
+        rt.pointer_move(x + w / 2.0, y + h / 2.0);
+        rt.frame(0.1);
+        assert_eq!(rt.cursor(), rune::Cursor::Default);
+        rt.click("toast-Saved");
+        rt.frame(0.1);
+        assert_eq!(rt.state.notes.titles(), ["Changes saved"]);
+        let text = label.text.expect("text");
+        assert_eq!(drag_and_copy(&mut rt, &text), Some(text));
     }
 
     #[test]

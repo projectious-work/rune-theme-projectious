@@ -34,6 +34,11 @@ const SHORT: f64 = 4.0;
 const WORK: f64 = 2.5;
 
 impl Notes {
+    /// Says what a special copy put on the clipboard.
+    pub fn copied(&mut self, title: &str, about: &str, tx: &mut Tx) {
+        self.show("copy", title, about, Kind::Saved, Some(SHORT), tx);
+    }
+
     /// A message with the same key takes the place of the one before.
     fn show(&mut self, key: &'static str, title: &str, about: &str, kind: Kind, seconds: Option<f64>, tx: &mut Tx) {
         self.0.retain(|note| note.key != key);
