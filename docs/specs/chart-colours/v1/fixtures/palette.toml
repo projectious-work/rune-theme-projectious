@@ -1,0 +1,36 @@
+# The chart colours and their measured values (CHC-003 to CHC-006). Contrast is the WCAG 2.2 ratio, rounded
+# down. Distance is Euclidean distance in OKLab times 100, rounded down; protan and deutan simulate red-green colour
+# blindness after Machado, Oliveira and Fernandes (2009) at severity 1.0.
+
+[light]
+series = ["#2664c2", "#928721", "#a776e7", "#10999e", "#8d1a74"]
+gain = "#17734c"
+loss = "#d91e6f"
+# series 1 to 5, gain, loss
+contrast_page = [5.41, 3.49, 3.12, 3.28, 7.87, 5.54, 4.56]
+contrast_surface = [5.69, 3.67, 3.28, 3.45, 8.29, 5.84, 4.81]
+least_distance_series = { normal = 16.4, protan = 10.5, deutan = 10.4 }
+distance_gain_loss = { normal = 33.0, protan = 9.6, deutan = 10.0 }
+least_distance_series_to_gain_or_loss = { normal = 14.5, protan = 10.6, deutan = 7.4 }
+
+[navy]
+series = ["#3073f4", "#93770a", "#9c8fe6", "#119d94", "#b745c0"]
+gain = "#6cc090"
+loss = "#ee3774"
+# series 1 to 5, gain, loss
+contrast_page = [3.60, 3.60, 5.52, 4.63, 3.41, 7.07, 4.01]
+contrast_surface = [3.34, 3.34, 5.13, 4.30, 3.17, 6.56, 3.72]
+least_distance_series = { normal = 15.5, protan = 9.2, deutan = 9.3 }
+distance_gain_loss = { normal = 33.6, protan = 25.4, deutan = 9.4 }
+least_distance_series_to_gain_or_loss = { normal = 12.6, protan = 11.7, deutan = 7.0 }
+
+[deep]
+series = ["#3073f4", "#93770a", "#9c8fe6", "#119d94", "#b745c0"]
+gain = "#6cc090"
+loss = "#ee3774"
+# series 1 to 5, gain, loss
+contrast_page = [4.20, 4.20, 6.44, 5.39, 3.98, 8.24, 4.67]
+contrast_surface = [3.91, 3.91, 5.99, 5.02, 3.70, 7.67, 4.35]
+least_distance_series = { normal = 15.5, protan = 9.2, deutan = 9.3 }
+distance_gain_loss = { normal = 33.6, protan = 25.4, deutan = 9.4 }
+least_distance_series_to_gain_or_loss = { normal = 12.6, protan = 11.7, deutan = 7.0 }

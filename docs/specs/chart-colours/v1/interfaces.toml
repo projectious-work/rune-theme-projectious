@@ -1,0 +1,96 @@
+# Everything chart-colours@v1 makes observable.
+catalog_version = 1
+
+# How an application reads the values: kit.ext::<rune_kit_extended::view::tokens::ChartTokens>(),
+# with the Cargo feature extended of extended-values@v1.
+# "palette" is fixtures/palette.toml, in the table of the appearance.
+[chart_tokens]
+series = "palette.series"
+gain = "palette.gain"
+loss = "palette.loss"
+sequential_low = "ChartTokens::derive"
+sequential_high = "palette.series, first colour"
+diverging_low = "palette.series, second colour"
+diverging_middle = "ChartTokens::derive"
+diverging_high = "palette.series, first colour"
+others = "ChartTokens::derive"
+requirements = ["CHC-001", "CHC-002"]
+
+# brand/charts.toml: the tables light, navy and deep, each with exactly series, gain and loss of the fixture.
+[source]
+file = "brand/charts.toml"
+colour = "# and six lower-case hexadecimal digits"
+series = "five colours"
+max_bytes = 1048576
+requirements = ["CHC-012"]
+
+# In src/brand.rs, only with the Cargo feature extended.
+[constants]
+CHART_SERIES = "series, one Shades for each place"
+CHART_GAIN = "gain"
+CHART_LOSS = "loss"
+requirements = ["CHC-012"]
+
+# Added to the causes of brand-tokens in theme-foundation@v3; checked after brand/supplement.toml. unreadable, too-large
+# and invalid-toml apply to brand/charts.toml as they do to the other files.
+[[error]]
+cause = "invalid-charts"
+status = 1
+message = "error: brand/charts.toml: <appearance>.<series|gain|loss> is missing or invalid"
+unknown = "<appearance> or <appearance>.<name> of the entry that does not belong there"
+requirements = ["CHC-012"]
+
+# Entries of docs/token-coverage.toml, sorted with those of extended-values@v1.
+[[coverage]]
+path = "extended.chart.*"
+origin = "derived"
+rule = "ChartTokens::derive of rune-kit-extended"
+
+[[coverage]]
+path = "extended.chart.diverging_high"
+origin = "derived"
+rule = "the first series colour of chart-colours"
+
+[[coverage]]
+path = "extended.chart.diverging_low"
+origin = "derived"
+rule = "the second series colour of chart-colours"
+
+[[coverage]]
+path = "extended.chart.gain"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[coverage]]
+path = "extended.chart.loss"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[coverage]]
+path = "extended.chart.sequential_high"
+origin = "derived"
+rule = "the first series colour of chart-colours"
+
+[[coverage]]
+path = "extended.chart.series"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[resolved]
+deviation = "extended.chart.series"
+requirements = ["CHC-011"]
+
+[distance]
+measure = "Euclidean distance in OKLab, times 100"
+sight = "Machado, Oliveira and Fernandes (2009), severity 1.0, on linear RGB: protan and deutan"
+requirements = ["CHC-004", "CHC-005", "CHC-006"]
+
+[appearances]
+light = "Light"
+navy = "NavyDark"
+deep = "DeepDark"
+
+[[fixture]]
+path = "fixtures/palette.toml"
+content = "colours, contrast and distances of each appearance"
+requirements = ["CHC-001", "CHC-003", "CHC-004", "CHC-005", "CHC-006"]
