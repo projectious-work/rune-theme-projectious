@@ -1,0 +1,34 @@
+slug = "extended-values"
+kind = "feature"
+version = 2
+status = "draft"
+supersedes = "extended-values@v1"
+basis = ["rune-theme-architecture@v2"]
+roadmap = ["RM-7"]
+decisions = ["ADR-0001", "ADR-0002", "ADR-0003"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "No module is added or removed."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Every value that an application reads today stays available under the same name."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "Secondary text on the four levels in Navy Dark"
+file = "design/levels.svg"
+caption = "On every level the contrast is now above the required 4.5:1"
+alt = "A drawing of four surfaces in Navy Dark with secondary text on each, and its contrast: page 7.82:1, card 7.26:1, tooltip 5.45:1, dialog 4.56:1."
+before = "design/levels-before.svg"
+before_alt = "The same four surfaces with the present colour: page 6.35:1, card 5.90:1, tooltip 4.43:1, dialog 3.70:1. The last two are below 4.5:1."

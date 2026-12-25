@@ -1,0 +1,228 @@
+# Brand values in the Kit, for each appearance. Normative (TFN-014).
+# source: path in brand.yaml of release v4.1.0 (syntax in interfaces.toml [source_paths]).
+# export: path in tokens.json whose member "value" must be equal. Colours are opaque sRGB.
+
+[[brand]]
+fields = ["c.page", "c.bg_base", "c.bg_deep"]
+light = { source = "surfaces[token=--color-bg].light", export = "surface.bg.light", value = "#f8f9fb" }
+navy = { source = "surfaces[token=--color-bg].navy", export = "surface.bg.navy", value = "#132440" }
+deep = { source = "surfaces[token=--color-bg].deep", export = "surface.bg.deep", value = "#0e1720" }
+
+[[brand]]
+fields = ["c.layer_01", "c.surface_raised", "c.surface_raised_base", "c.surface_weak", "c.bg_button_neutral"]
+light = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+navy = { source = "surfaces[token=--color-surface].navy", export = "surface.surface.navy", value = "#1a2b3e" }
+deep = { source = "surfaces[token=--color-surface].deep", export = "surface.surface.deep", value = "#131e2b" }
+
+[[brand]]
+fields = ["c.text_base", "c.text_strong", "c.icon_base", "c.std_text", "c.std_icon_strong", "c.bg_contrast", "c.bg_inverse", "c.surface_float"]
+light = { source = "surfaces[token=--color-text-primary].light", export = "surface.textPrimary.light", value = "#142438" }
+navy = { source = "surfaces[token=--color-text-primary].navy", export = "surface.textPrimary.navy", value = "#c5daf0" }
+deep = { source = "surfaces[token=--color-text-primary].deep", export = "surface.textPrimary.deep", value = "#c5daf0" }
+
+[[brand]]
+fields = ["c.text_muted", "c.text_weak", "c.icon_muted", "c.std_icon"]
+light = { source = "surfaces[token=--color-text-secondary].light", export = "surface.textSecondary.light", value = "#546a82" }
+navy = { source = "surfaces[token=--color-text-secondary].navy", export = "surface.textSecondary.navy", value = "#acbac6" }
+deep = { source = "surfaces[token=--color-text-secondary].deep", export = "surface.textSecondary.deep", value = "#acbac6" }
+
+[[brand]]
+fields = ["c.text_faint", "c.icon_faint", "c.icon_weaker"]
+light = { source = "surfaces[token=--color-text-muted].light", export = "surface.textMuted.light", value = "#5c6f82" }
+navy = { source = "surfaces[token=--color-text-muted].navy", export = "surface.textMuted.navy", value = "#acbac6" }
+deep = { source = "surfaces[token=--color-text-muted].deep", export = "surface.textMuted.deep", value = "#acbac6" }
+
+[[brand]]
+fields = ["c.border_base", "c.std_border", "c.border_muted", "c.border_disabled"]
+light = { source = "surfaces[token=--color-border].light", export = "surface.border.light", value = "#cdd0d5" }
+navy = { source = "surfaces[token=--color-border].navy", export = "surface.border.navy", value = "#2e4b68" }
+deep = { source = "surfaces[token=--color-border].deep", export = "surface.border.deep", value = "#263f5a" }
+
+[[brand]]
+fields = ["c.bg_accent", "c.bg_icon_button_contrast"]
+light = { source = "core[name=Accent Solid].hex", export = "color.accentSolid", value = "#cc4528" }
+navy = { source = "core[name=Accent Solid].hex", export = "color.accentSolid", value = "#cc4528" }
+deep = { source = "core[name=Accent Solid].hex", export = "color.accentSolid", value = "#cc4528" }
+
+[[brand]]
+fields = ["c.icon_accent", "c.border_active"]
+light = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
+navy = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
+deep = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
+
+[[brand]]
+fields = ["c.text_accent"]
+light = { source = "scales.orange.light.11", export = "scale.orange.light.11", value = "#c04424" }
+navy = { source = "scales.orange.dark.11", export = "scale.orange.navy.11", value = "#f09878" }
+deep = { source = "scales.orange.dark.11", export = "scale.orange.deep.11", value = "#f09878" }
+
+[[brand]]
+fields = ["c.border_focus"]
+light = { source = "focusRing.light.color", export = "focusRing.strong.light", value = "#1d3352" }
+navy = { source = "focusRing.navy.color", export = "focusRing.strong.navy", value = "#c5daf0" }
+deep = { source = "focusRing.deep.color", export = "focusRing.strong.deep", value = "#c5daf0" }
+
+[[brand]]
+fields = ["c.text_contrast", "c.text_inverse", "c.text_invert_strong", "c.icon_contrast", "c.icon_inverse", "c.std_icon_invert"]
+light = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+navy = { source = "surfaces[token=--color-bg].navy", export = "surface.bg.navy", value = "#132440" }
+deep = { source = "surfaces[token=--color-bg].deep", export = "surface.bg.deep", value = "#0e1720" }
+
+[[brand]]
+fields = ["c.success.bg"]
+light = { source = "semantic[role=Success].lightTint", export = "semantic.success.light.tint", value = "#d1ebe0" }
+navy = { source = "semantic[role=Success].darkTint", export = "semantic.success.navy.tint", value = "#16302a" }
+deep = { source = "semantic[role=Success].darkTint", export = "semantic.success.deep.tint", value = "#16302a" }
+
+[[brand]]
+fields = ["c.success.fg", "c.success.icon"]
+light = { source = "semantic[role=Success].lightOnTint", export = "semantic.success.light.onTint", value = "#17734c" }
+navy = { source = "semantic[role=Success].darkSolid", export = "semantic.success.navy.onTint", value = "#6cc090" }
+deep = { source = "semantic[role=Success].darkSolid", export = "semantic.success.deep.onTint", value = "#6cc090" }
+
+[[brand]]
+fields = ["c.warning.bg"]
+light = { source = "semantic[role=Warning].lightTint", export = "semantic.warning.light.tint", value = "#fff1e0" }
+navy = { source = "semantic[role=Warning].darkTint", export = "semantic.warning.navy.tint", value = "#3a2611" }
+deep = { source = "semantic[role=Warning].darkTint", export = "semantic.warning.deep.tint", value = "#3a2611" }
+
+[[brand]]
+fields = ["c.warning.fg", "c.warning.icon"]
+light = { source = "semantic[role=Warning].lightOnTint", export = "semantic.warning.light.onTint", value = "#b3520c" }
+navy = { source = "semantic[role=Warning].darkSolid", export = "semantic.warning.navy.onTint", value = "#eda44a" }
+deep = { source = "semantic[role=Warning].darkSolid", export = "semantic.warning.deep.onTint", value = "#eda44a" }
+
+[[brand]]
+fields = ["c.danger.bg"]
+light = { source = "semantic[role=Danger].lightTint", export = "semantic.danger.light.tint", value = "#fce8e8" }
+navy = { source = "semantic[role=Danger].darkTint", export = "semantic.danger.navy.tint", value = "#3a1c19" }
+deep = { source = "semantic[role=Danger].darkTint", export = "semantic.danger.deep.tint", value = "#3a1c19" }
+
+[[brand]]
+fields = ["c.danger.fg", "c.danger.icon"]
+light = { source = "semantic[role=Danger].lightOnTint", export = "semantic.danger.light.onTint", value = "#b3261e" }
+navy = { source = "semantic[role=Danger].darkSolid", export = "semantic.danger.navy.onTint", value = "#f08b80" }
+deep = { source = "semantic[role=Danger].darkSolid", export = "semantic.danger.deep.onTint", value = "#f08b80" }
+
+[[brand]]
+fields = ["c.info.bg"]
+light = { source = "semantic[role=Info].lightTint", export = "semantic.info.light.tint", value = "#dae2ec" }
+navy = { source = "semantic[role=Info].darkTint", export = "semantic.info.navy.tint", value = "#1a2b3e" }
+deep = { source = "semantic[role=Info].darkTint", export = "semantic.info.deep.tint", value = "#1a2b3e" }
+
+[[brand]]
+fields = ["c.info.fg", "c.info.icon"]
+light = { source = "semantic[role=Info].lightOnTint", export = "semantic.info.light.onTint", value = "#2f5fa8" }
+navy = { source = "semantic[role=Info].darkSolid", export = "semantic.info.navy.onTint", value = "#8aacc8" }
+deep = { source = "semantic[role=Info].darkSolid", export = "semantic.info.deep.onTint", value = "#8aacc8" }
+
+[[brand]]
+fields = ["c.border_weak", "c.border_strong", "c.border_hover", "c.layer_04"]
+light = { source = "scales.midnight.light.8", export = "scale.midnight.light.8", value = "#7490b2" }
+navy = { source = "scales.slate.dark.10", export = "scale.slate.navy.10", value = "#627a92" }
+deep = { source = "scales.slate.dark.10", export = "scale.slate.deep.10", value = "#627a92" }
+
+[[brand]]
+fields = ["c.submit_fg", "c.submit_icon", "c.knob", "c.knob_on"]
+light = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+navy = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+deep = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+
+[[brand]]
+fields = ["c.layer_02", "c.surface_base", "c.surface_disabled"]
+light = { source = "scales.midnight.light.2", export = "scale.midnight.light.2", value = "#f0f3f8" }
+navy = { source = "scales.midnight.dark.4", export = "scale.midnight.navy.3", value = "#20354d" }
+deep = { source = "scales.midnight.dark.3", export = "scale.midnight.deep.3", value = "#1a2b3e" }
+
+[[brand]]
+fields = ["c.layer_03", "c.surface_raised_hover"]
+light = { source = "scales.midnight.light.3", export = "scale.midnight.light.3", value = "#e2e9f2" }
+navy = { source = "scales.midnight.dark.4", export = "scale.midnight.navy.3", value = "#20354d" }
+deep = { source = "scales.midnight.dark.4", export = "scale.midnight.deep.4", value = "#20354d" }
+
+[[brand]]
+fields = ["radius.xs"]
+all = { source = "radius[name=sm].value", export = "radius.sm", value = 3.0 }
+
+[[brand]]
+fields = ["radius.sm"]
+all = { source = "radius[name=sm].value", export = "radius.sm", value = 3.0 }
+
+[[brand]]
+fields = ["radius.md"]
+all = { source = "radius[name=md].value", export = "radius.md", value = 6.0 }
+
+[[brand]]
+fields = ["radius.lg"]
+all = { source = "radius[name=lg].value", export = "radius.lg", value = 9.0 }
+
+[[brand]]
+fields = ["radius.xl"]
+all = { source = "radius[name=xl].value", export = "radius.xl", value = 13.0 }
+
+# Values that the Kit takes in another form (TFN-015, TFN-032). kind: shadow is a CSS drop shadow in black,
+# duration is in milliseconds, curve is a CSS cubic-bezier,
+# length is in pixels.
+
+[[measure]]
+name = "SHADOW_1"
+kind = "shadow"
+source = "elevation[name=shadow-1].value"
+export = "elevation.1"
+value = "0 1px 3px rgba(0,0,0,0.06)"
+
+[[measure]]
+name = "SHADOW_2"
+kind = "shadow"
+source = "elevation[name=shadow-2].value"
+export = "elevation.2"
+value = "0 4px 12px rgba(0,0,0,0.08)"
+
+[[measure]]
+name = "SHADOW_3"
+kind = "shadow"
+source = "elevation[name=shadow-3].value"
+export = "elevation.3"
+value = "0 8px 24px rgba(0,0,0,0.12)"
+
+[[measure]]
+name = "MICRO"
+kind = "duration"
+source = "motion.durations[name=micro].value"
+export = "motion.duration.micro"
+value = "100ms"
+
+[[measure]]
+name = "STANDARD"
+kind = "duration"
+source = "motion.durations[name=standard].value"
+export = "motion.duration.standard"
+value = "200ms"
+
+[[measure]]
+name = "EXPAND"
+kind = "duration"
+source = "motion.durations[name=expand].value"
+export = "motion.duration.expand"
+value = "300ms"
+
+[[measure]]
+name = "EASE_OUT"
+kind = "curve"
+source = "motion.easing[name=ease-out].value"
+export = "motion.easing.easeOut"
+value = "cubic-bezier(0.33, 1, 0.68, 1)"
+
+[[measure]]
+name = "FOCUS_RING_WIDTH"
+kind = "length"
+source = "focusRing.width"
+export = "focusRing.strong.width"
+value = "2px"
+
+[[measure]]
+name = "FOCUS_RING_OFFSET"
+kind = "length"
+source = "focusRing.offset"
+export = "focusRing.strong.offset"
+value = "2px"
