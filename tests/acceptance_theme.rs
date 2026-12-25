@@ -1,4 +1,4 @@
-//! Acceptance tests of the crate's public interface against `theme-foundation@v3`:
+//! Acceptance tests of the crate's public interface against `theme-foundation@v4`:
 //! TFN-002, TFN-004 to TFN-020, TFN-029, TFN-032 and TFN-033, and the journeys F1 to F3 and F5.
 
 #![expect(

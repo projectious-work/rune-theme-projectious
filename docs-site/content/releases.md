@@ -3,7 +3,7 @@ title: Releases
 description: Published versions of the theme.
 ---
 
-Nothing has been released yet.
+There are release candidates so far, for trying the theme. Each is a signed Git tag.
 
 Unreleased changes are in the
 [changelog](https://github.com/projectious-work/rune-theme-projectious/blob/main/CHANGELOG.md).
