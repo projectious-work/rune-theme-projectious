@@ -3,7 +3,8 @@ title: Roadmap
 description: Planned work, in order. Nothing here is a delivery date.
 ---
 
-The theme works and is not complete. There is no release yet.
+The theme works and is not complete. The first release
+candidate is `v0.1.0-rc.1`.
 
 {{% roadmap %}}
 

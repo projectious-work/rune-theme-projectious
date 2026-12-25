@@ -10,8 +10,8 @@
 **Pre-release: the theme works, but it is not complete.** It sets the brand's
 colours, fonts, icons, control heights, shadows, motion, corner radii and focus ring in
 three appearances, and an application can change the appearance while it runs.
-The colours of code panels are still Rune's own. There is no
-release yet; the [roadmap](roadmap.yaml) lists what comes next.
+The colours of code panels are still Rune's own. The first
+release candidate is `v0.1.0-rc.1`; it does not have the icons yet. The [roadmap](roadmap.yaml) lists what comes next.
 
 ## Use it
 
