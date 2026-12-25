@@ -1,0 +1,132 @@
+# Everything icons@v1 makes observable.
+catalog_version = 1
+
+# Public module of the library rune_theme_projectious.
+[[item]]
+path = "icons"
+signature = "pub mod icons"
+requirements = ["ICO-001"]
+
+# One constant for each name in outline.names and filled.names: upper case, "-" becomes "_"; the filled ones end in
+# _FILLED. Examples: chart-candle is icons::CHART_CANDLE, x is icons::X, caret-down is icons::CARET_DOWN_FILLED.
+[[item]]
+path = "icons::<NAME>"
+signature = "pub static <NAME>: rune::Icon"
+fields = { name = "the Tabler name, for a filled one with -filled", view = 24.0 }
+requirements = ["ICO-001", "ICO-002", "ICO-003"]
+
+[[item]]
+path = "icons::all"
+signature = "pub fn all() -> &'static [&'static rune::Icon]"
+result = "every icon once, outlines before filled ones, each sorted by name"
+requirements = ["ICO-004"]
+
+[[item]]
+path = "icons::by_name"
+signature = "pub fn by_name(name: &str) -> Option<&'static rune::Icon>"
+result = "the icon whose field name equals the argument; else None"
+requirements = ["ICO-004"]
+
+[[item]]
+path = "TABLER_RELEASE"
+signature = "pub const TABLER_RELEASE: &str"
+value = "v3.62.0"
+requirements = ["ICO-005"]
+
+[outline]
+count = 136
+names = [
+  "accessible", "adjustments", "alert-circle", "alert-triangle", "app-window", "arrow-down-right",
+  "arrow-left", "arrow-right", "arrow-up-right", "article", "bell", "bookmark",
+  "briefcase", "brush", "building", "bulb", "calendar", "camera",
+  "chart-bar", "chart-candle", "chart-line", "chart-pie", "check", "checks",
+  "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-check", "circle-x",
+  "click", "clipboard", "clock", "cloud", "cloud-upload", "code",
+  "coin", "copy", "cpu", "credit-card", "cursor-text", "database",
+  "device-laptop", "device-mobile", "dots", "download", "edit", "external-link",
+  "eye", "eye-off", "file", "file-text", "files", "filter",
+  "fingerprint", "flag", "folder", "forms", "git-branch", "git-merge",
+  "grip-vertical", "hand-click", "heart", "help-circle", "history", "home",
+  "info-circle", "key", "keyboard", "layout-dashboard", "layout-sidebar", "link",
+  "list", "list-check", "lock", "lock-open", "mail", "map-pin",
+  "menu-2", "message", "messages", "microphone", "minus", "moon",
+  "music", "notebook", "package", "palette", "paperclip", "pencil",
+  "phone", "photo", "player-pause", "player-play", "plus", "receipt",
+  "refresh", "robot", "rocket", "rotate", "ruler-2", "scale",
+  "search", "send", "server", "settings", "shield", "shield-check",
+  "shopping-cart", "sparkles", "stack-2", "star", "sun", "svg",
+  "table", "tag", "target", "terminal-2", "test-pipe", "toggle-left",
+  "trash", "trending-down", "trending-up", "truck", "typography", "upload",
+  "user", "users", "video", "volume", "volume-off", "wallet",
+  "world", "x", "zoom-in", "zoom-out",
+]
+
+[filled]
+count = 2
+names = ["caret-down", "caret-right"]
+
+# Kit::glyph: each field and the icon it holds, in every appearance.
+[glyph]
+check = "CHECK"
+check_small = "CHECK"
+chevron_down = "CHEVRON_DOWN"
+chevron_up = "CHEVRON_UP"
+caret_right = "CHEVRON_RIGHT"
+triangle_down = "CARET_DOWN_FILLED"
+triangle_right = "CARET_RIGHT_FILLED"
+close = "X"
+clear = "X"
+copy = "COPY"
+search = "SEARCH"
+lock = "LOCK"
+eye = "EYE"
+eye_off = "EYE_OFF"
+circle_x = "CIRCLE_X"
+dash = "MINUS"
+requirements = ["ICO-010"]
+
+# Entries of docs/token-coverage.toml for the fields of [glyph].
+[coverage]
+path = "glyph.<field>"
+origin = "brand"
+token = "tabler: and the field name of the icon, for example tabler:check or tabler:caret-down-filled"
+removed_deviation = "glyph.*"
+requirements = ["ICO-011"]
+
+[drawing]
+view_box = "24 by 24"
+stroke_width = 1.5
+stroke_ends = "round caps and round joins"
+colour = "currentColor, so that the element's colour applies; a path of an outline icon with its own fill keeps it"
+requirements = ["ICO-002", "ICO-003"]
+
+# Added to brand/source.toml. The [[file]] entries have source = "tabler" and stand after those of the brand: the
+# licence, the outline icons, then the filled ones, each in the order above; path is the path in the Tabler repository.
+[snapshot.source]
+id = "tabler"
+repository = "https://github.com/tabler/tabler-icons"
+tag = "v3.62.0"
+commit = "169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621"
+
+[snapshot.files]
+outline = "icons/outline/<name>.svg, copied to brand/icons/outline/<name>.svg"
+filled = "icons/filled/<name>.svg, copied to brand/icons/filled/<name>.svg"
+licence = "LICENSE, copied to brand/icons/LICENSE"
+max_bytes_each = 16384
+allowed_comment = "one, before the svg element; it is left out"
+allowed_elements = ["svg", "path"]
+allowed_path_attributes = ["d", "fill"]
+allowed_path_fill = "currentColor"
+svg_attributes = "exactly those that Tabler gives every icon of the style"
+path_characters = "letters of SVG path commands, digits, space, comma, point, minus"
+requirements = ["ICO-005", "ICO-006"]
+
+[command]
+run = "cargo run --locked -p xtask -- brand-icons [--check]"
+output = "src/icons.rs"
+success = { status = 0, stdout = "brand icons: ok" }
+stale = { status = 1, stderr = "error: src/icons.rs: does not match brand/icons; fix: cargo run -p xtask -- brand-icons" }
+invalid = { status = 1, stderr = "error: brand/<file>: <reason>", effect = "no file is written" }
+unwritable = { status = 1, stderr = "error: src/icons.rs: <reason>" }
+usage = { status = 2, stderr = "error: usage: xtask brand-icons [--check]" }
+requirements = ["ICO-005", "ICO-006"]

@@ -1,0 +1,7 @@
+slug = "icons"
+kind = "feature"
+version = 1
+status = "frozen"
+basis = ["rune-theme-architecture@v2"]
+roadmap = ["RM-4"]
+decisions = ["ADR-0001", "ADR-0002"]
