@@ -1,4 +1,4 @@
-# The proposed chart colours and their measured values (CHC-003 to CHC-006). Contrast is the WCAG 2.2 ratio, rounded
+# The chart colours and their measured values (CHC-003 to CHC-006). Contrast is the WCAG 2.2 ratio, rounded
 # down. Distance is Euclidean distance in OKLab times 100, rounded down; protan and deutan simulate red-green colour
 # blindness after Machado, Oliveira and Fernandes (2009) at severity 1.0.
 

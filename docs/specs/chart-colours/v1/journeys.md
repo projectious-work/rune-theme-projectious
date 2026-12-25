@@ -12,9 +12,9 @@
 1. Compute contrast and distances from the values in the `Kit`: each meets its minimum and equals the fixture
    (`CHC-003` to `CHC-006`).
 
-## P3 Work without charts
+## P3 Keep the record
 
-1. Without the feature, `cargo tree` does not show `rune-kit-extended`; with it, there is one `rune` and one `rune-kit`
-   (`CHC-010`).
-2. The compatibility record and the coverage list name the tested commit and the origin of each field (`CHC-011`,
-   `CHC-012`).
+1. The coverage list names the origin of each field and has no deviation for the series (`CHC-011`).
+2. The `Kit` still carries the brand's `Design`, and without the feature nothing changes (`CHC-010`).
+3. Change a colour in `brand/charts.toml`: the check of the generator fails. Remove one: the generator names it and
+   leaves `src/brand.rs` as it was (`CHC-012`).

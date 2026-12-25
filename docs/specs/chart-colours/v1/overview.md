@@ -1,6 +1,6 @@
 # chart-colours: overview (feature, v1)
 
-Non-normative. RM-11: the brand has no colours for charts yet. This is a proposal of them, with its evidence.
+Non-normative. RM-11: the brand has no colours for charts yet. These are the ones the owner chose, with their evidence.
 
 ## What this delivers
 
@@ -27,17 +27,14 @@ for Light, Navy Dark and Deep Dark. The other tokens keep their derivation from 
 
 ## Boundaries
 
-- The colours of grids, plans, documents and diagrams, and `Design`, belong to RM-7.
+- The colours of grids, plans, documents and diagrams derive from the `Kit`; `Design` belongs to `extended-values@v1`,
+  which also has the Cargo feature and the dependency.
 - Text in the colour of a gain or loss needs 4.5:1 and is no matter of `ChartTokens`; an application takes the status
   text colours or its own.
-- The feature `extended` needs `rune-kit-extended` at a commit of its `main`. Until its work is merged there, this
-  feature can be decided but not built.
 
-## Open questions for the owner
+## Decided by the owner on 2026-12-25
 
-| No. | Question | Recommendation (taken in this draft) |
-|---|---|---|
-| C1 | Are these the brand's chart colours? | Yes; look at them in all three appearances first |
-| C2 | Where do they live? The brand repository is the authority for brand values (`RTP-011`). | Put them into the next brand release, then adopt that here. Until then they are listed as `derived` |
-| C3 | RM-11 depends on RM-7, and RM-7 on the complete base theme (RM-3). May the chart colours come first? | Yes; Signalious needs them, and they touch no control. The roadmap changes with the freeze |
-| C4 | The module `extended` and its Cargo feature were planned for RM-7. May they start here? | Yes, with `ChartTokens` alone |
+1. These are the chart colours of the theme.
+2. They go into the next brand release, which is then adopted here (`RTP-011`). Until then they are listed as `derived`,
+   and `brand/charts.toml` holds them.
+3. RM-11 comes before the complete base theme (RM-3), because Signalious needs it; it touches no control.

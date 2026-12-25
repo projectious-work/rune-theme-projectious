@@ -1,8 +1,9 @@
 # chart-colours: requirements (feature, v1)
 
 Normative, *EARS* style. IDs `CHC-NNN` are unique in this slug and never reused. Basis:
-`rune-theme-architecture@v1` (`RTA-NNN`) and through it `rune-theme-projectious@v1` (`RTP-NNN`). Names are in
-`interfaces.toml`, values in `fixtures/palette.toml`; both prevail for them.
+`rune-theme-architecture@v2` (`RTA-NNN`) and through it `rune-theme-projectious@v2` (`RTP-NNN`). This feature adds to
+`theme-foundation@v3` as its `TFN-034` allows. Names are in `interfaces.toml`, values in `fixtures/palette.toml`; both
+prevail for them.
 
 ## Values
 
@@ -20,17 +21,20 @@ Normative, *EARS* style. IDs `CHC-NNN` are unique in this slug and never reused.
 
 ## Structure
 
-- **CHC-010** While the feature `extended` is off, `rune-kit-extended` SHALL NOT be in the dependency tree
-  (`RTA-015`). While it is on, the tree SHALL contain one `rune` and one `rune-kit` (`RTP-024`).
-- **CHC-011** `compatibility.toml` SHALL name the commit of `rune-kit-extended` that was tested (`RTA-044`).
-- **CHC-012** The coverage list SHALL give each field of `ChartTokens` its origin: `derived`, with this specification
-  as the rule, for the values of `chart_tokens`, until a brand release contains them (`RTP-007`, `RTA-020`).
+- **CHC-010** `ChartTokens` SHALL be attached beside the `Design` of `extended-values@v1`. The feature `extended`, the
+  dependency and every other value SHALL stay as `extended-values@v1` and `theme-foundation@v3` give them.
+- **CHC-011** The coverage list SHALL have the entries of `interfaces.toml` `[[coverage]]`: `derived`, with this
+  specification as the rule, until a brand release contains the colours (`RTP-007`, `RTA-020`). It SHALL NOT have the
+  deviation `extended.chart.series`, which this feature resolves.
+- **CHC-012** `brand/charts.toml` SHALL hold the colours of `fixtures/palette.toml` as `interfaces.toml` `[source]` says,
+  and the generator `brand-tokens` SHALL write them to `src/brand.rs` as the constants of `[constants]` (`RTA-012`). If
+  the file is not valid, then the generator SHALL fail as `[[error]]` says and write nothing.
 
 ## Security and data
 
-**Surfaces and trust boundaries (*STRIDE*):** no input; the feature adds constants. The new dependency
-`rune-kit-extended` is a repository of the same owner, pinned by its full commit hash (*Tampering*). The other threats
-do not apply: nothing is read, stored, sent or run.
+**Surfaces and trust boundaries (*STRIDE*):** no input of an application; the feature adds constants. The generator
+reads one more file of this repository, with the checks and the size limit of `theme-foundation@v3` (*Tampering*,
+*Denial of service*). The other threats do not apply: nothing is stored, sent or run.
 
 **Data and class:** colours, public. **Retention and deletion:** nothing is stored. **Secrets, authentication,
 cryptography:** none.
