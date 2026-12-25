@@ -81,6 +81,8 @@ pub struct G {
     pub neutral: bool,
     /// State of the stories in `stories/more.rs`.
     pub more: stories::more::More,
+    /// The document of the page "Documents".
+    pub document: rune_kit_extended::view::document::DocumentState,
     /// State of the screens in `stories/screens.rs`.
     pub screens: stories::screens::Screens,
     pub colours: stories::colours::Colours,
@@ -214,6 +216,7 @@ fn state() -> G {
         images: stories::images::ImageDemo::default(),
         neutral: rune::extra_args().iter().any(|a| a == "neutral"),
         more: Default::default(),
+        document: stories::extended::document(),
         screens: Default::default(),
         colours: Default::default(),
         notes: Default::default(),
@@ -519,7 +522,12 @@ mod tests {
 
     /// Opens a story in the window of the website.
     fn open_story(id: &'static str) -> rune::Runtime<G> {
-        let mut rt = build_app().headless_runtime((1280.0, 900.0), rune::Env::new(false, 1.0));
+        open_story_in(id, 900.0)
+    }
+
+    /// The same in a window of this height. A high one shows a whole page, so nothing has to scroll.
+    fn open_story_in(id: &'static str, height: f32) -> rune::Runtime<G> {
+        let mut rt = build_app().headless_runtime((1280.0, height), rune::Env::new(false, 1.0));
         rt.update(|s, _| {
             s.explorer = true;
             explorer::select_story(s, id);
@@ -527,6 +535,59 @@ mod tests {
         });
         rt.frame(0.1);
         rt
+    }
+
+    /// Drags across the first text of the open page that starts like this, then copies.
+    fn drag_and_copy(rt: &mut rune::Runtime<G>, start: &str) -> Option<String> {
+        let board = rune::clipboard::memory();
+        rt.use_clipboard(&board);
+        let shown = rt.elements().into_iter().find(|e| {
+            e.path.contains("/page/") && e.visible[3] > 4.0 && e.text.as_ref().is_some_and(|t| t.starts_with(start))
+        });
+        let e = shown.unwrap_or_else(|| panic!("no text starts with {start}"));
+        let [x, y, w, h] = e.visible;
+        let line = e.text_style.as_ref().map_or(h, |style| style.line_height).min(h);
+        let (left, middle) = (x + e.inset[0] + 1.0, y + e.inset[1] + line / 2.0);
+        rt.pointer_down(left, middle);
+        rt.pointer_move(x + w / 2.0, middle);
+        rt.pointer_move(x + w - 1.0, middle);
+        rt.pointer_up(x + w - 1.0, middle);
+        let mut key = rune::KeyEvent::from(rune::Key::Text("c".into()));
+        key.mods.cmd = true;
+        rt.key(key);
+        rt.frame(0.1);
+        board.text().map(|text| text.to_string())
+    }
+
+    #[test]
+    fn content_can_be_selected_and_copied() {
+        for (id, start) in [
+            ("page-buttons", "Buttons"),
+            ("page-buttons", "Start an action."),
+            ("page-article", "Good tools"),
+            ("page-article", "Software for"),
+            ("page-dashboard", "Mobile app"),
+            ("page-tables", "Tables"),
+            ("page-markdown", "Markdown"),
+            ("page-extended-documents", "The viewer draws"),
+            ("page-extended-documents", "Search marks"),
+        ] {
+            let copied = drag_and_copy(&mut open_story_in(id, 9000.0), start).unwrap_or_default();
+            // A whole list item keeps its marker.
+            assert!(copied.trim_start_matches("- ").starts_with(start), "{id}: {start:?} gives {copied:?}");
+        }
+    }
+
+    /// Selecting must not take the click that selects a row.
+    #[test]
+    fn a_click_on_a_cell_still_selects_its_row() {
+        let mut rt = open_story_in("page-dashboard", 9000.0);
+        let cell = rt.elements().into_iter().find(|e| e.path.contains("/page/") && e.text.as_deref() == Some("Mobile app")).expect("a cell");
+        let [x, y, w, h] = cell.visible;
+        rt.pointer_down(x + w / 2.0, y + h / 2.0);
+        rt.pointer_up(x + w / 2.0, y + h / 2.0);
+        rt.frame(0.1);
+        assert!(rt.state.screens.projects.is_selected("Mobile app"));
     }
 
     #[test]

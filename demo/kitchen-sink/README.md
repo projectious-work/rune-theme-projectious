@@ -25,11 +25,12 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `stories/colours.rs`: new; the colour choice with a palette and a dialog
 - `stories/cards.rs`: new; cards built from Rune's parts, in place of its plain `Card`
 - `stories/notes.rs`: new; the toasts, which also show that a button was pressed
-- `stories/extended.rs`: new; the catalogue of `rune-kit-extended`, as pictures without a state
+- `stories/extended.rs`: new; the catalogue of `rune-kit-extended`, as pictures without a state, and a document that works
 - `stories/overlays.rs`: tooltips and the hover card open under the pointer and on keyboard focus
 - `stories/controls.rs`, `stories/display.rs`, `stories/dialogs.rs`, `stories/metrics.rs`: playgrounds with options, buttons
   that show their press, and room around the text of accordions and dialogs
 - `stories/images.rs`: also loads the drawings of the SVG page
+- `stories/markdown.rs`, `stories/markdown/mermaid.rs`, `stories/table.rs`: their text can be selected and copied
 - `stories/markdown/mermaid.rs`: the path of its fixture; the zoomed plan has a frame that scrolls
 - `stories/hard_breaks.rs`: its test expects a smaller difference, because the brand's font wraps elsewhere
 - `stories/table.rs`: two tables take the height of their frame; without it Rune `6e57ad7` shows no rows

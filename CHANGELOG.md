@@ -17,6 +17,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   blindness.
 - The guided measurement of the kitchen sink also visits the six pages for
   rune-kit-extended. It takes a little over three minutes.
+- In the kitchen sink, page titles, the article, Markdown and most table cells can be
+  selected and copied. The page "Documents" shows a working document instead of a picture.
 
 ## [0.1.0-rc.1] - 2026-12-25
 

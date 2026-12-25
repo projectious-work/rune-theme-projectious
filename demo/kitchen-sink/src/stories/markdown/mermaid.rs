@@ -48,7 +48,7 @@ kanban
 "#;
 
 pub(crate) fn markdown_diagrams(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    col().w(520.0).child(Markdown::new(DIAGRAMS).build(k))
+    col().w(520.0).child(Markdown::new(DIAGRAMS).selectable(true).build(k))
 }
 
 /// What the lenient parser reads: an unclosed `[/…` label is a plain rectangle, a line that doesn't
@@ -106,12 +106,12 @@ sequenceDiagram
 
 pub(crate) fn markdown_lenient(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(LENIENT).style(style).build(k))
+    col().w(560.0).child(Markdown::new(LENIENT).selectable(true).style(style).build(k))
 }
 
 pub(crate) fn markdown_mermaid_shapes(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(SHAPES).style(style).build(k))
+    col().w(560.0).child(Markdown::new(SHAPES).selectable(true).style(style).build(k))
 }
 
 /// Sequence participant types, `create` and `destroy`, numbering from 10; and a state diagram with
@@ -209,7 +209,7 @@ pie showData title Where the time went
 
 pub(crate) fn markdown_mermaid_charts(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(CHARTS).style(style).build(k))
+    col().w(560.0).child(Markdown::new(CHARTS).selectable(true).style(style).build(k))
 }
 
 /// A mindmap, a timeline and a user journey.
@@ -262,7 +262,7 @@ journey
 
 pub(crate) fn markdown_mermaid_maps(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(MAPS).style(style).build(k))
+    col().w(560.0).child(Markdown::new(MAPS).selectable(true).style(style).build(k))
 }
 
 /// A git graph, a short timeline and a quadrant chart.
@@ -311,7 +311,7 @@ quadrantChart
 
 pub(crate) fn markdown_mermaid_git(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(GIT).style(style).build(k))
+    col().w(560.0).child(Markdown::new(GIT).selectable(true).style(style).build(k))
 }
 
 /// An XY chart, a sankey diagram and a block diagram.
@@ -354,7 +354,7 @@ block-beta
 
 pub(crate) fn markdown_mermaid_data(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(DATA).style(style).build(k))
+    col().w(560.0).child(Markdown::new(DATA).selectable(true).style(style).build(k))
 }
 
 /// A requirement diagram and a C4 container diagram.
@@ -400,12 +400,12 @@ C4Container
 
 pub(crate) fn markdown_mermaid_systems(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(SYSTEMS).style(style).build(k))
+    col().w(560.0).child(Markdown::new(SYSTEMS).selectable(true).style(style).build(k))
 }
 
 pub(crate) fn markdown_mermaid_flows(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(FLOWS).style(style).build(k))
+    col().w(560.0).child(Markdown::new(FLOWS).selectable(true).style(style).build(k))
 }
 
 /// A state diagram for hover: pointing at an edge or its label lights both.
@@ -422,7 +422,7 @@ stateDiagram-v2
 
 pub(crate) fn markdown_mermaid_hover(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).child(Markdown::new(HOVER).style(style).build(k))
+    col().w(560.0).child(Markdown::new(HOVER).selectable(true).style(style).build(k))
 }
 
 /// A wide build plan: four subgraphs whose ranks interleave, fourteen classDef-tinted nodes, and
@@ -440,7 +440,7 @@ fn plan_markdown() -> String {
 /// The plan in a reply-wide column that fits any diagram whole, as a chat app shows it.
 pub(crate) fn markdown_mermaid_plan(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let style = MarkdownStyle::from_kit(k).diagram_max_width(680.0).diagram_min_scale(0.0);
-    col().w(680.0).child(Markdown::new(plan_markdown()).style(style).build(k))
+    col().w(680.0).child(Markdown::new(plan_markdown()).selectable(true).style(style).build(k))
 }
 
 /// [`markdown_mermaid_plan`] in a frame of its own, to zoom and to move with the wheel or by dragging.
@@ -464,7 +464,7 @@ pub(crate) fn markdown_mermaid_plan_zoomed(s: &G, k: &Kit, _: &mut Vec<El>) -> E
         .h(480.0)
         .scroll_xy()
         .scroll_mouse_drag(true)
-        .child(col().w(width).child(Markdown::new(plan_markdown()).style(style).build(k)))
+        .child(col().w(width).child(Markdown::new(plan_markdown()).selectable(true).style(style).build(k)))
         .scroll_bars_xy(k);
     let frame = col().w_full().padding(1.0).radius(k.radius.lg).border(1.0, k.c.border_base).child(view);
     col().w_full().gap(16.0).items_start().child(zoom).child(frame)
@@ -489,7 +489,7 @@ pub(crate) fn markdown_mermaid_large(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .child(Button::new(label).on_press(move |s: &mut G| {
             s.pick.insert("md-mermaid-cap".into(), if raised { "400" } else { "1000" }.into());
         }).build(k).key("toggle-cap"))
-        .child(Markdown::new(md).style(style).build(k))
+        .child(Markdown::new(md).selectable(true).style(style).build(k))
 }
 
 /// A reply streaming in with a flowchart and a sequence diagram: each "Stream more" adds lines up
@@ -531,7 +531,7 @@ pub(crate) fn markdown_mermaid_streaming(s: &G, k: &Kit, _: &mut Vec<El>) -> El 
                 .build(k)
                 .key("stream-more"),
         )
-        .child(Markdown::new(&DIAGRAM_STREAM[..end]).style(style).streaming(end < DIAGRAM_STREAM.len()).build(k))
+        .child(Markdown::new(&DIAGRAM_STREAM[..end]).selectable(true).style(style).streaming(end < DIAGRAM_STREAM.len()).build(k))
 }
 
 /// The end of the first line after `from` that draws something, taking any quiet lines before it

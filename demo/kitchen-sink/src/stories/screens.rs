@@ -22,7 +22,7 @@ pub struct Screens {
     /// The form was sent at least once, so it shows its errors.
     checked: bool,
     sent: bool,
-    projects: TableState,
+    pub projects: TableState,
     hovered: Option<usize>,
 }
 
@@ -456,6 +456,7 @@ pub(super) fn dashboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         |_: &G| PROJECTS.len(),
         |_: &G, i| Cow::Borrowed(PROJECTS[i].0),
     )
+    .selectable_cells(true)
     .name("Projects")
     .column(TableColumn::new("project", "Project").flex(2.0).min(160.0))
     .column(TableColumn::new("owner", "Owner").flex(1.0).min(110.0))
@@ -563,7 +564,7 @@ pub(super) fn article(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .code_block_padding(20.0, 16.0)
         .code_margin(8.0, 24.0)
         .table_full_width(true);
-    col().w_full().max_w(680.0).child(Markdown::new(ARTICLE).style(style).on_link(|_: &mut G, _| {}).build(k))
+    col().w_full().max_w(680.0).child(Markdown::new(ARTICLE).selectable(true).style(style).on_link(|_: &mut G, _| {}).build(k))
 }
 
 /// Drawings of this page. Rune compiles SVG itself: shapes, gradients, clips, masks and text.

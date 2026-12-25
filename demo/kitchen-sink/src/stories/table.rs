@@ -43,6 +43,7 @@ pub(super) fn options(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         |s: &G| s.table_rows,
         |_: &G, i| Cow::Owned(row_id(i)),
     )
+    .selectable_cells(true)
     .name("Live event log")
     .column(TableColumn::new("seq", "#").width(52.0).align(Align::End).resizable(false))
     .column(TableColumn::new("level", "Level").width(64.0).resizable(false))
@@ -197,6 +198,7 @@ pub(super) fn wide(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         |_: &G| 40,
         |_: &G, i| Cow::Owned(format!("req-{i}")),
     )
+    .selectable_cells(true)
     .name("Wide query results")
     .scroll_wide(scroll_wide)
     .zebra(true);
@@ -339,6 +341,7 @@ pub(super) fn overscan(s: &G, k: &Kit, _layer: &mut Vec<El>) -> El {
         |_: &G| 10_000,
         |_: &G, i| Cow::Owned(format!("sig-{i}")),
     )
+    .selectable_cells(true)
     .name("Telemetry signals (10,000 rows)")
     .column(TableColumn::new("id", "Signal").width(92.0).resizable(false))
     .column(TableColumn::new("value", "Value").width(96.0).align(Align::End))
@@ -418,6 +421,7 @@ pub(super) fn virtual_columns(s: &G, k: &Kit, _layer: &mut Vec<El>) -> El {
         |_: &G| 10_000,
         |_: &G, i| Cow::Owned(format!("row-{i}")),
     )
+    .selectable_cells(true)
     .name("Wide sheet (10,000 rows × 200 columns)")
     .scroll_wide(true)
     .virtual_columns(virtual_cols)
