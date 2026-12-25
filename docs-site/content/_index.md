@@ -1,7 +1,7 @@
 ---
 title: rune-theme-projectious
 eyebrow: Pre-release
-tagline: The projectious.work brand as a theme for Rune, the native Rust UI toolkit. It is not released yet; applications can use it by naming a commit.
+tagline: The projectious.work brand as a theme for Rune, the native Rust UI toolkit. The first release candidate, v0.1.0-rc.1, is out for trying it.
 cta:
   - label: Getting started
     href: /docs/getting-started/
