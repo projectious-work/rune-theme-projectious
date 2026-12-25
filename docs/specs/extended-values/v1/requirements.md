@@ -23,8 +23,8 @@ prevail for them.
 - **EXV-005** While the feature is on, each `Kit` that the theme returns SHALL carry a `Design` override. Its fields
   SHALL have the values that `interfaces.toml` `[design]` assigns; every other field SHALL equal `Design::derive` of
   the same `Kit`.
-- **EXV-006** While the feature is on, every other field of the `Kit` SHALL equal that of the `Kit` without the
-  feature, for each environment.
+- **EXV-006** While the feature is on, every field of the `Kit` other than `extensions`, which holds the layer, SHALL
+  equal that of the `Kit` without the feature, for each environment.
 - **EXV-007** While increased contrast is requested, `Design` SHALL be built from the `Kit` with increased contrast;
   the fields of `[design]` SHALL keep their brand values, except shadows, which SHALL be those of that `Kit`.
 - **EXV-008** `Design` SHALL be built anew for each appearance and SHALL hold no value of another one (`RTA-042`).
