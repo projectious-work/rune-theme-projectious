@@ -1,6 +1,6 @@
 //! Generates `src/brand.rs` from the brand snapshot (ADR-0002).
 //!
-//! The order of the steps and the causes of failure are those of `theme-foundation@v2`; only the
+//! The order of the steps and the causes of failure are those of `theme-foundation@v3`; only the
 //! first cause is reported.
 
 mod error;
@@ -20,7 +20,10 @@ use yaml_rust2::{Yaml, YamlLoader};
 pub(crate) use error::Error;
 use error::MAX_BYTES;
 use render::Value;
-use tokens::{Kind, MEASURES, Place, Places, TOKENS};
+use tokens::{
+    EXTENDED_LISTS, EXTENDED_MEASURES, EXTENDED_TOKENS, Kind, List, MEASURES, Measure, Place,
+    Places, TOKENS, Token, Unit,
+};
 
 const SOURCE: &str = "brand/source.toml";
 const SUPPLEMENT: &str = "brand/supplement.toml";
@@ -59,24 +62,20 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
     for (file, hash) in FONTS.into_iter().zip(font_hashes) {
         verified(root, file, hash)?;
     }
-    let tokens = TOKENS
-        .iter()
-        .map(|token| Ok((token.name, value(&yaml, &json, &token.places)?)))
-        .collect::<Result<Vec<_>, Error>>()?;
-    let measures = MEASURES
-        .iter()
-        .map(|measure| {
-            let (kind, parse): (_, Parse) = match measure.kind {
-                Kind::Shadow => ("shadow", values::shadow),
-                Kind::Duration => ("duration", values::duration),
-                Kind::Curve => ("curve", values::curve),
-            };
-            Ok((measure, agreed(&yaml, &json, &measure.place, kind, parse)?))
-        })
-        .collect::<Result<Vec<_>, Error>>()?;
+    let tokens = colours_and_radii(&yaml, &json, TOKENS)?;
+    let measures = measured(&yaml, &json, MEASURES)?;
     let supplement = supplement::read(&toml_file(root, SUPPLEMENT)?)?;
 
-    let text = render::brand_rs(&source, &tokens, &measures, &supplement);
+    let extended = render::Extended {
+        tokens: colours_and_radii(&yaml, &json, EXTENDED_TOKENS)?,
+        lists: EXTENDED_LISTS
+            .iter()
+            .map(|list| Ok((list, numbers(&yaml, &json, list)?)))
+            .collect::<Result<Vec<_>, Error>>()?,
+        measures: measured(&yaml, &json, EXTENDED_MEASURES)?,
+    };
+
+    let text = render::brand_rs(&source, &tokens, &measures, &supplement, &extended);
     let output = root.join(OUTPUT);
     match mode {
         Mode::Check => check(&output, &text),
@@ -84,6 +83,43 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
             reason: error.to_string(),
         }),
     }
+}
+
+fn colours_and_radii(
+    yaml: &Yaml,
+    json: &serde_json::Value,
+    tokens: &[Token],
+) -> Result<Vec<(&'static str, Value)>, Error> {
+    tokens
+        .iter()
+        .map(|token| Ok((token.name, value(yaml, json, &token.places)?)))
+        .collect()
+}
+
+fn measured(
+    yaml: &Yaml,
+    json: &serde_json::Value,
+    measures: &'static [Measure],
+) -> Result<Vec<(&'static Measure, Vec<f64>)>, Error> {
+    measures
+        .iter()
+        .map(|measure| {
+            let (kind, parse): (_, Parse) = match measure.kind {
+                Kind::Shadow => ("shadow", values::shadow),
+                Kind::Duration => ("duration", values::duration),
+                Kind::Curve => ("curve", values::curve),
+            };
+            Ok((measure, agreed(yaml, json, &measure.place, kind, parse)?))
+        })
+        .collect()
+}
+
+fn numbers(yaml: &Yaml, json: &serde_json::Value, list: &List) -> Result<Vec<f64>, Error> {
+    let number = |place: &Place| match list.unit {
+        Unit::Rim => agreed(yaml, json, place, "light edge", values::rim),
+        Unit::Number => agreed_number(yaml, json, place),
+    };
+    list.places.iter().map(number).collect()
 }
 
 fn check(output: &Path, text: &str) -> Result<(), Error> {
@@ -210,4 +246,29 @@ fn agreed<T>(
         });
     }
     Ok(value)
+}
+
+/// The number that the source and the export both have at `place`. The source writes a length without
+/// its unit, so the two are compared as numbers.
+fn agreed_number(yaml: &Yaml, json: &serde_json::Value, place: &Place) -> Result<f64, Error> {
+    let invalid = |file, path| Error::InvalidToken {
+        file,
+        path,
+        kind: "number",
+    };
+    let in_source =
+        values::number_in_yaml(yaml, place.source).ok_or_else(|| invalid(YAML, place.source))?;
+    let in_export = values::in_json(json, place.export)
+        .and_then(values::number)
+        .ok_or_else(|| invalid(JSON, place.export))?;
+    // Both are read from decimal text, so equal numbers have equal bits.
+    if in_source.to_bits() != in_export.to_bits() {
+        return Err(Error::Mismatch {
+            source_path: place.source,
+            value: in_source.to_string(),
+            export_path: place.export,
+            export_value: in_export.to_string(),
+        });
+    }
+    Ok(in_source)
 }

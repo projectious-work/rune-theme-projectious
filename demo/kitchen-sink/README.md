@@ -26,6 +26,7 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `stories/colours.rs`: new; the colour choice with a palette and a dialog
 - `stories/cards.rs`: new; cards built from Rune's parts, in place of its plain `Card`
 - `stories/notes.rs`: new; the toasts, which also show that a button was pressed
+- `stories/extended.rs`: new; the catalogue of `rune-kit-extended`, as pictures without a state
 - `stories/overlays.rs`: tooltips and the hover card open under the pointer and on keyboard focus
 - `stories/controls.rs`, `stories/display.rs`, `stories/dialogs.rs`, `stories/metrics.rs`: playgrounds with options, buttons
   that show their press, and room around the text of accordions and dialogs

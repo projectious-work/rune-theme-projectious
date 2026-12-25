@@ -2,7 +2,7 @@
 
 use super::source::Source;
 use super::supplement::{NAMES, Supplement};
-use super::tokens::{Kind, Measure};
+use super::tokens::{Kind, List, Measure, Unit};
 
 /// The checked value of one token.
 #[derive(Debug)]
@@ -13,12 +13,21 @@ pub(crate) enum Value {
     Radius(&'static str, f64),
 }
 
+/// The checked values that only the feature `extended` uses.
+#[derive(Debug)]
+pub(crate) struct Extended {
+    pub(crate) tokens: Vec<(&'static str, Value)>,
+    pub(crate) lists: Vec<(&'static List, Vec<f64>)>,
+    pub(crate) measures: Vec<(&'static Measure, Vec<f64>)>,
+}
+
 /// The complete text of `src/brand.rs`.
 pub(crate) fn brand_rs(
     source: &Source,
     tokens: &[(&'static str, Value)],
     measures: &[(&Measure, Vec<f64>)],
     supplement: &Supplement,
+    extended: &Extended,
 ) -> String {
     let Source {
         tag,
@@ -55,7 +64,27 @@ pub(crate) struct Shades {{
     for ((entry, name), value) in NAMES.iter().zip(supplement) {
         text.push_str(&number(name, &format!("supplement: {entry}"), *value));
     }
+    let tokens = extended.tokens.iter().map(|(n, v)| constant(n, v));
+    let lists = extended.lists.iter().map(|(list, n)| list_of(list, n));
+    let measures = extended.measures.iter().map(|(m, n)| numbers_of(m, n));
+    for constant in tokens.chain(lists).chain(measures) {
+        text.push_str(&constant.replacen("\npub", "\n#[cfg(feature = \"extended\")]\npub", 1));
+    }
     text
+}
+
+fn list_of(list: &List, numbers: &[f64]) -> String {
+    let List { name, unit, places } = list;
+    let paths = places.iter().map(|p| format!("/// `{}`\n", p.source));
+    let doc = match unit {
+        Unit::Number => paths.collect::<String>(),
+        Unit::Rim => format!(
+            "/// Opacity of the light edge:\n{}",
+            paths.collect::<String>()
+        ),
+    };
+    let count = numbers.len();
+    format!("\n{doc}pub(crate) const {name}: [f32; {count}] = {numbers:?};\n")
 }
 
 fn constant(name: &str, value: &Value) -> String {

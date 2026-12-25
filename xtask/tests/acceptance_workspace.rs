@@ -1,4 +1,4 @@
-//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v2`,
+//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v3`,
 //! TFN-001, TFN-003, TFN-021 and TFN-031). They only read the repository.
 
 #![expect(
@@ -33,7 +33,7 @@ fn table(path: &str) -> Table {
 }
 
 fn interfaces() -> Table {
-    table("docs/specs/theme-foundation/v2/interfaces.toml")
+    table("docs/specs/theme-foundation/v3/interfaces.toml")
 }
 
 /// `2` and `2.0` are the same number in these files.
@@ -101,8 +101,8 @@ fn tfn_001_the_workspace_is_the_theme_crate_and_xtask() {
     );
     assert_eq!(
         theme["features"],
-        serde_json::json!({}),
-        "no Cargo features"
+        serde_json::json!({"default": [], "extended": ["dep:rune-kit-extended"]}),
+        "only the feature of extended-values, off by default (TFN-034, EXV-001)"
     );
     let targets = |package: &Json, kind: &str| -> Vec<String> {
         package["targets"]
@@ -183,6 +183,11 @@ fn tfn_021_supplement_has_exactly_the_specified_content() {
 
 #[test]
 fn tfn_031_f6_3_compatibility_record_has_exactly_the_specified_content() {
-    let expected = interfaces()["compatibility"].clone();
+    let mut expected = interfaces()["compatibility"].clone();
+    // The two values that TFN-031 leaves to extended-values (EXV-003).
+    let extended = table("docs/specs/extended-values/v1/interfaces.toml");
+    for key in ["extended", "features"] {
+        expected["combination"][0][key] = extended["compatibility"][key].clone();
+    }
     assert_eq!(Value::Table(table("compatibility.toml")), expected);
 }

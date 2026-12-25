@@ -3,6 +3,8 @@
 use rune_kit::{Kit, KitEnv, KitTheme};
 
 use crate::appearance::AppearanceChoice;
+#[cfg(feature = "extended")]
+use crate::extended;
 use crate::mapping;
 
 /// What the theme is built from: the appearance choice.
@@ -48,13 +50,16 @@ impl ThemeOptions {
         let kit = rune::theme::with_blend(env.srgb_blend, || mapping::kit(appearance))
             .with_hour_cycle(env.hour_cycle)
             .with_touch_controls(env.touch_controls);
-        if env.increased_contrast {
+        let kit = if env.increased_contrast {
             let mut kit = kit.increased_contrast();
             mapping::elevation(&mut kit);
             kit
         } else {
             kit
-        }
+        };
+        #[cfg(feature = "extended")]
+        let kit = extended::attach(kit, appearance);
+        kit
     }
 
     /// The theme to apply to a window or a part of it with [`KitCx::with_kit`](rune_kit::KitCx).
