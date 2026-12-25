@@ -9,15 +9,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [0.1.0-rc.1] - 2026-12-25
 
 First release candidate, for trying the theme on real machines. It is not for
-production: icons, the colours of code panels, accessibility preferences and
-the values for rune-kit-extended are still missing.
+production: icons, the colours of code panels and charts, and accessibility
+preferences are still missing.
 
 - **Use:** depend on the tag `v0.1.0-rc.1` and on Rune revision
   `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`. The crate's own version is `0.1.0`.
-- **Tested:** all checks on Linux x86_64. For macOS (Apple silicon) and Windows
-  (x86_64) the crate only passed `cargo check` from Linux.
-- **Cost of an appearance change:** median 0.55 ms, at most 0.89 ms, without a
-  window, on a cloud machine with 4 cores of an Intel Xeon at 2.10 GHz.
+- **With rune-kit-extended:** turn on the feature `extended` and name that crate
+  by `tag = "v0.1.0"`, never by a commit hash.
+- **Tested:** all checks on Linux x86_64. For macOS (Apple silicon) the crate only
+  passed `cargo check` from Linux. Windows is not supported.
+- **Cost of an appearance change:** median 0.55 ms, at most 0.83 ms, with the
+  feature `extended` and without a window, on a cloud machine with 4 cores of an Intel Xeon at 2.10 GHz.
 
 ### Added
 
