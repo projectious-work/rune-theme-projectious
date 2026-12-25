@@ -20,3 +20,5 @@ system = "github-issues"
 [agents]
 models = { default = "claude-opus-5-5", review = "claude-opus-5-5" }
 ai_services = ["Anthropic API (Claude Code)", "OpenAI API (Codex)"]
+# The highest data class each service may receive (SDC-026). This repository is public.
+service_data_class = { "Anthropic API (Claude Code)" = "public", "OpenAI API (Codex)" = "public" }

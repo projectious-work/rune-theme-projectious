@@ -21,6 +21,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   HTML or Markdown. The page "Documents" shows a working document instead of a picture.
 - The measurement of the kitchen sink also puts its files into one ZIP file.
 
+### Changed
+
+- Company standards v5.0.0. `scripts/check.sh` prints how much each check covered and
+  fails if it found nothing to check.
+
 ## [0.1.0-rc.1] - 2026-12-25
 
 First release candidate, for trying the theme on real machines. It is not for
