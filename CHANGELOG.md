@@ -6,6 +6,22 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0-rc.2] - 2026-12-29
+
+Second release candidate, for testing what is to become v0.1.0. The theme now
+depends only on Rune. It adds the brand's icons, chart colours and distances, and
+follows brand v4.3.0. The colours of code panels and accessibility preferences are
+still missing.
+
+- **Use:** depend on the tag `v0.1.0-rc.2` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`. The crate's own version is `0.1.0`.
+- **From v0.1.0-rc.1:** change the tag. If you use rune-kit-extended, also remove the
+  feature `extended`, which no longer exists; "Removed" below says what to do instead.
+- **Tested:** all checks on Linux x86_64. On macOS (Apple silicon) they passed for an
+  earlier commit, with rune-kit-extended. Windows is not supported.
+- **Cost of an appearance change:** median 0.54 ms, at most 0.83 ms, without a window,
+  on a cloud machine with 4 cores of an Intel Xeon at 2.10 GHz.
+
 ### Added
 
 - The module `values` with the brand's spacing, text styles, breakpoints, motion,
@@ -104,5 +120,6 @@ preferences are still missing.
   promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
-[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.1.0-rc.1...main
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.1.0-rc.2...main
+[0.1.0-rc.2]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.2
 [0.1.0-rc.1]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.1
