@@ -163,10 +163,12 @@ fn state() -> G {
         edits: Default::default(),
         read_only_edits: [
             TextEdit::new("https://api.example.com/v1/workspaces/rune"),
-            TextEdit::new("fn preview(input: &str) -> usize {
+            TextEdit::new(
+                "fn preview(input: &str) -> usize {
     // Move with arrows, Shift+arrows, Home/End, or word steps.
     input.lines().count()
-}"),
+}",
+            ),
         ],
         nowrap_code: TextEdit::new(stories::NOWRAP_CODE),
         align_y_edits: [
@@ -298,10 +300,7 @@ pub(crate) fn checkbox_files() -> rune_kit::TreeModel<rune_kit::FileNode<()>> {
         "Cargo.toml",
         "README.md",
     ];
-    let mut m = rune_kit::FileTree::new()
-        .key("checkbox-files")
-        .compact_folders(false)
-        .build(paths.map(|p| (p, ())));
+    let mut m = rune_kit::FileTree::new().key("checkbox-files").compact_folders(false).build(paths.map(|p| (p, ())));
     m.set_expanded("src", true);
     m.set_expanded("tests", true);
     m.select("src");
@@ -374,16 +373,7 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
         stories::field_menu::mount_live_field_menu(s, k, &mut overlays);
         stories::popup_menu::mount_live_popup_menu(s, k, &mut overlays);
         if s.story == "index" {
-            col()
-                .key("frame")
-                .w_full()
-                .h_full()
-                .pt(top)
-                .pr(right)
-                .pb(bottom)
-                .pl(left)
-                .fill(k.c.page)
-                .child(body)
+            col().key("frame").w_full().h_full().pt(top).pr(right).pb(bottom).pl(left).fill(k.c.page).child(body)
         } else {
             // Storybook's decorator: the page colour and 24 px of padding around the story.
             col()
@@ -468,7 +458,6 @@ extern "C" {
     #[wasm_bindgen(js_namespace = console, js_name = error)]
     fn log_error(message: &str);
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -585,7 +574,11 @@ mod tests {
     #[test]
     fn a_click_on_a_cell_still_selects_its_row() {
         let mut rt = open_story_in("page-dashboard", 9000.0);
-        let cell = rt.elements().into_iter().find(|e| e.path.contains("/page/") && e.text.as_deref() == Some("Mobile app")).expect("a cell");
+        let cell = rt
+            .elements()
+            .into_iter()
+            .find(|e| e.path.contains("/page/") && e.text.as_deref() == Some("Mobile app"))
+            .expect("a cell");
         let [x, y, w, h] = cell.visible;
         rt.pointer_down(x + w / 2.0, y + h / 2.0);
         rt.pointer_up(x + w / 2.0, y + h / 2.0);

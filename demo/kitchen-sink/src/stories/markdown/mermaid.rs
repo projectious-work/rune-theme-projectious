@@ -5,8 +5,8 @@ use std::fmt::Write as _;
 use rune::{El, col};
 use rune_kit::{Button, Kit, Markdown, MarkdownStyle};
 
-use crate::G;
 use super::SHAPES;
+use crate::G;
 
 /// Subgraphs, every node shape, a left-to-right chart that fits, a pie chart, and an unsupported
 /// diagram.
@@ -429,12 +429,7 @@ pub(crate) fn markdown_mermaid_hover(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// edges that fan out of one node into another subgraph.
 fn plan_markdown() -> String {
     // Joined at compile time: one copy of a static string, no runtime formatting.
-    concat!(
-        "```mermaid\n",
-        include_str!("../../../fixtures/plan.mmd"),
-        "```\n"
-    )
-    .to_owned()
+    concat!("```mermaid\n", include_str!("../../../fixtures/plan.mmd"), "```\n").to_owned()
 }
 
 /// The plan in a reply-wide column that fits any diagram whole, as a chat app shows it.
@@ -485,10 +480,17 @@ pub(crate) fn markdown_mermaid_large(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         style = style.diagram_max_items(1_000);
     }
     let label = if raised { "Cap: 1,000 (click for default 400)" } else { "Cap: 400 default (click for 1,000)" };
-    col().w(680.0).gap(12.0)
-        .child(Button::new(label).on_press(move |s: &mut G| {
-            s.pick.insert("md-mermaid-cap".into(), if raised { "400" } else { "1000" }.into());
-        }).build(k).key("toggle-cap"))
+    col()
+        .w(680.0)
+        .gap(12.0)
+        .child(
+            Button::new(label)
+                .on_press(move |s: &mut G| {
+                    s.pick.insert("md-mermaid-cap".into(), if raised { "400" } else { "1000" }.into());
+                })
+                .build(k)
+                .key("toggle-cap"),
+        )
         .child(Markdown::new(md).selectable(true).style(style).build(k))
 }
 
@@ -522,7 +524,9 @@ sequenceDiagram
 pub(crate) fn markdown_mermaid_streaming(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let end: usize = s.picked("md-diagram-stream", "0").parse().unwrap_or(0).min(DIAGRAM_STREAM.len());
     let style = MarkdownStyle::from_kit(k).diagram_max_width(560.0);
-    col().w(560.0).gap(12.0)
+    col()
+        .w(560.0)
+        .gap(12.0)
         .child(
             Button::new("Stream more")
                 .on_press(move |s: &mut G| {
@@ -531,7 +535,13 @@ pub(crate) fn markdown_mermaid_streaming(s: &G, k: &Kit, _: &mut Vec<El>) -> El 
                 .build(k)
                 .key("stream-more"),
         )
-        .child(Markdown::new(&DIAGRAM_STREAM[..end]).selectable(true).style(style).streaming(end < DIAGRAM_STREAM.len()).build(k))
+        .child(
+            Markdown::new(&DIAGRAM_STREAM[..end])
+                .selectable(true)
+                .style(style)
+                .streaming(end < DIAGRAM_STREAM.len())
+                .build(k),
+        )
 }
 
 /// The end of the first line after `from` that draws something, taking any quiet lines before it
@@ -550,4 +560,3 @@ fn next_drawn_line(src: &str, from: usize) -> usize {
     }
     if src[at..].split_inclusive('\n').all(quiet) { src.len() } else { at }
 }
-

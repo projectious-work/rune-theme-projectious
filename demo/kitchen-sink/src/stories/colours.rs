@@ -221,13 +221,12 @@ fn palette(s: &G, k: &Kit) -> El {
     let is = |c: Hsv| used.as_deref() == Some(c.hex().as_str());
     let columns = THEME.iter().map(|(name, hex)| {
         let base = colour(hex);
-        col()
-            .gap(4.0)
-            .child(swatch(k, format!("theme-{name}"), name, base, is(base)).mb(4.0))
-            .children(shades(base).into_iter().enumerate().map(|(i, (shade, c))| {
+        col().gap(4.0).child(swatch(k, format!("theme-{name}"), name, base, is(base)).mb(4.0)).children(
+            shades(base).into_iter().enumerate().map(|(i, (shade, c))| {
                 // A shade can equal another colour; only the first row marks the colour in use then.
                 swatch(k, format!("theme-{name}-{i}"), &format!("{name}, {shade}"), c, is(c) && !is(base))
-            }))
+            }),
+        )
     });
     let mut body = col()
         .gap(10.0)
@@ -471,7 +470,8 @@ fn compare(s: &G, k: &Kit) -> El {
     let half = |name: &str, fill: Color| {
         let squares = (0..3).map(|y| {
             row().children((0..8).map(move |x| {
-                let grey = if (x + y) % 2 == 0 { Color::WHITE } else { rune::theme::hex("#c8ccd2").unwrap_or(Color::WHITE) };
+                let grey =
+                    if (x + y) % 2 == 0 { Color::WHITE } else { rune::theme::hex("#c8ccd2").unwrap_or(Color::WHITE) };
                 el().size(10.0, 10.0).fill(grey)
             }))
         });
@@ -500,27 +500,22 @@ fn dialog(s: &G, k: &Kit, layer: &mut Vec<El>) {
         .build(k)
         .key("colour-tabs");
     let page = if standard { honeycomb(s, k) } else { exact(s, k) };
-    let footer = row()
-        .w_full()
-        .center_y()
-        .justify_between()
-        .child(compare(s, k))
-        .child(
-            row()
-                .gap(8.0)
-                .child(Button::new("Cancel").variant(ButtonVariant::Ghost).on_press(close).build(k).key("colour-cancel"))
-                .child(
-                    Button::new("OK")
-                        .variant(ButtonVariant::Submit)
-                        .on_press(|s: &mut G| {
-                            let (c, clear) = (s.colours.draft, s.colours.clear);
-                            s.colours.apply(c, clear);
-                            s.open = None;
-                        })
-                        .build(k)
-                        .key("colour-ok"),
-                ),
-        );
+    let footer = row().w_full().center_y().justify_between().child(compare(s, k)).child(
+        row()
+            .gap(8.0)
+            .child(Button::new("Cancel").variant(ButtonVariant::Ghost).on_press(close).build(k).key("colour-cancel"))
+            .child(
+                Button::new("OK")
+                    .variant(ButtonVariant::Submit)
+                    .on_press(|s: &mut G| {
+                        let (c, clear) = (s.colours.draft, s.colours.clear);
+                        s.colours.apply(c, clear);
+                        s.open = None;
+                    })
+                    .build(k)
+                    .key("colour-ok"),
+            ),
+    );
     Dialog::new("colour-dialog", "Colours")
         .width(760.0)
         .fit()

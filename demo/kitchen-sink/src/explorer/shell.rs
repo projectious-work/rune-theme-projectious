@@ -315,8 +315,14 @@ fn title(k: &Kit, name: &str, lead: &str) -> El {
         .w_full()
         .gap(8.0)
         .child(
-            text(name.to_owned()).key("page-title").role("heading").font(heading(k, 34.0, 700.0)).color(k.c.text_strong).wrap()
-                .selectable(true).selection_color(k.selection()),
+            text(name.to_owned())
+                .key("page-title")
+                .role("heading")
+                .font(heading(k, 34.0, 700.0))
+                .color(k.c.text_strong)
+                .wrap()
+                .selectable(true)
+                .selection_color(k.selection()),
         )
         .child(
             text(lead.to_owned())
@@ -351,13 +357,7 @@ fn example(k: &Kit, id: &'static str, body: El, link: bool) -> El {
         );
     }
     col().key(format!("example-{id}")).w_full().gap(10.0).child(head).child(
-        col()
-            .w_full()
-            .padding(28.0)
-            .radius(k.radius.xl)
-            .fill(k.c.layer_01)
-            .border(1.0, k.c.border_muted)
-            .child(body),
+        col().w_full().padding(28.0).radius(k.radius.xl).fill(k.c.layer_01).border(1.0, k.c.border_muted).child(body),
     )
 }
 
@@ -388,9 +388,8 @@ fn examples(s: &G, k: &'static Kit, page: &'static Page, overlays: &mut Vec<El>)
 /// Where the open page stands: its group, and the page above an example.
 fn trail(k: &Kit, page: &'static Page, example: bool) -> El {
     let group = pages::group_of(page).map_or("", |group| group.title);
-    let mut trail = row().key("page-trail").gap(8.0).center_y().child(
-        text(group).font(k.ty.text_small).color(k.c.text_muted),
-    );
+    let mut trail =
+        row().key("page-trail").gap(8.0).center_y().child(text(group).font(k.ty.text_small).color(k.c.text_muted));
     if example {
         trail = trail.child(icon(&t::CHEVRON_RIGHT, 14.0).color(k.c.icon_muted)).child(
             text(page.title)
@@ -478,14 +477,9 @@ fn start(k: &'static Kit) -> El {
                 .w_full()
                 .gap(14.0)
                 .child(text(group.title).role("heading").font(heading(k, 20.0, 600.0)).color(k.c.text_strong))
-                .child(
-                    row()
-                        .w_full()
-                        .gap(16.0)
-                        .flex_wrap()
-                        .children(group.pages.iter().map(tile))
-                        .children((0..missing).map(|_| el().w(0.0).grow(1.0).min_w(250.0).px(20.0).border(1.0, Color::TRANSPARENT))),
-                ),
+                .child(row().w_full().gap(16.0).flex_wrap().children(group.pages.iter().map(tile)).children(
+                    (0..missing).map(|_| el().w(0.0).grow(1.0).min_w(250.0).px(20.0).border(1.0, Color::TRANSPARENT)),
+                )),
         );
     }
     body
