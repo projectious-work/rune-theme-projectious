@@ -7,6 +7,8 @@
     reason = "each test file uses a part of this module, and a helper that fails is a failed test"
 )]
 
+pub mod base_components;
+
 use std::fs;
 use std::path::Path;
 
@@ -33,8 +35,11 @@ pub fn toml(file: &str) -> Table {
         .unwrap_or_else(|error| panic!("{file}: {error}"))
 }
 
+/// A file of `theme-foundation` with the changes that `base-components@v1` makes to it.
 pub fn feature(file: &str) -> Table {
-    toml(&format!("docs/specs/theme-foundation/v8/{file}"))
+    let mut table = toml(&format!("docs/specs/theme-foundation/v8/{file}"));
+    base_components::apply(file, &mut table, toml);
+    table
 }
 
 /// The tables of a list such as `[[pair]]`.

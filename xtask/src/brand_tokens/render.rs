@@ -1,12 +1,13 @@
 //! Writes the brand values as Rust source, formatted as rustfmt formats it.
 
 use super::charts::{Chart, Charts, SERIES};
+use super::panels::Tones;
 use super::source::Source;
 use super::supplement::{NAMES, Supplement};
 use super::tokens::{List, Measure, Measured, Scale, Unit};
 
 /// The checked value of one token.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub(crate) enum Value {
     /// Six lower-case digits for Light, Navy Dark and Deep Dark, with their source paths.
     Colours([(&'static str, String); 3]),
@@ -22,7 +23,11 @@ pub(crate) struct Public {
     pub(crate) measures: Vec<Measured>,
     pub(crate) scales: Vec<(&'static Scale, [Vec<String>; 3])>,
     pub(crate) charts: Charts,
+    pub(crate) panels: Vec<Toned>,
 }
+
+/// The checked dark and light colours of a panel constant, as six lower-case digits.
+pub(crate) type Toned = (&'static Tones, [Vec<String>; 2]);
 
 /// The complete text of `src/brand.rs`.
 pub(crate) fn brand_rs(
@@ -64,6 +69,13 @@ pub(crate) struct Drops {{
     pub(crate) navy: [f32; 3],
     pub(crate) deep: [f32; 3],
 }}
+
+/// One colour of a code or terminal panel, dark and light, as `0xRRGGBB` in sRGB.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Tones {{
+    pub(crate) dark: u32,
+    pub(crate) light: u32,
+}}
 "
     );
     for (name, value) in tokens {
@@ -84,6 +96,7 @@ pub(crate) struct Drops {{
         .map(|(scale, steps)| scale_of(scale, steps));
     text.extend(tokens.chain(lists).chain(measures).chain(scales));
     text.extend(chart_constants(&public.charts));
+    text.extend(public.panels.iter().map(tones_of));
     text
 }
 
@@ -147,6 +160,29 @@ fn scale_of(scale: &Scale, [light, navy, deep]: &[Vec<String>; 3]) -> String {
         .collect();
     let (name, count) = (scale.name, light.len());
     format!("\n{doc}pub(crate) const {name}: [Shades; {count}] = [\n{steps}];\n")
+}
+
+fn tones_of((tones, [dark, light]): &Toned) -> String {
+    let name = tones.name;
+    let paths = tones.dark.iter().chain(tones.light);
+    let doc: String = paths.map(|p| format!("/// `{}`\n", p.source)).collect();
+    let pairs = || dark.iter().zip(light);
+    if let [_] = tones.dark {
+        let pair: String = pairs()
+            .map(|(dark, light)| format!("    dark: 0x{dark},\n    light: 0x{light},\n"))
+            .collect();
+        return format!("\n{doc}pub(crate) const {name}: Tones = Tones {{\n{pair}}};\n");
+    }
+    let count = tones.dark.len();
+    let list: String = pairs()
+        .map(|(dark, light)| {
+            format!("    Tones {{\n        dark: 0x{dark},\n        light: 0x{light},\n    }},\n")
+        })
+        .collect();
+    // Only the terminal palette has several colours, and it needs the Cargo feature.
+    format!(
+        "\n{doc}#[cfg(feature = \"terminal\")]\npub(crate) const {name}: [Tones; {count}] = [\n{list}];\n"
+    )
 }
 
 fn list_of(list: &List, numbers: &[f64]) -> String {

@@ -5,6 +5,7 @@
 
 mod charts;
 mod error;
+mod panels;
 mod render;
 pub(crate) mod source;
 mod supplement;
@@ -19,10 +20,11 @@ use sha2::{Digest as _, Sha256};
 use yaml_rust2::{Yaml, YamlLoader};
 
 pub(crate) use error::{Error, MAX_BYTES, one_line};
-use render::Value;
+use panels::{PANELS, Tones};
+use render::{Toned, Value};
 use tokens::{
-    Kind, List, MEASURES, Measure, Measured, PUBLIC_LISTS, PUBLIC_MEASURES, PUBLIC_TOKENS, Place,
-    Places, SCALES, Scale, TOKENS, Token, Unit,
+    FILL_TOKENS, Kind, List, MEASURES, Measure, Measured, PUBLIC_LISTS, PUBLIC_MEASURES,
+    PUBLIC_TOKENS, Place, Places, SCALES, Scale, TOKENS, Token, Unit,
 };
 
 const SOURCE: &str = "brand/source.toml";
@@ -69,17 +71,26 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
     let charts = charts::read(&toml_file(root, CHARTS)?)?;
 
     let public = render::Public {
-        tokens: colours_and_radii(&yaml, &json, PUBLIC_TOKENS)?,
+        tokens: [PUBLIC_TOKENS, FILL_TOKENS]
+            .iter()
+            .map(|tokens| colours_and_radii(&yaml, &json, tokens))
+            .collect::<Result<Vec<_>, _>>()?
+            .concat(),
         lists: PUBLIC_LISTS
             .iter()
             .map(|list| Ok((list, numbers(&yaml, &json, list)?)))
             .collect::<Result<Vec<_>, Error>>()?,
         measures: measured(&yaml, &json, PUBLIC_MEASURES)?,
+        charts,
+        panels: PANELS
+            .iter()
+            .map(|tones| panel(&yaml, &json, tones))
+            .collect::<Result<_, _>>()?,
+        // Last, so that a value with two sources is reported at the more specific one.
         scales: SCALES
             .iter()
             .map(|scale| Ok((scale, steps(&yaml, &json, scale)?)))
             .collect::<Result<Vec<_>, Error>>()?,
-        charts,
     };
 
     let text = render::brand_rs(&source, &tokens, &measures, &supplement, &public);
@@ -101,6 +112,15 @@ fn colours_and_radii(
         .iter()
         .map(|token| Ok((token.name, value(yaml, json, &token.places)?)))
         .collect()
+}
+
+/// The dark colours of `tones`, then the light ones.
+fn panel(yaml: &Yaml, json: &serde_json::Value, tones: &'static Tones) -> Result<Toned, Error> {
+    let colours = |places: &[Place]| {
+        let colour = |place| agreed(yaml, json, place, "colour", values::colour);
+        places.iter().map(colour).collect::<Result<Vec<_>, _>>()
+    };
+    Ok((tones, [colours(tones.dark)?, colours(tones.light)?]))
 }
 
 fn measured(

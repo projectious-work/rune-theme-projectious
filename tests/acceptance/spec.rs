@@ -1,5 +1,8 @@
 //! Reads the contract of `theme-foundation@v8`.
 
+#[path = "../common/base_components.rs"]
+pub mod base_components;
+
 use std::fs;
 use std::path::Path;
 
@@ -17,8 +20,15 @@ pub fn table(path: &str) -> Table {
     toml::from_str(&read(path)).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
+/// A file of `theme-foundation` with the changes that `base-components@v1` makes to it (TFN-034).
+pub fn foundation(file: &str) -> Table {
+    let mut contract = table(&format!("docs/specs/theme-foundation/v8/{file}"));
+    base_components::apply(file, &mut contract, table);
+    contract
+}
+
 pub fn interfaces() -> Table {
-    table("docs/specs/theme-foundation/v8/interfaces.toml")
+    foundation("interfaces.toml")
 }
 
 pub fn text(value: &Value) -> &str {

@@ -10,7 +10,7 @@
 **Pre-release: the theme works, but it is not complete.** It sets the brand's
 colours, fonts, icons, control heights, shadows, motion, corner radii and focus ring in
 three appearances, and an application can change the appearance while it runs.
-The colours of code panels are still Rune's own. The latest
+Accessibility preferences are still missing. The latest
 version is `v0.1.0`. The [roadmap](roadmap.yaml) lists what comes next, and
 [Stability](docs-site/content/docs/stability.md) says what version 1.0.0 will promise.
 
@@ -41,16 +41,16 @@ colours in the application.
 Available now:
 
 - **Brand values**: colours, corner radii, type, control sizes, shadows and motion, from a pinned brand release:
-  [which ones](docs-site/content/docs/token-mapping.md), with the known deviations.
+  [which ones](docs-site/content/docs/token-mapping.md), with the known deviations. The [component list](docs/component-ledger.toml) shows how far each component is styled.
 - **Fonts:** Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono.
 - **Icons:** 138 [Tabler](https://tabler.io/icons) icons in the module `icons`; Rune's controls show them too.
 - **Values for your own components:** the brand's spacing, text styles, breakpoints, motion and surfaces, and colours
   for charts, in the module `values`.
+- **Dark code and terminal panels** in every appearance, with a light version (not in v0.1.0).
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 
 Planned:
 
-- **Dark code and terminal panels.**
 - **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is already always on.
 
 Not in scope: components and their behaviour, and support for a component library

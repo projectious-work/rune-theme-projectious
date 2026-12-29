@@ -5,6 +5,7 @@ use rune_kit::shell::{TabItem, TabOrientation};
 use rune_kit::*;
 use rune_theme_opencode::icons as ic;
 use rune_theme_projectious::values::BrandValues;
+use rune_theme_projectious::{Panel, PanelTone, ThemeOptions, ansi_palette, syntax_theme};
 
 use super::helpers::{caption, flex};
 use super::notes::pressed;
@@ -357,11 +358,27 @@ pub(super) fn charts(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     col().w(560.0).gap(24.0).child(group(k, "Bars", bars.build(k))).child(group(k, "Lines", lines.build(k)))
 }
 
-/// Code and terminal output. Their colours are still derived from the `Kit`; the brand's own follow
-/// with RM-3.
+/// Code and terminal output: dark in every appearance, with the brand's light companions below.
 pub(super) fn code(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     const SOURCE: &str = "/// Greets someone.\nfn greet(name: &str) -> String {\n    let times = 2;\n    format!(\"hello, {name}\").repeat(times)\n}";
-    let code = CodeView::new(SOURCE).language("rust").first_line(1).build(k);
-    let log = AnsiLogView::new(&s.more.log).build(k);
-    col().w(560.0).gap(24.0).child(group(k, "Code", code)).child(group(k, "Terminal output", log))
+    let page = col().w(560.0).gap(24.0);
+    if s.neutral {
+        let code = CodeView::new(SOURCE).language("rust").first_line(1).build(k);
+        let log = AnsiLogView::new(&s.more.log).build(k);
+        return page.child(group(k, "Code", code)).child(group(k, "Terminal output", log));
+    }
+    let env = KitEnv::new(k.dark).increased_contrast(k.is_increased_contrast());
+    let kit = |panel, tone| ThemeOptions::new().panel_kit(panel, tone, &env);
+    let code = |tone| {
+        CodeView::new(SOURCE)
+            .language("rust")
+            .first_line(1)
+            .syntax_theme(syntax_theme(tone))
+            .build(&kit(Panel::Code, tone))
+    };
+    let log = |tone| AnsiLogView::new(&s.more.log).palette(ansi_palette(tone)).build(&kit(Panel::Terminal, tone));
+    page.child(group(k, "Code", code(PanelTone::Dark).key("code-dark")))
+        .child(group(k, "Terminal output", log(PanelTone::Dark).key("log-dark")))
+        .child(group(k, "Code, light variant", code(PanelTone::Light).key("code-light")))
+        .child(group(k, "Terminal output, light variant", log(PanelTone::Light).key("log-light")))
 }

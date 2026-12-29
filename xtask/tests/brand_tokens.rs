@@ -372,7 +372,7 @@ fn a_missing_or_malformed_token_is_named_with_its_file() {
 fn other_content_of_the_snapshot_is_ignored() {
     let workspace = Workspace::new("other-content");
     workspace.edit("brand/brand.yaml", "value: 9999px", "value: none");
-    workspace.edit("brand/brand.yaml", "syntaxLight:", "removed:");
+    workspace.edit("brand/brand.yaml", "terminology:", "removed:");
     workspace.correct_hash("brand/brand.yaml");
     workspace.succeeds(&["brand-tokens"]);
 }

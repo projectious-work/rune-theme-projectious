@@ -13,6 +13,7 @@ use rune_kit::{
 
 use crate::appearance::Appearance;
 use crate::brand::{self, Drops, Shades};
+use crate::code::{self, Panel, PanelTone};
 use crate::icons;
 
 /// The brand's family for headings, titles and button labels; `crate::FONTS` has its file.
@@ -56,6 +57,32 @@ pub(crate) fn kit(appearance: Appearance) -> Kit {
     elevation(&mut kit, appearance);
     glyphs(&mut kit);
     kit
+}
+
+/// The `Kit` of a code or terminal panel: that of Deep Dark or Light with the panel's own surface and
+/// text. Like [`kit`], call it inside `rune::theme::with_blend`.
+pub(crate) fn panel_kit(panel: Panel, tone: PanelTone) -> Kit {
+    let [surface, text] = code::surface_and_text(panel, tone);
+    let mut kit = kit(panel_appearance(tone));
+    let c = &mut kit.c;
+    // Rune draws a code or log view on `bg_base`, and code blocks and line numbers on `layer_01`.
+    c.page = surface;
+    c.bg_base = surface;
+    c.bg_deep = surface;
+    c.layer_01 = surface;
+    c.text_base = text;
+    c.text_strong = text;
+    // Some groups of measures hold colours of the palette.
+    distances(&mut kit);
+    kit
+}
+
+/// The appearance whose values a panel takes, whatever the application shows around it.
+pub(crate) fn panel_appearance(tone: PanelTone) -> Appearance {
+    match tone {
+        PanelTone::Dark => Appearance::DeepDark,
+        PanelTone::Light => Appearance::Light,
+    }
 }
 
 fn shade(appearance: Appearance, shades: Shades) -> Color {
@@ -117,7 +144,8 @@ fn text_and_icons(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
     c.icon_weaker = muted;
 
     let on_contrast = colour(brand::ON_CONTRAST);
-    c.text_contrast = on_contrast;
+    // Also the text on `bg_accent`, which needs the darkest surface in the dark appearances.
+    c.text_contrast = colour(brand::ON_ACCENT_FILL);
     c.text_inverse = on_contrast;
     c.text_invert_strong = on_contrast;
     c.icon_contrast = on_contrast;
@@ -154,7 +182,8 @@ fn borders_and_accent(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
     c.border_active = colour(brand::ACCENT);
 
     // Rune fills submit buttons with `bg_icon_button_contrast`.
-    c.bg_accent = colour(brand::ACCENT_SOLID);
+    // Brighter in the dark appearances, so that the dark text of an accent badge can be read on it.
+    c.bg_accent = colour(brand::ACCENT_FILL);
     c.bg_icon_button_contrast = colour(brand::ACCENT_SOLID);
     c.icon_accent = colour(brand::ACCENT);
     c.text_accent = colour(brand::ACCENT_TEXT);
