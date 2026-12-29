@@ -1,0 +1,34 @@
+slug = "brand-values"
+kind = "feature"
+version = 2
+status = "frozen"
+supersedes = "brand-values@v1"
+basis = ["rune-theme-architecture@v4"]
+roadmap = ["RM-7", "RM-13"]
+decisions = ["ADR-0002", "ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = true
+incident = false
+running = true
+architecture = "The architecture already describes this part."
+module = "The architecture already describes this part."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "The scales are an addition."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "The brand page of the gallery, in Navy Dark"
+file = "design/values.png"
+caption = "The gallery shows the three scales with their twelve steps"
+alt = "The brand page in Navy Dark, from a trial build. Below the chart colours stand three rows of twelve boxes, numbered 1 to 12: Midnight from dark blue to pale blue, Orange from dark brown to pale orange, Slate from near black to pale grey."
+before = "design/values-before.png"
+before_alt = "The same page before: page widths and durations follow directly below the chart colours."
