@@ -1,0 +1,31 @@
+slug = "brand-values"
+kind = "feature"
+version = 1
+status = "frozen"
+basis = ["rune-theme-architecture@v3"]
+roadmap = ["RM-7"]
+decisions = ["ADR-0002", "ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = true
+architecture = "The architecture already describes this part."
+module = "The architecture already describes this part."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "The values are an addition. The end of the old option is part of the architecture."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "The new page in the gallery, in Navy Dark"
+file = "design/values.png"
+caption = "The gallery shows every value: spacing, text styles, surfaces and chart colours"
+alt = "A page of the gallery in Navy Dark. Bars show the nine distances from 4 to 96. Below them each text style is written in its own size, from Display 48 to Code 14. Four boxes show the surfaces page, card, floating and dialog, and seven boxes the chart colours."

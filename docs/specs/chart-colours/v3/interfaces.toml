@@ -1,0 +1,71 @@
+# Everything chart-colours@v3 makes observable.
+catalog_version = 1
+
+# How an application reads the colours: BrandValues::of(appearance).charts, of the module `values` (brand-values@v1).
+# "palette" is fixtures/palette.toml, in the table of the appearance.
+[values]
+"charts.series" = "palette.series"
+"charts.gain" = "palette.gain"
+"charts.loss" = "palette.loss"
+requirements = ["CHC-014"]
+
+# brand/charts.toml: the tables light, navy and deep, each with exactly series, gain and loss of the fixture.
+[source]
+file = "brand/charts.toml"
+colour = "# and six lower-case hexadecimal digits"
+series = "five colours"
+max_bytes = 1048576
+requirements = ["CHC-012"]
+
+# In src/brand.rs.
+[constants]
+CHART_SERIES = "series, one Shades for each place"
+CHART_GAIN = "gain"
+CHART_LOSS = "loss"
+requirements = ["CHC-012"]
+
+# Added to the causes of brand-tokens in theme-foundation; checked after brand/supplement.toml. unreadable, too-large
+# and invalid-toml apply to brand/charts.toml as they do to the other files.
+[[error]]
+cause = "invalid-charts"
+status = 1
+message = "error: brand/charts.toml: <appearance>.<series|gain|loss> is missing or invalid"
+unknown = "<appearance> or <appearance>.<name> of the entry that does not belong there"
+requirements = ["CHC-012"]
+
+# Entries of docs/token-coverage.toml, sorted with the others.
+[[coverage]]
+path = "values.charts.gain"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[coverage]]
+path = "values.charts.loss"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[coverage]]
+path = "values.charts.series"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+# In docs/token-coverage.toml, sorted with the others. It has an effect too.
+[[deviation]]
+target = "values.charts.series"
+appearances = ["light", "navy", "deep"]
+reason = "the brand has only three series, from its own scales; the theme has five colours that the owner chose for applications"
+
+[distance]
+measure = "Euclidean distance in OKLab, times 100"
+sight = "Machado, Oliveira and Fernandes (2009), severity 1.0, on linear RGB: protan and deutan"
+requirements = ["CHC-004", "CHC-005", "CHC-006"]
+
+[appearances]
+light = "Light"
+navy = "NavyDark"
+deep = "DeepDark"
+
+[[fixture]]
+path = "fixtures/palette.toml"
+content = "colours, contrast and distances of each appearance"
+requirements = ["CHC-003", "CHC-004", "CHC-005", "CHC-006", "CHC-014"]

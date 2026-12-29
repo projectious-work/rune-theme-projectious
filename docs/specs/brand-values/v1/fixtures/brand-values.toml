@@ -1,0 +1,180 @@
+# Where the values of the module `values` come from. Normative (BVA-003, BVA-006). source: path in brand.yaml of the
+# pinned brand release; export: path in tokens.json whose member "value" must be equal. Syntax: [source_paths] of
+# theme-foundation. The values themselves are those of the release, so this file does not repeat them.
+
+[[colour]]
+name = "LEVEL_FLOATING"
+light = { source = "elevationAppearances.light.surfaces.3", export = "elevation.appearance.light.surface.2" }
+navy = { source = "elevationAppearances.navy.surfaces.3", export = "elevation.appearance.navy.surface.2" }
+deep = { source = "elevationAppearances.deep.surfaces.3", export = "elevation.appearance.deep.surface.2" }
+
+[[colour]]
+name = "LEVEL_DIALOG"
+light = { source = "elevationAppearances.light.surfaces.4", export = "elevation.appearance.light.surface.3" }
+navy = { source = "elevationAppearances.navy.surfaces.4", export = "elevation.appearance.navy.surface.3" }
+deep = { source = "elevationAppearances.deep.surfaces.4", export = "elevation.appearance.deep.surface.3" }
+
+# Opacity of the light edge along the top: Light, Navy Dark, Deep Dark. "none" is 0.
+[[list]]
+name = "RIM_CARD"
+unit = "rim"
+places = [
+  { source = "elevationAppearances.light.rims.2", export = "elevation.appearance.light.rim.1" },
+  { source = "elevationAppearances.navy.rims.2", export = "elevation.appearance.navy.rim.1" },
+  { source = "elevationAppearances.deep.rims.2", export = "elevation.appearance.deep.rim.1" },
+]
+
+[[list]]
+name = "RIM_FLOATING"
+unit = "rim"
+places = [
+  { source = "elevationAppearances.light.rims.3", export = "elevation.appearance.light.rim.2" },
+  { source = "elevationAppearances.navy.rims.3", export = "elevation.appearance.navy.rim.2" },
+  { source = "elevationAppearances.deep.rims.3", export = "elevation.appearance.deep.rim.2" },
+]
+
+[[list]]
+name = "RIM_DIALOG"
+unit = "rim"
+places = [
+  { source = "elevationAppearances.light.rims.4", export = "elevation.appearance.light.rim.3" },
+  { source = "elevationAppearances.navy.rims.4", export = "elevation.appearance.navy.rim.3" },
+  { source = "elevationAppearances.deep.rims.4", export = "elevation.appearance.deep.rim.3" },
+]
+
+[[list]]
+name = "SPACING"
+unit = "number"
+places = [
+  { source = "spacing.steps.1", export = "spacing.1" },
+  { source = "spacing.steps.2", export = "spacing.2" },
+  { source = "spacing.steps.3", export = "spacing.3" },
+  { source = "spacing.steps.4", export = "spacing.4" },
+  { source = "spacing.steps.5", export = "spacing.5" },
+  { source = "spacing.steps.6", export = "spacing.6" },
+  { source = "spacing.steps.7", export = "spacing.7" },
+  { source = "spacing.steps.8", export = "spacing.8" },
+  { source = "spacing.steps.9", export = "spacing.9" },
+]
+
+[[list]]
+name = "BREAKPOINTS"
+unit = "number"
+places = [
+  { source = "breakpoints[name=sm].value", export = "breakpoint.sm" },
+  { source = "breakpoints[name=md].value", export = "breakpoint.md" },
+  { source = "breakpoints[name=lg].value", export = "breakpoint.lg" },
+  { source = "breakpoints[name=xl].value", export = "breakpoint.xl" },
+]
+
+# Size, weight, and line height as a multiple of the size.
+[[list]]
+name = "TYPE_DISPLAY"
+unit = "number"
+places = [
+  { source = "type[style=Display].size", export = "type.display.size" },
+  { source = "type[style=Display].weight", export = "type.display.weight" },
+  { source = "type[style=Display].lh", export = "type.display.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_H1"
+unit = "number"
+places = [
+  { source = "type[style=H1].size", export = "type.h1.size" },
+  { source = "type[style=H1].weight", export = "type.h1.weight" },
+  { source = "type[style=H1].lh", export = "type.h1.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_H2"
+unit = "number"
+places = [
+  { source = "type[style=H2].size", export = "type.h2.size" },
+  { source = "type[style=H2].weight", export = "type.h2.weight" },
+  { source = "type[style=H2].lh", export = "type.h2.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_H3"
+unit = "number"
+places = [
+  { source = "type[style=H3].size", export = "type.h3.size" },
+  { source = "type[style=H3].weight", export = "type.h3.weight" },
+  { source = "type[style=H3].lh", export = "type.h3.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_H4"
+unit = "number"
+places = [
+  { source = "type[style=H4].size", export = "type.h4.size" },
+  { source = "type[style=H4].weight", export = "type.h4.weight" },
+  { source = "type[style=H4].lh", export = "type.h4.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_H5"
+unit = "number"
+places = [
+  { source = "type[style=H5].size", export = "type.h5.size" },
+  { source = "type[style=H5].weight", export = "type.h5.weight" },
+  { source = "type[style=H5].lh", export = "type.h5.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_BODY_LARGE"
+unit = "number"
+places = [
+  { source = "type[style=Body L].size", export = "type.bodyL.size" },
+  { source = "type[style=Body L].weight", export = "type.bodyL.weight" },
+  { source = "type[style=Body L].lh", export = "type.bodyL.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_BODY"
+unit = "number"
+places = [
+  { source = "type[style=Body].size", export = "type.body.size" },
+  { source = "type[style=Body].weight", export = "type.body.weight" },
+  { source = "type[style=Body].lh", export = "type.body.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_CAPTION"
+unit = "number"
+places = [
+  { source = "type[style=Caption].size", export = "type.caption.size" },
+  { source = "type[style=Caption].weight", export = "type.caption.weight" },
+  { source = "type[style=Caption].lh", export = "type.caption.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_OVERLINE"
+unit = "number"
+places = [
+  { source = "type[style=Overline].size", export = "type.overline.size" },
+  { source = "type[style=Overline].weight", export = "type.overline.weight" },
+  { source = "type[style=Overline].lh", export = "type.overline.lineHeight" },
+]
+
+[[list]]
+name = "TYPE_CODE"
+unit = "number"
+places = [
+  { source = "type[style=Code].size", export = "type.code.size" },
+  { source = "type[style=Code].weight", export = "type.code.weight" },
+  { source = "type[style=Code].lh", export = "type.code.lineHeight" },
+]
+
+[[measure]]
+name = "PAGE_CHANGE"
+kind = "duration"
+source = "motion.durations[name=page].value"
+export = "motion.duration.page"
+
+[[measure]]
+name = "EASE_IN"
+kind = "curve"
+source = "motion.easing[name=ease-in].value"
+export = "motion.easing.easeIn"

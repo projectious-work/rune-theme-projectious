@@ -1,0 +1,68 @@
+[[node]]
+id = "brand"
+name = "Brand"
+text = "one release"
+column = 0
+row = 0
+role = "outside"
+source = "RTP-006"
+
+[[node]]
+id = "crate"
+name = "Theme crate"
+text = "values, fonts, icons, appearances"
+column = 1
+row = 0
+height = 2
+role = "main"
+source = "RTP-003"
+
+[[node]]
+id = "gallery"
+name = "Gallery"
+text = "shows Rune's components"
+column = 0
+row = 1
+source = "RTP-021"
+
+[[node]]
+id = "app"
+name = "Application"
+column = 2
+row = 0
+role = "outside"
+source = "RTP-001"
+
+[[node]]
+id = "library"
+name = "Component library"
+column = 2
+row = 1
+role = "outside"
+source = "RTP-038"
+
+[[link]]
+from = "crate"
+to = "brand"
+text = "copies values"
+source = "RTP-006"
+
+[[link]]
+from = "gallery"
+to = "crate"
+text = "uses"
+source = "RTP-021"
+
+[[link]]
+from = "app"
+to = "crate"
+text = "takes the look"
+source = "RTP-004"
+
+[[link]]
+from = "library"
+to = "crate"
+text = "reads plain values"
+new = true
+source = "RTP-039"
+

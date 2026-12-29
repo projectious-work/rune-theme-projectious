@@ -1,0 +1,7 @@
+# Contrast of text on the four levels of depth (BVA-007). Each text is a field of the theme's Kit and is measured
+# against the surface of each level, in Light, Navy Dark and Deep Dark.
+
+[[pair]]
+fields = ["c.text_base", "c.text_muted"]
+on = ["values.levels.page", "values.levels.card", "values.levels.floating", "values.levels.dialog"]
+minimum = 4.5

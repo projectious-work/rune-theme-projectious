@@ -1,0 +1,127 @@
+# Everything brand-values@v1 makes observable.
+catalog_version = 1
+
+# Public module of the library rune_theme_projectious. Every struct is #[non_exhaustive], has the traits of [derives]
+# and only public fields, which are listed here in their order.
+[[item]]
+path = "values"
+signature = "pub mod values"
+requirements = ["BVA-001"]
+
+[[item]]
+path = "values::BrandValues"
+fields = ["spacing: [f32; 9]", "text: TextStyles", "breakpoints: Breakpoints", "motion: Motion", "levels: Levels", "charts: ChartColours"]
+requirements = ["BVA-001", "BVA-002"]
+
+[[item]]
+path = "values::BrandValues::of"
+signature = "pub fn of(appearance: Appearance) -> BrandValues"
+requirements = ["BVA-002", "BVA-004", "BVA-005"]
+
+[[item]]
+path = "values::TextStyles"
+fields = ["display: TextStyle", "h1: TextStyle", "h2: TextStyle", "h3: TextStyle", "h4: TextStyle", "h5: TextStyle", "body_large: TextStyle", "body: TextStyle", "caption: TextStyle", "overline: TextStyle", "code: TextStyle"]
+requirements = ["BVA-003"]
+
+[[item]]
+path = "values::TextStyle"
+fields = ["size: f32", "weight: f32", "line_height: f32"]
+units = "size in units; line_height as a multiple of size"
+requirements = ["BVA-003"]
+
+[[item]]
+path = "values::Breakpoints"
+fields = ["small: f32", "medium: f32", "large: f32", "extra_large: f32"]
+requirements = ["BVA-003"]
+
+[[item]]
+path = "values::Motion"
+fields = ["micro: f32", "standard: f32", "expand: f32", "page: f32", "ease_out: rune::Easing", "ease_in: rune::Easing"]
+units = "durations in seconds"
+requirements = ["BVA-003"]
+
+[[item]]
+path = "values::Levels"
+fields = ["page: Level", "card: Level", "floating: Level", "dialog: Level"]
+requirements = ["BVA-003"]
+
+[[item]]
+path = "values::Level"
+fields = ["surface: rune::Color", "light_edge: f32"]
+units = "light_edge is the opacity of a white edge, one unit high, along the top inside; 0 where there is none"
+requirements = ["BVA-003"]
+
+# The values are those of chart-colours@v3.
+[[item]]
+path = "values::ChartColours"
+fields = ["series: [rune::Color; 5]", "gain: rune::Color", "loss: rune::Color"]
+requirements = ["BVA-001"]
+
+[derives]
+traits = ["Clone", "Copy", "Debug", "PartialEq"]
+requirements = ["BVA-001"]
+
+# Fields and the constants of src/brand.rs that they come from. Constants without a place in
+# fixtures/brand-values.toml are those of theme-foundation.
+[values]
+spacing = "SPACING"
+"text.display to text.code" = "TYPE_DISPLAY to TYPE_CODE, each as size, weight and line_height"
+breakpoints = "BREAKPOINTS"
+"motion.micro, standard, expand, page" = ["MICRO", "STANDARD", "EXPAND", "PAGE_CHANGE"]
+"motion.ease_out, ease_in" = ["EASE_OUT", "EASE_IN"]
+"levels.page, card, floating, dialog: surface" = ["PAGE", "SURFACE", "LEVEL_FLOATING", "LEVEL_DIALOG"]
+"levels.page, card, floating, dialog: light_edge" = ["0", "RIM_CARD", "RIM_FLOATING", "RIM_DIALOG"]
+requirements = ["BVA-003"]
+
+# Entries of docs/token-coverage.toml, sorted with the others (BVA-010).
+[[coverage]]
+path = "values.breakpoints"
+origin = "brand"
+token = "breakpoints"
+
+[[coverage]]
+path = "values.levels"
+origin = "brand"
+token = "elevationAppearances"
+
+[[coverage]]
+path = "values.motion"
+origin = "brand"
+token = "motion"
+
+[[coverage]]
+path = "values.spacing"
+origin = "brand"
+token = "spacing.steps"
+
+[[coverage]]
+path = "values.text"
+origin = "brand"
+token = "type"
+
+# While the pinned brand release misses a minimum of fixtures/contrast.toml, the coverage list has a deviation with this
+# reason for the text and the level, with the measured ratios (BVA-008). With brand v3.0.2 these are c.text_muted on
+# values.levels.floating (Navy Dark) and on values.levels.dialog (Navy Dark and Deep Dark); with v4.1.0 there is none.
+[deviation]
+reason = "the brand's surfaces above a card are too light for its secondary text in the dark appearances"
+requirements = ["BVA-008"]
+
+[gallery]
+page = "Brand"
+story = "projectious-brand--values"
+shows = ["spacing", "text", "levels", "charts", "breakpoints", "motion"]
+requirements = ["BVA-009"]
+
+[documentation]
+pages = ["docs-site/content/docs/getting-started.md", "docs-site/content/docs/token-mapping.md"]
+requirements = ["BVA-011"]
+
+[[fixture]]
+path = "fixtures/brand-values.toml"
+content = "constants with their paths in the brand's source and in its token export"
+requirements = ["BVA-003", "BVA-006"]
+
+[[fixture]]
+path = "fixtures/contrast.toml"
+content = "contrast pairs with minimums"
+requirements = ["BVA-007"]

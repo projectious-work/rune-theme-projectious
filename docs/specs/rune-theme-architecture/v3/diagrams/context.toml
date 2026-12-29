@@ -1,0 +1,69 @@
+[[node]]
+id = "app"
+name = "Application"
+column = 0
+row = 0
+role = "outside"
+source = "RTA-006"
+
+[[node]]
+id = "library"
+name = "Component library"
+text = "for example rune-kit-extended"
+column = 0
+row = 1
+role = "outside"
+source = "RTA-006"
+
+[[node]]
+id = "theme"
+name = "Theme"
+text = "rune-theme-projectious"
+column = 1
+row = 0
+height = 2
+role = "main"
+source = "RTA-046"
+
+[[node]]
+id = "rune"
+name = "Rune"
+text = "rune and rune-kit, one revision"
+column = 2
+row = 0
+role = "outside"
+source = "RTA-004"
+
+[[node]]
+id = "brand"
+name = "Brand"
+text = "one tagged release"
+column = 2
+row = 1
+role = "outside"
+source = "RTA-007"
+
+[[link]]
+from = "app"
+to = "theme"
+text = "depends on"
+source = "RTA-006"
+
+[[link]]
+from = "library"
+to = "theme"
+text = "may depend on"
+new = true
+source = "RTA-006"
+
+[[link]]
+from = "theme"
+to = "rune"
+text = "depends on"
+source = "RTA-001"
+
+[[link]]
+from = "theme"
+to = "brand"
+text = "copies files by hand"
+source = "RTA-007"

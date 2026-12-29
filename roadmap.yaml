@@ -55,25 +55,25 @@ groups:
         status: planned
         dependencies: [RM-3]
   - id: extended
-    title: Extended components
+    title: Values beyond Rune Kit
     items:
       - id: RM-7
-        title: Brand values for extended components
-        summary: Data grids, charts, planning, document and graph components from rune-kit-extended match the brand when the application turns on the extended feature.
+        title: Brand values for other components
+        summary: An application or a library with components of its own reads the brand's spacing, text styles, breakpoints, motion, surfaces and chart colours from this crate.
         status: in_progress
-        specs: [extended-values@v1]
+        specs: [brand-values@v1, extended-values@v1, extended-values@v2]
         dependencies: [RM-3]
       - id: RM-11
         title: Chart palette proposal
         summary: The brand owner can approve a data palette for charts, with its contrast and colour-vision evidence.
         status: in_progress
-        specs: [chart-colours@v2]
+        specs: [chart-colours@v2, chart-colours@v3]
         dependencies: [RM-7]
       - id: RM-12
         title: Broader extended coverage
         summary: Each newly released extended component is styled or listed with its gap, checked with dense data and large text.
-        status: planned
-        dependencies: [RM-7, RM-11]
+        status: cancelled
+        rationale: "The theme no longer supports rune-kit-extended (ADR-0004). That project has a projectious theme of its own."
   - id: stable
     title: Stable release
     items:
@@ -81,4 +81,4 @@ groups:
         title: Stable release
         summary: Applications can depend on a signed, stable release with an API stability policy, migration notes and a software bill of materials.
         status: planned
-        dependencies: [RM-5, RM-6, RM-12]
+        dependencies: [RM-5, RM-6, RM-11]
