@@ -17,18 +17,23 @@ groups:
       - id: RM-1
         title: Working crate on pinned revisions
         summary: A small Rune application shows the core brand colours and corner radii from this crate, generated from the pinned brand release, on the Rune revision shared with rune-kit-extended.
-        status: done
+        status: released
+        release: v0.1.0
+        devNote: docs/dev-notes/RM-1-working-crate.md
         specs: [theme-foundation@v1, theme-foundation@v2]
       - id: RM-2
         title: Appearance switching
         summary: An application can switch between appearances at run time without losing its state.
-        status: done
+        status: released
+        release: v0.1.0
+        devNote: docs/dev-notes/RM-1-working-crate.md
         specs: [theme-foundation@v1, theme-foundation@v2]
         dependencies: [RM-1]
       - id: RM-10
         title: Brand type, spacing, shapes, shadows and motion
         summary: Rune Kit shows the brand's type scale, spacing, corner radii, shadows, control sizes and motion in all three appearances.
-        status: planned
+        status: in_progress
+        specs: [theme-foundation@v7, component-spacing@v1]
         dependencies: [RM-2]
       - id: RM-4
         title: Brand fonts and icons
