@@ -21,6 +21,9 @@ macro_rules! by_path {
 /// The colour at a field path such as `c.warning.bg`.
 #[rustfmt::skip]
 pub fn colour(kit: &Kit, path: &str) -> Color {
+    if path == "roles.link" {
+        return kit.roles.link.expect("the theme gives links a colour");
+    }
     by_path!(path, kit, [
         page bg_base bg_deep layer_01 surface_raised surface_raised_base
         text_base text_strong text_muted text_weak text_faint text_accent text_contrast
@@ -68,7 +71,7 @@ pub enum Brand {
 }
 
 pub fn brand_values() -> Vec<Expected> {
-    let fixture = spec::table("docs/specs/theme-foundation/v4/fixtures/brand-values.toml");
+    let fixture = spec::table("docs/specs/theme-foundation/v6/fixtures/brand-values.toml");
     let mut all = Vec::new();
     for entry in list(&fixture["brand"]) {
         let shared = entry.get("all").is_some();

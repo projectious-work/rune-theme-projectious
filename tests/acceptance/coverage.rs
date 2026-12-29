@@ -74,7 +74,7 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
         });
     }
     match path {
-        "metrics.focus_ring" => brand("supplement:focus-ring".into()),
+        "metrics.focus_ring" => brand("focusRing".into()),
         "metrics.field" => derived("metrics.field"),
         "metrics.hour_cycle" | "metrics.touch_controls" => {
             derived("metrics.hour_cycle, metrics.touch_controls")

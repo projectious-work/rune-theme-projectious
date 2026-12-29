@@ -1,6 +1,6 @@
 //! The brand values that the generator reads, in the order in which it checks them.
 //!
-//! Paths in `brand.yaml` use the syntax of `theme-foundation@v4` `[source_paths]`.
+//! Paths in `brand.yaml` use the syntax of `theme-foundation@v6` `[source_paths]`.
 
 /// Where one value stands in the brand's source and in its export.
 #[derive(Debug)]
@@ -36,6 +36,8 @@ pub(crate) enum Kind {
     Duration,
     /// A CSS `cubic-bezier`.
     Curve,
+    /// Pixels, which are Rune units.
+    Length,
 }
 
 /// One constant that the `Kit` takes in another form than a colour or radius.
@@ -205,16 +207,33 @@ pub(crate) const TOKENS: &[Token] = &[
         name: "ACCENT_TEXT",
         places: Places::Colours([
             Place {
-                source: "scales.orange.light.11",
-                export: "scale.orange.light.11",
+                source: "surfaces[token=--color-text-accent].light",
+                export: "surface.textAccent.light",
             },
             Place {
-                source: "scales.orange.dark.11",
-                export: "scale.orange.navy.11",
+                source: "surfaces[token=--color-text-accent].navy",
+                export: "surface.textAccent.navy",
             },
             Place {
-                source: "scales.orange.dark.11",
-                export: "scale.orange.deep.11",
+                source: "surfaces[token=--color-text-accent].deep",
+                export: "surface.textAccent.deep",
+            },
+        ]),
+    },
+    Token {
+        name: "LINK",
+        places: Places::Colours([
+            Place {
+                source: "surfaces[token=--color-text-link].light",
+                export: "surface.textLink.light",
+            },
+            Place {
+                source: "surfaces[token=--color-text-link].navy",
+                export: "surface.textLink.navy",
+            },
+            Place {
+                source: "surfaces[token=--color-text-link].deep",
+                export: "surface.textLink.deep",
             },
         ]),
     },
@@ -222,16 +241,16 @@ pub(crate) const TOKENS: &[Token] = &[
         name: "FOCUS",
         places: Places::Colours([
             Place {
-                source: "scales.midnight.light.9",
-                export: "scale.midnight.light.9",
+                source: "focusRing.light.color",
+                export: "focusRing.strong.light",
             },
             Place {
-                source: "scales.midnight.dark.12",
-                export: "scale.midnight.navy.12",
+                source: "focusRing.navy.color",
+                export: "focusRing.strong.navy",
             },
             Place {
-                source: "scales.midnight.dark.12",
-                export: "scale.midnight.deep.12",
+                source: "focusRing.deep.color",
+                export: "focusRing.strong.deep",
             },
         ]),
     },
@@ -277,11 +296,11 @@ pub(crate) const TOKENS: &[Token] = &[
                 export: "semantic.success.light.onTint",
             },
             Place {
-                source: "semantic[role=Success].darkSolid",
+                source: "semantic[role=Success].darkOnTint",
                 export: "semantic.success.navy.onTint",
             },
             Place {
-                source: "semantic[role=Success].darkSolid",
+                source: "semantic[role=Success].darkOnTint",
                 export: "semantic.success.deep.onTint",
             },
         ]),
@@ -311,11 +330,11 @@ pub(crate) const TOKENS: &[Token] = &[
                 export: "semantic.warning.light.onTint",
             },
             Place {
-                source: "semantic[role=Warning].darkSolid",
+                source: "semantic[role=Warning].darkOnTint",
                 export: "semantic.warning.navy.onTint",
             },
             Place {
-                source: "semantic[role=Warning].darkSolid",
+                source: "semantic[role=Warning].darkOnTint",
                 export: "semantic.warning.deep.onTint",
             },
         ]),
@@ -345,11 +364,11 @@ pub(crate) const TOKENS: &[Token] = &[
                 export: "semantic.danger.light.onTint",
             },
             Place {
-                source: "semantic[role=Danger].darkSolid",
+                source: "semantic[role=Danger].darkOnTint",
                 export: "semantic.danger.navy.onTint",
             },
             Place {
-                source: "semantic[role=Danger].darkSolid",
+                source: "semantic[role=Danger].darkOnTint",
                 export: "semantic.danger.deep.onTint",
             },
         ]),
@@ -379,11 +398,11 @@ pub(crate) const TOKENS: &[Token] = &[
                 export: "semantic.info.light.onTint",
             },
             Place {
-                source: "semantic[role=Info].darkSolid",
+                source: "semantic[role=Info].darkOnTint",
                 export: "semantic.info.navy.onTint",
             },
             Place {
-                source: "semantic[role=Info].darkSolid",
+                source: "semantic[role=Info].darkOnTint",
                 export: "semantic.info.deep.onTint",
             },
         ]),
@@ -542,6 +561,22 @@ pub(crate) const MEASURES: &[Measure] = &[
         place: Place {
             source: "motion.easing[name=ease-out].value",
             export: "motion.easing.easeOut",
+        },
+    },
+    Measure {
+        name: "FOCUS_RING_WIDTH",
+        kind: Kind::Length,
+        place: Place {
+            source: "focusRing.width",
+            export: "focusRing.strong.width",
+        },
+    },
+    Measure {
+        name: "FOCUS_RING_OFFSET",
+        kind: Kind::Length,
+        place: Place {
+            source: "focusRing.offset",
+            export: "focusRing.strong.offset",
         },
     },
 ];
@@ -929,7 +964,7 @@ mod tests {
     use super::*;
 
     const FIXTURE: &str =
-        include_str!("../../../docs/specs/theme-foundation/v4/fixtures/brand-values.toml");
+        include_str!("../../../docs/specs/theme-foundation/v6/fixtures/brand-values.toml");
 
     #[test]
     fn the_list_names_exactly_the_places_of_the_fixture_in_its_order() {

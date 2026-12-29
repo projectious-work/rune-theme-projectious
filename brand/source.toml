@@ -5,20 +5,20 @@
 [[source]]
 id = "brand"
 repository = "https://github.com/projectious-work/brand"
-tag = "v3.0.2"
-commit = "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6"
+tag = "v4.2.0"
+commit = "6bf08e50b51aa3a643848b442e837d2b7dcba1dc"
 
 [[file]]
 source = "brand"
 name = "brand.yaml"
 path = "src/data/brand.yaml"
-sha256 = "aef7a42d92cbbafa47ab0cdabbc496b3b2076a3b5e9d066a18a12a65370b2fcc"
+sha256 = "cddc5571493ce439e2b37efe458296551a066b7144f2bb5bf5e5aa0339ca67de"
 
 [[file]]
 source = "brand"
 name = "tokens.json"
 path = "src/static/downloads/tokens/tokens.json"
-sha256 = "6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910"
+sha256 = "b09828ee1ec758e7a2fef42f918d854fa129afc108bdbcd3b97d403117cb16ea"
 
 [[file]]
 source = "brand"
@@ -30,13 +30,13 @@ sha256 = "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79"
 source = "brand"
 name = "fonts/source-sans-3-latin-variable.woff2"
 path = "src/static/fonts/brand/source-sans-3-latin-variable.woff2"
-sha256 = "7a19a7027e125257d310c6dbd78ae3a30b5ea1e3794d60b12bb28227a003bfda"
+sha256 = "5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8"
 
 [[file]]
 source = "brand"
 name = "fonts/ibm-plex-mono-latin-400.woff2"
 path = "src/static/fonts/brand/ibm-plex-mono-latin-400.woff2"
-sha256 = "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+sha256 = "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350"
 
 [[file]]
 source = "brand"
@@ -48,13 +48,13 @@ sha256 = "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af"
 source = "brand"
 name = "fonts/licenses/source-sans-3-OFL.txt"
 path = "src/static/fonts/brand/licenses/source-sans-3-OFL.txt"
-sha256 = "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+sha256 = "89ad2c4f66dd29127527493e729c31e731f111cf10faf5774c3db9275ed0c22c"
 
 [[file]]
 source = "brand"
 name = "fonts/licenses/ibm-plex-mono-OFL.txt"
 path = "src/static/fonts/brand/licenses/ibm-plex-mono-OFL.txt"
-sha256 = "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+sha256 = "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
 
 # Icons, adopted in the same way: replace the copies, update these entries, then run
 #   cargo run -p xtask -- brand-icons

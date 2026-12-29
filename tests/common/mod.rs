@@ -34,7 +34,7 @@ pub fn toml(file: &str) -> Table {
 }
 
 pub fn feature(file: &str) -> Table {
-    toml(&format!("docs/specs/theme-foundation/v4/{file}"))
+    toml(&format!("docs/specs/theme-foundation/v6/{file}"))
 }
 
 /// The tables of a list such as `[[pair]]`.
@@ -84,6 +84,7 @@ pub fn colour(kit: &Kit, path: &str) -> Color {
         ["c", "warning", part] => state(&c.warning, part),
         ["c", "danger", part] => state(&c.danger, part),
         ["c", "info", part] => state(&c.info, part),
+        ["roles", "link"] => kit.roles.link.expect("the theme gives links a colour"),
         ["c", name] => match *name {
             "page" => c.page,
             "bg_base" => c.bg_base,

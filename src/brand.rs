@@ -1,13 +1,13 @@
 //! Generated from the brand snapshot; do not edit. To change it, run
 //! `cargo run -p xtask -- brand-tokens`.
 //!
-//! Brand release: v3.0.2
-//! Commit: b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6
-//! SHA-256 of brand/brand.yaml: aef7a42d92cbbafa47ab0cdabbc496b3b2076a3b5e9d066a18a12a65370b2fcc
-//! SHA-256 of brand/tokens.json: 6938a2f51ca86960bd3ebeb9683a651e13aa128352b462af96890602a607e910
+//! Brand release: v4.2.0
+//! Commit: 6bf08e50b51aa3a643848b442e837d2b7dcba1dc
+//! SHA-256 of brand/brand.yaml: cddc5571493ce439e2b37efe458296551a066b7144f2bb5bf5e5aa0339ca67de
+//! SHA-256 of brand/tokens.json: b09828ee1ec758e7a2fef42f918d854fa129afc108bdbcd3b97d403117cb16ea
 
 /// The release of the projectious.work brand that the values of this theme come from.
-pub const BRAND_RELEASE: &str = "v3.0.2";
+pub const BRAND_RELEASE: &str = "v4.2.0";
 
 /// One colour for each appearance, as `0xRRGGBB` in sRGB.
 #[derive(Clone, Copy, Debug)]
@@ -49,8 +49,8 @@ pub(crate) const TEXT_PRIMARY: Shades = Shades {
 /// `surfaces[token=--color-text-secondary].deep`
 pub(crate) const TEXT_SECONDARY: Shades = Shades {
     light: 0x546a82,
-    navy: 0x97a8b8,
-    deep: 0x97a8b8,
+    navy: 0xacbac6,
+    deep: 0xacbac6,
 };
 
 /// `surfaces[token=--color-text-muted].light`
@@ -58,8 +58,8 @@ pub(crate) const TEXT_SECONDARY: Shades = Shades {
 /// `surfaces[token=--color-text-muted].deep`
 pub(crate) const TEXT_MUTED: Shades = Shades {
     light: 0x5c6f82,
-    navy: 0x97a8b8,
-    deep: 0x97a8b8,
+    navy: 0xacbac6,
+    deep: 0xacbac6,
 };
 
 /// `surfaces[token=--color-border].light`
@@ -85,16 +85,27 @@ pub(crate) const ACCENT: Shades = Shades {
     deep: 0xe05232,
 };
 
-/// `scales.orange.light.11`
-/// `scales.orange.dark.11`
+/// `surfaces[token=--color-text-accent].light`
+/// `surfaces[token=--color-text-accent].navy`
+/// `surfaces[token=--color-text-accent].deep`
 pub(crate) const ACCENT_TEXT: Shades = Shades {
     light: 0xc04424,
-    navy: 0xf09878,
-    deep: 0xf09878,
+    navy: 0xfba37c,
+    deep: 0xfba37c,
 };
 
-/// `scales.midnight.light.9`
-/// `scales.midnight.dark.12`
+/// `surfaces[token=--color-text-link].light`
+/// `surfaces[token=--color-text-link].navy`
+/// `surfaces[token=--color-text-link].deep`
+pub(crate) const LINK: Shades = Shades {
+    light: 0x3a5a82,
+    navy: 0x93bfe4,
+    deep: 0x93bfe4,
+};
+
+/// `focusRing.light.color`
+/// `focusRing.navy.color`
+/// `focusRing.deep.color`
 pub(crate) const FOCUS: Shades = Shades {
     light: 0x1d3352,
     navy: 0xc5daf0,
@@ -119,11 +130,11 @@ pub(crate) const SUCCESS_TINT: Shades = Shades {
 };
 
 /// `semantic[role=Success].lightOnTint`
-/// `semantic[role=Success].darkSolid`
+/// `semantic[role=Success].darkOnTint`
 pub(crate) const SUCCESS_ON_TINT: Shades = Shades {
     light: 0x17734c,
-    navy: 0x6cc090,
-    deep: 0x6cc090,
+    navy: 0x7ec89d,
+    deep: 0x7ec89d,
 };
 
 /// `semantic[role=Warning].lightTint`
@@ -135,11 +146,11 @@ pub(crate) const WARNING_TINT: Shades = Shades {
 };
 
 /// `semantic[role=Warning].lightOnTint`
-/// `semantic[role=Warning].darkSolid`
+/// `semantic[role=Warning].darkOnTint`
 pub(crate) const WARNING_ON_TINT: Shades = Shades {
     light: 0xb3520c,
-    navy: 0xeda44a,
-    deep: 0xeda44a,
+    navy: 0xeeab57,
+    deep: 0xeeab57,
 };
 
 /// `semantic[role=Danger].lightTint`
@@ -151,11 +162,11 @@ pub(crate) const DANGER_TINT: Shades = Shades {
 };
 
 /// `semantic[role=Danger].lightOnTint`
-/// `semantic[role=Danger].darkSolid`
+/// `semantic[role=Danger].darkOnTint`
 pub(crate) const DANGER_ON_TINT: Shades = Shades {
     light: 0xb3261e,
-    navy: 0xf08b80,
-    deep: 0xf08b80,
+    navy: 0xfba0a0,
+    deep: 0xfba0a0,
 };
 
 /// `semantic[role=Info].lightTint`
@@ -167,11 +178,11 @@ pub(crate) const INFO_TINT: Shades = Shades {
 };
 
 /// `semantic[role=Info].lightOnTint`
-/// `semantic[role=Info].darkSolid`
+/// `semantic[role=Info].darkOnTint`
 pub(crate) const INFO_ON_TINT: Shades = Shades {
     light: 0x2f5fa8,
-    navy: 0x8aacc8,
-    deep: 0x8aacc8,
+    navy: 0x93bfe4,
+    deep: 0x93bfe4,
 };
 
 /// `scales.midnight.light.8`
@@ -239,10 +250,10 @@ pub(crate) const EXPAND: f32 = 0.3;
 /// The curve `cubic-bezier(x1, y1, x2, y2)`: `motion.easing[name=ease-out].value`
 pub(crate) const EASE_OUT: [f32; 4] = [0.33, 1.0, 0.68, 1.0];
 
-/// `supplement: focus-ring.width`
+/// `focusRing.width`
 pub(crate) const FOCUS_RING_WIDTH: f32 = 2.0;
 
-/// `supplement: focus-ring.offset`
+/// `focusRing.offset`
 pub(crate) const FOCUS_RING_OFFSET: f32 = 2.0;
 
 /// `supplement: control-height.regular`

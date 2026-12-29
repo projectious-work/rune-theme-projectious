@@ -15,20 +15,20 @@ The theme has the three appearances of the projectious.work brand.
 
 ## Core colours
 
-Values from brand release v3.0.2:
+Values from brand release v4.2.0:
 
 | Role | Light | Navy Dark | Deep Dark |
 |---|---|---|---|
 | Page | `#f8f9fb` | `#132440` | `#0e1720` |
 | Surface | `#ffffff` | `#1a2b3e` | `#131e2b` |
 | Primary text | `#142438` | `#c5daf0` | `#c5daf0` |
-| Secondary text | `#546a82` | `#97a8b8` | `#97a8b8` |
+| Secondary text | `#546a82` | `#acbac6` | `#acbac6` |
 | Border | `#cdd0d5` | `#2e4b68` | `#263f5a` |
 
 The identity accent is `#e05232`. White text on a filled control uses the
 darker accent-solid `#cc4528`, which has enough contrast.
 
-The [brand token file](https://github.com/projectious-work/brand/blob/v3.0.2/src/data/brand.yaml)
+The [brand token file](https://github.com/projectious-work/brand/blob/v4.2.0/src/data/brand.yaml)
 is the authority if a value here differs.
 
 ## Choosing an appearance

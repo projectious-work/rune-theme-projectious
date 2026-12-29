@@ -1,6 +1,6 @@
 //! Generates `src/brand.rs` from the brand snapshot (ADR-0002).
 //!
-//! The order of the steps and the causes of failure are those of `theme-foundation@v4`; only the
+//! The order of the steps and the causes of failure are those of `theme-foundation@v6`; only the
 //! first cause is reported.
 
 mod charts;
@@ -111,6 +111,7 @@ fn measured(
                 Kind::Shadow => ("shadow", values::shadow),
                 Kind::Duration => ("duration", values::duration),
                 Kind::Curve => ("curve", values::curve),
+                Kind::Length => ("length", values::length),
             };
             Ok((measure, agreed(yaml, json, &measure.place, kind, parse)?))
         })

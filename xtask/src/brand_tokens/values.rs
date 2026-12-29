@@ -85,6 +85,11 @@ pub(crate) fn duration(text: &str) -> Option<Vec<f64>> {
     fraction(text.strip_suffix("ms")?).map(|ms| vec![ms / 1000.0])
 }
 
+/// The number of a length such as `2px`.
+pub(crate) fn length(text: &str) -> Option<Vec<f64>> {
+    radius(text).map(|value| vec![value])
+}
+
 /// The four numbers of `cubic-bezier(x1, y1, x2, y2)`, each from 0 to 1.
 pub(crate) fn curve(text: &str) -> Option<Vec<f64>> {
     let numbers = text.strip_prefix("cubic-bezier(")?.strip_suffix(')')?;
@@ -208,7 +213,11 @@ number: 3
     }
 
     #[test]
-    fn a_duration_and_a_curve_have_their_css_form() {
+    fn a_duration_a_length_and_a_curve_have_their_css_form() {
+        assert_eq!(length("2px"), Some(vec![2.0]));
+        for text in ["2", "2em", "-2px"] {
+            assert_eq!(length(text), None, "{text}");
+        }
         assert_eq!(duration("100ms"), Some(vec![0.1]));
         assert_eq!(
             curve("cubic-bezier(0.33, 1, 0.68, 1)"),
