@@ -8,8 +8,8 @@ brand owner.
 ### What it does
 
 Code and terminal output have the brand's dark panels in every appearance, with a light version on request. Text on accent
-badges reaches 4.66:1 in the dark appearances. `docs/component-ledger.toml` lists Rune's 78 component families: 54 with an
-example in the gallery, 24 without.
+badges reaches 4.66:1 in the dark appearances. `docs/component-ledger.toml` lists Rune's 78 component families, each with an
+example in the gallery.
 
 ### Decisions
 
@@ -59,4 +59,4 @@ stand only in comments there.
 
 ### Follow-up
 
-RM-6 adds examples for the 24 families without one and changes their state in the list.
+None. RM-6 added the examples for the last 24 families, and the list names them.
