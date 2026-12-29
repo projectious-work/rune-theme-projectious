@@ -410,6 +410,7 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
     let page = |name: &str| fs::read_to_string(pages.join(name)).expect("a page");
     assert_no_other_items(&pages, &page("index.html"));
     assert_icons(&pages.join("icons"));
+    assert_values(&pages.join("values"));
     for name in ["Appearance", "AppearanceChoice", "ThemeOptions"] {
         let kind = if name == "ThemeOptions" {
             "struct"
@@ -444,10 +445,13 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
     (items, modules)
 }
 
-/// The items of this contract and those that `icons@v1` adds (TFN-034).
+/// The items of this contract and those that `icons@v1` and `brand-values@v1` add (TFN-034).
 fn assert_no_other_items(pages: &Path, index: &str) {
     let (items, modules) = items(pages);
-    assert_eq!(modules, BTreeSet::from(["icons".to_owned()]));
+    assert_eq!(
+        modules,
+        BTreeSet::from(["icons", "values"].map(str::to_owned))
+    );
     let expected = [
         "constant.BRAND_RELEASE",
         "constant.FAMILIES",
@@ -475,6 +479,41 @@ fn assert_icons(pages: &Path) {
         }
     }
     assert_eq!(items(pages), (expected, BTreeSet::new()));
+}
+
+/// The module `values` has exactly the types and fields of `brand-values@v1`.
+fn assert_values(pages: &Path) {
+    let spec = spec::table("docs/specs/brand-values/v1/interfaces.toml");
+    let types: Vec<(&str, Vec<String>)> = list(&spec["item"])
+        .iter()
+        .filter_map(|item| {
+            let fields = spec::texts(item.get("fields")?);
+            let names = fields.iter().filter_map(|field| field.split(':').next());
+            let name = text(&item["path"]).strip_prefix("values::")?;
+            Some((name, names.map(str::to_owned).collect()))
+        })
+        .collect();
+    let expected = types.iter().map(|(name, _)| format!("struct.{name}"));
+    assert_eq!(items(pages), (expected.collect(), BTreeSet::new()));
+
+    for (name, fields) in &types {
+        let page = fs::read_to_string(pages.join(format!("struct.{name}.html"))).expect("a page");
+        assert_eq!(ids(&page, "structfield."), *fields, "{name}");
+        assert!(page.contains("#[non_exhaustive]"), "{name}");
+        let own = section(&page, "implementations", "trait-implementations");
+        let functions = ids(own, "method.");
+        let expected: &[&str] = if *name == "BrandValues" { &["of"] } else { &[] };
+        assert_eq!(functions, expected, "functions of {name}");
+        let traits = section(&page, "trait-implementations", "synthetic-implementations");
+        let traits: BTreeSet<String> = ids(traits, "impl-")
+            .iter()
+            .filter_map(|id| id.strip_suffix(&format!("-for-{name}")))
+            .filter(|name| *name != "StructuralPartialEq")
+            .map(str::to_owned)
+            .collect();
+        let derives = spec::texts(&spec["derives"]["traits"]);
+        assert_eq!(traits, derives.into_iter().collect(), "traits of {name}");
+    }
 }
 
 /// Compares variants, functions and traits of a type with the contract.

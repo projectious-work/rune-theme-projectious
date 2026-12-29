@@ -12,7 +12,7 @@ fn whole_list() -> Table {
     spec::table("docs/token-coverage.toml")
 }
 
-/// The entries of this specification: all but those of `extended-values` and `chart-colours`, which
+/// The entries of this specification: all but those of `brand-values` and `chart-colours`, which
 /// TFN-034 allows.
 fn coverage() -> Table {
     let mut coverage = whole_list();
@@ -22,7 +22,7 @@ fn coverage() -> Table {
             !["path", "target", "against"]
                 .iter()
                 .filter_map(|key| entry.get(key))
-                .any(|name| text(name).starts_with("extended."))
+                .any(|name| text(name).starts_with("values."))
         });
     }
     coverage

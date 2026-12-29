@@ -1,52 +1,54 @@
-//! The public brand values, compared with the values that the specifications fix
-//! (`extended-values@v1` and `chart-colours@v2`).
+//! The public brand values (`brand-values@v1`) against the brand's token export, and their entries in the
+//! coverage list together with those of `chart-colours@v3`.
 
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
 
 mod common;
 
-use common::{APPEARANCES, list, string, strings, toml};
-use rune::Easing;
-use rune_theme_projectious::values::{BrandValues, TextStyle};
-use rune_theme_projectious::{Appearance, BRAND_RELEASE};
+use common::{APPEARANCES, contrast, kit, list, string, strings, toml};
+use rune::{Color, Easing};
+use rune_theme_projectious::values::{BrandValues, Levels, TextStyle};
+use rune_theme_projectious::{Appearance, AppearanceChoice};
+use serde_json::Value as Json;
 use toml::{Table, Value};
 
-fn fixture() -> Table {
-    toml("docs/specs/extended-values/v1/fixtures/brand-values.toml")
+fn spec(file: &str) -> Table {
+    toml(&format!("docs/specs/brand-values/v1/{file}"))
 }
 
-fn values() -> [(&'static str, usize, BrandValues); 3] {
-    let mut index = 0;
-    APPEARANCES.map(|(name, choice)| {
-        let entry = (name, index, BrandValues::of(choice.resolve(false)));
-        index += 1;
-        entry
-    })
+fn values() -> [(&'static str, BrandValues); 3] {
+    APPEARANCES.map(|(name, choice)| (name, BrandValues::of(choice.resolve(false))))
 }
 
-/// The numbers of a `[[list]]` of the fixture.
+/// The text at a path of the brand's token export, for example `spacing.1`.
+fn exported(path: &str) -> String {
+    let export: Json = serde_json::from_str(&common::text("brand/tokens.json")).expect("JSON");
+    let place = path.split('.').fold(&export, |place, part| &place[part]);
+    let value = place["value"].as_str();
+    value.unwrap_or_else(|| panic!("no {path}")).to_owned()
+}
+
+/// The entry with this name in a list of the fixture.
+fn entry(kind: &str, name: &str) -> Table {
+    let fixture = spec("fixtures/brand-values.toml");
+    let entries = list(&fixture, kind);
+    let entry = entries.iter().find(|entry| string(entry, "name") == name);
+    Table::clone(entry.unwrap_or_else(|| panic!("no {name}")))
+}
+
+/// The numbers of a `[[list]]` of the fixture, in units or without one.
 fn numbers(name: &str) -> Vec<f32> {
-    let fixture = fixture();
-    let lists = list(&fixture, "list");
-    let entry = lists.iter().find(|entry| string(entry, "name") == name);
-    let places = list(entry.unwrap_or_else(|| panic!("no {name}")), "places");
-    let number = |place: &&Table| place["value"].as_float().expect("a number") as f32;
-    places.iter().map(number).collect()
-}
-
-/// The colour of a `[[colour]]` of the fixture in an appearance.
-fn colour(name: &str, appearance: &str) -> String {
-    let fixture = fixture();
-    let colours = list(&fixture, "colour");
-    let entry = colours.iter().find(|entry| string(entry, "name") == name);
-    let value = entry.expect("the colour")[appearance]["value"].as_str();
-    format!("{}ff", value.expect("a text"))
+    let entry = entry("list", name);
+    let number = |place: &&Table| {
+        let text = exported(string(place, "export"));
+        text.trim_end_matches("px").parse().expect("a number")
+    };
+    list(&entry, "places").iter().map(number).collect()
 }
 
 #[test]
 fn spacing_breakpoints_and_text_are_the_brands() {
-    assert_eq!(BRAND_RELEASE, "v3.0.2");
-    for (_, _, values) in values() {
+    for (_, values) in values() {
         assert_eq!(values.spacing[..], numbers("SPACING"));
         let b = values.breakpoints;
         let breakpoints = [b.small, b.medium, b.large, b.extra_large];
@@ -80,65 +82,157 @@ fn spacing_breakpoints_and_text_are_the_brands() {
 
 #[test]
 fn motion_is_the_brands() {
-    for (_, _, values) in values() {
+    let seconds = |name: &str| {
+        let text = exported(&format!("motion.duration.{name}"));
+        let number: f32 = text.trim_end_matches("ms").parse().expect("a number");
+        number / 1000.0
+    };
+    let curve = |name: &str| {
+        let text = exported(&format!("motion.easing.{name}"));
+        let numbers = text
+            .trim_start_matches("cubic-bezier(")
+            .trim_end_matches(')');
+        let numbers = numbers.split(", ").map(|n| n.parse().expect("a number"));
+        let numbers: Vec<f32> = numbers.collect();
+        Easing::cubic(numbers[0], numbers[1], numbers[2], numbers[3])
+    };
+    for (_, values) in values() {
         let m = values.motion;
         let durations = [m.micro, m.standard, m.expand, m.page];
-        assert_eq!(durations, [0.1, 0.2, 0.3, 0.4]);
-        assert_eq!(m.ease_out, Easing::cubic(0.33, 1.0, 0.68, 1.0));
-        assert_eq!(m.ease_in, Easing::cubic(0.32, 0.0, 0.67, 0.0));
+        assert_eq!(
+            durations,
+            ["micro", "standard", "expand", "page"].map(seconds)
+        );
+        assert_eq!(m.ease_out, curve("easeOut"));
+        assert_eq!(m.ease_in, curve("easeIn"));
     }
 }
 
 #[test]
 fn each_level_has_the_surface_and_light_edge_of_its_appearance() {
-    for ((name, index, values), (_, choice)) in values().into_iter().zip(APPEARANCES) {
-        let kit = common::kit(choice);
+    let surface = |constant: &str, name: &str| {
+        let entry = entry("colour", constant);
+        exported(entry[name]["export"].as_str().expect("a path")) + "ff"
+    };
+    for ((name, values), (_, choice)) in values().into_iter().zip(APPEARANCES) {
+        let kit = kit(choice);
         let levels = values.levels;
         assert_eq!(levels.page.surface, kit.c.page, "{name}");
         assert_eq!(levels.card.surface, kit.c.layer_01, "{name}");
         assert_eq!(
             levels.floating.surface.hex(),
-            colour("LEVEL_FLOATING", name)
+            surface("LEVEL_FLOATING", name)
         );
-        assert_eq!(levels.dialog.surface.hex(), colour("LEVEL_DIALOG", name));
+        assert_eq!(levels.dialog.surface.hex(), surface("LEVEL_DIALOG", name));
 
         assert_eq!(levels.page.light_edge, 0.0);
-        for (level, rim) in [
-            (levels.card, "CARD"),
-            (levels.floating, "FLOATING"),
-            (levels.dialog, "DIALOG"),
-        ] {
-            let expected = numbers(&format!("RIM_{rim}"))[index];
-            assert_eq!(level.light_edge, expected, "{name} {rim}");
+        for (level, place) in [(levels.card, 1), (levels.floating, 2), (levels.dialog, 3)] {
+            let rim = exported(&format!("elevation.appearance.{name}.rim.{place}"));
+            let expected = rim
+                .strip_prefix("inset 0 1px 0 rgba(255,255,255,")
+                .map_or(0.0, |rest| {
+                    rest.trim_end_matches(')').parse().expect("an opacity")
+                });
+            assert_eq!(level.light_edge, expected, "{name}: {rim}");
         }
     }
 }
 
 #[test]
-fn chart_colours_are_those_of_the_palette() {
-    let palette = toml("docs/specs/chart-colours/v2/fixtures/palette.toml");
-    for (name, _, values) in values() {
-        let expected = palette[name].as_table().expect("a table");
-        let charts = values.charts;
-        let series = charts.series.map(|colour| colour.hex());
-        let text = |key: &str| expected.get(key).and_then(Value::as_str).expect("a colour");
-        let wanted = strings(expected, "series").into_iter();
-        assert_eq!(
-            series[..],
-            wanted.map(|c| format!("{c}ff")).collect::<Vec<_>>()
-        );
-        assert_eq!(charts.gain.hex(), format!("{}ff", text("gain")));
-        assert_eq!(charts.loss.hex(), format!("{}ff", text("loss")));
+fn the_values_differ_between_appearances_only_in_levels_and_charts() {
+    let light = BrandValues::of(Appearance::Light);
+    for appearance in Appearance::all() {
+        let mut values = BrandValues::of(*appearance);
+        assert_eq!(values, BrandValues::of(*appearance));
+        values.levels = light.levels;
+        values.charts = light.charts;
+        assert_eq!(values, light);
     }
 }
 
+fn level(levels: &Levels, path: &str) -> Color {
+    let level = match path {
+        "values.levels.page" => levels.page,
+        "values.levels.card" => levels.card,
+        "values.levels.floating" => levels.floating,
+        "values.levels.dialog" => levels.dialog,
+        _ => panic!("unknown level {path}"),
+    };
+    level.surface
+}
+
+/// The deviations that the pairs of the fixture need, as they must stand in the coverage list.
+fn contrast_deviations() -> Vec<Table> {
+    let fixture = spec("fixtures/contrast.toml");
+    let reason = spec("interfaces.toml")["deviation"]["reason"].clone();
+    let mut deviations = Vec::new();
+    for pair in list(&fixture, "pair") {
+        let minimum = pair["minimum"].as_float().expect("a number");
+        for target in strings(pair, "fields") {
+            for against in strings(pair, "on") {
+                let ratio = |choice| {
+                    let levels = BrandValues::of(AppearanceChoice::resolve(choice, false)).levels;
+                    contrast(
+                        common::colour(&kit(choice), target),
+                        level(&levels, against),
+                    )
+                };
+                let ratios = APPEARANCES.map(|(name, choice)| (name, ratio(choice)));
+                let low = ratios.iter().filter(|(_, ratio)| *ratio < minimum);
+                let low: Vec<&str> = low.map(|(name, _)| *name).collect();
+                if low.is_empty() {
+                    continue;
+                }
+                let ratios = ratios.map(|(name, ratio)| (name.to_owned(), Value::from(ratio)));
+                deviations.push(Table::from_iter([
+                    ("target".to_owned(), Value::from(target)),
+                    ("against".to_owned(), Value::from(against)),
+                    ("appearances".to_owned(), Value::from(low)),
+                    ("ratio".to_owned(), Value::Table(Table::from_iter(ratios))),
+                    ("reason".to_owned(), reason.clone()),
+                ]));
+            }
+        }
+    }
+    deviations
+}
+
 #[test]
-fn every_appearance_has_values_of_its_own() {
-    let all: Vec<_> = Appearance::all()
-        .iter()
-        .map(|appearance| BrandValues::of(*appearance))
-        .collect();
-    assert_ne!(all[0], all[1]);
-    assert_ne!(all[1], all[2]);
-    assert_eq!(all[1].charts, all[2].charts);
+fn the_coverage_list_has_exactly_the_entries_of_the_specifications() {
+    let coverage = toml("docs/token-coverage.toml");
+    let charts = toml("docs/specs/chart-colours/v3/interfaces.toml");
+    let own = |name: &str| {
+        let is_own = |entry: &&Table| {
+            ["path", "target", "against"]
+                .iter()
+                .filter_map(|key| entry.get(*key)?.as_str())
+                .any(|name| name.starts_with("values."))
+        };
+        let entries = list(&coverage, name).into_iter().filter(is_own);
+        entries.cloned().collect::<Vec<Table>>()
+    };
+    let key = |entry: &Table| {
+        ["path", "target", "against"].map(|key| {
+            entry
+                .get(key)
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_owned()
+        })
+    };
+
+    let interfaces = spec("interfaces.toml");
+    let mut expected = [list(&interfaces, "coverage"), list(&charts, "coverage")].concat();
+    expected.sort_by_key(|entry| key(entry));
+    assert_eq!(own("value").iter().collect::<Vec<_>>(), expected);
+
+    let mut deviations = own("deviation");
+    for deviation in &mut deviations {
+        let effect = deviation.remove("effect");
+        assert!(effect.is_some_and(|text| text.as_str().is_some_and(|text| !text.is_empty())));
+    }
+    let mut expected = contrast_deviations();
+    expected.extend(list(&charts, "deviation").into_iter().cloned());
+    expected.sort_by_key(key);
+    assert_eq!(deviations, expected);
 }

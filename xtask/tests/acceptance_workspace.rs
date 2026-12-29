@@ -101,12 +101,8 @@ fn tfn_001_the_workspace_is_the_theme_crate_and_xtask() {
     );
     assert_eq!(
         theme["features"],
-        serde_json::json!({
-            "default": [],
-            "extended": ["dep:rune-kit-extended"],
-            "charts": ["extended", "rune-kit-extended/charts-core"],
-        }),
-        "only the features of extended-values and chart-colours, off by default (EXV-001, CHC-013)"
+        serde_json::json!({}),
+        "the theme has no Cargo feature (RTA-015)"
     );
     let targets = |package: &Json, kind: &str| -> Vec<String> {
         package["targets"]
@@ -194,13 +190,8 @@ fn tfn_021_supplement_has_exactly_the_specified_content() {
 #[test]
 fn tfn_031_f6_3_compatibility_record_has_exactly_the_specified_content() {
     let mut expected = interfaces()["compatibility"].clone();
-    // The two values that TFN-031 leaves to extended-values (EXV-003).
-    let extended = table("docs/specs/extended-values/v1/interfaces.toml");
-    for key in ["extended", "features"] {
-        expected["combination"][0][key] = extended["compatibility"][key].clone();
-    }
-    // chart-colours adds its feature (CHC-013).
-    let charts = table("docs/specs/chart-colours/v2/interfaces.toml");
-    expected["combination"][0]["features"] = charts["compatibility"]["features"].clone();
+    // The architecture removed this key (RTA-044).
+    let combination = expected["combination"][0].as_table_mut();
+    combination.expect("a table").remove("extended");
     assert_eq!(Value::Table(table("compatibility.toml")), expected);
 }

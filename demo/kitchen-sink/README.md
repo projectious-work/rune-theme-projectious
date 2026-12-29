@@ -8,14 +8,14 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
   `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch.
 - A picture of one example, without header and navigation: `kitchen-sink --scene ui-button--all-states --snap out.png`.
 - The Mac app records what it draws, why, and the GPU, CPU and memory that takes. "Measure" at the bottom left opens
-  sixteen pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
+  ten pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
   folder for each start and at most five of them. A ZIP file in it holds the other files, for sending.
   `src/measure.rs` describes the files. Nothing leaves the computer.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
 - The texts of a page are one selection: drag across them, or click into one and press Cmd+A. Cmd+C copies the text,
   with HTML beside it for programs that paste formatted text; Shift+Cmd+C copies the HTML source, and
   Option+Shift+Cmd+C Markdown. HTML and Markdown keep headings, lists, tables, code and links, but no colours or
-  positions. Drawn diagrams, trees, menus, dialogs and the Gantt charts have no text to select, and a selection
+  positions. Drawn diagrams, trees, menus and dialogs have no text to select, and a selection
   that reaches rows of a long list outside the view copies as text only.
 
 `src/` is Rune's own component gallery, `examples/kit-gallery` of `anomalyco/rune` at
@@ -32,7 +32,6 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `stories/colours.rs`: new; the colour choice with a palette and a dialog
 - `stories/cards.rs`: new; cards built from Rune's parts, in place of its plain `Card`
 - `stories/notes.rs`: new; the toasts, which also show that a button was pressed
-- `stories/extended.rs`: new; the catalogue of `rune-kit-extended`, as pictures without a state, and a document that works
 - `stories/overlays.rs`: tooltips and the hover card open under the pointer and on keyboard focus
 - `stories/controls.rs`, `stories/display.rs`, `stories/dialogs.rs`, `stories/metrics.rs`: playgrounds with options, buttons
   that show their press, and room around the text of accordions and dialogs

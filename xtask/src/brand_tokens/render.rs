@@ -16,7 +16,7 @@ pub(crate) enum Value {
 
 /// The checked values that no `Kit` field holds.
 #[derive(Debug)]
-pub(crate) struct Extended {
+pub(crate) struct Public {
     pub(crate) tokens: Vec<(&'static str, Value)>,
     pub(crate) lists: Vec<(&'static List, Vec<f64>)>,
     pub(crate) measures: Vec<(&'static Measure, Vec<f64>)>,
@@ -29,7 +29,7 @@ pub(crate) fn brand_rs(
     tokens: &[(&'static str, Value)],
     measures: &[(&Measure, Vec<f64>)],
     supplement: &Supplement,
-    extended: &Extended,
+    public: &Public,
 ) -> String {
     let Source {
         tag,
@@ -66,11 +66,11 @@ pub(crate) struct Shades {{
     for ((entry, name), value) in NAMES.iter().zip(supplement) {
         text.push_str(&number(name, &format!("supplement: {entry}"), *value));
     }
-    let tokens = extended.tokens.iter().map(|(n, v)| constant(n, v));
-    let lists = extended.lists.iter().map(|(list, n)| list_of(list, n));
-    let measures = extended.measures.iter().map(|(m, n)| numbers_of(m, n));
+    let tokens = public.tokens.iter().map(|(n, v)| constant(n, v));
+    let lists = public.lists.iter().map(|(list, n)| list_of(list, n));
+    let measures = public.measures.iter().map(|(m, n)| numbers_of(m, n));
     text.extend(tokens.chain(lists).chain(measures));
-    text.extend(chart_constants(&extended.charts));
+    text.extend(chart_constants(&public.charts));
     text
 }
 

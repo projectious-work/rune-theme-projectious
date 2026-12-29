@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs every local check, in the order of rune-theme-architecture@v2, and stops at the first
+# Runs every local check, in the order of rune-theme-architecture@v3, and stops at the first
 # failure. It needs no network once the toolchain and the dependencies are present.
 #
 # The first run compiles Rune and takes several minutes; later runs reuse the build.
@@ -56,8 +56,8 @@ check_one_rune() {
     one_revision "${package}" "${revisions}" "${theme}" || return 1
   done
 
-  if grep -E '^(rune-kit-extended|xtask) ' <<<"${theme}"; then
-    echo "error: the theme crate depends on the package above" >&2
+  if grep -E '^rune-kit-extended ' <<<"${workspace}" || grep -E '^xtask ' <<<"${theme}"; then
+    echo "error: the theme depends on the package above" >&2
     return 1
   fi
   if grep -E '^rune-kit .* features=(.*,)?(default|syntax|studio)(,|$| )' <<<"${theme}"; then
@@ -94,7 +94,7 @@ tested = read("compatibility.toml")
 current = tested["combination"][0]
 sources = {}
 for package in read("Cargo.lock")["package"]:
-    if package["name"] in ("rune", "rune-kit", "rune-kit-extended"):
+    if package["name"] in ("rune", "rune-kit"):
         revision = re.fullmatch(r"git\+.*#([0-9a-f]{40})", package.get("source", ""))
         sources.setdefault(package["name"], []).append(revision and revision[1])
 
@@ -106,7 +106,6 @@ expected = {
     ),
     "rune": (sources.get("rune"), [current["rune"]]),
     "rune (rune-kit)": (sources.get("rune-kit"), [current["rune"]]),
-    "extended": (sources.get("rune-kit-extended", ["none"]), [current["extended"]]),
     "brand": (
         [s["tag"] for s in read("brand/source.toml")["source"] if s["id"] == "brand"],
         [current["brand"]],
@@ -155,9 +154,6 @@ main() {
   run documentation env RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps
   run tests check_tests
   run default-build cargo check --locked -p rune-theme-projectious
-  # Without the tests, whose dependencies turn on more features of rune-kit-extended.
-  run extended-build cargo check --locked -p rune-theme-projectious --features extended
-  run charts-build cargo check --locked -p rune-theme-projectious --features charts
   run one-rune check_one_rune
   run compatibility check_compatibility
   run standards python3 .standards/standards.py check

@@ -43,9 +43,8 @@ Available now:
   [which ones](docs-site/content/docs/token-mapping.md), with the known deviations.
 - **Fonts:** Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono.
 - **Icons:** 138 [Tabler](https://tabler.io/icons) icons in the module `icons`; Rune's controls show them too.
-- **Values for extended components** such as charts, data grids and planning views of
-  [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended), with the Cargo feature `extended`.
-  The feature `charts` adds five colours for series and colours for gains and losses.
+- **Values for your own components:** the brand's spacing, text styles, breakpoints, motion and surfaces, and colours
+  for charts, in the module `values`.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 
 Planned:
@@ -53,21 +52,20 @@ Planned:
 - **Dark code and terminal panels.**
 - **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is already always on.
 
-Not in scope: components and their behaviour. Generic components and the token
-types they need belong in
-[rune-kit-extended](https://github.com/projectious-work/rune-kit-extended),
-and brand decisions belong in the brand repository.
+Not in scope: components and their behaviour, and support for a component library
+other than Rune Kit. A library such as
+[rune-kit-extended](https://github.com/projectious-work/rune-kit-extended) reads
+the module `values` itself. Brand decisions belong in the brand repository.
 
 ## How it fits together
 
 | Repository | Owns |
 |---|---|
 | [rune](https://github.com/anomalyco/rune) | The UI toolkit, Rune Kit and the base tokens |
-| [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended) | Brand-neutral components and their token types |
-| **rune-theme-projectious** (this one) | projectious.work values for both sets of tokens |
+| **rune-theme-projectious** (this one) | projectious.work values for those tokens |
 | [brand](https://github.com/projectious-work/brand) | The brand itself: the source of every value |
 
-The theme may depend on `rune-kit-extended`, never the reverse. See
+The theme depends on Rune and on nothing else. See
 [Architecture](docs-site/content/docs/architecture.md).
 
 ## Documentation

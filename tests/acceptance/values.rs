@@ -131,8 +131,6 @@ fn tfn_011_every_other_value_is_runes_own_derivation() {
                 "metrics.field",
                 "metrics.hour_cycle",
                 "metrics.touch_controls",
-                // Holds the layers of extended-values (EXV-005) and chart-colours (CHC-001).
-                "extensions",
             ]
             .contains(&path)
     };

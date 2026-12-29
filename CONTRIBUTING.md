@@ -9,7 +9,7 @@ Contributions are welcome. For anything larger than a small fix, open an
 |---|---|
 | How a brand value maps to a Rune token | This one |
 | A new or different brand colour, size or font | [brand](https://github.com/projectious-work/brand) |
-| A generic component, or a token type it needs | [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended) |
+| A component that Rune Kit does not have | [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended) |
 | A bug in Rune or Rune Kit | [rune](https://github.com/anomalyco/rune) |
 
 ## Set up
