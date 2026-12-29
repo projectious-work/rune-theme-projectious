@@ -36,6 +36,7 @@ page, text and accent colours.
 | Shadows 1 to 3, with an edge from the palette | `elevation` |
 | Durations 100, 200 and 300 ms, ease-out | `motion` |
 | Control heights 32, 40 and 48; 20 and 24 are proposals | `metrics.button`, `metrics.icon_button`, `metrics.field` |
+| Spacing steps 4, 8, 12 and 16 | `metrics.accordion`, `metrics.badge`, `metrics.callout`, `metrics.checkbox_metrics`, `metrics.dialog`, `metrics.field`, `metrics.keybind`, `metrics.menu`, `metrics.segmented`, `metrics.text_area` |
 | Plus Jakarta Sans, Source Sans 3, IBM Plex Mono | `ty`, with `FONTS` and `FAMILIES` |
 | Tabler icons | `glyph`, the signs in Rune's controls; the module `icons` has more |
 
@@ -124,6 +125,11 @@ and folding sections use Rune's springs with the brand's durations.
 
 **Not mapped yet.** The `Kit` has no field for code and terminal panels, which
 are planned with RM-3.
+
+**Fixed distances.** Fields, badges, checkboxes, callouts, menus, dialogs and
+some more components have the brand's spacing steps. Rows of menus and lists, tabs,
+tables, calendars and standard badges keep Rune's own distances, because Rune has
+no setting for them.
 
 **Chart colours.** The brand allows three series in its own colours; `values.charts`
 has five others.
