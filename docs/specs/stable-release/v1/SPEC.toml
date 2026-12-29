@@ -1,0 +1,28 @@
+slug = "stable-release"
+kind = "feature"
+version = 1
+status = "draft"
+basis = ["rune-theme-architecture@v4"]
+roadmap = ["RM-8"]
+decisions = ["ADR-0003"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "No module is added or removed."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "A release is made as before; this contract says what it promises."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications that use version 0.x keep working with it."
+costs = false
+
+[[view]]
+kind = "screen"
+none = "The theme looks the same; the promises are text in the documentation and in the changelog."

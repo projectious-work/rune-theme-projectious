@@ -1,0 +1,39 @@
+slug = "rune-theme-projectious"
+kind = "concept"
+version = 4
+status = "draft"
+supersedes = "rune-theme-projectious@v3"
+basis = []
+roadmap = ["RM-1", "RM-2", "RM-3", "RM-4", "RM-5", "RM-6", "RM-7", "RM-8", "RM-9", "RM-10", "RM-11", "RM-12"]
+decisions = ["ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = true
+module = "The parts of the crate are the subject of the architecture."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications change nothing."
+costs = false
+
+[[view]]
+kind = "context"
+title = "The theme and what it talks to"
+file = "diagrams/context.toml"
+caption = "The theme uses Rune only; other component libraries come to it, not the other way round"
+alt = "An application takes its theme from the theme crate and draws with Rune. A component library reads the brand's values from the theme and builds on Rune. The theme builds on Rune and takes its values from a release of the brand."
+
+[[view]]
+kind = "container"
+title = "What the theme consists of"
+file = "diagrams/containers.toml"
+caption = "One crate gives values to Rune's components and plain values to everyone else"
+alt = "The brand release feeds the theme crate. Inside it are the values for Rune's components and the public values. An application uses the first, a component library the second. The gallery shows both."
