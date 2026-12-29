@@ -573,12 +573,12 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.accordion"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.badge"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.button"
@@ -588,7 +588,7 @@ rule = "the brand's control heights, with two smaller steps"
 [[value]]
 path = "metrics.callout"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.checkbox"
@@ -598,12 +598,12 @@ rule = "checked in c.bg_accent with a mark in c.submit_icon"
 [[value]]
 path = "metrics.checkbox_metrics"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.dialog"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.disclosure_header_height"
@@ -618,7 +618,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.field"
 origin = "derived"
-rule = "FieldMetrics::kit with the brand's control heights and the width and offset of focusRing"
+rule = "FieldMetrics::kit with the brand's control heights, a spacing step for the padding, and the width and offset of the focus ring"
 
 [[value]]
 path = "metrics.fill_fields"
@@ -658,12 +658,12 @@ rule = "Kit::increased_contrast while KitEnv asks for it"
 [[value]]
 path = "metrics.keybind"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.menu"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.popover"
@@ -698,7 +698,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.segmented"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.segmented_look"
@@ -733,7 +733,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.text_area"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
 
 [[value]]
 path = "metrics.text_area_min_height"
@@ -1030,6 +1030,12 @@ target = "code and terminal panels"
 appearances = ["light"]
 reason = "Rune's Kit has no field for code and terminal colours"
 effect = "In Light, code and terminal panels are light, where the brand shows them dark."
+
+[[deviation]]
+target = "distances inside Rune's components"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's Kit has no spacing scale; many distances are fixed numbers in Rune's components"
+effect = "Rows of menus and lists, tabs, tables, calendars and standard badges keep distances that are not steps of the brand, such as 6 or 10."
 
 [[deviation]]
 target = "elevation.*"

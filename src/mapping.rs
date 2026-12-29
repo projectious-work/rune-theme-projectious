@@ -5,8 +5,10 @@
 
 use rune::{Anim, Color, Curve, Easing, Family, Shadow, Spring, TextStyle};
 use rune_kit::{
-    ButtonMetrics, BySize, CheckboxColors, FieldMetrics, FocusRingMetrics, IconButtonMetrics, Kit,
-    Motion, PaletteFocus, PaletteSeed, StateColors,
+    AccordionMetrics, BadgeMetrics, ButtonMetrics, BySize, CalloutMetrics, CheckboxColors,
+    CheckboxMetrics, DialogMetrics, FieldMetrics, FocusRingMetrics, IconButtonMetrics,
+    KeybindMetrics, Kit, MenuMetrics, Motion, PaletteFocus, PaletteSeed, SegmentedMetrics,
+    StateColors, TextAreaMetrics,
 };
 
 use crate::appearance::Appearance;
@@ -50,6 +52,7 @@ pub(crate) fn kit(appearance: Appearance) -> Kit {
     motion(&mut kit);
     controls(&mut kit);
     focus_ring(&mut kit);
+    distances(&mut kit);
     elevation(&mut kit);
     glyphs(&mut kit);
     kit
@@ -299,6 +302,61 @@ fn focus_ring(kit: &mut Kit) {
         focus_width: brand::FOCUS_RING_WIDTH,
         focus_offset: brand::FOCUS_RING_OFFSET,
         ..FieldMetrics::kit(kit)
+    });
+}
+
+/// The brand's spacing steps for each padding and gap that Rune lets a theme set. The rest of each
+/// group follows the palette, type and radii of `kit`: call this again when they change.
+pub(crate) fn distances(kit: &mut Kit) {
+    let [tight, small, control, regular, ..] = brand::SPACING;
+    let field = kit.metrics.field.unwrap_or_else(|| FieldMetrics::kit(kit));
+    kit.metrics.field = Some(FieldMetrics {
+        padding_x: control,
+        ..field
+    });
+    kit.metrics.text_area = Some(TextAreaMetrics {
+        padding: control,
+        ..TextAreaMetrics::kit(kit)
+    });
+    kit.metrics.badge = Some(BadgeMetrics {
+        padding_x: small,
+        ..BadgeMetrics::kit(kit)
+    });
+    kit.metrics.checkbox_metrics = Some(CheckboxMetrics {
+        gap: small,
+        ..CheckboxMetrics::kit(kit)
+    });
+    kit.metrics.callout = Some(CalloutMetrics {
+        padding_x: control,
+        padding_y: small,
+        gap: small,
+        ..CalloutMetrics::kit(kit)
+    });
+    kit.metrics.menu = Some(MenuMetrics {
+        padding: tight,
+        separator_above: tight,
+        separator_below: tight,
+        standard_padding: tight,
+        standard_separator_above: tight,
+        standard_separator_below: tight,
+        ..MenuMetrics::kit(kit)
+    });
+    kit.metrics.dialog = Some(DialogMetrics {
+        padding: regular,
+        ..DialogMetrics::kit(kit)
+    });
+    kit.metrics.accordion = Some(AccordionMetrics {
+        header_padding_x: control,
+        header_padding_y: small,
+        ..AccordionMetrics::kit(kit)
+    });
+    kit.metrics.segmented = Some(SegmentedMetrics {
+        padding_x: control,
+        ..SegmentedMetrics::kit(kit)
+    });
+    kit.metrics.keybind = Some(KeybindMetrics {
+        padding_x: tight,
+        ..KeybindMetrics::kit(kit)
     });
 }
 

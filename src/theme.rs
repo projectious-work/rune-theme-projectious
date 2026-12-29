@@ -50,6 +50,7 @@ impl ThemeOptions {
             .with_touch_controls(env.touch_controls);
         if env.increased_contrast {
             let mut kit = kit.increased_contrast();
+            mapping::distances(&mut kit);
             mapping::elevation(&mut kit);
             kit
         } else {

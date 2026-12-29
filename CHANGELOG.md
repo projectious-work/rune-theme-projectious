@@ -42,6 +42,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   were orange (`theme-foundation@v6`).
 - Source Sans 3 and IBM Plex Mono are the complete original files, with their correct license texts. An application
   that includes `FONTS` grows by 176 KB. `FAMILIES` names the new files.
+- Components have the brand's distances where Rune lets a theme set them (`component-spacing@v1`):
+  12 from the edge to the text in fields and text areas, 8 at the sides of compact badges and
+  between a checkbox and its label, 8 above and below the text of callouts, and 4 around the
+  entries of compact menus. A distance that you set on a component stays.
 - Company standards v5.0.0. `scripts/check.sh` prints how much each check covered and
   fails if it found nothing to check.
 

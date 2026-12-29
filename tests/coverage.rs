@@ -134,6 +134,20 @@ fn icon(path: &str) -> Option<String> {
     Some(constant.to_ascii_lowercase().replace('_', "-"))
 }
 
+fn spacing() -> Table {
+    common::toml("docs/specs/component-spacing/v1/interfaces.toml")
+}
+
+/// The rule that `component-spacing@v1` gives the group at `path`, if it has distances (SPA-005).
+fn spacing_rule(path: &str) -> Option<String> {
+    let spacing = spacing();
+    let mut groups = list(&spacing, "distance").into_iter();
+    groups.find(|field| string(field, "group") == path)?;
+    let coverage = spacing["coverage"].as_table().unwrap();
+    let is_field = string(coverage, "field_rule_for") == path;
+    Some(string(coverage, if is_field { "field_rule" } else { "rule" }).to_owned())
+}
+
 /// Origin and token or rule of a path, as the specification decides them.
 fn expected_origin(path: &str, brand: &[&Table]) -> Table {
     let mut entry = Table::new();
@@ -164,10 +178,11 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
         return entry;
     }
     set("origin", "derived".into());
+    if let Some(rule) = spacing_rule(path) {
+        set("rule", rule.into());
+        return entry;
+    }
     let rule = match path {
-        "metrics.field" => {
-            "FieldMetrics::kit with the brand's control heights and the width and offset of focusRing"
-        }
         "metrics.hour_cycle" | "metrics.touch_controls" => "KitEnv",
         "metrics.increased_contrast" => "Kit::increased_contrast while KitEnv asks for it",
         "metrics.button" | "metrics.icon_button" => {
@@ -215,6 +230,12 @@ fn expected_deviations() -> Vec<Table> {
     deviations.retain(|deviation| string(deviation, "target") != "glyph.*");
     for deviation in &mut deviations {
         deviation.entry("appearances").or_insert_with(all);
+    }
+
+    for deviation in list(&spacing(), "deviation") {
+        let mut deviation = without_effect(deviation);
+        deviation.remove("requirements");
+        deviations.push(deviation);
     }
 
     let reasons = coverage["contrast_reasons"].as_table().unwrap();
