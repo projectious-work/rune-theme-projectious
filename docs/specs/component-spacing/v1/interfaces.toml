@@ -1,0 +1,190 @@
+# Everything component-spacing@v1 makes observable.
+catalog_version = 1
+
+# Distances in Kit::metrics that the theme sets. step counts from 1; rune is Rune's own value at revision 6e57ad7, for
+# comparison only.
+
+[[distance]]
+group = "metrics.field"
+field = "padding_x"
+step = 3
+value = 12.0
+rune = 8.0
+where = "text fields, number fields and comboboxes"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.text_area"
+field = "padding"
+step = 3
+value = 12.0
+rune = 8.0
+where = "text areas, on all sides"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.badge"
+field = "padding_x"
+step = 2
+value = 8.0
+rune = 4.0
+where = "compact badges"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.checkbox_metrics"
+field = "gap"
+step = 2
+value = 8.0
+rune = 12.0
+where = "between the box and its text"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.callout"
+field = "padding_x"
+step = 3
+value = 12.0
+rune = 12.0
+where = "messages"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.callout"
+field = "padding_y"
+step = 2
+value = 8.0
+rune = 10.0
+where = "messages"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.callout"
+field = "gap"
+step = 2
+value = 8.0
+rune = 10.0
+where = "between icon and text of messages"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.menu"
+field = "padding"
+step = 1
+value = 4.0
+rune = 2.0
+where = "compact menus"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.menu"
+field = "separator_above"
+step = 1
+value = 4.0
+rune = 2.0
+where = "compact menus"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.menu"
+field = "separator_below"
+step = 1
+value = 4.0
+rune = 2.0
+where = "compact menus"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.menu"
+field = "standard_padding"
+step = 1
+value = 4.0
+rune = 4.0
+where = "standard menus"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.menu"
+field = "standard_separator_above"
+step = 1
+value = 4.0
+rune = 4.0
+where = "standard menus"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.menu"
+field = "standard_separator_below"
+step = 1
+value = 4.0
+rune = 4.0
+where = "standard menus"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.dialog"
+field = "padding"
+step = 4
+value = 16.0
+rune = 16.0
+where = "dialogs"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.accordion"
+field = "header_padding_x"
+step = 3
+value = 12.0
+rune = 12.0
+where = "headers of folding sections"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.accordion"
+field = "header_padding_y"
+step = 2
+value = 8.0
+rune = 8.0
+where = "headers of folding sections"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.segmented"
+field = "padding_x"
+step = 3
+value = 12.0
+rune = 12.0
+where = "segmented controls"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+[[distance]]
+group = "metrics.keybind"
+field = "padding_x"
+step = 1
+value = 4.0
+rune = 4.0
+where = "keyboard shortcuts"
+requirements = ["SPA-001", "SPA-002", "SPA-003"]
+
+# Paddings and gaps in Kit::metrics that keep Rune's 0 (SPA-002, SPA-007).
+[zero]
+fields = ["metrics.accordion.gap", "metrics.checkbox_metrics.text_gap", "metrics.segmented.inset", "metrics.segmented.gap"]
+requirements = ["SPA-002", "SPA-007"]
+
+[coverage]
+origin = "derived"
+rule = "the brand's spacing steps for its distances, the rest from Rune's own function kit of this group"
+field_rule = "FieldMetrics::kit with the brand's control heights, a spacing step for the padding, and the width and offset of the focus ring"
+field_rule_for = "metrics.field"
+requirements = ["SPA-005"]
+
+[[deviation]]
+target = "distances inside Rune's components"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's Kit has no spacing scale; many distances are fixed numbers in Rune's components"
+effect = "Rows of menus and lists, tabs, tables, calendars and standard badges keep distances that are not steps of the brand, such as 6 or 10."
+requirements = ["SPA-006"]
+
+[documentation]
+pages = ["docs-site/content/docs/token-mapping.md"]
+requirements = ["SPA-006"]
