@@ -33,6 +33,11 @@ fn coverage() -> Table {
         ("deviation", &["target", "against"]),
     ] {
         let entries = coverage[list].as_array_mut().unwrap();
+        // `tests/panels.rs` checks the colours of panels.
+        entries.retain(|entry| {
+            let path = entry.get("path").and_then(Value::as_str);
+            !path.is_some_and(|path| path.starts_with("code."))
+        });
         entries.retain(|entry| !keys.iter().any(|key| is_public_value(entry.get(key))));
     }
     coverage

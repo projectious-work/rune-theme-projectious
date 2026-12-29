@@ -25,6 +25,13 @@ pub(crate) struct Drops {
     pub(crate) deep: [f32; 3],
 }
 
+/// One colour of a code or terminal panel, dark and light, as `0xRRGGBB` in sRGB.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Tones {
+    pub(crate) dark: u32,
+    pub(crate) light: u32,
+}
+
 /// `surfaces[token=--color-bg].light`
 /// `surfaces[token=--color-bg].navy`
 /// `surfaces[token=--color-bg].deep`
@@ -315,6 +322,22 @@ pub(crate) const LEVEL_DIALOG: Shades = Shades {
     deep: 0x2e4b68,
 };
 
+/// `core[name=Accent Solid].hex`
+/// `core[name=Accent].hex`
+pub(crate) const ACCENT_FILL: Shades = Shades {
+    light: 0xcc4528,
+    navy: 0xe05232,
+    deep: 0xe05232,
+};
+
+/// `surfaces[token=--color-surface].light`
+/// `surfaces[token=--color-bg].deep`
+pub(crate) const ON_ACCENT_FILL: Shades = Shades {
+    light: 0xffffff,
+    navy: 0x0e1720,
+    deep: 0x0e1720,
+};
+
 /// Opacity of the light edge:
 /// `elevationAppearances.light.rims.2`
 /// `elevationAppearances.navy.rims.2`
@@ -453,3 +476,180 @@ pub(crate) const CHART_LOSS: Shades = Shades {
     navy: 0xee3774,
     deep: 0xee3774,
 };
+
+/// `syntaxScopes.surface`
+/// `syntaxLight.surface`
+pub(crate) const CODE_SURFACE: Tones = Tones {
+    dark: 0x131e2b,
+    light: 0xf4f5f7,
+};
+
+/// `syntax[token=Plain].hex`
+/// `syntaxLight.roles[role=Plain].hex`
+pub(crate) const CODE_PLAIN: Tones = Tones {
+    dark: 0xc5daf0,
+    light: 0x0f1c2e,
+};
+
+/// `syntax[token=Keywords].hex`
+/// `syntaxLight.roles[role=Keywords].hex`
+pub(crate) const CODE_KEYWORD: Tones = Tones {
+    dark: 0xd491b4,
+    light: 0xc2117f,
+};
+
+/// `syntax[token=Types and classes].hex`
+/// `syntaxLight.roles[role=Types and classes].hex`
+pub(crate) const CODE_TYPE: Tones = Tones {
+    dark: 0x6cc090,
+    light: 0x08804e,
+};
+
+/// `syntax[token=Functions].hex`
+/// `syntaxLight.roles[role=Functions].hex`
+pub(crate) const CODE_FUNCTION: Tones = Tones {
+    dark: 0x8aacc8,
+    light: 0x1668d8,
+};
+
+/// `syntax[token=Strings].hex`
+/// `syntaxLight.roles[role=Strings].hex`
+pub(crate) const CODE_STRING: Tones = Tones {
+    dark: 0xea7558,
+    light: 0xc94208,
+};
+
+/// `syntax[token=Numbers].hex`
+/// `syntaxLight.roles[role=Numbers].hex`
+pub(crate) const CODE_NUMBER: Tones = Tones {
+    dark: 0xe0a92a,
+    light: 0x94620a,
+};
+
+/// `syntax[token=Operators].hex`
+/// `syntaxLight.roles[role=Operators].hex`
+pub(crate) const CODE_OPERATOR: Tones = Tones {
+    dark: 0x97a8b8,
+    light: 0x54697f,
+};
+
+/// `syntax[token=Comments].hex`
+/// `syntaxLight.roles[role=Comments].hex`
+pub(crate) const CODE_COMMENT: Tones = Tones {
+    dark: 0x7d90a3,
+    light: 0x5e7082,
+};
+
+/// `terminal.surface`
+/// `terminalLight.surface`
+pub(crate) const TERMINAL_SURFACE: Tones = Tones {
+    dark: 0x0e1720,
+    light: 0xf4f5f7,
+};
+
+/// `terminal.chrome[role=Foreground].hex`
+/// `terminalLight.chrome.foreground`
+pub(crate) const TERMINAL_TEXT: Tones = Tones {
+    dark: 0xc5daf0,
+    light: 0x142438,
+};
+
+/// `terminal.ansi.1.normal`
+/// `terminal.ansi.2.normal`
+/// `terminal.ansi.3.normal`
+/// `terminal.ansi.4.normal`
+/// `terminal.ansi.5.normal`
+/// `terminal.ansi.6.normal`
+/// `terminal.ansi.7.normal`
+/// `terminal.ansi.8.normal`
+/// `terminal.ansi.1.bright`
+/// `terminal.ansi.2.bright`
+/// `terminal.ansi.3.bright`
+/// `terminal.ansi.4.bright`
+/// `terminal.ansi.5.bright`
+/// `terminal.ansi.6.bright`
+/// `terminal.ansi.7.bright`
+/// `terminal.ansi.8.bright`
+/// `terminalLight.ansi.1.hex`
+/// `terminalLight.ansi.2.hex`
+/// `terminalLight.ansi.3.hex`
+/// `terminalLight.ansi.4.hex`
+/// `terminalLight.ansi.5.hex`
+/// `terminalLight.ansi.6.hex`
+/// `terminalLight.ansi.7.hex`
+/// `terminalLight.ansi.8.hex`
+/// `terminalLight.ansi.9.hex`
+/// `terminalLight.ansi.10.hex`
+/// `terminalLight.ansi.11.hex`
+/// `terminalLight.ansi.12.hex`
+/// `terminalLight.ansi.13.hex`
+/// `terminalLight.ansi.14.hex`
+/// `terminalLight.ansi.15.hex`
+/// `terminalLight.ansi.16.hex`
+#[cfg(feature = "terminal")]
+pub(crate) const TERMINAL_COLOURS: [Tones; 16] = [
+    Tones {
+        dark: 0x0e1720,
+        light: 0x1e2b38,
+    },
+    Tones {
+        dark: 0xe55b5b,
+        light: 0xb8352f,
+    },
+    Tones {
+        dark: 0x3f9d74,
+        light: 0x276754,
+    },
+    Tones {
+        dark: 0xc08a1e,
+        light: 0x8b6508,
+    },
+    Tones {
+        dark: 0x6289b3,
+        light: 0x3a5a82,
+    },
+    Tones {
+        dark: 0xbd6d96,
+        light: 0x8a3f6e,
+    },
+    Tones {
+        dark: 0x3f97a3,
+        light: 0x1c6b6b,
+    },
+    Tones {
+        dark: 0x97a8b8,
+        light: 0x546a82,
+    },
+    Tones {
+        dark: 0x2e4b68,
+        light: 0x4a5e74,
+    },
+    Tones {
+        dark: 0xf08b80,
+        light: 0xa8261c,
+    },
+    Tones {
+        dark: 0x6cc090,
+        light: 0x1f7a52,
+    },
+    Tones {
+        dark: 0xe0a92a,
+        light: 0x6f5106,
+    },
+    Tones {
+        dark: 0x8aacc8,
+        light: 0x1d3352,
+    },
+    Tones {
+        dark: 0xd491b4,
+        light: 0x752f5c,
+    },
+    Tones {
+        dark: 0x74c0c9,
+        light: 0x125555,
+    },
+    Tones {
+        dark: 0xc5daf0,
+        light: 0x142438,
+    },
+];

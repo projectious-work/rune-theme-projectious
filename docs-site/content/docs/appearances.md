@@ -26,10 +26,19 @@ Values from brand release v4.3.0:
 | Border | `#cdd0d5` | `#2e4b68` | `#263f5a` |
 
 The identity accent is `#e05232`. White text on a filled control uses the
-darker accent-solid `#cc4528`, which has enough contrast.
+darker accent-solid `#cc4528`, which has enough contrast. An accent badge in the dark
+appearances has near-black text on the accent itself.
 
 The [brand token file](https://github.com/projectious-work/brand/blob/v4.3.0/src/data/brand.yaml)
 is the authority if a value here differs.
+
+## Code and terminal panels
+
+Code and terminal output stand on dark panels in every appearance, as the brand asks:
+`#131e2b` for code and `#0e1720` for a terminal. The brand's light version has the
+surface `#f4f5f7`. The application chooses it, for example for print; a panel does not
+follow the appearance. [Getting started](/docs/getting-started.md#show-code-and-terminal-output)
+shows how to use them.
 
 ## Choosing an appearance
 

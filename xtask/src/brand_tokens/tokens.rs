@@ -670,6 +670,44 @@ pub(crate) const PUBLIC_TOKENS: &[Token] = &[
     },
 ];
 
+/// Colours that `base-components@v1` adds or puts in the place of one of [`TOKENS`].
+pub(crate) const FILL_TOKENS: &[Token] = &[
+    Token {
+        name: "ACCENT_FILL",
+        places: Places::Colours([
+            Place {
+                source: "core[name=Accent Solid].hex",
+                export: "color.accentSolid",
+            },
+            Place {
+                source: "core[name=Accent].hex",
+                export: "color.accent",
+            },
+            Place {
+                source: "core[name=Accent].hex",
+                export: "color.accent",
+            },
+        ]),
+    },
+    Token {
+        name: "ON_ACCENT_FILL",
+        places: Places::Colours([
+            Place {
+                source: "surfaces[token=--color-surface].light",
+                export: "surface.surface.light",
+            },
+            Place {
+                source: "surfaces[token=--color-bg].deep",
+                export: "surface.bg.deep",
+            },
+            Place {
+                source: "surfaces[token=--color-bg].deep",
+                export: "surface.bg.deep",
+            },
+        ]),
+    },
+];
+
 /// The numbers that no `Kit` field holds.
 pub(crate) const PUBLIC_LISTS: &[List] = &[
     List {

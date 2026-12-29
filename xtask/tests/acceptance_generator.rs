@@ -308,7 +308,11 @@ fn yaml_parent<'a, 'p>(document: &'a mut Yaml, path: &'p str) -> (&'a mut Yaml, 
     let mut node = document;
     for step in parents.split('.') {
         let Some((key, select)) = step.split_once('[') else {
-            node = yaml_member(node, step);
+            node = match node {
+                // Entries of a list count from 1.
+                Yaml::Array(list) => &mut list[step.parse::<usize>().expect("a list index") - 1],
+                map => yaml_member(map, step),
+            };
             continue;
         };
         let (name, value) = select
@@ -409,7 +413,8 @@ impl Token {
     }
 }
 
-fn tokens() -> Vec<Token> {
+/// The values of `theme-foundation`, which the generator reads before the supplement.
+fn foundation_tokens() -> Vec<Token> {
     let path = repository().join("docs/specs/theme-foundation/v8/fixtures/brand-values.toml");
     let fixture: Table =
         toml::from_str(&fs::read_to_string(path).expect("read fixture")).expect("fixture");
@@ -452,6 +457,39 @@ fn tokens() -> Vec<Token> {
         }
     }
     assert!(tokens.len() > 50, "the fixture names the brand values");
+    tokens
+}
+
+/// The values of `theme-foundation` and those that `base-components@v1` reads after them (TFN-034,
+/// BCO-010).
+fn tokens() -> Vec<Token> {
+    let mut tokens = foundation_tokens();
+    let path = repository().join("docs/specs/base-components/v1/fixtures/brand-values.toml");
+    let fixture: Table =
+        toml::from_str(&fs::read_to_string(path).expect("read fixture")).expect("fixture");
+    let mut add = |place: &Value| {
+        let text = |key: &str| place[key].as_str().expect("a path").to_owned();
+        tokens.push(Token {
+            kind: "colour",
+            source: text("source"),
+            export: text("export"),
+        });
+    };
+    for entry in entries(&fixture, "brand") {
+        for appearance in ["light", "navy", "deep"] {
+            add(&entry[appearance]);
+        }
+    }
+    for entry in entries(&fixture, "tones") {
+        for tone in ["dark", "light"] {
+            entry[tone]
+                .as_array()
+                .expect("a list")
+                .iter()
+                .for_each(&mut add);
+        }
+    }
+    assert!(tokens.len() > 100, "the fixtures name the brand values");
     tokens
 }
 
@@ -641,8 +679,9 @@ fn tfn_025_f4_4_a_removed_token_that_the_fixture_does_not_name_is_ignored() {
         let Yaml::Hash(map) = yaml else {
             panic!("brand.yaml is a map")
         };
-        // brand-values reads "breakpoints" and "spacing" (BVA-006).
-        for key in ["terminal", "syntax", "terminalLight", "syntaxLight"] {
+        // brand-values reads "breakpoints" and "spacing" (BVA-006), base-components the colours of
+        // code and terminals (BCO-010).
+        for key in ["tags", "terminology"] {
             map.remove(&Yaml::String(key.into())).expect("a section");
         }
         remove_yaml(yaml, "core[name=Primary].hex");
@@ -1344,7 +1383,7 @@ fn tfn_024_only_the_first_cause_in_the_order_of_work_is_reported() {
         supplement_entry(table, "control-height.regular").remove("value");
     });
     workspace.assert_input_error(&invalid_supplement("control-height.regular"));
-    let last = tokens().pop().expect("a token");
+    let last = foundation_tokens().pop().expect("a token");
     workspace.edit_json(|json| remove_json(json, &last.export));
     workspace.assert_input_error(&last.invalid(JSON));
     workspace.remove(JSON);

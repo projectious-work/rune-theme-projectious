@@ -412,7 +412,13 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
     assert_icons(&pages.join("icons"));
     assert_values(&pages.join("values"));
     assert_unregistered_fonts(&page("struct.UnregisteredFonts.html"));
-    for name in ["Appearance", "AppearanceChoice", "ThemeOptions"] {
+    for name in [
+        "Appearance",
+        "AppearanceChoice",
+        "Panel",
+        "PanelTone",
+        "ThemeOptions",
+    ] {
         let kind = if name == "ThemeOptions" {
             "struct"
         } else {
@@ -446,8 +452,9 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
     (items, modules)
 }
 
-/// The items of this contract and those that `icons@v1`, `brand-values@v1` and `font-registration@v1`
-/// add (TFN-034).
+/// The items of this contract and those that `icons@v1`, `brand-values@v1`, `font-registration@v1` and
+/// `base-components@v1` add (TFN-034). This build is without the feature `terminal`, so it has no
+/// `ansi_palette`.
 fn assert_no_other_items(pages: &Path, index: &str) {
     let (items, modules) = items(pages);
     assert_eq!(
@@ -461,7 +468,10 @@ fn assert_no_other_items(pages: &Path, index: &str) {
         "constant.TABLER_RELEASE",
         "enum.Appearance",
         "enum.AppearanceChoice",
+        "enum.Panel",
+        "enum.PanelTone",
         "fn.register_fonts",
+        "fn.syntax_theme",
         "struct.ThemeOptions",
         "struct.UnregisteredFonts",
     ];

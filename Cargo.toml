@@ -35,6 +35,10 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[features]
+# The brand's terminal palette, for Rune's log views.
+terminal = ["rune-kit/ansi-log"]
+
 [dependencies]
 # Colours, the window's colour scheme and the blend mode.
 rune = { workspace = true }
@@ -45,8 +49,8 @@ rune-kit = { workspace = true }
 # Rune with its default features: the headless runtime for tests, and windows for the examples. `woff2`
 # reads the brand's fonts.
 rune = { workspace = true, features = ["default", "woff2"] }
-# Rune's menu, whose distances the tests measure.
-rune-kit = { workspace = true, features = ["menu"] }
+# Rune's menu, whose distances the tests measure, and Markdown for an example in the documentation.
+rune-kit = { workspace = true, features = ["markdown", "menu"] }
 # Reads the brand's token export in tests.
 serde_json = "1.0"
 # Reads the coverage list, the fixtures and the specification catalogues in tests.

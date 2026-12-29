@@ -117,7 +117,8 @@ fn tfn_001_the_workspace_is_the_theme_crate_and_xtask() {
     );
     assert_eq!(
         theme["features"],
-        serde_json::json!({}),
+        // BCO-007.
+        serde_json::json!({ "terminal": ["rune-kit/ansi-log"] }),
         "the theme has no Cargo feature (RTA-015)"
     );
     let targets = |package: &Json, kind: &str| -> Vec<String> {
@@ -208,6 +209,11 @@ fn tfn_031_f6_3_compatibility_record_has_exactly_the_specified_content() {
     let mut expected = interfaces()["compatibility"].clone();
     // The architecture removed this key (RTA-044).
     let combination = expected["combination"][0].as_table_mut();
-    combination.expect("a table").remove("extended");
+    let combination = combination.expect("a table");
+    combination.remove("extended");
+    // BCO-016.
+    let own = table("docs/specs/base-components/v1/interfaces.toml");
+    let features = own["compatibility"]["features"].clone();
+    combination.insert("features".to_owned(), features);
     assert_eq!(Value::Table(table("compatibility.toml")), expected);
 }
