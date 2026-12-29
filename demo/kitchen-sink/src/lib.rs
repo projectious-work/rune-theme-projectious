@@ -5,15 +5,18 @@
 
 pub mod copying;
 pub mod explorer;
+#[cfg(test)]
+mod families;
+pub mod looks;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod measure;
 pub mod pages;
+pub mod pose;
 mod stories;
 
 use std::collections::{HashMap, HashSet};
 
 use rune::{AppSpec, Cx, El, TextEdit, col};
-use rune_kit::Kit;
 
 pub struct G {
     pub story: &'static str,
@@ -80,12 +83,16 @@ pub struct G {
     pub images: stories::images::ImageDemo,
     /// Rune's neutral look instead of the theme, to compare.
     pub neutral: bool,
+    /// Every look side by side instead of the chosen one.
+    pub compare: bool,
+    pub settings: looks::Settings,
     /// State of the stories in `stories/more.rs`.
     pub more: stories::more::More,
     /// A copy as HTML or Markdown on its way to the clipboard.
     pub copying: Option<copying::Pending>,
     /// State of the screens in `stories/screens.rs`.
     pub screens: stories::screens::Screens,
+    pub states: stories::states::States,
     pub colours: stories::colours::Colours,
     /// Short messages in the corner of the window.
     pub notes: stories::notes::Notes,
@@ -148,6 +155,11 @@ fn init() -> G {
     s.open = args("open").next();
     s.on.extend(args("on"));
     s
+}
+
+/// Whether the command line has this word.
+fn flag(name: &str) -> bool {
+    rune::extra_args().iter().any(|a| a == name)
 }
 
 fn state() -> G {
@@ -217,10 +229,13 @@ fn state() -> G {
         diff_scroll: stories::scroll_bars_diff(),
         diff_comment: None,
         images: stories::images::ImageDemo::default(),
-        neutral: rune::extra_args().iter().any(|a| a == "neutral"),
+        neutral: flag("neutral"),
+        compare: flag("compare"),
+        settings: looks::Settings { contrast: flag("contrast") },
         more: Default::default(),
         copying: None,
         screens: Default::default(),
+        states: Default::default(),
         colours: Default::default(),
         notes: Default::default(),
         #[cfg(not(target_arch = "wasm32"))]
@@ -316,32 +331,6 @@ pub(crate) fn checkbox_checked() -> HashSet<String> {
         .collect()
 }
 
-/// The theme's `Kit` for the chosen appearance, or Rune's neutral one. The stories need a `'static`
-/// one, so each combination is built once and kept.
-pub fn kit(s: &G, dark: bool, contrast: bool) -> &'static Kit {
-    type Key = (bool, explorer::Appearance, bool, bool, bool);
-    thread_local! {
-        static MADE: std::cell::RefCell<Vec<(Key, &'static Kit)>> = const { std::cell::RefCell::new(Vec::new()) };
-    }
-    let srgb = rune::theme::blends_srgb();
-    let key = (s.neutral, s.appearance, dark, contrast, srgb);
-    MADE.with_borrow_mut(|made| {
-        if let Some((_, kit)) = made.iter().find(|(from, _)| *from == key) {
-            return *kit;
-        }
-        let kit = if s.neutral {
-            let kit = Kit::neutral(dark);
-            if contrast { kit.increased_contrast() } else { kit }
-        } else {
-            let env = rune_kit::KitEnv::new(dark).srgb_blend(srgb).increased_contrast(contrast);
-            rune_theme_projectious::ThemeOptions::new().with_appearance(s.appearance.choice()).kit(&env)
-        };
-        let kit: &'static Kit = Box::leak(Box::new(kit));
-        made.push((key, kit));
-        kit
-    })
-}
-
 fn view(s: &G, cx: &mut Cx<G>) -> El {
     #[cfg(not(target_arch = "wasm32"))]
     measure::page(s.story, cx.window_size());
@@ -351,7 +340,8 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
         cx.reduced_motion(false);
     }
     let dark = s.appearance.is_dark(cx.system_dark());
-    let k = kit(s, dark, cx.system_increased_contrast());
+    let contrast = cx.system_increased_contrast();
+    let k = looks::window(s, dark, contrast);
     if s.story == "rune-tooltip--help-arrow" {
         cx.help_look(
             rune_kit::TooltipStyle::from_kit(k, rune_kit::TooltipAppearance::Compact)
@@ -362,7 +352,7 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
     }
     let mut overlays = Vec::new();
     let frame = if s.explorer {
-        let frame = explorer::view(s, cx, k, dark, &mut overlays);
+        let frame = explorer::view(s, cx, k, dark, looks::effective(s, contrast), &mut overlays);
         stories::field_menu::mount_live_field_menu(s, k, &mut overlays);
         stories::popup_menu::mount_live_popup_menu(s, k, &mut overlays);
         frame
@@ -386,6 +376,7 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
                 .child(body)
         }
     };
+    stories::states::panels(s, cx, &mut overlays);
     stories::notes::layer(s, k, &mut overlays);
     if s.knobs.open {
         let kst = if dark { rune_knobs::Style::dark() } else { rune_knobs::Style::light() };
@@ -408,7 +399,8 @@ pub fn build_app() -> rune::App<G> {
     let app = rune::App::new(AppSpec {
         scenes: stories::SCENES,
         setup: Some(|s, waker| {
-            s.images.set_waker(waker);
+            s.images.set_waker(waker.clone());
+            s.states.media.math.set_waker(waker);
             if s.explorer {
                 explorer::init_from_browser(s);
             }
@@ -422,7 +414,8 @@ pub fn build_app() -> rune::App<G> {
             #[cfg(target_arch = "wasm32")]
             let moved = false;
             let copies = copying::tick(s, tx);
-            s.notes.tick(now, tx) || moved || copies
+            let formulas = s.states.media.math.changed();
+            s.notes.tick(now, tx) || moved || copies || formulas
         }),
         fonts: rune_theme_projectious::FONTS,
         families: rune_theme_projectious::FAMILIES,
@@ -460,6 +453,9 @@ extern "C" {
 }
 
 #[cfg(test)]
+mod gallery_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -473,7 +469,7 @@ mod tests {
                 s.appearance = appearance;
                 for (id, setup) in stories::SCENES {
                     setup(&mut s);
-                    let k = kit(&s, appearance.is_dark(false), false);
+                    let k = looks::window(&s, appearance.is_dark(false), false);
                     let mut layer = Vec::new();
                     let _ = stories::render(&s, k, &mut layer);
                     assert_eq!(s.story, *id);
@@ -655,7 +651,7 @@ mod tests {
     #[test]
     fn the_measurement_visits_its_pages() {
         let mut rt = open_story("page-cards");
-        rt.update(|s, tx| measure::toggle_run(s, tx));
+        rt.update(measure::toggle_run);
         rt.frame(0.1);
         for id in measure::PAGES {
             assert_eq!(rt.state.story, id);
@@ -715,7 +711,7 @@ mod tests {
         assert_eq!(rt.state.open, None);
     }
 
-    /// Pages come to rest and draw nothing then, apart from the one that shows running work. Anything else would
+    /// Pages come to rest and draw nothing then, apart from those that show running work. Anything else would
     /// keep the graphics processor busy for nothing. The window is high enough for all examples of a page.
     /// `part` of 4, so that the parts run at the same time.
     fn come_to_rest(part: usize) {
@@ -731,7 +727,8 @@ mod tests {
             }
             let moving = rt.frame(0.016);
             let soon = rt.next_wake().is_some_and(|wait| wait.as_secs_f64() < 0.1);
-            let works = id == "page-progress";
+            // A spinner turns on these: progress, a busy row of the sidebar, a busy tab.
+            let works = ["page-progress", "page-trees", "page-tabs"].contains(&id);
             assert_eq!(moving || soon, works, "{id}: moving {moving}, next {:?}", rt.next_wake());
         }
     }

@@ -128,7 +128,7 @@ fn errors(s: &G) -> Errors {
         name: form.name.text.trim().is_empty().then_some("Enter your name."),
         email: (!email_ok).then_some("Enter an address such as ada@example.com."),
         password: (form.password.text.chars().count() < 8).then_some("Use at least 8 characters."),
-        role: s.pick.get("form-role").is_none().then_some("Choose a role."),
+        role: (!s.pick.contains_key("form-role")).then_some("Choose a role."),
         terms: (!s.is("form-terms")).then_some("Agree to the terms to continue."),
     }
 }

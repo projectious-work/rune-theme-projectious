@@ -30,7 +30,7 @@ pub(super) fn index(s: &G, k: &'static Kit, layer: &mut Vec<El>) -> El {
     col().key("index-scroll").w_full().grow(1.0).min_h(0.0).scroll(ScrollSpec { stick_bottom: false }).child(rows)
 }
 
-pub(crate) fn collect_open_overlays(s: &G, k: &Kit, layer: &mut Vec<El>) {
+pub(crate) fn collect_open_overlays(s: &G, k: &'static Kit, layer: &mut Vec<El>) {
     if s.combo.is_open() {
         let _ = combobox::searchable(s, k, layer);
     }
