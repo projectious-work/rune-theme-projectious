@@ -2,7 +2,8 @@
 
 Normative, *EARS* style. IDs `PRE-NNN` are unique in this slug and never reused. Basis:
 `rune-theme-architecture@v4` (`RTA-NNN`) and through it `rune-theme-projectious@v4` (`RTP-NNN`). This feature adds to and
-changes `theme-foundation@v8` as its `TFN-034` allows; `interfaces.toml` `[[replaces]]` lists each change. Names are in
+changes `theme-foundation@v8` as its `TFN-034` allows, and scales and loosens text as `SPA-002` of
+`component-spacing@v2` allows; `interfaces.toml` `[[replaces]]` lists each change. Names are in
 `interfaces.toml`, colours in `fixtures/contrast.toml` and values in `fixtures/preferences.toml`; they prevail for them.
 
 A preference is **unset** while its field is `None`. **High contrast is on** if `high_contrast` is `Some(true)`, or if it is
@@ -30,7 +31,7 @@ unset and `KitEnv::increased_contrast` is `true`.
   SHALL follow the changed palette. Heights, distances, radii, shadows and motion SHALL stay.
 - **PRE-008** If `high_contrast` is `Some(false)`, the `Kit` SHALL ignore `KitEnv::increased_contrast`.
 - **PRE-009** While high contrast is on, each `[[pair]]` of `fixtures/contrast.toml` SHALL reach its minimum in every
-  appearance, with the ratio given there, rounded down to two decimals.
+  appearance, and have the ratio given there, if any, rounded down to two decimals.
 
 ## Text
 
@@ -42,10 +43,12 @@ unset and `KitEnv::increased_contrast` is `true`.
 - **PRE-012** If an application calls `KitTheme::with_text_scale`, its scale SHALL win over the preference and the
   system.
 - **PRE-013** While `loose_text_spacing` is `true`, each style of `Kit::ty` SHALL, before scaling, have a letter spacing of 0.12
-  times its size, and a line height of 1.5 times its size or its usual one if that is larger. The groups of `metrics` that
-  hold a text style SHALL follow it.
-- **PRE-014** At each text size and with loose spacing, buttons, text fields, selects and segmented controls that have room
-  to grow SHALL be at least as high as the line of text that they show.
+  times its size, and a line height of 1.5 times its size or its usual one if that is larger. The same SHALL hold for
+  `style` of `metrics.text_area`. `label` of `metrics.keybind` SHALL have the letter spacing of `ty.small_medium` and keep
+  its line height; `title` of `metrics.dialog` SHALL stay unset.
+- **PRE-014** At each `TextSize`, with and without loose spacing, a `Button`, `TextInput`, `Select` and `SegmentedControl` of
+  Rune Kit, each with its default size and one line of text, in a column without a set height, SHALL be at least as
+  high as the line height of `ty.ui` in the same `Kit`.
 
 ## Links
 
@@ -66,18 +69,20 @@ unset and `KitEnv::increased_contrast` is `true`.
   returns. While neither a preference nor the system changes, repeated calls SHALL use the same `KitTheme`, so
   that Rune can keep what it has built.
 - **PRE-020** When an application replaces its `WindowTheme` by one with other preferences, the next frame SHALL show them,
-  and the scroll position of a keyed list and the focus of a keyed field SHALL be unchanged.
+  and the focus of a keyed field SHALL be unchanged. The scroll position of a keyed list SHALL be unchanged too, or the
+  largest that its new height allows.
 
 ## Values and record
 
-- **PRE-021** `brand/preferences.toml` SHALL hold the values of `fixtures/preferences.toml`, in the same format, each with its
-  line in the brand's style sheet at the pinned release (`RTA-032`). The generator SHALL write them to
-  `src/brand.rs` with the constants named in `interfaces.toml` `[constants]`.
-- **PRE-022** If the file is missing, larger than the limit or not valid TOML, the generator SHALL stop with the cause that
-  `theme-foundation@v8` has for its other input files. If the path or an entry is missing, invalid, unknown or
-  there twice, it SHALL stop with the message of `interfaces.toml` `[[error]]` and write nothing.
+- **PRE-021** `brand/supplement.toml` SHALL have the entries of `fixtures/preferences.toml` after those of
+  `theme-foundation@v8`, each with the line of the brand's style sheet at the pinned release (`RTA-032`). The generator
+  SHALL write them to `src/brand.rs` with the constants named in `interfaces.toml` `[constants]`.
+- **PRE-022** The generator SHALL check these entries after those of `theme-foundation@v8`, in the order of the fixture, and
+  unknown names last. An entry that is missing, there twice, or not in the format of `interfaces.toml` `[supplement_rules]`
+  SHALL stop it with the cause `invalid-supplement` of `theme-foundation@v8`.
 - **PRE-023** The coverage list SHALL have the rules of `interfaces.toml` `[[coverage]]` in place of the earlier ones, and
-  one entry for each `[[deviation]]`.
+  one entry for each `[[deviation]]`. Every other entry SHALL stay as it is and describe the `Kit` without preferences;
+  `[under_preferences]` gives the origin and rule of the values that a preference changes.
 - **PRE-024** The documentation SHALL show how an application offers the preferences, what follows the system, and what
   the deviations mean for it, on the pages of `interfaces.toml` `[documentation]`.
 
@@ -93,7 +98,7 @@ unset and `KitEnv::increased_contrast` is `true`.
 
 **Surfaces and trust boundaries (*STRIDE*):** input are the preferences of the application and the settings that Rune
 reads from the system. Types and the limit of `PRE-011` keep them in range (*Tampering*, *Denial of service*). The generator
-reads one more file of the repository with its existing limits. The other threats do not apply: nothing is sent or run.
+reads more entries of a file that it already reads, with its existing limits. The other threats do not apply: nothing is sent or run.
 
 **Data and class:** design values, public. Preferences can say something about a person's health. The theme keeps them in
 memory only and does not log them; an application that saves them is responsible for them. **Retention and deletion:**

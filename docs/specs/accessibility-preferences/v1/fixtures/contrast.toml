@@ -1,5 +1,5 @@
-# High contrast: the fields of a Kit that change (PRE-005) and the contrast of their pairs (PRE-009). from names an entry of
-# preferences.toml; dark is the value in Navy Dark and Deep Dark.
+# High contrast: the fields of a Kit that change (PRE-005) and the contrast of their pairs (PRE-009). from names two entries
+# of preferences.toml, <from>.light and <from>.dark; dark is the value in Navy Dark and Deep Dark.
 
 [[colour]]
 from = "contrast.text"
@@ -262,6 +262,18 @@ minimum = 3.0
 ratio = { light = 7.20, navy = 5.87, deep = 6.86 }
 
 [[pair]]
+foreground = "c.border_active"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 6.84, navy = 6.32, deep = 7.37 }
+
+[[pair]]
+foreground = "c.border_active"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 7.20, navy = 5.87, deep = 6.86 }
+
+[[pair]]
 foreground = "c.success.fg"
 background = "c.success.bg"
 minimum = 7.0
@@ -332,3 +344,20 @@ foreground = "c.info.border"
 background = "c.layer_01"
 minimum = 3.0
 ratio = { light = 16.28, navy = 10.04, deep = 11.74 }
+
+# Text on fills that take the colour of the main text. It keeps its usual colour, which another specification may change.
+
+[[pair]]
+foreground = "c.text_contrast"
+background = "c.bg_contrast"
+minimum = 7.0
+
+[[pair]]
+foreground = "c.text_inverse"
+background = "c.bg_inverse"
+minimum = 7.0
+
+[[pair]]
+foreground = "c.text_invert_strong"
+background = "c.surface_float"
+minimum = 7.0

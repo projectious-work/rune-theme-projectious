@@ -25,6 +25,8 @@ In scope: the six preferences of `RTP-019`, each on its own and together, in all
 
 - `rune-theme-architecture@v4` lets the module `theme` read motion and transparency from Rune while a view is built.
 - `theme-foundation@v8` lets this feature change fixed values of a `Kit` under a condition (`TFN-034`).
+- `component-spacing@v2` lets text size and loose spacing change measures that it fixes (`SPA-002`). It freezes with this
+  version.
 - The brand's high-contrast colours, text sizes and spacing stand only in its style sheet
   `input/projectious.work Design System/colors_and_type.css`, not in `brand.yaml` or the token export. They are recorded with
   their lines, as `RTA-032` asks.
@@ -38,12 +40,15 @@ In scope: the six preferences of `RTP-019`, each on its own and together, in all
 3. **A type `WindowTheme` beside `KitTheme`.** Rune does not tell a `KitTheme` about motion and transparency. The
    alternative, that each application reads both and rebuilds its theme, fails when the system changes while it runs.
 4. **Motion through Rune's own switch, not through the durations of the `Kit`.** The switch also stops movement that no
-   theme controls, such as scrolling and spinners.
+   theme controls, such as scrolling.
 5. **A function for the underline.** Rune gives a theme no setting for links. An own link component would copy Rune's.
 6. **The nearest step for the system's text size.** The brand has five steps; a step between them is untested.
 7. **Disabled controls keep their quiet edge** in high contrast, so that they still look disabled.
 8. **The strong accent of buttons stays.** White on it has 4.71:1; the brand does not strengthen it either.
-9. **A file of its own for the values** instead of `supplement.toml`, which holds single numbers only.
+9. **The values stand in the supplement**, as `RTA-032` asks, with colours as texts beside its numbers. A colour has two
+   entries, because each has a line of its own in the style sheet.
+10. **`TextSize::scale` is written in the module `mapping`.** The module `preferences` may not read brand values.
+11. **Text sizes below 100 % are not followed.** The brand has none, and the theme's smallest text is 12 already.
 
 ## Risks
 

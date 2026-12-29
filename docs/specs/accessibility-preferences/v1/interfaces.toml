@@ -99,30 +99,39 @@ by = ["PRE-010", "PRE-013"]
 condition = "the text size is not Normal, or loose_text_spacing is true"
 
 [[replaces]]
+target = "[[coverage.origins]] of every other path, for the value of c.scrim"
+by = ["PRE-017", "PRE-018"]
+condition = "reduced_transparency is Some(true), or unset while the system asks for it in WindowTheme::show"
+
+[[replaces]]
+target = "[[coverage.origins]] of metrics.increased_contrast, and of every other path for metrics.text_scale"
+by = ["PRE-023"]
+condition = "always"
+
+[[replaces]]
+target = "[supplement_rules]: names and value, for the entries of fixtures/preferences.toml"
+by = ["PRE-021", "PRE-022"]
+condition = "always"
+
+[[replaces]]
 target = "ThemeOptions: its traits stay; the crate root gets the items above"
 by = ["PRE-001"]
 condition = "always"
 
-# Constants of src/brand.rs, private to the crate, after those of other specifications. Colours are Shades with the dark value
-# for both dark appearances, numbers are f32.
+# Constants of src/brand.rs, private to the crate, right after those of the supplement's other entries and in the order of the
+# fixture. shades: a Shades from <name>.light and <name>.dark, with the dark value for both dark appearances; colour: a u32;
+# numbers: an f32.
 [constants]
-colours = { "contrast.text" = "CONTRAST_TEXT", "contrast.text-secondary" = "CONTRAST_TEXT_SECONDARY", "contrast.edge" = "CONTRAST_EDGE", "contrast.link" = "CONTRAST_LINK", "contrast.accent-text" = "CONTRAST_ACCENT_TEXT", "contrast.accent" = "CONTRAST_ACCENT", "contrast.success" = "CONTRAST_SUCCESS", "contrast.warning" = "CONTRAST_WARNING", "contrast.danger" = "CONTRAST_DANGER", "contrast.info" = "CONTRAST_INFO", "contrast.focus" = "CONTRAST_FOCUS", "transparency.scrim" = "OPAQUE_SCRIM" }
+shades = { "contrast.text" = "CONTRAST_TEXT", "contrast.text-secondary" = "CONTRAST_TEXT_SECONDARY", "contrast.edge" = "CONTRAST_EDGE", "contrast.link" = "CONTRAST_LINK", "contrast.accent-text" = "CONTRAST_ACCENT_TEXT", "contrast.accent" = "CONTRAST_ACCENT", "contrast.success" = "CONTRAST_SUCCESS", "contrast.warning" = "CONTRAST_WARNING", "contrast.danger" = "CONTRAST_DANGER", "contrast.info" = "CONTRAST_INFO", "contrast.focus" = "CONTRAST_FOCUS" }
+colour = { "transparency.scrim" = "OPAQUE_SCRIM" }
 numbers = { "transparency.scrim-opacity" = "OPAQUE_SCRIM_OPACITY", "contrast.focus-width" = "CONTRAST_FOCUS_WIDTH", "text-size.large" = "TEXT_SIZE_LARGE", "text-size.larger" = "TEXT_SIZE_LARGER", "text-size.huge" = "TEXT_SIZE_HUGE", "text-size.double" = "TEXT_SIZE_DOUBLE", "text-spacing.line-height" = "LOOSE_LINE_HEIGHT", "text-spacing.letters" = "LOOSE_LETTERS" }
 requirements = ["PRE-021"]
 
-# Keys of brand/preferences.toml. path is a relative path; colours are # and six lower-case digits; a line is an integer
-# from 1; a value is a number from 0 to 9999.
-[input]
-file = "brand/preferences.toml"
-keys = { file = ["path", "colour", "number"], colour = ["name", "light", "dark", "lines"], number = ["name", "value", "line"] }
-order = "path, then the colours and the numbers in the order of the fixture, then unknown entries"
-requirements = ["PRE-021", "PRE-022"]
-
-[[error]]
-id = "invalid-preferences"
-message = "error: brand/preferences.toml: {name} is missing or invalid"
-name = "path, the name of the entry, the unknown key, or colour or number for an entry without a name"
-exit = 1
+# Format of value in the added entries; name, path and line are as in theme-foundation@v8.
+[supplement_rules]
+colour = "a text: # and six lower-case hexadecimal digits; for each name in shades and colour of [constants]"
+opacity = "a number from 0 to 1; for transparency.scrim-opacity"
+number = "a number from 0 to 9999; for every other name"
 requirements = ["PRE-022"]
 
 [[coverage]]
@@ -137,18 +146,28 @@ origin = "derived"
 rule = "the brand's step of text size that the user chose, or the one nearest to the system's"
 requirements = ["PRE-023"]
 
+# Origin and rule of the values that a preference changes. The coverage list has one entry for each path and does not repeat
+# them; the page token-mapping.md shows them.
+[under_preferences]
+high_contrast = { fields = "fixtures/contrast.toml [[colour]] fields", origin = "brand", token = "supplement:<from>" }
+focus_ring = { fields = "width of metrics.focus_ring, focus_width of metrics.field", origin = "brand", token = "supplement:contrast.focus-width" }
+text_size = { fields = "ty.* and the measures that Rune scales", origin = "derived", rule = "Kit::with_text_scale with a step of the brand" }
+loose_text_spacing = { fields = "ty.*, metrics.text_area, metrics.keybind", origin = "derived", rule = "supplement:text-spacing times the size of the text" }
+reduced_transparency = { fields = "c.scrim", origin = "brand", token = "supplement:transparency.scrim with supplement:transparency.scrim-opacity" }
+requirements = ["PRE-023", "PRE-024"]
+
 [[deviation]]
 target = "loose text spacing"
 appearances = ["light", "navy", "deep"]
-reason = "Rune's text styles have no space between words, and Rune's Kit has none between paragraphs"
-effect = "With loose text spacing, letters and lines stand further apart, but words and paragraphs only as far as the letters and lines make them. Text in tabs, whose spacing Rune sets itself, stays as it is."
+reason = "Rune's text styles have no space between words, its Kit has none between paragraphs, and some components set the letter spacing or line height themselves"
+effect = "With loose text spacing, words and paragraphs stand further apart only as far as letters and lines make them. Tabs and the titles of dialogs and drawers with a description keep their letter spacing. Hints under fields, the text of selects and segmented controls, switches, checkboxes, badges and Markdown text keep their line height."
 requirements = ["PRE-023"]
 
 [[deviation]]
 target = "reduced motion"
 appearances = ["light", "navy", "deep"]
-reason = "Rune keeps short fades of colour and opacity when motion is reduced"
-effect = "With reduced motion nothing travels, but colours still change over a short moment, where the brand changes them at once."
+reason = "Rune keeps short fades of colour and opacity when motion is reduced, and signs of running work"
+effect = "With reduced motion, controls and panels jump to their place, but colours still change over a short moment, where the brand changes them at once, and spinners keep turning."
 requirements = ["PRE-023"]
 
 [[deviation]]
@@ -171,8 +190,8 @@ requirements = ["PRE-024"]
 
 [[fixture]]
 path = "fixtures/preferences.toml"
-content = "the brand's values with their lines, as brand/preferences.toml has them"
-requirements = ["PRE-017", "PRE-021"]
+content = "the entries that this feature adds to brand/supplement.toml"
+requirements = ["PRE-006", "PRE-010", "PRE-013", "PRE-017", "PRE-021"]
 
 [[fixture]]
 path = "fixtures/contrast.toml"

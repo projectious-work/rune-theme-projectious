@@ -50,6 +50,6 @@
 | `PRE-010` to `PRE-013`, `PRE-015` | test | Comparison with Rune's own scaling, limits of the text scale, text styles, underline; P2 |
 | `PRE-014` | test, inspection | Measured height of controls in the headless runtime; review of the gallery at 200 %; P2 |
 | `PRE-016` to `PRE-020` | test | Headless runtime with changing system settings; P3, P4 |
-| `PRE-021`, `PRE-022` | test | Tests of the generator with changed files; P5 |
+| `PRE-021`, `PRE-022` | test, inspection | Tests of the generator with changed files; comparison of the lines with the style sheet of the release, which is not in the repository; P5 |
 | `PRE-023` | test | Comparison of the coverage list with the catalog; P5 |
 | `PRE-024` | inspection | Review of the documentation; P5 |
