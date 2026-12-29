@@ -6,6 +6,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `register_fonts` gives the brand's fonts to Rune and returns the names of those that
+  Rune could not register, for example because the application does not turn on Rune's
+  feature `woff2`. Use it in place of `AppSpec::fonts`; `FONTS` keeps working there.
+
 ## [0.1.0] - 2026-12-29
 
 The first release: the projectious.work brand v4.3.0 as a theme for Rune Kit, for
