@@ -64,6 +64,6 @@ None.
 
 ## Release and rollback
 
-Applications change nothing. An application that did not expect larger text sets the text size to normal. To offer all
+Applications need no change to compile; layouts with fixed sizes need a check at 200 % text. An application that did not expect larger text sets the text size to normal. To offer all
 preferences it replaces `kit_theme` by `window_theme`. To take the change back, an application passes no preferences and
 the theme's earlier release is used.

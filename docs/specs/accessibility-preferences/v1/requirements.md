@@ -27,7 +27,7 @@ unset and `KitEnv::increased_contrast` is `true`.
   for the appearance, and `Kit::is_increased_contrast` SHALL be `true`. Every other palette field SHALL keep its value.
 - **PRE-006** While high contrast is on, the focus ring SHALL be 3 units wide and 2 units outside, in
   `metrics.focus_ring` and in `focus_width` and `focus_offset` of `metrics.field`.
-- **PRE-007** While high contrast is on, the edges in the shadow lists, the checkbox and the groups of `component-spacing@v1`
+- **PRE-007** While high contrast is on, the edges in the shadow lists, the checkbox and the groups of `component-spacing@v2`
   SHALL follow the changed palette. Heights, distances, radii, shadows and motion SHALL stay.
 - **PRE-008** If `high_contrast` is `Some(false)`, the `Kit` SHALL ignore `KitEnv::increased_contrast`.
 - **PRE-009** While high contrast is on, each `[[pair]]` of `fixtures/contrast.toml` SHALL reach its minimum in every

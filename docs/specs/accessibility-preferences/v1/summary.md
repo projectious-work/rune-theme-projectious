@@ -43,7 +43,13 @@ transparency. Where it can, the theme follows what a person has already set in t
 | Accepted gap: links | Rune does not let a theme underline links. Each application has to pass the setting on. |
 | Accepted gap: small parts | Switches and checkboxes do not grow with the text. |
 | Accepted gap: loose text | No extra space between words, and some components, such as tabs, selects and Markdown text, loosen only in part. |
-| Accepted gap: motion | With less motion colours still fade briefly, and signs of running work keep turning. |
+| Accepted gap: motion | With less motion colours still fade briefly, where the brand changes them at once. |
+
+## What you or others have to do
+
+| Who | What to do |
+|---|---|
+| Developers of applications | Check layouts at 200 % text. Give fixed sizes room, or set the text size to normal. |
 
 ## Promises
 

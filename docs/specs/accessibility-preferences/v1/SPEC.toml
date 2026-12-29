@@ -20,7 +20,7 @@ data = "The theme stores nothing; an application saves the settings itself if it
 process = "The way from the brand's release into the theme stays the same."
 messages = "No new messages are exchanged."
 code = false
-breaking = "The code of an application still compiles. Where the system asks for larger text, text now grows, and a layout with fixed sizes can cut it off until the application gives it room or sets the text size itself."
+breaking = true
 costs = false
 
 [[view]]

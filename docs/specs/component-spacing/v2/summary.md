@@ -32,7 +32,7 @@ Small badge at 200 % text:  32 high, 8 at the sides
 | Promise | Kept by |
 |---|---|
 | Every distance that a theme can set in Rune is one of the brand's nine steps, at every text size. | `SPA-001`, `SPA-002` |
-| At the usual text size nothing changes. | `SPA-002` |
+| At the usual text size and spacing nothing changes. | `SPA-002` |
 | An application can still set another distance on a single component. | `SPA-004` |
 
 ## The contract in prose

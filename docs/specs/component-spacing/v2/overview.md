@@ -15,7 +15,7 @@ In scope: all paddings and gaps in `Kit::metrics` of the pinned Rune revision, e
 - Distances that are fixed numbers in Rune's components. The theme may neither change Rune nor copy its code
   (`RTP-010`). The projectious theme of rune-kit-extended can offer components of its own for them.
 - Distances between components. They belong to the application, which reads the steps from `values`.
-- Heights, radii and icon sizes stay as they are.
+- Heights, radii and icon sizes stay as they are at the usual text size.
 
 ## Success criteria
 
@@ -47,7 +47,6 @@ groups (`SPA-002`). `v1` fixed them in every environment, so that text could not
 
 | Risk | Level | Response |
 |---|---|---|
-| A narrow column cuts off longer text in a field, because 8 units of width are gone | low | The gallery's pages are compared before and after; an application can widen the field |
 | The result looks uneven, because fixed distances in Rune do not follow | medium | Listed as a deviation (`SPA-006`); a spacing scale in Rune would solve it |
 
 ## Open points

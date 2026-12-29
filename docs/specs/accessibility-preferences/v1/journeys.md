@@ -4,7 +4,7 @@
 
 1. A person turns on high contrast in Light: text and edges are black, hints nearly black, and the focus ring is 3 units
    wide (`PRE-005`, `PRE-006`, `PRE-007`).
-2. They change to Navy Dark and Deep Dark: text and edges are white. Every pair has its ratio (`PRE-009`).
+2. They change to Navy Dark and Deep Dark: text and edges are white. Every pair reaches its minimum (`PRE-009`).
 3. They set the choice to follow the system. The system asks for more contrast: the look is the same as in step 1
    (`PRE-005`). They refuse it with "off": the usual colours return (`PRE-008`).
 4. The size of controls and all distances stay the same (`PRE-007`).

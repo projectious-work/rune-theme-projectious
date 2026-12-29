@@ -77,7 +77,7 @@ signature = "pub const fn preferences(&self) -> Preferences"
 note = "the preferences of the ThemeOptions that it was made from"
 requirements = ["PRE-001"]
 
-# What this feature changes in theme-foundation@v8 (TFN-034).
+# What this feature changes in theme-foundation@v8 (TFN-034) and in component-spacing@v2 (SPA-002).
 [[replaces]]
 target = "TFN-012"
 by = ["PRE-005", "PRE-006", "PRE-007", "PRE-008"]
@@ -99,6 +99,11 @@ by = ["PRE-010", "PRE-013"]
 condition = "the text size is not Normal, or loose_text_spacing is true"
 
 [[replaces]]
+target = "component-spacing@v2, SPA-002: height of metrics.segmented, metrics.badge and metrics.keybind; style of metrics.text_area; label of metrics.keybind"
+by = ["PRE-010", "PRE-013"]
+condition = "the text size is not Normal, or loose_text_spacing is true"
+
+[[replaces]]
 target = "[[coverage.origins]] of every other path, for the value of c.scrim"
 by = ["PRE-017", "PRE-018"]
 condition = "reduced_transparency is Some(true), or unset while the system asks for it in WindowTheme::show"
@@ -109,7 +114,7 @@ by = ["PRE-023"]
 condition = "always"
 
 [[replaces]]
-target = "[supplement_rules]: names and value, for the entries of fixtures/preferences.toml"
+target = "[[supplement.value]] and [supplement_rules] names and value: the 31 entries of fixtures/preferences.toml are added after the three there, are known names, and are checked after them in the order of the fixture, before unknown names"
 by = ["PRE-021", "PRE-022"]
 condition = "always"
 
@@ -160,14 +165,14 @@ requirements = ["PRE-023", "PRE-024"]
 target = "loose text spacing"
 appearances = ["light", "navy", "deep"]
 reason = "Rune's text styles have no space between words, its Kit has none between paragraphs, and some components set the letter spacing or line height themselves"
-effect = "With loose text spacing, words and paragraphs stand further apart only as far as letters and lines make them. Tabs and the titles of dialogs and drawers with a description keep their letter spacing. Hints under fields, the text of selects and segmented controls, switches, checkboxes, badges and Markdown text keep their line height."
+effect = "With loose text spacing, words and paragraphs stand further apart only as far as letters and lines make them. Tabs and the titles of dialogs and sheets with a description keep their letter spacing. Hints under fields, descriptions of radio buttons, the text of selects and segmented controls, switches, checkboxes, badges and Markdown text keep their line height."
 requirements = ["PRE-023"]
 
 [[deviation]]
 target = "reduced motion"
 appearances = ["light", "navy", "deep"]
-reason = "Rune keeps short fades of colour and opacity when motion is reduced, and signs of running work"
-effect = "With reduced motion, controls and panels jump to their place, but colours still change over a short moment, where the brand changes them at once, and spinners keep turning."
+reason = "Rune keeps short fades of colour and opacity when motion is reduced"
+effect = "With reduced motion, controls and panels jump to their place, but colours still change over a short moment, where the brand changes them at once. Spinners hold still, unless the application or Rune marks them as essential."
 requirements = ["PRE-023"]
 
 [[deviation]]

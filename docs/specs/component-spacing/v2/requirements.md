@@ -12,7 +12,7 @@ of `brand-values@v1`).
   its step, in every appearance and environment.
 - **SPA-002** Every other field of the groups in `[[distance]]` SHALL have the value that Rune's function `kit` of the
   group gives for the same `Kit`, except the fields of `metrics.field` that `theme-foundation` fixes. This SHALL hold for the
-  usual text size and text spacing. Another feature specification MAY scale the text and the measures that hold it, and MAY
+  usual text size and spacing, that is, while `Kit::text_scale` is 1 and no feature loosens the text. Another feature specification MAY scale the text and the measures that hold it, and MAY
   change its spacing, if it names both; the fields of `[[distance]]` SHALL keep their value then too.
 - **SPA-003** The mapping SHALL take each value from the generated constant `SPACING` and not from a number (`RTA-012`).
 - **SPA-004** A distance that an application sets on a single component SHALL win over the theme's.
