@@ -1,0 +1,109 @@
+[[node]]
+id = "theme"
+name = "theme"
+text = "public entry points"
+column = 0
+row = 0
+source = "RTA-016"
+
+[[node]]
+id = "appearance"
+name = "appearance"
+text = "Light, Navy Dark, Deep Dark"
+column = 1
+row = 0
+source = "RTA-035"
+
+[[node]]
+id = "values"
+name = "values"
+text = "public brand values"
+column = 2
+row = 0
+height = 2
+source = "RTA-047"
+
+[[node]]
+id = "mapping"
+name = "mapping"
+text = "values for Rune's components"
+column = 0
+row = 1
+height = 3
+source = "RTA-013"
+
+[[node]]
+id = "brand"
+name = "brand"
+text = "generated values"
+column = 1
+row = 1
+source = "RTA-012"
+
+[[node]]
+id = "icons"
+name = "icons"
+text = "Tabler icons"
+column = 1
+row = 2
+source = "RTA-014"
+
+[[node]]
+id = "fonts"
+name = "fonts"
+text = "the brand's fonts"
+column = 2
+row = 2
+source = "RTA-014"
+
+[[node]]
+id = "preferences"
+name = "preferences"
+text = "contrast, text, links, motion"
+column = 1
+row = 3
+new = true
+source = "RTA-034"
+
+[[link]]
+from = "theme"
+to = "appearance"
+text = "uses"
+source = "RTA-011"
+
+[[link]]
+from = "theme"
+to = "mapping"
+text = "uses"
+source = "RTA-011"
+
+[[link]]
+from = "mapping"
+to = "brand"
+text = "reads"
+source = "RTA-011"
+
+[[link]]
+from = "mapping"
+to = "icons"
+text = "uses"
+source = "RTA-014"
+
+[[link]]
+from = "values"
+to = "appearance"
+text = "uses"
+source = "RTA-047"
+
+[[link]]
+from = "values"
+to = "brand"
+text = "reads"
+source = "RTA-047"
+
+[[link]]
+from = "mapping"
+to = "preferences"
+text = "reads"
+new = true
+source = "RTA-034"
