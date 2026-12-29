@@ -1,0 +1,63 @@
+slug = "base-components"
+kind = "feature"
+version = 1
+status = "draft"
+basis = ["rune-theme-architecture@v3"]
+roadmap = ["RM-3"]
+decisions = ["ADR-0001", "ADR-0002"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme talks to nothing new; the part for code colours is the one that the architecture planned."
+module = true
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications change nothing to keep working. Accent badges become brighter in the dark appearances; dark code panels are an offer."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "Code and terminal output in Light"
+file = "design/code-after.png"
+caption = "Code and terminal output are dark in the light appearance too, in the brand's colours; a light variant exists"
+alt = "The code page of the gallery in Light, from a trial build. A code panel is dark blue-black with pink keywords, green types and orange strings; a terminal panel below it is darker still. The light code variant follows."
+before = "design/code-before.png"
+before_alt = "The same page before: both panels are pale grey with Rune's own colours, and the column of line numbers is lighter than the code."
+
+[[view]]
+kind = "screen"
+title = "Accent badge in Navy Dark"
+file = "design/badge-after.png"
+caption = "The badge gets a brighter orange and darker text"
+alt = "A small badge with the word New in Navy Dark, five times enlarged, from a trial build: near-black text on bright orange."
+before = "design/badge-before.png"
+before_alt = "The same badge before: dark blue text on a darker red-orange, which is harder to read."
+
+[[view]]
+kind = "component"
+title = "The new part in the theme crate"
+file = "diagrams/modules.toml"
+caption = "One new part holds the code colours; the theme and the mapping use it"
+alt = "Inside the theme crate, theme uses mapping and the new part code. Mapping uses code. Mapping and code read the generated values in brand."
+
+[[view]]
+kind = "container"
+title = "The way of a code colour"
+file = "diagrams/containers.toml"
+caption = "Code colours come from the brand's files like every other value"
+alt = "The generator reads the copied brand files and writes the generated values. The theme crate contains them. The application depends on the theme crate, and the theme crate depends on Rune."
+
+[[view]]
+kind = "context"
+title = "Who does what for a dark panel"
+file = "diagrams/context.toml"
+caption = "The application takes colours from the theme and gives them to Rune's code view"
+alt = "The application takes the panel theme and the colours from the theme and draws Rune's code view with them. The theme depends on Rune and has values copied from the brand."

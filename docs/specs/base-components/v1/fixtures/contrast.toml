@@ -1,0 +1,206 @@
+# Contrast (BCO-002, BCO-011). WCAG 2.2 ratios of the values in brand-values.toml, rounded down to two decimals.
+
+# Pairs of the Kit. replaces: "ratio" of the same pair in fixtures/contrast.toml of theme-foundation; its deviation; or
+# nothing, for a new pair.
+
+[[pair]]
+foreground = "c.bg_accent"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 4.48, navy = 4.00, deep = 4.66 }
+replaces = "ratio"
+
+[[pair]]
+foreground = "c.bg_accent"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 4.71, navy = 3.71, deep = 4.34 }
+replaces = "ratio"
+
+[[pair]]
+foreground = "c.submit_icon"
+background = "c.bg_accent"
+minimum = 3.0
+ratio = { light = 4.71, navy = 3.87, deep = 3.87 }
+replaces = "ratio"
+
+[[pair]]
+foreground = "c.knob_on"
+background = "c.bg_accent"
+minimum = 3.0
+ratio = { light = 4.71, navy = 3.87, deep = 3.87 }
+replaces = "ratio"
+
+[[pair]]
+foreground = "c.text_contrast"
+background = "c.bg_contrast"
+minimum = 4.5
+ratio = { light = 15.68, navy = 12.61, deep = 12.61 }
+replaces = "ratio"
+
+[[pair]]
+foreground = "c.text_contrast"
+background = "c.bg_accent"
+minimum = 4.5
+ratio = { light = 4.71, navy = 4.66, deep = 4.66 }
+replaces = "deviation"
+
+[[pair]]
+foreground = "c.submit_fg"
+background = "c.bg_icon_button_contrast"
+minimum = 4.5
+ratio = { light = 4.71, navy = 4.71, deep = 4.71 }
+replaces = "nothing"
+
+[[pair]]
+foreground = "c.submit_icon"
+background = "c.bg_icon_button_contrast"
+minimum = 3.0
+ratio = { light = 4.71, navy = 4.71, deep = 4.71 }
+replaces = "nothing"
+
+# Replaces the pair of theme-foundation with the same fields.
+[[deviation]]
+target = "c.submit_fg"
+against = "c.bg_accent"
+minimum = 4.5
+appearances = ["navy", "deep"]
+ratio = { light = 4.71, navy = 3.87, deep = 3.87 }
+reason = "Rune fills the accent action of a swiped row with the accent of badges, but writes on it in the text colour of submit buttons"
+
+# Text on the surface of its panel, in both tones.
+
+[[text]]
+constant = "CODE_PLAIN"
+minimum = 4.5
+ratio = { dark = 11.74, light = 15.70 }
+
+[[text]]
+constant = "CODE_KEYWORD"
+minimum = 4.5
+ratio = { dark = 6.81, light = 5.23 }
+
+[[text]]
+constant = "CODE_TYPE"
+minimum = 4.5
+ratio = { dark = 7.67, light = 4.57 }
+
+[[text]]
+constant = "CODE_FUNCTION"
+minimum = 4.5
+ratio = { dark = 7.06, light = 4.80 }
+
+[[text]]
+constant = "CODE_STRING"
+minimum = 4.5
+ratio = { dark = 5.75, light = 4.51 }
+
+[[text]]
+constant = "CODE_NUMBER"
+minimum = 4.5
+ratio = { dark = 7.91, light = 4.79 }
+
+[[text]]
+constant = "CODE_OPERATOR"
+minimum = 4.5
+ratio = { dark = 6.89, light = 5.19 }
+
+[[text]]
+constant = "CODE_COMMENT"
+minimum = 4.5
+ratio = { dark = 5.11, light = 4.67 }
+
+[[text]]
+constant = "TERMINAL_TEXT"
+minimum = 4.5
+ratio = { dark = 12.61, light = 14.37 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[1]"
+minimum = 4.5
+ratio = { dark = 5.14, light = 5.36 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[2]"
+minimum = 4.5
+ratio = { dark = 5.40, light = 6.10 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[3]"
+minimum = 4.5
+ratio = { dark = 5.93, light = 4.85 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[4]"
+minimum = 4.5
+ratio = { dark = 4.94, light = 6.49 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[5]"
+minimum = 4.5
+ratio = { dark = 4.98, light = 6.38 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[6]"
+minimum = 4.5
+ratio = { dark = 5.30, light = 5.72 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[7]"
+minimum = 4.5
+ratio = { dark = 7.40, light = 5.11 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[9]"
+minimum = 4.5
+ratio = { dark = 7.49, light = 6.50 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[10]"
+minimum = 4.5
+ratio = { dark = 8.24, light = 4.85 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[11]"
+minimum = 4.5
+ratio = { dark = 8.50, light = 6.74 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[12]"
+minimum = 4.5
+ratio = { dark = 7.58, light = 11.68 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[13]"
+minimum = 4.5
+ratio = { dark = 7.32, light = 8.30 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[14]"
+minimum = 4.5
+ratio = { dark = 8.71, light = 7.83 }
+
+[[text]]
+constant = "TERMINAL_COLOURS[15]"
+minimum = 4.5
+ratio = { dark = 12.61, light = 14.37 }
+
+# Colours that are not made for text on the dark surface: "black" and "bright black".
+
+[[quiet]]
+constant = "TERMINAL_COLOURS[0]"
+minimum = 4.5
+below = ["dark"]
+ratio = { dark = 1.00, light = 13.20 }
+
+[[quiet]]
+constant = "TERMINAL_COLOURS[8]"
+minimum = 4.5
+below = ["dark"]
+ratio = { dark = 1.99, light = 6.12 }
+
+# Terminal text that a program marks as dim: drawn with this opacity.
+[dim]
+opacity = 0.7
+minimum = 4.5
+ratio = { dark = 6.73, light = 5.61 }
