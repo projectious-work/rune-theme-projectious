@@ -5,6 +5,7 @@ use rune_kit::{
 };
 
 use super::{Appearance, BAR, ZOOM, found, select_story, step_zoom, sync_color_scheme};
+use crate::looks::{self, Settings};
 use crate::pages::{self, GROUPS, Page};
 use crate::stories::screens::heading;
 use rune_theme_projectious::icons as t;
@@ -14,6 +15,8 @@ use crate::{G, stories};
 /// Width of a page of examples, and of a screen that needs more room.
 const PAGE: f32 = 880.0;
 const WIDE: f32 = 1120.0;
+/// The same while all looks stand side by side.
+const COMPARED: f32 = 2400.0;
 
 /// Opens a page at its top and shows its line in the navigation.
 fn go(s: &mut G, tx: &mut Tx, id: &'static str) {
@@ -33,7 +36,7 @@ fn v_rule(key: &str, k: &Kit) -> El {
 }
 
 /// The whole window: header, side navigation and the open page.
-pub fn view(s: &G, cx: &mut Cx<G>, k: &'static Kit, dark: bool, overlays: &mut Vec<El>) -> El {
+pub fn view(s: &G, cx: &mut Cx<G>, k: &'static Kit, dark: bool, settings: Settings, overlays: &mut Vec<El>) -> El {
     sync_color_scheme(dark);
     cx.zoom(s.zoom);
     cx.titlebar_height(BAR * s.zoom);
@@ -47,7 +50,7 @@ pub fn view(s: &G, cx: &mut Cx<G>, k: &'static Kit, dark: bool, overlays: &mut V
     if s.sidebar_open {
         content = content.child(sidebar(s, k, compact)).child(v_rule("explorer-sidebar-rule", k));
     }
-    content = content.child(stage(s, k, overlays));
+    content = content.child(stage(s, k, settings, overlays));
 
     col()
         .key("explorer-root")
@@ -273,6 +276,24 @@ fn sidebar(s: &G, k: &'static Kit, compact: bool) -> El {
                 .key("explorer-neutral"),
         ))
         .child(option(
+            "All looks side by side",
+            Switch::new(s.compare)
+                .label("All looks side by side")
+                .hide_label()
+                .on_toggle(|s: &mut G| s.compare = !s.compare)
+                .build(k)
+                .key("explorer-compare"),
+        ))
+        .child(option(
+            "More contrast",
+            Switch::new(s.settings.contrast)
+                .label("More contrast")
+                .hide_label()
+                .on_toggle(|s: &mut G| s.settings.contrast = !s.settings.contrast)
+                .build(k)
+                .key("explorer-contrast"),
+        ))
+        .child(option(
             "Less motion",
             Switch::new(s.reduced)
                 .label("Less motion")
@@ -334,7 +355,22 @@ fn title(k: &Kit, name: &str, lead: &str) -> El {
         )
 }
 
-/// An example in its frame, below its name.
+/// An example in its frame, or one frame for each look.
+fn framed(s: &G, k: &'static Kit, settings: Settings, id: &'static str, overlays: &mut Vec<El>) -> El {
+    let frame = |k: &'static Kit, overlays: &mut Vec<El>| {
+        col()
+            .key("frame")
+            .w_full()
+            .padding(if s.compare { 20.0 } else { 28.0 })
+            .radius(k.radius.xl)
+            .fill(k.c.layer_01)
+            .border(1.0, k.c.border_muted)
+            .child(stories::render_one(s, k, id, overlays))
+    };
+    if s.compare { looks::side_by_side(settings, overlays, frame) } else { frame(k, overlays) }
+}
+
+/// An example below its name.
 fn example(k: &Kit, id: &'static str, body: El, link: bool) -> El {
     let mut head = row().w_full().gap(12.0).center_y().justify_between().child(
         text(pages::label(id))
@@ -356,20 +392,18 @@ fn example(k: &Kit, id: &'static str, body: El, link: bool) -> El {
                 .key(format!("open-{id}")),
         );
     }
-    col().key(format!("example-{id}")).w_full().gap(10.0).child(head).child(
-        col().w_full().padding(28.0).radius(k.radius.xl).fill(k.c.layer_01).border(1.0, k.c.border_muted).child(body),
-    )
+    col().key(format!("example-{id}")).w_full().gap(10.0).child(head).child(body)
 }
 
 /// Large pages build the examples near the visible part only.
 const FEW: usize = 14;
 
-fn examples(s: &G, k: &'static Kit, page: &'static Page, overlays: &mut Vec<El>) -> El {
+fn examples(s: &G, k: &'static Kit, settings: Settings, page: &'static Page, overlays: &mut Vec<El>) -> El {
     let ids: Vec<&'static str> = page.stories().collect();
     let list = col().key(format!("examples-{}", page.id)).w_full().gap(36.0);
     if ids.len() <= FEW {
         return list.children(
-            ids.into_iter().map(|id| example(k, id, stories::render_one(s, k, id, overlays), true)).collect::<Vec<_>>(),
+            ids.into_iter().map(|id| example(k, id, framed(s, k, settings, id, overlays), true)).collect::<Vec<_>>(),
         );
     }
     stories::index::collect_open_overlays(s, k, overlays);
@@ -379,7 +413,7 @@ fn examples(s: &G, k: &'static Kit, page: &'static Page, overlays: &mut Vec<El>)
         220.0,
         move |_: &G, i| format!("example-{}", keys[i]).into(),
         move |s: &G, i| {
-            let body = stories::render_one(s, k, ids[i], &mut Vec::new());
+            let body = framed(s, k, settings, ids[i], &mut Vec::new());
             crate::copying::selectable(example(k, ids[i], body, true), k)
         },
     )
@@ -485,7 +519,7 @@ fn start(k: &'static Kit) -> El {
     body
 }
 
-fn stage(s: &G, k: &'static Kit, overlays: &mut Vec<El>) -> El {
+fn stage(s: &G, k: &'static Kit, settings: Settings, overlays: &mut Vec<El>) -> El {
     let (name, width, body) = match pages::page_of(s.story) {
         None => ("Start page", WIDE, start(k)),
         Some(page) => {
@@ -497,26 +531,26 @@ fn stage(s: &G, k: &'static Kit, overlays: &mut Vec<El>) -> El {
                     &pages::label(s.story),
                     page.lead,
                 )))
-                .child(
-                    col()
-                        .w_full()
-                        .padding(28.0)
-                        .radius(k.radius.xl)
-                        .fill(k.c.layer_01)
-                        .border(1.0, k.c.border_muted)
-                        .child(stories::render(s, k, overlays)),
-                )
+                .child(framed(s, k, settings, s.story, overlays))
             } else {
                 let head = col().w_full().gap(14.0).child(trail(k, page, false)).child(title(k, page.title, page.lead));
                 let body = body.child(head);
                 match page.stories().next() {
-                    Some(id) if page.is_screen() && id.starts_with("projectious-") => {
-                        body.child(stories::render_one(s, k, id, overlays))
-                    }
-                    _ => body.child(examples(s, k, page, overlays)),
+                    Some(id) if page.is_screen() && id.starts_with("projectious-") => body.child(if s.compare {
+                        framed(s, k, settings, id, overlays)
+                    } else {
+                        stories::render_one(s, k, id, overlays)
+                    }),
+                    _ => body.child(examples(s, k, settings, page, overlays)),
                 }
             };
-            let width = if page.id == "page-dashboard" { WIDE } else { PAGE };
+            let width = if s.compare {
+                COMPARED
+            } else if page.id == "page-dashboard" {
+                WIDE
+            } else {
+                PAGE
+            };
             (page.title, width, body.child(neighbours(k, page)))
         }
     };

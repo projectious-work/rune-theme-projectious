@@ -45,7 +45,7 @@ cargo run --release --example switch-cost # cost of an appearance change
 ```sh
 ./scripts/demo-macos.sh          # on macOS: build, check and open the kitchen sink
 ./scripts/demo-macos.sh --measure # the same, but open the measuring window
-./scripts/demo-web.sh            # in the dev container: build for the browser
+./scripts/demo-web.sh            # in the dev container: build for the browser (not possible with Rune 6e57ad7)
 ./scripts/demo-web.sh --serve    # on any machine: open the built page
 ```
 
