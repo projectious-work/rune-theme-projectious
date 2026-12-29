@@ -82,8 +82,6 @@ pub struct G {
     pub neutral: bool,
     /// State of the stories in `stories/more.rs`.
     pub more: stories::more::More,
-    /// The document of the page "Documents".
-    pub document: rune_kit_extended::view::document::DocumentState,
     /// A copy as HTML or Markdown on its way to the clipboard.
     pub copying: Option<copying::Pending>,
     /// State of the screens in `stories/screens.rs`.
@@ -219,7 +217,6 @@ fn state() -> G {
         images: stories::images::ImageDemo::default(),
         neutral: rune::extra_args().iter().any(|a| a == "neutral"),
         more: Default::default(),
-        document: stories::extended::document(),
         copying: None,
         screens: Default::default(),
         colours: Default::default(),
@@ -577,8 +574,6 @@ mod tests {
             ("page-dashboard", "Mobile app"),
             ("page-tables", "Tables"),
             ("page-markdown", "Markdown"),
-            ("page-extended-documents", "The viewer draws"),
-            ("page-extended-documents", "Search marks"),
         ] {
             let copied = drag_and_copy(&mut open_story_in(id, 9000.0), start).unwrap_or_default();
             // A whole list item keeps its marker.
@@ -727,7 +722,7 @@ mod tests {
         assert_eq!(rt.state.open, None);
     }
 
-    /// Pages come to rest and draw nothing then, apart from the two that show running work. Anything else would
+    /// Pages come to rest and draw nothing then, apart from the one that shows running work. Anything else would
     /// keep the graphics processor busy for nothing. The window is high enough for all examples of a page.
     /// `part` of 4, so that the parts run at the same time.
     fn come_to_rest(part: usize) {
@@ -743,7 +738,7 @@ mod tests {
             }
             let moving = rt.frame(0.016);
             let soon = rt.next_wake().is_some_and(|wait| wait.as_secs_f64() < 0.1);
-            let works = ["page-progress", "page-extended-patterns"].contains(&id);
+            let works = id == "page-progress";
             assert_eq!(moving || soon, works, "{id}: moving {moving}, next {:?}", rt.next_wake());
         }
     }

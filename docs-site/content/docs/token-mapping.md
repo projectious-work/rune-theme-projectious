@@ -42,22 +42,21 @@ A program generates the values from brand release v3.0.2 and compares the
 brand's source file with its token export. Building the crate downloads nothing
 from the brand.
 
-## For rune-kit-extended
+## Values for components of your own
 
-With the Cargo feature `extended`, the `Kit` also carries `Design`, the design
-layer of `rune-kit-extended`:
+The brand has values for which the `Kit` has no field. The module `values` has them
+as plain numbers and colours, for one appearance:
 
-| Brand values | Fields of `Design` |
+| Brand values | Field of `BrandValues` |
 |---|---|
-| Type scale, from Display to Code | `text` |
-| Spacing steps 4 to 96 | `space.s1` to `space.s9` |
-| Breakpoints 640, 768, 1024 and 1280 | `breakpoint` |
+| Spacing steps 4 to 96 | `spacing` |
+| Text styles, from Display to Code | `text` |
+| Breakpoints 640, 768, 1024 and 1280 | `breakpoints` |
 | Durations and curves | `motion` |
-| Surfaces and light edges of the levels page, card, floating and dialog | `level` |
+| Surfaces and light edges of the levels page, card, floating and dialog | `levels` |
 
-With the Cargo feature `charts`, which includes `extended`, it also carries
-`ChartTokens` with colours for charts. The brand has none yet, so
-the owner chose them for this theme; they are in `brand/charts.toml`.
+`charts` has colours for charts. The brand's own charts have only three series;
+the owner chose these five for applications. They are in `brand/charts.toml`.
 
 | | Light | Navy Dark and Deep Dark |
 |---|---|---|
@@ -65,13 +64,9 @@ the owner chose them for this theme; they are in `brand/charts.toml`.
 | Gain | `#17734c` | `#6cc090` |
 | Loss | `#d91e6f` | `#ee3774` |
 
-Ramps end in the first series colour; a ramp with a middle starts in the second.
 Every colour reaches 3:1 against page and surface. Text needs 4.5:1, so do not
 set text in them.
-
-The other fields, and the colours of grids, plans, documents and diagrams,
-derive from the `Kit` and so from the brand's colours.
-[Getting started](/docs/getting-started.md) shows how to turn it on.
+[Getting started](/docs/getting-started.md) shows how to read the values.
 
 ## Read the coverage list
 
@@ -129,11 +124,13 @@ and folding sections use Rune's springs with the brand's durations.
 **Not mapped yet.** The `Kit` has no field for code and terminal panels, which
 are planned with RM-3.
 
-**Larger text in charts and documents.** Rune's text scale changes the text of
-controls, but not the type scale for `rune-kit-extended`.
+**Quiet text on raised brand surfaces.** `values.levels` has the brand's surfaces for
+floating parts and dialogs. Its secondary text reaches 4.43:1 on the floating one in
+Navy Dark, and 3.70:1 on the dialog one in both dark appearances. Rune's own popups
+and dialogs have a darker surface.
 
-**Tooltips of charts.** Their title reaches 4.43:1 in Navy Dark, a little below
-4.5:1.
+**Chart colours.** The brand allows three series in its own colours; `values.charts`
+has five others.
 
 ## Rules
 

@@ -4,6 +4,7 @@ use rune::{El, TextEdit, TextStyle, col, row, text};
 use rune_kit::shell::{TabItem, TabOrientation};
 use rune_kit::*;
 use rune_theme_opencode::icons as ic;
+use rune_theme_projectious::values::BrandValues;
 
 use super::notes::pressed;
 use super::helpers::{caption, flex};
@@ -126,6 +127,69 @@ pub(super) fn brand(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .child(group(k, "Type", type_))
         .child(group(k, "Radii and shadows", shapes))
         .child(group(k, "Actions", actions))
+}
+
+/// The brand's values that no `Kit` field holds, as an application with components of its own reads them.
+pub(super) fn brand_values(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
+    let values = BrandValues::of(s.appearance.choice().resolve(k.dark));
+    let c = &k.c;
+    let label = |name: String| text(name).font(k.ty.small).color(c.text_muted);
+    let steps = values.spacing.map(|step| {
+        row()
+            .gap(12.0)
+            .center_y()
+            .child(row().w(24.0).child(label(format!("{step}"))))
+            .child(row().size(step, 12.0).radius(k.radius.xs).fill(c.bg_accent))
+    });
+    let t = values.text;
+    let styles = [
+        ("Display", t.display, k.ty.ui_medium),
+        ("H1", t.h1, k.ty.ui_medium),
+        ("H2", t.h2, k.ty.ui_medium),
+        ("H3", t.h3, k.ty.ui_medium),
+        ("H4", t.h4, k.ty.ui_medium),
+        ("H5", t.h5, k.ty.ui_medium),
+        ("Large text", t.body_large, k.ty.body),
+        ("Text", t.body, k.ty.body),
+        ("Caption", t.caption, k.ty.body),
+        ("Overline", t.overline, k.ty.body),
+        ("Code", t.code, k.ty.mono),
+    ]
+    .map(|(name, style, family)| {
+        let line_height = style.size * style.line_height;
+        let font = TextStyle { size: style.size, weight: style.weight, line_height, ..family };
+        text(format!("{name} {}", style.size)).font(font).color(c.text_strong)
+    });
+    let levels = values.levels;
+    let levels = [("Page", levels.page), ("Card", levels.card), ("Floating", levels.floating), ("Dialog", levels.dialog)]
+        .map(|(name, level)| {
+            col()
+                .size(136.0, 72.0)
+                .center()
+                .radius(k.radius.md)
+                .fill(level.surface)
+                .border(1.0, c.border_base)
+                .child(text(name).font(k.ty.ui).color(c.text_strong))
+                .child(label("Quiet text".to_owned()))
+        });
+    let charts = values.charts;
+    let named = ["1", "2", "3", "4", "5"].into_iter().zip(charts.series).chain([("Gain", charts.gain), ("Loss", charts.loss)]);
+    let charts = named.map(|(name, fill)| {
+        col().gap(4.0).child(row().size(72.0, 48.0).radius(k.radius.md).fill(fill)).child(label(name.to_owned()))
+    });
+    let b = values.breakpoints;
+    let m = values.motion;
+    let numbers = col()
+        .gap(4.0)
+        .child(label(format!("Breakpoints: {}, {}, {} and {}", b.small, b.medium, b.large, b.extra_large)))
+        .child(label(format!("Durations in seconds: {}, {}, {} and {}", m.micro, m.standard, m.expand, m.page)));
+    col()
+        .gap(24.0)
+        .child(group(k, "Spacing", col().gap(8.0).children(steps)))
+        .child(group(k, "Text styles", col().gap(8.0).children(styles)))
+        .child(group(k, "Levels of depth", flex(16.0).children(levels)))
+        .child(group(k, "Chart colours", flex(12.0).children(charts)))
+        .child(group(k, "Layout and motion", numbers))
 }
 
 pub(super) fn callouts(_: &G, k: &Kit, _: &mut Vec<El>) -> El {

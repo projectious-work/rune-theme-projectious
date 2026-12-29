@@ -18,6 +18,5 @@ disclosure with you once a fix is available.
 ## Scope
 
 This policy covers the theme, its build scripts and its documentation site.
-Report problems in [Rune](https://github.com/anomalyco/rune/security) or
-[rune-kit-extended](https://github.com/projectious-work/rune-kit-extended)
-to those projects.
+Report problems in [Rune](https://github.com/anomalyco/rune/security) to that
+project.

@@ -6,10 +6,9 @@
 # [[deviation]]: where the theme breaks a brand rule or a WCAG 2.2 contrast minimum. ratio gives the
 # measured contrast, rounded down. Sorted by target and against.
 #
-# Entries with "extended." are about rune-kit-extended (extended-values@v1) and need the feature
-# `extended`; those with "extended.chart." have these values with the feature `charts` (chart-colours@v2).
+# Entries with "values." are about the module `values` (brand-values@v1, chart-colours@v3).
 #
-# tests/coverage.rs and tests/extended.rs compare this file with the Kit and the specifications.
+# tests/coverage.rs and tests/values.rs compare this file with the Kit and the specifications.
 
 [[value]]
 path = "blend_over"
@@ -477,76 +476,6 @@ origin = "derived"
 rule = "the brand's shadows and edges as [elevation] of theme-foundation gives them; some lists have only one of the two or are empty"
 
 [[value]]
-path = "extended.*"
-origin = "derived"
-rule = "the neutral derivation of each token group of rune-kit-extended from the Kit"
-
-[[value]]
-path = "extended.chart.*"
-origin = "derived"
-rule = "ChartTokens::derive of rune-kit-extended"
-
-[[value]]
-path = "extended.chart.diverging_high"
-origin = "derived"
-rule = "the first series colour of chart-colours"
-
-[[value]]
-path = "extended.chart.diverging_low"
-origin = "derived"
-rule = "the second series colour of chart-colours"
-
-[[value]]
-path = "extended.chart.gain"
-origin = "derived"
-rule = "the palette of chart-colours"
-
-[[value]]
-path = "extended.chart.loss"
-origin = "derived"
-rule = "the palette of chart-colours"
-
-[[value]]
-path = "extended.chart.sequential_high"
-origin = "derived"
-rule = "the first series colour of chart-colours"
-
-[[value]]
-path = "extended.chart.series"
-origin = "derived"
-rule = "the palette of chart-colours"
-
-[[value]]
-path = "extended.design.*"
-origin = "derived"
-rule = "Design::derive of rune-kit-extended"
-
-[[value]]
-path = "extended.design.breakpoint"
-origin = "brand"
-token = "breakpoints"
-
-[[value]]
-path = "extended.design.level"
-origin = "brand"
-token = "elevationAppearances"
-
-[[value]]
-path = "extended.design.motion"
-origin = "brand"
-token = "motion"
-
-[[value]]
-path = "extended.design.space.s1 to s9"
-origin = "brand"
-token = "spacing.steps"
-
-[[value]]
-path = "extended.design.text"
-origin = "brand"
-token = "type"
-
-[[value]]
 path = "extensions"
 origin = "derived"
 rule = "Kit::from_palette_focus"
@@ -976,6 +905,46 @@ path = "ty.ui_medium"
 origin = "derived"
 rule = "the brand's families in sizes for controls"
 
+[[value]]
+path = "values.breakpoints"
+origin = "brand"
+token = "breakpoints"
+
+[[value]]
+path = "values.charts.gain"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[value]]
+path = "values.charts.loss"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[value]]
+path = "values.charts.series"
+origin = "derived"
+rule = "the palette of chart-colours"
+
+[[value]]
+path = "values.levels"
+origin = "brand"
+token = "elevationAppearances"
+
+[[value]]
+path = "values.motion"
+origin = "brand"
+token = "motion"
+
+[[value]]
+path = "values.spacing"
+origin = "brand"
+token = "spacing.steps"
+
+[[value]]
+path = "values.text"
+origin = "brand"
+token = "type"
+
 [[deviation]]
 target = "c.border_base"
 against = "c.layer_01"
@@ -1058,11 +1027,19 @@ effect = "In the dark appearances, text on an accent fill, such as an accent bad
 
 [[deviation]]
 target = "c.text_muted"
-against = "extended.design.level.floating"
+against = "values.levels.dialog"
+appearances = ["navy", "deep"]
+ratio = { light = 5.58, navy = 3.70, deep = 3.70 }
+reason = "the brand's surfaces above a card are too light for its secondary text in the dark appearances"
+effect = "Secondary text that a library draws on the brand's dialog surface is hard to read in Navy Dark and Deep Dark. Rune's own dialogs have a darker surface."
+
+[[deviation]]
+target = "c.text_muted"
+against = "values.levels.floating"
 appearances = ["navy"]
 ratio = { light = 5.58, navy = 4.43, deep = 5.13 }
-reason = "the brand's floating surface in Navy Dark is slightly too light for its secondary text"
-effect = "In Navy Dark, the title of a chart tooltip is slightly too pale for people with low vision. Its values are in the stronger text colour."
+reason = "the brand's surfaces above a card are too light for its secondary text in the dark appearances"
+effect = "Secondary text that a library draws on the brand's floating surface is slightly too pale in Navy Dark. Rune's own popups have a darker surface."
 
 [[deviation]]
 target = "code and terminal panels"
@@ -1077,12 +1054,6 @@ reason = "Rune has one popup surface, so the brand's lighter surfaces and rims f
 effect = "In the dark appearances, popups and dialogs do not become lighter with each level; their edge and shadow set them apart."
 
 [[deviation]]
-target = "extended.design.text"
-appearances = ["light", "navy", "deep"]
-reason = "Rune's text scale does not reach an attached Design (RM-5)"
-effect = "Chart titles and the text of documents keep their size when a person asks for larger text; the text of controls grows."
-
-[[deviation]]
 target = "motion.*"
 appearances = ["light", "navy", "deep"]
 reason = "Rune moves controls, overlays and disclosures with springs, which take a duration but no curve"
@@ -1093,3 +1064,9 @@ target = "ty.*"
 appearances = ["light", "navy", "deep"]
 reason = "Rune's control layouts need text smaller than the brand's body size"
 effect = "Text in controls is 12 to 15 instead of 16, so an application sets running text itself."
+
+[[deviation]]
+target = "values.charts.series"
+appearances = ["light", "navy", "deep"]
+reason = "the brand has only three series, from its own scales; the theme has five colours that the owner chose for applications"
+effect = "Charts in applications have other colours than charts on the brand's website, and up to five series."

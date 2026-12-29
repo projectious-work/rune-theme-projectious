@@ -55,7 +55,7 @@ pub(crate) enum Unit {
     Rim,
 }
 
-/// One constant with several numbers, which only the feature `extended` uses.
+/// One constant with several numbers, which no `Kit` field holds.
 #[derive(Debug)]
 pub(crate) struct List {
     pub(crate) name: &'static str,
@@ -546,8 +546,8 @@ pub(crate) const MEASURES: &[Measure] = &[
     },
 ];
 
-/// The colours that only the feature `extended` uses.
-pub(crate) const EXTENDED_TOKENS: &[Token] = &[
+/// The colours that no `Kit` field holds.
+pub(crate) const PUBLIC_TOKENS: &[Token] = &[
     Token {
         name: "LEVEL_FLOATING",
         places: Places::Colours([
@@ -584,8 +584,8 @@ pub(crate) const EXTENDED_TOKENS: &[Token] = &[
     },
 ];
 
-/// The numbers that only the feature `extended` uses.
-pub(crate) const EXTENDED_LISTS: &[List] = &[
+/// The numbers that no `Kit` field holds.
+pub(crate) const PUBLIC_LISTS: &[List] = &[
     List {
         name: "RIM_CARD",
         unit: Unit::Rim,
@@ -904,8 +904,8 @@ pub(crate) const EXTENDED_LISTS: &[List] = &[
     },
 ];
 
-/// The measures that only the feature `extended` uses.
-pub(crate) const EXTENDED_MEASURES: &[Measure] = &[
+/// The measures that no `Kit` field holds.
+pub(crate) const PUBLIC_MEASURES: &[Measure] = &[
     Measure {
         name: "PAGE_CHANGE",
         kind: Kind::Duration,
@@ -986,10 +986,10 @@ mod tests {
     }
 
     #[test]
-    fn the_values_for_extended_are_those_of_its_fixture_in_its_order() {
-        const EXTENDED: &str =
-            include_str!("../../../docs/specs/extended-values/v1/fixtures/brand-values.toml");
-        let fixture: toml::Table = EXTENDED.parse().unwrap();
+    fn the_public_values_are_those_of_its_fixture_in_its_order() {
+        const PUBLIC: &str =
+            include_str!("../../../docs/specs/brand-values/v1/fixtures/brand-values.toml");
+        let fixture: toml::Table = PUBLIC.parse().unwrap();
         let place = |place: &toml::Value| {
             let text = |key: &str| place[key].as_str().unwrap().to_owned();
             (text("source"), text("export"))
@@ -1002,7 +1002,7 @@ mod tests {
             .iter()
             .map(|e| (name(e), ["light", "navy", "deep"].map(|key| place(&e[key]))))
             .collect();
-        let actual: Vec<_> = EXTENDED_TOKENS
+        let actual: Vec<_> = PUBLIC_TOKENS
             .iter()
             .map(|token| match &token.places {
                 Places::Colours(places) => (token.name.to_owned(), places.each_ref().map(own)),
@@ -1019,7 +1019,7 @@ mod tests {
                 (name(e), unit, places.collect::<Vec<_>>())
             })
             .collect();
-        let actual: Vec<_> = EXTENDED_LISTS
+        let actual: Vec<_> = PUBLIC_LISTS
             .iter()
             .map(|list| {
                 let unit = format!("{:?}", list.unit).to_lowercase();
@@ -1033,7 +1033,7 @@ mod tests {
             .iter()
             .map(|e| (name(e), e["kind"].as_str().unwrap().to_owned(), place(e)))
             .collect();
-        let actual: Vec<_> = EXTENDED_MEASURES
+        let actual: Vec<_> = PUBLIC_MEASURES
             .iter()
             .map(|m| {
                 let kind = format!("{:?}", m.kind).to_lowercase();

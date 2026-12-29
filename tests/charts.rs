@@ -1,29 +1,26 @@
-//! The colours of charts (`chart-colours@v2`: CHC-001 to CHC-006).
+//! The colours of charts (`chart-colours@v3`: CHC-003 to CHC-006, CHC-014).
 
-#![cfg(feature = "charts")]
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
 
 mod common;
 
-use common::{APPEARANCES, contrast, strings, toml};
+use common::{APPEARANCES, contrast, kit, strings, toml};
 use rune::Color;
-use rune_kit::{Kit, KitEnv, KitExt as _};
-use rune_kit_extended::view::tokens::ChartTokens;
-use rune_theme_projectious::{AppearanceChoice, ThemeOptions};
+use rune_theme_projectious::AppearanceChoice;
+use rune_theme_projectious::values::{BrandValues, ChartColours};
 use toml::{Table, Value};
 
 fn palette(appearance: &str) -> Table {
-    let fixture = toml("docs/specs/chart-colours/v2/fixtures/palette.toml");
+    let fixture = toml("docs/specs/chart-colours/v3/fixtures/palette.toml");
     fixture[appearance].as_table().expect("a table").clone()
 }
 
-fn kit(choice: AppearanceChoice, increased: bool) -> Kit {
-    let env = KitEnv::new(false).increased_contrast(increased);
-    ThemeOptions::new().with_appearance(choice).kit(&env)
+fn charts(choice: AppearanceChoice) -> ChartColours {
+    BrandValues::of(choice.resolve(false)).charts
 }
 
 /// The series, then gain and loss.
-fn data_colours(chart: &ChartTokens) -> Vec<Color> {
+fn data_colours(chart: &ChartColours) -> Vec<Color> {
     let mut colours = chart.series.to_vec();
     colours.extend([chart.gain, chart.loss]);
     colours
@@ -35,37 +32,23 @@ fn floor(number: f64, places: i32) -> f64 {
 }
 
 #[test]
-fn the_kit_has_the_palette_and_derives_the_rest_also_with_increased_contrast() {
+fn the_values_have_the_palette_of_their_appearance() {
     for (name, choice) in APPEARANCES {
         let palette = palette(name);
         let mut expected = strings(&palette, "series");
         expected.extend(["gain", "loss"].map(|key| palette[key].as_str().expect("a colour")));
-        for increased in [false, true] {
-            let kit = kit(choice, increased);
-            let chart = kit.ext_override::<ChartTokens>().expect("attached").clone();
-            let actual: Vec<String> = data_colours(&chart).iter().map(|c| c.hex()).collect();
-            let expected: Vec<String> = expected.iter().map(|c| format!("{c}ff")).collect();
-            assert_eq!(actual, expected, "{name}");
-
-            let derived = ChartTokens {
-                series: chart.series,
-                gain: chart.gain,
-                loss: chart.loss,
-                sequential_high: chart.series[0],
-                diverging_low: chart.series[1],
-                diverging_high: chart.series[0],
-                ..ChartTokens::derive(&kit)
-            };
-            assert_eq!(chart, derived, "{name}");
-        }
+        let expected: Vec<String> = expected.iter().map(|c| format!("{c}ff")).collect();
+        let colours = data_colours(&charts(choice));
+        let actual: Vec<String> = colours.iter().map(|c| c.hex()).collect();
+        assert_eq!(actual, expected, "{name}");
     }
 }
 
 #[test]
 fn each_colour_has_the_contrast_of_the_fixture_and_at_least_three() {
     for (name, choice) in APPEARANCES {
-        let (palette, kit) = (palette(name), kit(choice, false));
-        let colours = data_colours(&kit.ext::<ChartTokens>());
+        let (palette, kit) = (palette(name), kit(choice));
+        let colours = data_colours(&charts(choice));
         for (key, ground) in [
             ("contrast_page", kit.c.page),
             ("contrast_surface", kit.c.layer_01),
@@ -152,8 +135,7 @@ fn distance(a: Color, b: Color, sight: &Matrix) -> f64 {
 #[test]
 fn colours_can_be_told_apart_with_normal_and_with_red_green_blind_sight() {
     for (name, choice) in APPEARANCES {
-        let (palette, kit) = (palette(name), kit(choice, false));
-        let chart = kit.ext::<ChartTokens>();
+        let (palette, chart) = (palette(name), charts(choice));
         for (sight, matrix) in &SIGHT {
             let normal = *sight == "normal";
             let check = |key: &str, least: f64, minimum: f64| {
@@ -191,13 +173,13 @@ fn colours_can_be_told_apart_with_normal_and_with_red_green_blind_sight() {
 #[test]
 fn no_series_has_a_status_colour_or_the_accent() {
     for (name, choice) in APPEARANCES {
-        let kit = kit(choice, false);
+        let kit = kit(choice);
         let c = &kit.c;
         let states = [&c.success, &c.warning, &c.danger, &c.info];
         let mut reserved = vec![c.icon_accent, c.text_accent, c.bg_accent];
         reserved.extend(states.iter().flat_map(|s| [s.bg, s.fg, s.icon]));
         let reserved: Vec<String> = reserved.into_iter().map(Color::hex).collect();
-        for series in kit.ext::<ChartTokens>().series {
+        for series in charts(choice).series {
             assert!(
                 !reserved.contains(&series.hex()),
                 "{name}: {}",

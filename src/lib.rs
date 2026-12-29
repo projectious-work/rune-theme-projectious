@@ -35,20 +35,18 @@
 //!
 //! [`icons`] has a selection of the brand's icons, which the controls of Rune Kit show too.
 //!
-//! With the Cargo feature `extended`, each `Kit` also carries the brand's values for the components of
-//! rune-kit-extended, and with `charts` also colours for charts. Name that crate by the same tag as this one does.
+//! [`values`] has the brand's values that no `Kit` field holds, for libraries with components of their own.
 //!
 //! The colours of code panels are still Rune's own. `docs/token-coverage.toml` in the repository lists
 //! for each `Kit` field whether its value comes from the brand, and every known deviation.
 
 mod appearance;
 mod brand;
-#[cfg(feature = "extended")]
-mod extended;
 mod fonts;
 pub mod icons;
 mod mapping;
 mod theme;
+pub mod values;
 
 pub use appearance::{Appearance, AppearanceChoice};
 pub use brand::BRAND_RELEASE;

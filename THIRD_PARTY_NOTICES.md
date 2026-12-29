@@ -53,8 +53,6 @@ and in the crates named here. Some of these crates declare only MIT, so a tool t
 | KaTeX fonts, RaTeX, wasmi | OFL-1.1, MIT, MIT or Apache-2.0 | Rune Kit feature `math` | `rune-kit-core` |
 
 The theme turns none of `embedded-fonts`, `woff2`, `syntax` and `math` on; the application decides.
-With [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended), see its
-`THIRD_PARTY_NOTICES.md` too.
 
 Besides these, name the crates from your `Cargo.lock`.
 [`cargo-about`](https://github.com/EmbarkStudios/cargo-about) collects their license texts. It reads what

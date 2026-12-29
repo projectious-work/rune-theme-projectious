@@ -8,22 +8,32 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The module `values` with the brand's spacing, text styles, breakpoints, motion,
+  surfaces and chart colours for one appearance (`brand-values@v1`). Applications
+  and libraries with components of their own read it.
 - The module `icons` with 138 icons of Tabler v3.62.0, the brand's icon library.
   Rune's controls show them too, for example as check marks and arrows
   (`icons@v1`).
-- Colours for charts with the Cargo feature `charts`: five for series, and one
-  each for gains and losses, in every appearance (`chart-colours@v2`). They meet
+- Colours for charts in `values`: five for series, and one each for gains and
+  losses, in every appearance (`chart-colours@v3`). They meet
   3 to 1 against page and surface and can be told apart with red-green colour
   blindness.
-- The guided measurement of the kitchen sink also visits the six pages for
-  rune-kit-extended. It takes a little over three minutes.
+- The kitchen sink shows the values of the module `values` on the page "Brand".
 - In the kitchen sink, the texts of a page can be selected together and copied as text,
-  HTML or Markdown. The page "Documents" shows a working document instead of a picture.
+  HTML or Markdown.
 - The measurement of the kitchen sink also puts its files into one ZIP file.
 - `THIRD_PARTY_NOTICES.md` lists the fonts, the icons and the parts of Rune that an application
   built with the theme contains, and the notices that it has to ship.
 - `scripts/check-licenses.sh` checks the licenses of all Rust crates and of the npm packages of
   the documentation site.
+
+### Removed
+
+- **Breaking:** the Cargo feature `extended` and the dependency on rune-kit-extended.
+  The theme depends only on Rune (`rune-theme-architecture@v3`). If your application uses
+  rune-kit-extended with this theme, take its projectious theme, or fill its token types
+  from `values::BrandValues::of(appearance)` yourself.
+- The pages for rune-kit-extended in the kitchen sink. They are in that project's own gallery.
 
 ### Changed
 

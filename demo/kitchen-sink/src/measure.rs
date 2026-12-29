@@ -399,7 +399,7 @@ pub fn start(_: &rune::WindowHandle) {
 }
 
 /// The guided run: opens these pages one after the other, while nobody touches the computer.
-pub const PAGES: [&str; 16] = [
+pub const PAGES: [&str; 10] = [
     "index",
     "page-buttons",
     "page-text-fields",
@@ -409,12 +409,6 @@ pub const PAGES: [&str; 16] = [
     "page-tables",
     "page-diagrams",
     "page-images",
-    "page-extended-patterns",
-    "page-extended-grids",
-    "page-extended-charts",
-    "page-extended-planning",
-    "page-extended-documents",
-    "page-extended-values",
     "page-progress",
 ];
 const STAY: f64 = 12.0;

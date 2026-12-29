@@ -25,7 +25,7 @@ const GROUPS: [&str; 8] = [
 /// Fields of `c` whose own fields are listed.
 const STATES: [&str; 4] = ["success", "warning", "danger", "info"];
 
-/// The list without the entries about rune-kit-extended, which `tests/extended.rs` checks.
+/// The list without the entries about the module `values`, which `tests/values.rs` checks.
 fn coverage() -> Table {
     let mut coverage = common::toml("docs/token-coverage.toml");
     for (list, keys) in [
@@ -33,14 +33,14 @@ fn coverage() -> Table {
         ("deviation", &["target", "against"]),
     ] {
         let entries = coverage[list].as_array_mut().unwrap();
-        entries.retain(|entry| !keys.iter().any(|key| is_extended(entry.get(key))));
+        entries.retain(|entry| !keys.iter().any(|key| is_public_value(entry.get(key))));
     }
     coverage
 }
 
-fn is_extended(name: Option<&Value>) -> bool {
+fn is_public_value(name: Option<&Value>) -> bool {
     name.and_then(Value::as_str)
-        .is_some_and(|name| name.starts_with("extended."))
+        .is_some_and(|name| name.starts_with("values."))
 }
 
 /// The field paths in the indented `Debug` output, which has four spaces for each level.

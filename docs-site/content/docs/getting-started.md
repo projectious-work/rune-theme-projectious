@@ -26,7 +26,7 @@ rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409
 rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.1.0-rc.1" }
 ```
 
-The release candidate has neither the icons nor the chart colours. To use them,
+The release candidate has neither the icons nor the module `values`. To use them,
 write `rev` with the full hash of a commit on `main` in place of `tag`. You need the Rust
 version that Rune uses, 1.99.1. The file
 [`compatibility.toml`](https://github.com/projectious-work/rune-theme-projectious/blob/main/compatibility.toml)
@@ -61,27 +61,25 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 To style only a part of the window, wrap only that part. Elements outside it
 keep Rune's neutral values.
 
-## Use it with rune-kit-extended
+## Read the brand's other values
 
-If your application uses the charts, grids, plans, documents or forms of
-[rune-kit-extended](https://github.com/projectious-work/rune-kit-extended), turn
-on the feature `extended` of the theme:
+Rune's components take what they need from the `Kit`. If you draw something
+yourself, or if your components come from another library, read the brand's
+spacing, text styles, surfaces, motion and chart colours from `values`:
 
-```toml
-rune-kit-extended = { git = "https://github.com/projectious-work/rune-kit-extended", tag = "v0.1.0", features = ["charts-core"] }
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.1.0-rc.1", features = ["extended"] }
+```rust
+use rune_theme_projectious::{Appearance, values::BrandValues};
+
+let values = BrandValues::of(Appearance::NavyDark);
+let gap = values.spacing[3]; // 16
+let first_series = values.charts.series[0];
 ```
 
-If you draw charts, name a commit on `main` instead of the tag and write
-`features = ["charts"]` for the theme: it includes `extended` and adds the chart colours. Choose the other features of
-`rune-kit-extended` that you need; the theme turns none of them on.
+`AppearanceChoice::resolve` gives you the `Appearance` of the user's choice.
 
-{{< callout type="warning" title="Name the same tag" >}}
-Write `tag = "v0.1.0"` and not the hash of the commit. Cargo treats a tag and a
-hash as two crates. Your application would compile, but its charts and documents
-would not get the brand's type scale. `cargo tree -d` must not list
-`rune-kit-extended`.
-{{< /callout >}}
+[rune-kit-extended](https://github.com/projectious-work/rune-kit-extended) has
+charts, grids, plans and documents. The theme does not know that library and
+brings nothing for it; its own documentation says how it uses these values.
 
 ## Add the brand fonts
 

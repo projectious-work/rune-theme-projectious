@@ -36,5 +36,4 @@ unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = [
   "https://github.com/anomalyco/rune",
-  "https://github.com/projectious-work/rune-kit-extended",
 ]

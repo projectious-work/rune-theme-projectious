@@ -1,4 +1,4 @@
-# Colours of charts that no brand release has yet: decided by the owner for this theme (chart-colours@v2). When a
+# Colours of charts, decided by the owner for this theme (chart-colours@v3); the brand itself has three series. When a
 # brand release contains them, they move to its snapshot. After a change, run
 #   cargo run -p xtask -- brand-tokens
 

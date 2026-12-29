@@ -21,8 +21,8 @@ use yaml_rust2::{Yaml, YamlLoader};
 pub(crate) use error::{Error, MAX_BYTES, one_line};
 use render::Value;
 use tokens::{
-    EXTENDED_LISTS, EXTENDED_MEASURES, EXTENDED_TOKENS, Kind, List, MEASURES, Measure, Place,
-    Places, TOKENS, Token, Unit,
+    Kind, List, MEASURES, Measure, PUBLIC_LISTS, PUBLIC_MEASURES, PUBLIC_TOKENS, Place, Places,
+    TOKENS, Token, Unit,
 };
 
 const SOURCE: &str = "brand/source.toml";
@@ -68,17 +68,17 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
     let supplement = supplement::read(&toml_file(root, SUPPLEMENT)?)?;
     let charts = charts::read(&toml_file(root, CHARTS)?)?;
 
-    let extended = render::Extended {
-        tokens: colours_and_radii(&yaml, &json, EXTENDED_TOKENS)?,
-        lists: EXTENDED_LISTS
+    let public = render::Public {
+        tokens: colours_and_radii(&yaml, &json, PUBLIC_TOKENS)?,
+        lists: PUBLIC_LISTS
             .iter()
             .map(|list| Ok((list, numbers(&yaml, &json, list)?)))
             .collect::<Result<Vec<_>, Error>>()?,
-        measures: measured(&yaml, &json, EXTENDED_MEASURES)?,
+        measures: measured(&yaml, &json, PUBLIC_MEASURES)?,
         charts,
     };
 
-    let text = render::brand_rs(&source, &tokens, &measures, &supplement, &extended);
+    let text = render::brand_rs(&source, &tokens, &measures, &supplement, &public);
     let output = root.join(OUTPUT);
     match mode {
         Mode::Check => check(&output, &text),

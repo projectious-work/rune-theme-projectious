@@ -14,9 +14,9 @@ pub(crate) enum Value {
     Radius(&'static str, f64),
 }
 
-/// The checked values that only the feature `extended` uses.
+/// The checked values that no `Kit` field holds.
 #[derive(Debug)]
-pub(crate) struct Extended {
+pub(crate) struct Public {
     pub(crate) tokens: Vec<(&'static str, Value)>,
     pub(crate) lists: Vec<(&'static List, Vec<f64>)>,
     pub(crate) measures: Vec<(&'static Measure, Vec<f64>)>,
@@ -29,7 +29,7 @@ pub(crate) fn brand_rs(
     tokens: &[(&'static str, Value)],
     measures: &[(&Measure, Vec<f64>)],
     supplement: &Supplement,
-    extended: &Extended,
+    public: &Public,
 ) -> String {
     let Source {
         tag,
@@ -66,22 +66,12 @@ pub(crate) struct Shades {{
     for ((entry, name), value) in NAMES.iter().zip(supplement) {
         text.push_str(&number(name, &format!("supplement: {entry}"), *value));
     }
-    let tokens = extended.tokens.iter().map(|(n, v)| constant(n, v));
-    let lists = extended.lists.iter().map(|(list, n)| list_of(list, n));
-    let measures = extended.measures.iter().map(|(m, n)| numbers_of(m, n));
-    for constant in tokens.chain(lists).chain(measures) {
-        text.push_str(&only_with("extended", &constant));
-    }
-    for constant in chart_constants(&extended.charts) {
-        text.push_str(&only_with("charts", &constant));
-    }
+    let tokens = public.tokens.iter().map(|(n, v)| constant(n, v));
+    let lists = public.lists.iter().map(|(list, n)| list_of(list, n));
+    let measures = public.measures.iter().map(|(m, n)| numbers_of(m, n));
+    text.extend(tokens.chain(lists).chain(measures));
+    text.extend(chart_constants(&public.charts));
     text
-}
-
-/// The constant, compiled only with a Cargo feature.
-fn only_with(feature: &str, constant: &str) -> String {
-    let attribute = format!("\n#[cfg(feature = \"{feature}\")]\npub");
-    constant.replacen("\npub", &attribute, 1)
 }
 
 fn chart_constants(charts: &Charts) -> [String; 3] {

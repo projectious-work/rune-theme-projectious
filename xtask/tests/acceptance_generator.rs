@@ -635,7 +635,7 @@ fn tfn_025_f4_4_a_removed_token_that_the_fixture_does_not_name_is_ignored() {
         let Yaml::Hash(map) = yaml else {
             panic!("brand.yaml is a map")
         };
-        // extended-values reads "breakpoints" and "spacing" (EXV-009).
+        // brand-values reads "breakpoints" and "spacing" (BVA-006).
         for key in ["terminal", "syntax", "terminalLight", "syntaxLight"] {
             map.remove(&Yaml::String(key.into())).expect("a section");
         }
