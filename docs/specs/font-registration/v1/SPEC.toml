@@ -1,0 +1,31 @@
+slug = "font-registration"
+kind = "feature"
+version = 1
+status = "draft"
+basis = ["rune-theme-architecture@v3"]
+roadmap = ["RM-4"]
+decisions = ["ADR-0001"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = true
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "The function stands in the existing module fonts."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "It is a single call at the start of the application."
+messages = "Only the application and the theme are involved."
+code = false
+breaking = "The way that applications use today keeps working. The new function is an addition."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "The warning in the terminal"
+file = "design/warning.txt"
+caption = "The application starts and names the fonts that are missing"
+alt = "Terminal output of an application without Rune's option for the brand's font files. After Rune's own message, one warning names Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono and the option woff2."
