@@ -1,4 +1,4 @@
-//! Reads the contract of `theme-foundation@v7`.
+//! Reads the contract of `theme-foundation@v8`.
 
 use std::fs;
 use std::path::Path;
@@ -18,7 +18,7 @@ pub fn table(path: &str) -> Table {
 }
 
 pub fn interfaces() -> Table {
-    table("docs/specs/theme-foundation/v7/interfaces.toml")
+    table("docs/specs/theme-foundation/v8/interfaces.toml")
 }
 
 pub fn text(value: &Value) -> &str {
