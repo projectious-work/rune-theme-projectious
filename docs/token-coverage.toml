@@ -78,7 +78,7 @@ token = { light = "focusRing.light.color", navy = "focusRing.navy.color", deep =
 [[value]]
 path = "c.border_hover"
 origin = "brand"
-token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+token = { light = "surfaces[token=--border-strong].light", navy = "surfaces[token=--border-strong].navy", deep = "surfaces[token=--border-strong].deep" }
 
 [[value]]
 path = "c.border_muted"
@@ -88,12 +88,12 @@ token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token
 [[value]]
 path = "c.border_strong"
 origin = "brand"
-token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+token = { light = "surfaces[token=--border-strong].light", navy = "surfaces[token=--border-strong].navy", deep = "surfaces[token=--border-strong].deep" }
 
 [[value]]
 path = "c.border_weak"
 origin = "brand"
-token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+token = { light = "surfaces[token=--border-strong].light", navy = "surfaces[token=--border-strong].navy", deep = "surfaces[token=--border-strong].deep" }
 
 [[value]]
 path = "c.contrast_hover"
@@ -223,7 +223,7 @@ token = { light = "scales.midnight.light.3", navy = "scales.midnight.dark.4", de
 [[value]]
 path = "c.layer_04"
 origin = "brand"
-token = { light = "scales.midnight.light.8", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
+token = { light = "scales.slate.light.9", navy = "scales.slate.dark.10", deep = "scales.slate.dark.10" }
 
 [[value]]
 path = "c.page"

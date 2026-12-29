@@ -15,7 +15,7 @@ The theme has the three appearances of the projectious.work brand.
 
 ## Core colours
 
-Values from brand release v4.2.0:
+Values from brand release v4.3.0:
 
 | Role | Light | Navy Dark | Deep Dark |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Values from brand release v4.2.0:
 The identity accent is `#e05232`. White text on a filled control uses the
 darker accent-solid `#cc4528`, which has enough contrast.
 
-The [brand token file](https://github.com/projectious-work/brand/blob/v4.2.0/src/data/brand.yaml)
+The [brand token file](https://github.com/projectious-work/brand/blob/v4.3.0/src/data/brand.yaml)
 is the authority if a value here differs.
 
 ## Choosing an appearance

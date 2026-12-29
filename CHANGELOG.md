@@ -37,11 +37,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- The brand's values come from brand v4.2.0. In Navy Dark and Deep Dark, secondary text, status text and accent
+- The brand's values come from brand v4.3.0. In Navy Dark and Deep Dark, secondary text, status text and accent
   text are lighter and easier to read. Links are blue in every appearance, as in the brand; until now they
-  were orange (`theme-foundation@v6`).
-- Source Sans 3 and IBM Plex Mono are the complete original files, with their correct license texts. An application
-  that includes `FONTS` grows by 176 KB. `FAMILIES` names the new files.
+  were orange (`theme-foundation@v7`).
+- Shadows are stronger in Navy Dark and Deep Dark, and the track of a switch that is off is darker in Light.
+- Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono are the complete original files, with their correct license
+  texts. An application that includes `FONTS` grows by 209 KB. `FAMILIES` names the new files.
 - Components have the brand's distances where Rune lets a theme set them (`component-spacing@v1`):
   12 from the edge to the text in fields and text areas, 8 at the sides of compact badges and
   between a checkbox and its label, 8 above and below the text of callouts, and 4 around the

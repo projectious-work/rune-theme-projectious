@@ -51,7 +51,7 @@ impl ThemeOptions {
         if env.increased_contrast {
             let mut kit = kit.increased_contrast();
             mapping::distances(&mut kit);
-            mapping::elevation(&mut kit);
+            mapping::elevation(&mut kit, appearance);
             kit
         } else {
             kit

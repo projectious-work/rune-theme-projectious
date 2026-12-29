@@ -1,4 +1,4 @@
-//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v6`,
+//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v7`,
 //! TFN-001, TFN-003, TFN-021 and TFN-031). They only read the repository.
 
 #![expect(
@@ -33,7 +33,7 @@ fn table(path: &str) -> Table {
 }
 
 fn interfaces() -> Table {
-    table("docs/specs/theme-foundation/v6/interfaces.toml")
+    table("docs/specs/theme-foundation/v7/interfaces.toml")
 }
 
 /// `2` and `2.0` are the same number in these files.

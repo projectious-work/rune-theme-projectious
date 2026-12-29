@@ -68,7 +68,7 @@ fn tfn_002_const_functions_work_in_constants() {
 #[test]
 fn tfn_004_brand_release_is_the_recorded_tag() {
     let source = spec::table("brand/source.toml");
-    assert_eq!(BRAND_RELEASE, "v4.2.0");
+    assert_eq!(BRAND_RELEASE, "v4.3.0");
     assert_eq!(BRAND_RELEASE, text(&list(&source["source"])[0]["tag"]));
 }
 

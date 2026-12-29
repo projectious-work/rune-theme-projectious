@@ -3,7 +3,7 @@
 use super::charts::{Chart, Charts, SERIES};
 use super::source::Source;
 use super::supplement::{NAMES, Supplement};
-use super::tokens::{Kind, List, Measure, Unit};
+use super::tokens::{List, Measure, Measured, Unit};
 
 /// The checked value of one token.
 #[derive(Debug)]
@@ -19,7 +19,7 @@ pub(crate) enum Value {
 pub(crate) struct Public {
     pub(crate) tokens: Vec<(&'static str, Value)>,
     pub(crate) lists: Vec<(&'static List, Vec<f64>)>,
-    pub(crate) measures: Vec<(&'static Measure, Vec<f64>)>,
+    pub(crate) measures: Vec<Measured>,
     pub(crate) charts: Charts,
 }
 
@@ -27,7 +27,7 @@ pub(crate) struct Public {
 pub(crate) fn brand_rs(
     source: &Source,
     tokens: &[(&'static str, Value)],
-    measures: &[(&Measure, Vec<f64>)],
+    measures: &[Measured],
     supplement: &Supplement,
     public: &Public,
 ) -> String {
@@ -54,6 +54,14 @@ pub(crate) struct Shades {{
     pub(crate) light: u32,
     pub(crate) navy: u32,
     pub(crate) deep: u32,
+}}
+
+/// One black shadow for each appearance: vertical offset, blur and opacity.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Drops {{
+    pub(crate) light: [f32; 3],
+    pub(crate) navy: [f32; 3],
+    pub(crate) deep: [f32; 3],
 }}
 "
     );
@@ -143,20 +151,28 @@ fn constant(name: &str, value: &Value) -> String {
     }
 }
 
-fn numbers_of(measure: &Measure, numbers: &[f64]) -> String {
-    let Measure { name, kind, place } = measure;
-    match (kind, numbers) {
-        (Kind::Duration | Kind::Length, [value]) => number(name, place.source, *value),
-        (kind, _) => {
-            let what = if *kind == Kind::Shadow {
-                "Vertical offset, blur and opacity in black"
-            } else {
-                "The curve `cubic-bezier(x1, y1, x2, y2)`"
-            };
+fn numbers_of(measure: &Measure, numbers: &[Vec<f64>]) -> String {
+    let Measure { name, places, .. } = measure;
+    let mut paths: Vec<&str> = places.iter().map(|place| place.source).collect();
+    paths.dedup();
+    let doc: String = paths.iter().map(|path| format!("/// `{path}`\n")).collect();
+    match numbers {
+        [light, navy, deep] => format!(
+            "
+{doc}pub(crate) const {name}: Drops = Drops {{
+    light: {light:?},
+    navy: {navy:?},
+    deep: {deep:?},
+}};
+"
+        ),
+        [one] if one.len() == 1 => number(name, paths[0], one[0]),
+        _ => {
+            let numbers = numbers.concat();
             let count = numbers.len();
             format!(
-                "\n/// {what}: `{}`\npub(crate) const {name}: [f32; {count}] = {numbers:?};\n",
-                place.source
+                "\n/// The curve `cubic-bezier(x1, y1, x2, y2)`: `{}`\npub(crate) const {name}: [f32; {count}] = {numbers:?};\n",
+                paths[0]
             )
         }
     }

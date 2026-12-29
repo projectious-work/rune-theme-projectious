@@ -17,7 +17,7 @@ fn environments(dark: bool) -> [KitEnv; 2] {
 fn the_brand_release_is_the_one_of_the_source_record() {
     let record = common::toml("brand/source.toml");
     assert_eq!(BRAND_RELEASE, string(list(&record, "source")[0], "tag"));
-    assert_eq!(BRAND_RELEASE, "v4.2.0");
+    assert_eq!(BRAND_RELEASE, "v4.3.0");
 }
 
 #[test]
@@ -101,7 +101,7 @@ fn increased_contrast_is_runes_own_rule_on_the_same_kit() {
                 increased.elevation.button_neutral[0].color,
                 increased.c.border_weak
             );
-            assert_eq!(increased.elevation.raised[1].color, increased.c.border_base);
+            assert_eq!(increased.elevation.raised[0].color, increased.c.border_base);
             // Debug shows every other field.
             let mut expected = plain.increased_contrast();
             expected.elevation = increased.elevation.clone();
@@ -147,13 +147,14 @@ fn a_kit_does_not_depend_on_the_appearance_built_before_it() {
 #[test]
 fn shadows_and_motion_have_the_brands_measures() {
     let fixture = feature("fixtures/brand-values.toml");
-    let measure = |name: &str| {
+    let entry = |name: &str| {
         let entry = list(&fixture, "measure")
             .into_iter()
             .find(|entry| string(entry, "name") == name);
-        string(entry.unwrap_or_else(|| panic!("no {name}")), "value").to_owned()
+        entry.unwrap_or_else(|| panic!("no {name}"))
     };
-    for (_, choice) in APPEARANCES {
+    let measure = |name: &str| string(entry(name), "value").to_owned();
+    for (appearance, choice) in APPEARANCES {
         let kit = kit(choice);
         let e = &kit.elevation;
         for (name, shadows) in [
@@ -161,13 +162,16 @@ fn shadows_and_motion_have_the_brands_measures() {
             ("SHADOW_2", &e.floating),
             ("SHADOW_3", &e.overlay),
         ] {
-            let drop = shadows[0];
+            let [edge, drop] = shadows[..] else {
+                panic!("{name}: {shadows:?}");
+            };
             let css = format!(
-                "0 {}px {}px rgba(0,0,0,{})",
+                "0 {}px {}px rgba(0,0,0,{:.2})",
                 drop.y, drop.blur, drop.color.a
             );
-            assert_eq!(css, measure(name));
-            assert_eq!(shadows[1].color, kit.c.border_base, "{name}");
+            let expected = entry(name)[appearance]["value"].as_str();
+            assert_eq!(Some(css.as_str()), expected, "{name}, {appearance}");
+            assert_eq!(edge.color, kit.c.border_base, "{name}");
         }
         assert_eq!(e.button_neutral[0].color, kit.c.border_weak);
         for (name, spring) in [

@@ -1,6 +1,6 @@
 //! The brand values that the generator reads, in the order in which it checks them.
 //!
-//! Paths in `brand.yaml` use the syntax of `theme-foundation@v6` `[source_paths]`.
+//! Paths in `brand.yaml` use the syntax of `theme-foundation@v7` `[source_paths]`.
 
 /// Where one value stands in the brand's source and in its export.
 #[derive(Debug)]
@@ -45,8 +45,12 @@ pub(crate) enum Kind {
 pub(crate) struct Measure {
     pub(crate) name: &'static str,
     pub(crate) kind: Kind,
-    pub(crate) place: Place,
+    /// One place, or for a shadow one each for Light, Navy Dark and Deep Dark.
+    pub(crate) places: &'static [Place],
 }
+
+/// A measure with its checked numbers, for each of its places.
+pub(crate) type Measured = (&'static Measure, Vec<Vec<f64>>);
 
 /// The form of each number of a [`List`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -411,8 +415,25 @@ pub(crate) const TOKENS: &[Token] = &[
         name: "CONTROL_EDGE",
         places: Places::Colours([
             Place {
-                source: "scales.midnight.light.8",
-                export: "scale.midnight.light.8",
+                source: "surfaces[token=--border-strong].light",
+                export: "surface.borderStrong.light",
+            },
+            Place {
+                source: "surfaces[token=--border-strong].navy",
+                export: "surface.borderStrong.navy",
+            },
+            Place {
+                source: "surfaces[token=--border-strong].deep",
+                export: "surface.borderStrong.deep",
+            },
+        ]),
+    },
+    Token {
+        name: "SWITCH_OFF",
+        places: Places::Colours([
+            Place {
+                source: "scales.slate.light.9",
+                export: "scale.slate.light.9",
             },
             Place {
                 source: "scales.slate.dark.10",
@@ -510,74 +531,104 @@ pub(crate) const MEASURES: &[Measure] = &[
     Measure {
         name: "SHADOW_1",
         kind: Kind::Shadow,
-        place: Place {
-            source: "elevation[name=shadow-1].value",
-            export: "elevation.1",
-        },
+        places: &[
+            Place {
+                source: "elevation[name=shadow-1].value",
+                export: "elevation.appearance.light.shadow.1",
+            },
+            Place {
+                source: "elevation[name=shadow-1].dark",
+                export: "elevation.appearance.navy.shadow.1",
+            },
+            Place {
+                source: "elevation[name=shadow-1].dark",
+                export: "elevation.appearance.deep.shadow.1",
+            },
+        ],
     },
     Measure {
         name: "SHADOW_2",
         kind: Kind::Shadow,
-        place: Place {
-            source: "elevation[name=shadow-2].value",
-            export: "elevation.2",
-        },
+        places: &[
+            Place {
+                source: "elevation[name=shadow-2].value",
+                export: "elevation.appearance.light.shadow.2",
+            },
+            Place {
+                source: "elevation[name=shadow-2].dark",
+                export: "elevation.appearance.navy.shadow.2",
+            },
+            Place {
+                source: "elevation[name=shadow-2].dark",
+                export: "elevation.appearance.deep.shadow.2",
+            },
+        ],
     },
     Measure {
         name: "SHADOW_3",
         kind: Kind::Shadow,
-        place: Place {
-            source: "elevation[name=shadow-3].value",
-            export: "elevation.3",
-        },
+        places: &[
+            Place {
+                source: "elevation[name=shadow-3].value",
+                export: "elevation.appearance.light.shadow.3",
+            },
+            Place {
+                source: "elevation[name=shadow-3].dark",
+                export: "elevation.appearance.navy.shadow.3",
+            },
+            Place {
+                source: "elevation[name=shadow-3].dark",
+                export: "elevation.appearance.deep.shadow.3",
+            },
+        ],
     },
     Measure {
         name: "MICRO",
         kind: Kind::Duration,
-        place: Place {
+        places: &[Place {
             source: "motion.durations[name=micro].value",
             export: "motion.duration.micro",
-        },
+        }],
     },
     Measure {
         name: "STANDARD",
         kind: Kind::Duration,
-        place: Place {
+        places: &[Place {
             source: "motion.durations[name=standard].value",
             export: "motion.duration.standard",
-        },
+        }],
     },
     Measure {
         name: "EXPAND",
         kind: Kind::Duration,
-        place: Place {
+        places: &[Place {
             source: "motion.durations[name=expand].value",
             export: "motion.duration.expand",
-        },
+        }],
     },
     Measure {
         name: "EASE_OUT",
         kind: Kind::Curve,
-        place: Place {
+        places: &[Place {
             source: "motion.easing[name=ease-out].value",
             export: "motion.easing.easeOut",
-        },
+        }],
     },
     Measure {
         name: "FOCUS_RING_WIDTH",
         kind: Kind::Length,
-        place: Place {
+        places: &[Place {
             source: "focusRing.width",
             export: "focusRing.strong.width",
-        },
+        }],
     },
     Measure {
         name: "FOCUS_RING_OFFSET",
         kind: Kind::Length,
-        place: Place {
+        places: &[Place {
             source: "focusRing.offset",
             export: "focusRing.strong.offset",
-        },
+        }],
     },
 ];
 
@@ -944,18 +995,18 @@ pub(crate) const PUBLIC_MEASURES: &[Measure] = &[
     Measure {
         name: "PAGE_CHANGE",
         kind: Kind::Duration,
-        place: Place {
+        places: &[Place {
             source: "motion.durations[name=page].value",
             export: "motion.duration.page",
-        },
+        }],
     },
     Measure {
         name: "EASE_IN",
         kind: Kind::Curve,
-        place: Place {
+        places: &[Place {
             source: "motion.easing[name=ease-in].value",
             export: "motion.easing.easeIn",
-        },
+        }],
     },
 ];
 
@@ -964,7 +1015,7 @@ mod tests {
     use super::*;
 
     const FIXTURE: &str =
-        include_str!("../../../docs/specs/theme-foundation/v6/fixtures/brand-values.toml");
+        include_str!("../../../docs/specs/theme-foundation/v7/fixtures/brand-values.toml");
 
     #[test]
     fn the_list_names_exactly_the_places_of_the_fixture_in_its_order() {
@@ -1005,16 +1056,22 @@ mod tests {
             .unwrap()
             .iter()
             .map(|entry| {
-                ["name", "kind", "source", "export"]
-                    .map(|key| entry[key].as_str().unwrap())
-                    .join(" ")
+                let text = |table: &toml::Value, key: &str| table[key].as_str().unwrap().to_owned();
+                let place = |table| [text(table, "source"), text(table, "export")].join(" ");
+                let places = match entry.get("light") {
+                    Some(light) => [light, &entry["navy"], &entry["deep"]].map(place).join(" "),
+                    None => place(entry),
+                };
+                [text(entry, "name"), text(entry, "kind"), places].join(" ")
             })
             .collect();
         let actual: Vec<String> = MEASURES
             .iter()
             .map(|m| {
                 let kind = format!("{:?}", m.kind).to_lowercase();
-                [m.name, &kind, m.place.source, m.place.export].join(" ")
+                let places = m.places.iter().flat_map(|p| [p.source, p.export]);
+                let places: Vec<&str> = places.collect();
+                [m.name, &kind, &places.join(" ")].join(" ")
             })
             .collect();
         assert_eq!(actual, expected);
@@ -1072,7 +1129,7 @@ mod tests {
             .iter()
             .map(|m| {
                 let kind = format!("{:?}", m.kind).to_lowercase();
-                (m.name.to_owned(), kind, own(&m.place))
+                (m.name.to_owned(), kind, own(&m.places[0]))
             })
             .collect();
         assert_eq!(actual, expected);

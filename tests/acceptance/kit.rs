@@ -71,7 +71,7 @@ pub enum Brand {
 }
 
 pub fn brand_values() -> Vec<Expected> {
-    let fixture = spec::table("docs/specs/theme-foundation/v6/fixtures/brand-values.toml");
+    let fixture = spec::table("docs/specs/theme-foundation/v7/fixtures/brand-values.toml");
     let mut all = Vec::new();
     for entry in list(&fixture["brand"]) {
         let shared = entry.get("all").is_some();

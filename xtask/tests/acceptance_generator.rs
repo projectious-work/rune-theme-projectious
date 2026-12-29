@@ -1,4 +1,4 @@
-//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v6`, TFN-021 to TFN-025, TFN-028).
+//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v7`, TFN-021 to TFN-025, TFN-028).
 //!
 //! Every test runs the program in its own temporary copy of the files it needs, never in the
 //! repository itself.
@@ -104,7 +104,7 @@ impl Workspace {
             "Cargo.toml",
             "brand",
             "src",
-            "docs/specs/theme-foundation/v6",
+            "docs/specs/theme-foundation/v7",
         ] {
             copy_tree(&repository.join(path), &root.join(path));
         }
@@ -410,7 +410,7 @@ impl Token {
 }
 
 fn tokens() -> Vec<Token> {
-    let path = repository().join("docs/specs/theme-foundation/v6/fixtures/brand-values.toml");
+    let path = repository().join("docs/specs/theme-foundation/v7/fixtures/brand-values.toml");
     let fixture: Table =
         toml::from_str(&fs::read_to_string(path).expect("read fixture")).expect("fixture");
     let mut tokens = Vec::new();
@@ -433,16 +433,23 @@ fn tokens() -> Vec<Token> {
         }
     }
     for measure in entries(&fixture, "measure") {
-        let text = |key: &str| measure[key].as_str().expect("a text").to_owned();
         let kind = ["shadow", "duration", "curve", "length"]
             .into_iter()
-            .find(|kind| *kind == text("kind"))
+            .find(|kind| measure["kind"].as_str() == Some(kind))
             .expect("a kind of measure");
-        tokens.push(Token {
-            kind,
-            source: text("source"),
-            export: text("export"),
-        });
+        // A shadow has a place for each appearance, every other measure one for all.
+        let places = match measure.get("light") {
+            Some(light) => vec![light, &measure["navy"], &measure["deep"]],
+            None => vec![measure],
+        };
+        for place in places {
+            let text = |key: &str| place[key].as_str().expect("a path").to_owned();
+            tokens.push(Token {
+                kind,
+                source: text("source"),
+                export: text("export"),
+            });
+        }
     }
     assert!(tokens.len() > 50, "the fixture names the brand values");
     tokens
@@ -746,9 +753,9 @@ fn tfn_024_every_key_of_the_source_record_is_checked() {
                 "",
                 "3.0.2",
                 "v3.0",
-                "v4.2.0.1",
+                "v4.3.0.1",
                 "v3.0.x",
-                "v4.2.0-rc1",
+                "v4.3.0-rc1",
                 "main",
             ],
         ),
@@ -757,7 +764,7 @@ fn tfn_024_every_key_of_the_source_record_is_checked() {
             "commit",
             &[
                 "",
-                "6bf08e5",
+                "31e63c7",
                 &long,
                 "B8B6B4EB4F91DF25B9C2D5231F4EDCE4CEA1DDD6",
             ],

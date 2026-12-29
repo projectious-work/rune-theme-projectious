@@ -1,13 +1,13 @@
 //! Generated from the brand snapshot; do not edit. To change it, run
 //! `cargo run -p xtask -- brand-tokens`.
 //!
-//! Brand release: v4.2.0
-//! Commit: 6bf08e50b51aa3a643848b442e837d2b7dcba1dc
-//! SHA-256 of brand/brand.yaml: cddc5571493ce439e2b37efe458296551a066b7144f2bb5bf5e5aa0339ca67de
-//! SHA-256 of brand/tokens.json: b09828ee1ec758e7a2fef42f918d854fa129afc108bdbcd3b97d403117cb16ea
+//! Brand release: v4.3.0
+//! Commit: 31e63c7acd4a9b66c8ae8b24de3642efcd7bae46
+//! SHA-256 of brand/brand.yaml: 3a84a691a04e99bf39f4645efc92d66efc6f624184addb7d3222f466a77571c4
+//! SHA-256 of brand/tokens.json: 7152a81da75acb021e3a33db9f312ff45c056af797a8f145c8203efc6c7b0124
 
 /// The release of the projectious.work brand that the values of this theme come from.
-pub const BRAND_RELEASE: &str = "v4.2.0";
+pub const BRAND_RELEASE: &str = "v4.3.0";
 
 /// One colour for each appearance, as `0xRRGGBB` in sRGB.
 #[derive(Clone, Copy, Debug)]
@@ -15,6 +15,14 @@ pub(crate) struct Shades {
     pub(crate) light: u32,
     pub(crate) navy: u32,
     pub(crate) deep: u32,
+}
+
+/// One black shadow for each appearance: vertical offset, blur and opacity.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Drops {
+    pub(crate) light: [f32; 3],
+    pub(crate) navy: [f32; 3],
+    pub(crate) deep: [f32; 3],
 }
 
 /// `surfaces[token=--color-bg].light`
@@ -185,10 +193,19 @@ pub(crate) const INFO_ON_TINT: Shades = Shades {
     deep: 0x93bfe4,
 };
 
-/// `scales.midnight.light.8`
-/// `scales.slate.dark.10`
+/// `surfaces[token=--border-strong].light`
+/// `surfaces[token=--border-strong].navy`
+/// `surfaces[token=--border-strong].deep`
 pub(crate) const CONTROL_EDGE: Shades = Shades {
     light: 0x7490b2,
+    navy: 0x627a92,
+    deep: 0x627a92,
+};
+
+/// `scales.slate.light.9`
+/// `scales.slate.dark.10`
+pub(crate) const SWITCH_OFF: Shades = Shades {
+    light: 0x546a82,
     navy: 0x627a92,
     deep: 0x627a92,
 };
@@ -229,14 +246,29 @@ pub(crate) const RADIUS_LG: f32 = 9.0;
 /// `radius[name=xl].value`
 pub(crate) const RADIUS_XL: f32 = 13.0;
 
-/// Vertical offset, blur and opacity in black: `elevation[name=shadow-1].value`
-pub(crate) const SHADOW_1: [f32; 3] = [1.0, 3.0, 0.06];
+/// `elevation[name=shadow-1].value`
+/// `elevation[name=shadow-1].dark`
+pub(crate) const SHADOW_1: Drops = Drops {
+    light: [1.0, 3.0, 0.06],
+    navy: [1.0, 3.0, 0.4],
+    deep: [1.0, 3.0, 0.4],
+};
 
-/// Vertical offset, blur and opacity in black: `elevation[name=shadow-2].value`
-pub(crate) const SHADOW_2: [f32; 3] = [4.0, 12.0, 0.08];
+/// `elevation[name=shadow-2].value`
+/// `elevation[name=shadow-2].dark`
+pub(crate) const SHADOW_2: Drops = Drops {
+    light: [4.0, 12.0, 0.08],
+    navy: [4.0, 12.0, 0.5],
+    deep: [4.0, 12.0, 0.5],
+};
 
-/// Vertical offset, blur and opacity in black: `elevation[name=shadow-3].value`
-pub(crate) const SHADOW_3: [f32; 3] = [8.0, 24.0, 0.12];
+/// `elevation[name=shadow-3].value`
+/// `elevation[name=shadow-3].dark`
+pub(crate) const SHADOW_3: Drops = Drops {
+    light: [8.0, 24.0, 0.12],
+    navy: [8.0, 24.0, 0.6],
+    deep: [8.0, 24.0, 0.6],
+};
 
 /// `motion.durations[name=micro].value`
 pub(crate) const MICRO: f32 = 0.1;

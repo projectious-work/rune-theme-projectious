@@ -17,9 +17,8 @@ in a file next to the program. This also holds for an application whose own sour
 | Tabler Icons v3.62.0 | MIT | 2020-2026 Paweł Kuna | [`brand/icons/LICENSE`](brand/icons/LICENSE) |
 
 The fonts and their license files are unchanged copies of the brand release that
-[`brand/source.toml`](brand/source.toml) names. Source Sans 3 and IBM Plex Mono are the original files of their
-makers, as the reserved names require. Plus Jakarta Sans, which reserves no name, is a Latin subset from
-Fontsource 5.3.0.
+[`brand/source.toml`](brand/source.toml) names. All three fonts are the original files of
+their makers, as the reserved names of Source Sans 3 and IBM Plex Mono require.
 
 [`demo/kitchen-sink/`](demo/kitchen-sink/) also contains Rune's component gallery (MIT, Copyright 2026 Anomaly, text
 in [`LICENSE-RUNE`](demo/kitchen-sink/LICENSE-RUNE)). It is not part of the theme crate.
