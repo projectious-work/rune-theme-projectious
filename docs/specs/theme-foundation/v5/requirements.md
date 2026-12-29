@@ -7,8 +7,7 @@ This feature delivers the crate, the generator, the choice of appearance, and a 
 component: colours, corner radii, shadows, motion, control sizes and fonts (RM-1, RM-2, RM-10 without the
 brand's spacing, RM-4 without icons). It may be released in a 0.y.z version (`RTP-025`) before the later work,
 once `RTA-031` is met. Reporting a font that could not be registered (`RTP-020`), icons (RM-4), dark code and
-terminal panels (RM-3), preferences (RM-5) and the values of `Design` in rune-kit-extended (RM-7) belong to other
-specifications.
+terminal panels (RM-3) and preferences (RM-5) belong to other specifications.
 
 ## Additions by other features
 
@@ -141,8 +140,8 @@ specifications.
 - **TFN-030** `examples/switch-cost.rs` SHALL change the choice 100 times in a headless application with
   the view of `TFN-026`, measure each time from replacing the `KitTheme` to the end of the next frame,
   and print two lines: `median: <ms> ms` and `max: <ms> ms`, with two decimals.
-- **TFN-031** `compatibility.toml` SHALL have the content of `interfaces.toml` `[compatibility]`. `extended` and
-  `features` SHALL have the values there unless a feature specification of `TFN-034` gives them others.
+- **TFN-031** `compatibility.toml` SHALL have the content of `interfaces.toml` `[compatibility]`. `features`
+  SHALL have the value there unless a feature specification of `TFN-034` gives it another.
 - **TFN-027** The documentation site SHALL explain how to add the crate, apply the theme, offer the
   choice and read the coverage list. It SHALL name the Rune revision and explain the compile error that
   a different revision causes. It SHALL state that the theme is not yet complete.

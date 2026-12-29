@@ -5,7 +5,8 @@ reserved names Source and Plex require, correct licence texts, and the focus rin
 
 **Added requirements:** none.
 
-**Changed requirements:** `TFN-004` (release) and `TFN-015` (the focus ring's numbers come from the brand's data).
+**Changed requirements:** `TFN-004` (release), `TFN-015` (the focus ring's numbers come from the brand's data) and
+`TFN-031` (without the key `extended`, because the theme is separated from rune-kit-extended).
 `requirements.md` also has the section `Quality`, which states no new requirement.
 
 **Retired requirements:** none.

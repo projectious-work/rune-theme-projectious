@@ -64,7 +64,7 @@
 1. Run `consumer-minimal`. Each control changes the appearance and the title bar follows where the platform
    supports it; the text and scroll position stay (`TFN-026`, `TFN-009`, `TFN-016`).
 2. Run `switch-cost`: it prints a median and a maximum time in milliseconds (`TFN-030`).
-3. `compatibility.toml` names Rune `6e57ad7`, no Extended, brand `v4.1.0` and Rust 1.99.1 (`TFN-031`).
+3. `compatibility.toml` names Rune `6e57ad7`, brand `v4.1.0` and Rust 1.99.1 (`TFN-031`).
 
 ## F7 Follow the brand release
 
