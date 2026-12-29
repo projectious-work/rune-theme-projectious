@@ -1,0 +1,43 @@
+slug = "theme-foundation"
+kind = "feature"
+version = 7
+status = "draft"
+supersedes = "theme-foundation@v6"
+basis = ["rune-theme-architecture@v3"]
+roadmap = ["RM-1", "RM-2", "RM-10", "RM-4"]
+decisions = ["ADR-0001", "ADR-0002", "ADR-0003"]
+
+[answers]
+figures = true
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "No module is added or removed."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications that use the theme's own names for the fonts and colours need no change."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "An open menu in Navy Dark"
+file = "design/menu.png"
+caption = "The menu now stands out from the page with a visible shadow"
+alt = "An open menu with four entries over two cards in the appearance Navy Dark, from a trial build with brand v4.3.0. A dark shadow surrounds the menu."
+before = "design/menu-before.png"
+before_alt = "The same menu with brand v4.2.0. No shadow can be seen."
+
+[[view]]
+kind = "screen"
+title = "Switches in Light"
+file = "design/switch.png"
+caption = "The track of a switch that is off is darker"
+alt = "Three switches in the appearance Light, from a trial build with brand v4.3.0: one on in orange, one off with a grey-blue track, and a disabled one."
+before = "design/switch-before.png"
+before_alt = "The same three switches with brand v4.2.0. The track of the switch that is off is a lighter blue."
