@@ -12,17 +12,20 @@ fn whole_list() -> Table {
     spec::table("docs/token-coverage.toml")
 }
 
-/// The entries of this specification: all but those of `brand-values` and `chart-colours`, which
-/// TFN-034 allows.
+/// The entries of this specification: all but those of `brand-values`, `chart-colours` and
+/// `base-components`, which TFN-034 allows.
 fn coverage() -> Table {
     let mut coverage = whole_list();
     for name in ["value", "deviation"] {
         let entries = coverage[name].as_array_mut().expect("a list");
         entries.retain(|entry| {
-            !["path", "target", "against"]
-                .iter()
-                .filter_map(|key| entry.get(key))
-                .any(|name| text(name).starts_with("values."))
+            // The colours of panels (BCO-015).
+            let path = entry.get("path").map_or("", text);
+            !path.starts_with("code.")
+                && !["path", "target", "against"]
+                    .iter()
+                    .filter_map(|key| entry.get(key))
+                    .any(|name| text(name).starts_with("values."))
         });
     }
     coverage

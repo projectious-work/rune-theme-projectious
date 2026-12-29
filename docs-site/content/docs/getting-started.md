@@ -7,7 +7,7 @@ icon: player-play
 
 {{< callout type="warning" title="Not complete" >}}
 The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii
-and the focus ring. The colours of code panels are still Rune's own.
+and the focus ring. Accessibility preferences are still missing.
 The [token mapping](/docs/token-mapping.md) shows what is missing, and
 the [roadmap](/roadmap.md) shows what comes next. The latest
 version is `v0.1.0`.
@@ -117,6 +117,58 @@ icon(&icons::CHART_CANDLE, 16.0).color(kit.c.icon_base)
 The constants have Tabler's names in capitals, so `chart-candle` is
 `CHART_CANDLE`. `icons::all()` lists them, and `icons::by_name("chart-candle")`
 finds one by its name.
+
+## Show code and terminal output
+
+{{< callout type="info" title="Not in v0.1.0" >}}
+This part comes with version 0.2.0.
+{{< /callout >}}
+
+The brand shows code on a dark panel, also in Light. Keep a second theme for the
+panel, wrap the panel in it, and give Rune's view the brand's colours:
+
+```rust
+use rune_kit::CodeView;
+use rune_theme_projectious::{Panel, PanelTone, ThemeOptions, syntax_theme};
+
+// In your state:
+let code_theme = ThemeOptions::new().panel_theme(Panel::Code, PanelTone::Dark);
+
+// In your view:
+cx.with_kit(&state.code_theme, |cx| {
+    CodeView::new(source)
+        .language("rust")
+        .syntax_theme(syntax_theme(PanelTone::Dark))
+        .build(&cx.kit())
+})
+```
+
+`DiffView` and the code editor take `syntax_theme` in the same way. Always use both
+parts with the same tone: the dark colours cannot be read on a light surface.
+`PanelTone::Light` gives the brand's light version. A panel does not follow the
+appearance; if you want that, choose the tone yourself.
+
+For terminal output, turn on the feature `terminal` of this crate, use
+`Panel::Terminal`, and give the view the brand's 16 colours:
+
+```rust
+use rune_theme_projectious::ansi_palette;
+
+AnsiLogView::new(&state.log)
+    .palette(ansi_palette(PanelTone::Dark))
+    .build(&cx.kit())
+```
+
+Code blocks in Markdown take their surface from the style, not from a theme around
+them:
+
+```rust
+let code = ThemeOptions::new().panel_kit(Panel::Code, PanelTone::Dark, &env).c;
+let style = MarkdownStyle::from_kit(&kit)
+    .code_block(code.layer_01, code.border_muted)
+    .code_block_text(code.text_base)
+    .syntax_theme(syntax_theme(PanelTone::Dark));
+```
 
 ## Offer the choice
 

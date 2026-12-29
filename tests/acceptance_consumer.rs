@@ -411,7 +411,13 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
     assert_no_other_items(&pages, &page("index.html"));
     assert_icons(&pages.join("icons"));
     assert_values(&pages.join("values"));
-    for name in ["Appearance", "AppearanceChoice", "ThemeOptions"] {
+    for name in [
+        "Appearance",
+        "AppearanceChoice",
+        "Panel",
+        "PanelTone",
+        "ThemeOptions",
+    ] {
         let kind = if name == "ThemeOptions" {
             "struct"
         } else {
@@ -445,7 +451,8 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
     (items, modules)
 }
 
-/// The items of this contract and those that `icons@v1` and `brand-values@v1` add (TFN-034).
+/// The items of this contract and those that `icons@v1`, `brand-values@v1` and `base-components@v1` add.
+/// This build is without the feature `terminal`, so it has no `ansi_palette` (TFN-034).
 fn assert_no_other_items(pages: &Path, index: &str) {
     let (items, modules) = items(pages);
     assert_eq!(
@@ -459,6 +466,9 @@ fn assert_no_other_items(pages: &Path, index: &str) {
         "constant.TABLER_RELEASE",
         "enum.Appearance",
         "enum.AppearanceChoice",
+        "enum.Panel",
+        "enum.PanelTone",
+        "fn.syntax_theme",
         "struct.ThemeOptions",
     ];
     assert_eq!(items, BTreeSet::from(expected.map(str::to_owned)));

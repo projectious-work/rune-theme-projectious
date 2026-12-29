@@ -1,0 +1,587 @@
+# Every component family of Rune Kit and how far this theme styles it (RTA-043, base-components@v1).
+#
+# state: native (Rune reads the theme's values itself), adapter (through a function of this crate),
+# requested (waits for a change in Rune) or pending (not shown or tested yet).
+# kit_paths: what the family reads from the Kit; docs/token-coverage.toml has the origin of each path.
+# evidence: examples of the kitchen sink in demo/. gap: what the application does itself, or what stays open.
+#
+# xtask/tests/component_ledger.rs compares this file with the source of the pinned Rune revision.
+
+# Parts that Rune builds inside another component and does not offer by themselves.
+internal = ["Frame", "ImagePane"]
+
+[[family]]
+family = "accordion"
+components = ["Accordion"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_base", "c.hover", "c.icon_weaker", "c.layer_01", "c.text_base", "glyph.chevron_down", "metrics.accordion", "motion.control", "motion.disclosure", "ty.text_small"]
+evidence = ["ui-accordion--basic"]
+
+[[family]]
+family = "badge"
+components = ["Badge"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.border_base", "c.border_strong", "c.border_weak", "c.danger.bg", "c.danger.border", "c.danger.fg", "c.layer_02", "c.layer_03", "c.std_text", "c.success.bg", "c.success.border", "c.success.fg", "c.surface_raised_base", "c.text_contrast", "c.text_muted", "c.warning.bg", "c.warning.border", "c.warning.fg", "metrics.badge", "ty.mono", "ty.small_medium", "ty.text_small_medium"]
+evidence = ["ui-badge--appearances", "ui-badge--accent"]
+
+[[family]]
+family = "button"
+components = ["Button"]
+state = "native"
+kit_paths = ["c.bg_button_neutral", "c.bg_contrast", "c.bg_icon_button_contrast", "c.border_muted", "c.contrast_hover", "c.contrast_pressed", "c.danger.fg", "c.hover", "c.icon_base", "c.icon_faint", "c.icon_muted", "c.layer_02", "c.pressed", "c.submit_fg", "c.submit_highlight", "c.submit_hover", "c.text_base", "c.text_contrast", "c.text_faint", "c.text_muted", "c.warning.fg", "elevation.button_contrast", "elevation.button_neutral", "metrics.button", "metrics.focus_ring", "radius.md", "radius.sm", "ty.small", "ty.small_medium", "ty.ui", "ty.ui_medium"]
+evidence = ["ui-button--all-states", "ui-button--variants"]
+
+[[family]]
+family = "callout"
+components = ["Callout"]
+state = "native"
+kit_paths = ["c.border_base", "c.danger.bg", "c.danger.border", "c.danger.fg", "c.danger.icon", "c.icon_muted", "c.info.bg", "c.info.border", "c.info.fg", "c.info.icon", "c.layer_02", "c.success.bg", "c.success.border", "c.success.fg", "c.success.icon", "c.text_base", "c.warning.bg", "c.warning.border", "c.warning.fg", "c.warning.icon", "glyph.circle_x", "glyph.close", "metrics.callout", "radius.sm", "ty.ui", "ty.ui_medium"]
+evidence = ["rune-callout--variants"]
+
+[[family]]
+family = "canvas"
+components = ["Canvas"]
+state = "pending"
+kit_paths = []
+evidence = []
+gap = "Only moves and scales its content; no example shows it yet."
+
+[[family]]
+family = "card"
+components = ["Card"]
+state = "native"
+kit_paths = ["c.icon_base", "c.text_base", "c.text_faint", "c.text_muted", "glyph.dash", "radius.md", "ty.body", "ty.body_medium"]
+evidence = ["components-card--normal", "projectious-card--gallery"]
+
+[[family]]
+family = "chart"
+components = ["BarChart", "LineChart"]
+state = "native"
+kit_paths = ["c.border_base", "c.border_weak", "c.danger.icon", "c.icon_accent", "c.info.icon", "c.success.icon", "c.text_base", "c.text_weak", "c.warning.icon", "ty.small"]
+evidence = ["rune-chart--basic"]
+gap = "Series take the accent and status colours. An application passes `values.charts` for the theme's own."
+
+[[family]]
+family = "checkbox"
+components = ["Checkbox"]
+state = "native"
+kit_paths = ["c.border_disabled", "c.border_focus", "c.border_hover", "c.border_weak", "c.hover", "c.std_icon", "c.std_text", "c.surface_disabled", "c.surface_hover", "glyph.check", "glyph.dash", "metrics.checkbox", "metrics.checkbox_metrics", "metrics.focus_ring", "motion.control", "motion.hover", "ty.text_small", "ty.text_xsmall"]
+evidence = ["ui-checkbox--states"]
+
+[[family]]
+family = "code-editor"
+components = ["CodeEditor", "LineNumberGutter"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.border_focus", "c.danger.fg", "c.danger.icon", "c.hover", "c.icon_muted", "c.info.icon", "c.success.icon", "c.text_base", "c.text_faint", "c.warning.icon", "elevation.input", "metrics.field", "ty.mono"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "code-view"
+components = ["CodeView"]
+state = "native"
+kit_paths = ["c.bg_base", "c.text_base", "elevation.input", "metrics.field", "ty.mono"]
+evidence = ["rune-code-view--basic"]
+gap = "Dark only inside `ThemeOptions::panel_theme` and with `syntax_theme`."
+
+[[family]]
+family = "collapsible"
+components = ["Collapsible"]
+state = "native"
+kit_paths = ["c.icon_weaker", "c.std_text", "glyph.triangle_right", "metrics.focus_ring", "motion.disclosure", "ty.small_medium", "ty.text_small_medium"]
+evidence = ["components-collapsible--basic"]
+
+[[family]]
+family = "color-picker"
+components = ["ColorPicker"]
+state = "native"
+kit_paths = ["c.border_strong", "c.border_weak", "c.text_base", "c.text_faint", "c.text_muted", "metrics.focus_ring", "radius.sm", "ty.small", "ty.small_medium"]
+evidence = ["rune-color-picker--basic"]
+
+[[family]]
+family = "combobox"
+components = ["Combobox"]
+state = "native"
+kit_paths = ["c.border_base", "c.border_focus", "c.border_weak", "c.danger.fg", "c.hover", "c.icon_base", "c.icon_muted", "c.layer_02", "c.text_base", "glyph.check_small", "glyph.chevron_down", "glyph.chevron_up", "glyph.close", "glyph.search", "metrics.field", "metrics.popup_row", "metrics.select", "radius.sm", "ty.small_medium", "ty.ui_compact"]
+evidence = ["rune-combobox--searchable"]
+
+[[family]]
+family = "copy-button"
+components = ["CopyButton"]
+state = "native"
+kit_paths = ["c.success.icon", "glyph.check", "glyph.copy"]
+evidence = ["rune-copy-button--basic"]
+
+[[family]]
+family = "date-picker"
+components = ["DateField", "DatePicker"]
+state = "native"
+kit_paths = ["c.bg_contrast", "c.border_focus", "c.contrast_hover", "c.contrast_pressed", "c.hover", "c.icon_faint", "c.icon_muted", "c.pressed", "c.text_base", "c.text_contrast", "c.text_faint", "c.text_muted", "c.text_strong", "motion.hover", "motion.press", "radius.sm", "ty.small_medium", "ty.ui_compact", "ty.ui_medium"]
+evidence = ["rune-date-picker--basic"]
+
+[[family]]
+family = "description-list"
+components = ["DescriptionList"]
+state = "native"
+kit_paths = ["c.border_muted", "c.text_base", "c.text_muted", "ty.body", "ty.mono", "ty.small", "ty.text_xsmall", "ty.ui"]
+evidence = ["rune-description-list--basic"]
+
+[[family]]
+family = "dialog"
+components = ["Dialog"]
+state = "native"
+kit_paths = ["c.border_base", "c.danger.bg", "c.danger.border", "c.danger.fg", "c.icon_base", "c.icon_muted", "c.layer_01", "c.pressed", "c.scrim", "c.submit_icon", "c.text_base", "c.text_muted", "elevation.overlay", "glyph.close", "metrics.dialog", "metrics.focus_ring", "metrics.icon_button", "motion.overlay", "ty.ui", "ty.ui_medium"]
+evidence = ["ui-dialog--basic"]
+
+[[family]]
+family = "diff-view"
+components = ["DiffView"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_focus", "c.border_weak", "c.danger.fg", "c.info.icon", "c.layer_01", "c.success.fg", "c.text_base", "c.text_faint", "c.text_muted", "c.white", "glyph.triangle_down", "glyph.triangle_right", "motion.hover", "ty.mono", "ty.ui", "ty.ui_medium"]
+evidence = ["rune-diff--custom", "rune-diff--localized"]
+gap = "Dark only inside `ThemeOptions::panel_theme` and with `syntax_theme`."
+
+[[family]]
+family = "divider"
+components = ["Divider"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.border_base", "c.border_strong", "c.border_weak", "c.danger.bg", "c.danger.border", "c.danger.fg", "c.layer_02", "c.layer_03", "c.std_text", "c.success.bg", "c.success.border", "c.success.fg", "c.surface_raised_base", "c.text_contrast", "c.text_muted", "c.warning.bg", "c.warning.border", "c.warning.fg", "metrics.badge", "metrics.divider_thickness", "ty.mono", "ty.small_medium", "ty.text_small_medium"]
+evidence = ["components-list--divider"]
+
+[[family]]
+family = "dock"
+components = ["Dock", "DockDropPreview"]
+state = "pending"
+kit_paths = ["c.bg_accent", "c.border_focus", "radius.md"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "drawer"
+components = ["Drawer"]
+state = "pending"
+kit_paths = ["c.border_base", "c.layer_01", "c.scrim", "c.text_base", "elevation.overlay", "glyph.close", "motion.disclosure", "ty.ui_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "editable-grid"
+components = ["EditableGrid"]
+state = "pending"
+kit_paths = ["radius.md"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "field"
+components = ["Field"]
+state = "native"
+kit_paths = ["c.danger.fg", "c.icon_muted", "c.text_base", "c.text_muted", "ty.small", "ty.small_medium", "ty.ui_medium"]
+evidence = ["ui-field--text-input-example", "ui-field--invalid"]
+
+[[family]]
+family = "find-bar"
+components = ["FindBar"]
+state = "native"
+kit_paths = ["c.border_base", "c.danger.fg", "c.layer_01", "c.surface_raised", "c.text_base", "c.text_muted", "elevation.floating", "glyph.chevron_down", "glyph.chevron_up", "glyph.close", "glyph.search", "radius.md", "ty.small", "ty.ui_compact"]
+evidence = ["rune-find-bar--basic"]
+
+[[family]]
+family = "hover-card"
+components = ["HoverCard"]
+state = "native"
+kit_paths = ["motion.overlay", "radius.lg"]
+evidence = ["components-hover-card--basic"]
+
+[[family]]
+family = "icon-button"
+components = ["IconButton"]
+state = "native"
+kit_paths = ["c.bg_button_neutral", "c.bg_contrast", "c.bg_icon_button_contrast", "c.border_muted", "c.contrast_hover", "c.contrast_pressed", "c.danger.bg", "c.danger.border", "c.danger.fg", "c.hover", "c.icon_base", "c.icon_faint", "c.icon_muted", "c.layer_02", "c.pressed", "c.submit_fg", "c.submit_highlight", "c.submit_hover", "c.submit_icon", "c.text_base", "c.text_contrast", "c.text_faint", "c.text_muted", "c.warning.fg", "elevation.button_contrast", "elevation.button_neutral", "metrics.focus_ring", "metrics.icon_button_look"]
+evidence = ["ui-icon-button--all-states"]
+
+[[family]]
+family = "image-zoom"
+components = ["Preview", "PreviewFrame", "Stage"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.border_base", "c.layer_01", "elevation.floating", "elevation.raised", "glyph.close", "glyph.dash", "metrics.image_zoom", "radius.md", "ty.ui"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "keybind"
+components = ["Keybind"]
+state = "native"
+kit_paths = ["c.layer_03", "c.text_faint", "c.text_muted", "metrics.keybind"]
+evidence = ["ui-keybind--variants"]
+
+[[family]]
+family = "link"
+components = ["Link"]
+state = "pending"
+kit_paths = ["c.danger.fg", "c.danger.icon", "c.icon_accent", "c.icon_base", "c.icon_muted", "c.text_base", "c.text_muted", "metrics.focus_ring", "radius.xs", "ty.body", "ty.body_medium", "ty.small", "ty.ui"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "list"
+components = ["List"]
+state = "native"
+kit_paths = ["c.border_weak", "c.std_icon", "c.std_icon_strong", "c.surface_base", "c.surface_raised", "c.surface_raised_hover", "c.text_strong", "c.text_weak", "glyph.check_small", "glyph.search", "radius.md"]
+evidence = ["components-list--basic"]
+
+[[family]]
+family = "list-row"
+components = ["ListRow"]
+state = "native"
+kit_paths = ["c.hover", "c.icon_muted", "c.pressed", "c.text_base", "c.text_muted", "glyph.caret_right", "ty.body_medium", "ty.small", "ty.small_medium", "ty.text_xsmall", "ty.ui", "ty.ui_medium"]
+evidence = ["rune-list-row--settings"]
+
+[[family]]
+family = "loader"
+components = ["Loader"]
+state = "native"
+kit_paths = ["c.border_active", "c.border_weak", "c.icon_muted", "c.std_text", "c.surface_base", "c.text_weak", "metrics.progress", "radius.sm", "ty.text_small"]
+evidence = ["ui-loader--basic"]
+
+[[family]]
+family = "log-view"
+components = ["AnsiLogView", "LogView"]
+state = "native"
+kit_paths = ["c.bg_base", "c.bg_deep", "c.border_muted", "c.danger.fg", "c.info.fg", "c.layer_01", "c.layer_03", "c.page", "c.success.fg", "c.text_base", "c.text_faint", "c.text_muted", "c.text_strong", "c.warning.fg", "c.white", "elevation.input", "metrics.field", "ty.mono"]
+evidence = ["rune-code-view--basic"]
+gap = "Dark only inside `ThemeOptions::panel_theme` and with `ansi_palette`."
+
+[[family]]
+family = "markdown"
+components = ["Markdown"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_base", "c.border_focus", "c.border_muted", "c.border_weak", "c.layer_01", "c.layer_02", "c.layer_03", "c.std_border", "c.std_icon", "c.surface_hover", "c.surface_weak", "c.text_base", "c.text_muted", "c.warning.bg", "c.warning.border", "glyph.check", "motion.control", "motion.hover", "radius.sm", "ty.body", "ty.mono"]
+evidence = ["rune-markdown--basic", "rune-markdown--code"]
+gap = "Code blocks are dark only if the application gives its `MarkdownStyle` the colours of the panel."
+
+[[family]]
+family = "master-detail"
+components = ["MasterDetail"]
+state = "pending"
+kit_paths = []
+evidence = []
+gap = "Only places its two sides; no example shows it yet."
+
+[[family]]
+family = "math"
+components = []
+state = "pending"
+kit_paths = []
+evidence = []
+gap = "Takes its colour from `MarkdownStyle`; no example shows it yet."
+
+[[family]]
+family = "media-viewer"
+components = ["MediaViewer"]
+state = "pending"
+kit_paths = ["c.bg_deep", "c.border_base", "c.border_strong", "c.danger.icon", "c.layer_01", "c.layer_02", "c.text_strong", "radius.sm", "ty.small_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "menu"
+components = ["Menu", "Menubar"]
+state = "native"
+kit_paths = ["c.border_base", "c.border_weak", "c.danger.fg", "c.hover", "c.icon_base", "c.layer_02", "c.pressed", "c.std_icon", "c.surface_raised_hover", "c.text_base", "c.text_faint", "c.text_muted", "c.text_strong", "c.text_weak", "glyph.caret_right", "glyph.check_small", "metrics.menu", "metrics.popup_row", "motion.overlay", "radius.md", "radius.sm", "ty.small", "ty.small_medium", "ty.text_small_medium", "ty.text_xsmall", "ty.ui_compact"]
+evidence = ["ui-menu--appearances", "rune-menubar--basic"]
+
+[[family]]
+family = "mermaid"
+components = []
+state = "native"
+kit_paths = []
+evidence = ["rune-markdown--mermaid-shapes"]
+gap = "Takes its colours from `MarkdownStyle`, which Rune fills from the theme."
+
+[[family]]
+family = "navigation-stack"
+components = ["NavigationStack"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.black", "c.border_muted", "c.page", "c.text_base", "elevation.floating", "motion.disclosure", "ty.ui_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "node-graph"
+components = ["NodeGraph"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.border_base", "c.border_focus", "c.border_muted", "c.border_strong", "c.danger.icon", "c.icon_accent", "c.icon_muted", "c.info.icon", "c.layer_01", "c.layer_02", "c.layer_03", "c.success.icon", "c.text_base", "c.text_faint", "c.text_muted", "c.warning.icon", "elevation.floating", "elevation.raised", "radius.lg", "radius.md", "radius.sm", "ty.small", "ty.ui_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "note"
+components = ["Note"]
+state = "pending"
+kit_paths = ["c.bg_deep", "c.border_weak", "c.danger.fg", "c.info.fg", "c.layer_02", "c.success.fg", "c.text_base", "c.text_muted", "c.warning.fg", "ty.ui"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "number-field"
+components = ["NumberField"]
+state = "native"
+kit_paths = ["c.danger.fg", "c.icon_faint", "c.icon_muted", "c.text_base", "c.text_muted", "metrics.field", "radius.sm", "ty.ui_compact"]
+evidence = ["rune-number-field--scrub"]
+
+[[family]]
+family = "number-pad"
+components = ["NumberPad"]
+state = "native"
+kit_paths = ["radius.lg", "radius.md", "radius.sm", "ty.small_medium", "ty.ui_medium"]
+evidence = ["rune-number-pad--basic"]
+
+[[family]]
+family = "popover"
+components = ["Popover"]
+state = "native"
+kit_paths = ["c.std_border", "c.std_text", "c.surface_raised", "c.text_strong", "elevation.md", "glyph.close", "metrics.popover", "metrics.popover_arrow_inset", "motion.overlay", "radius.md", "ty.body_medium", "ty.text_small"]
+evidence = ["components-popover--basic"]
+
+[[family]]
+family = "popup-list"
+components = ["PopupList"]
+state = "native"
+kit_paths = ["c.border_weak", "c.hover", "c.text_base", "c.text_weak", "metrics.popup_row", "motion.hover", "motion.overlay", "radius.md", "ty.small_medium", "ty.ui_compact"]
+evidence = ["rune-popup-list--composer"]
+
+[[family]]
+family = "progress"
+components = ["Progress"]
+state = "native"
+kit_paths = ["c.border_active", "c.border_weak", "c.icon_muted", "c.std_text", "c.surface_base", "c.text_weak", "metrics.progress", "radius.sm", "ty.text_small"]
+evidence = ["components-progress--basic"]
+
+[[family]]
+family = "progress-circle"
+components = ["ProgressCircle"]
+state = "pending"
+kit_paths = ["c.border_active", "c.border_weak", "c.icon_muted", "c.std_text", "c.surface_base", "c.text_weak", "metrics.progress", "radius.sm", "ty.text_small"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "radio"
+components = ["RadioGroup", "RadioItem"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.bg_base", "c.border_strong", "c.contrast_hover", "c.danger.bg", "c.danger.fg", "c.depth_bottom", "c.depth_top", "c.hover", "c.icon_contrast", "c.knob_on", "c.layer_01", "c.text_base", "c.text_faint", "c.text_muted", "elevation.elements", "metrics.focus_ring", "metrics.radio_look", "motion.control", "ty.small", "ty.ui"]
+evidence = ["ui-radio--states"]
+
+[[family]]
+family = "range-slider"
+components = ["RangeSlider"]
+state = "native"
+kit_paths = ["c.bg_accent", "motion.control"]
+evidence = ["rune-range-slider--basic"]
+
+[[family]]
+family = "rolling-text"
+components = ["RollingText"]
+state = "native"
+kit_paths = ["c.text_base", "ty.ui"]
+evidence = ["rune-rolling-text--basic"]
+
+[[family]]
+family = "scroll-bar"
+components = []
+state = "native"
+kit_paths = ["c.bg_base", "c.border_base", "c.border_muted", "c.border_strong", "c.hover", "c.icon_base", "c.icon_muted", "c.layer_02", "c.pressed", "c.text_base", "c.text_contrast", "c.text_faint"]
+evidence = ["rune-scroll-bar--basic"]
+
+[[family]]
+family = "scroll-overflow"
+components = ["ScrollOverflow"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.border_strong", "c.icon_base", "c.text_strong", "glyph.chevron_down"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "segmented-control"
+components = ["SegmentedControl"]
+state = "native"
+kit_paths = ["c.pressed", "elevation.elements", "metrics.segmented", "metrics.segmented_look", "motion.control", "ty.ui"]
+evidence = ["ui-segmented-control--basic"]
+
+[[family]]
+family = "select"
+components = ["Select"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_focus", "c.danger.fg", "c.hover", "c.icon_base", "c.icon_muted", "c.layer_01", "c.pressed", "c.text_base", "c.text_faint", "elevation.floating", "elevation.input", "glyph.check_small", "glyph.chevron_down", "glyph.chevron_up", "metrics.focus_ring", "metrics.popup_row", "metrics.select", "motion.overlay", "radius.lg", "radius.md", "radius.sm", "ty.body", "ty.body_medium", "ty.small", "ty.small_medium", "ty.ui_compact", "ty.ui_medium"]
+evidence = ["rune-select--states"]
+
+[[family]]
+family = "sheet"
+components = ["Sheet"]
+state = "pending"
+kit_paths = ["c.border_base", "c.border_strong", "c.layer_01", "c.scrim", "c.std_text", "c.text_base", "c.text_muted", "c.text_strong", "elevation.overlay", "glyph.close", "metrics.dialog", "motion.disclosure", "motion.overlay", "radius.xl", "ty.body_medium", "ty.text_small", "ty.ui", "ty.ui_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "shortcut-recorder"
+components = ["ShortcutRecorder"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.border_base", "c.border_focus", "c.danger.border", "c.danger.fg", "metrics.focus_ring", "radius.md", "ty.small_medium", "ty.ui_compact"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "sidebar"
+components = ["Sidebar", "SidebarHeader", "SidebarRow", "SidebarSection"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.bg_deep", "c.icon_base", "c.icon_faint", "c.icon_muted", "c.layer_03", "c.pressed", "c.text_base", "c.text_faint", "c.text_muted", "c.warning.icon", "elevation.raised", "glyph.close", "glyph.triangle_down", "glyph.triangle_right", "motion.control", "motion.disclosure", "radius.md", "ty.small", "ty.small_medium", "ty.text_xsmall_medium", "ty.ui", "ty.ui_compact"]
+evidence = ["rune-sidebar--reorder"]
+
+[[family]]
+family = "skeleton"
+components = ["Skeleton"]
+state = "native"
+kit_paths = ["c.border_active", "c.border_weak", "c.icon_muted", "c.std_text", "c.surface_base", "c.text_weak", "metrics.progress", "radius.sm", "ty.text_small"]
+evidence = ["rune-skeleton--basic"]
+
+[[family]]
+family = "slider"
+components = ["Slider"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.border_base", "c.hover", "c.knob", "c.layer_03", "c.pressed", "c.text_base", "c.text_muted", "elevation.knob", "metrics.focus_ring", "motion.control", "ty.small"]
+evidence = ["rune-slider--states"]
+
+[[family]]
+family = "sortable-list"
+components = ["SortableList"]
+state = "pending"
+kit_paths = ["c.bg_accent", "c.bg_base", "c.border_focus", "c.border_muted", "c.layer_02", "c.text_contrast", "c.text_muted", "elevation.raised", "motion.control", "radius.sm", "ty.small", "ty.small_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "spinner"
+components = ["Spinner"]
+state = "native"
+kit_paths = ["c.border_active", "c.border_weak", "c.icon_muted", "c.std_text", "c.surface_base", "c.text_weak", "metrics.progress", "radius.sm", "ty.text_small"]
+evidence = ["components-spinner--basic"]
+
+[[family]]
+family = "split-pane"
+components = ["SplitPane"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.border_focus", "c.border_muted", "elevation.floating"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "split-view"
+components = ["Page", "SplitView"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.bg_base", "c.bg_deep", "c.border_focus", "c.border_muted", "elevation.floating", "motion.control", "radius.lg"]
+evidence = ["rune-split-view--flat-main"]
+
+[[family]]
+family = "swipe-row"
+components = ["SwipeRow"]
+state = "pending"
+kit_paths = ["c.bg_accent", "c.bg_base", "c.bg_button_neutral", "c.danger.bg", "c.danger.fg", "c.info.bg", "c.info.fg", "c.submit_fg", "c.success.bg", "c.success.fg", "c.text_base", "c.warning.bg", "c.warning.fg", "motion.control", "ty.small_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "switch"
+components = ["Switch"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.border_disabled", "c.border_hover", "c.border_weak", "c.contrast_hover", "c.depth_bottom", "c.depth_top", "c.hover", "c.knob", "c.knob_on", "c.layer_04", "c.std_border", "c.std_icon", "c.std_icon_invert", "c.std_icon_strong", "c.std_text", "c.surface_base", "c.surface_disabled", "c.surface_hover", "c.text_faint", "elevation.elements", "elevation.knob", "elevation.switch_off", "elevation.switch_on", "metrics.focus_ring", "metrics.standard_switch", "metrics.switch", "metrics.switch_look", "motion.control", "ty.small", "ty.text_small", "ty.text_xsmall"]
+evidence = ["ui-switch--states", "rune-switch--sizes"]
+
+[[family]]
+family = "tab-strip"
+components = ["TabStrip"]
+state = "native"
+kit_paths = ["c.bg_accent", "c.bg_deep", "c.border_focus", "c.border_muted", "c.border_strong", "c.danger.fg", "c.hover", "c.icon_base", "c.icon_muted", "c.layer_02", "c.layer_03", "c.pressed", "c.success.fg", "c.text_base", "c.text_faint", "c.text_muted", "c.warning.fg", "elevation.floating", "glyph.check", "glyph.close", "metrics.focus_ring", "metrics.tab_strip", "ty.ui_compact", "ty.ui_medium"]
+evidence = ["rune-tab-strip--basic"]
+
+[[family]]
+family = "table"
+components = ["Table"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_focus", "c.hover", "c.icon_muted", "glyph.chevron_down", "glyph.chevron_up", "motion.control", "motion.hover", "radius.sm"]
+evidence = ["rune-table--options"]
+
+[[family]]
+family = "text-area"
+components = ["TextArea"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_focus", "c.border_strong", "c.danger.fg", "c.hover", "c.layer_02", "c.layer_03", "c.text_base", "c.text_muted", "elevation.input", "metrics.field", "metrics.text_area", "metrics.text_area_min_height", "motion.control"]
+evidence = ["ui-textarea--states"]
+
+[[family]]
+family = "text-field"
+components = ["TextField", "TextInput"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_focus", "c.border_strong", "c.border_weak", "c.danger.bg", "c.danger.border", "c.danger.fg", "c.hover", "c.icon_muted", "c.layer_02", "c.layer_03", "c.std_icon", "c.text_base", "c.text_muted", "c.text_strong", "c.text_weak", "elevation.input", "glyph.clear", "glyph.copy", "metrics.field", "metrics.fill_fields", "metrics.text_area", "motion.control", "radius.md", "radius.sm", "ty.text_xsmall_medium", "ty.ui_compact"]
+evidence = ["ui-text-input--states"]
+
+[[family]]
+family = "time-field"
+components = ["DateTimeField", "TimeField"]
+state = "native"
+kit_paths = ["c.bg_base", "c.border_muted", "c.danger.fg", "c.hover", "c.icon_faint", "c.icon_muted", "c.pressed", "c.text_base", "c.text_faint", "c.text_muted", "metrics.field", "motion.hover", "motion.press", "radius.sm", "radius.xs", "ty.ui_compact"]
+evidence = ["rune-date-picker--basic"]
+
+[[family]]
+family = "timeline"
+components = ["Timeline"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.bg_deep", "c.border_base", "c.border_focus", "c.border_muted", "c.border_strong", "c.danger.icon", "c.icon_accent", "c.info.icon", "c.layer_01", "c.layer_03", "c.success.icon", "c.text_accent", "c.text_base", "c.text_muted", "c.warning.icon", "ty.mono", "ty.small"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "toast"
+components = ["Toast", "ToastRegion"]
+state = "native"
+kit_paths = ["c.border_active", "c.hover", "c.icon_base", "c.icon_muted", "c.layer_01", "c.surface_base", "c.text_base", "c.text_muted", "elevation.floating", "glyph.close", "ty.ui", "ty.ui_medium"]
+evidence = ["ui-toast--all-examples"]
+
+[[family]]
+family = "toolbar"
+components = ["Toolbar"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.text_base", "ty.ui_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "tooltip"
+components = ["Tooltip"]
+state = "native"
+kit_paths = ["c.border_weak", "c.layer_01", "c.layer_03", "c.std_border", "c.std_text", "c.surface_float", "c.text_base", "c.text_invert_strong", "c.text_muted", "c.text_strong", "elevation.floating", "elevation.md", "metrics.menu", "motion.overlay", "radius.md", "ty.small_medium", "ty.text_small_medium", "ty.ui", "ty.ui_compact"]
+evidence = ["ui-tooltip--simple"]
+
+[[family]]
+family = "tree"
+components = ["FileTree", "Tree", "TreeItem"]
+state = "native"
+kit_paths = ["c.border_focus", "c.border_muted", "c.danger.icon", "c.hover", "c.icon_muted", "c.success.icon", "c.text_accent", "c.text_base", "c.text_muted", "glyph.chevron_down", "motion.control", "motion.hover", "radius.sm", "ty.text_xsmall", "ty.text_xsmall_medium", "ty.ui"]
+evidence = ["rune-tree--files", "rune-tree--checkboxes"]
+
+[[family]]
+family = "wheel-picker"
+components = ["DateWheel", "TimeWheel", "WheelPicker"]
+state = "pending"
+kit_paths = ["c.bg_base", "c.border_muted", "c.border_strong", "c.layer_02", "c.text_accent", "c.text_base", "c.text_faint", "c.text_muted", "metrics.focus_ring", "radius.md", "ty.body", "ty.body_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."
+
+[[family]]
+family = "window-titlebar"
+components = ["WindowTitlebar"]
+state = "pending"
+kit_paths = ["c.bg_deep", "c.text_base", "ty.ui_medium"]
+evidence = []
+gap = "Reads the theme's values; no example shows it yet."

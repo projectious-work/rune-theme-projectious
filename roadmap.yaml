@@ -49,7 +49,8 @@ groups:
       - id: RM-3
         title: Complete base theme in three appearances
         summary: Every Rune Kit component family is styled or listed with its gap, including dark code and terminal panels and readable field edges and accent badges.
-        status: planned
+        status: in_progress
+        specs: [base-components@v1]
         dependencies: [RM-10, RM-4]
       - id: RM-5
         title: Accessibility preferences

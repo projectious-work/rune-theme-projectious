@@ -24,12 +24,13 @@ page, text and accent colours.
 | Muted text | `c.text_faint`, `c.icon_faint`, `c.icon_weaker` |
 | Border | `c.border_base`, `c.border_muted`, `c.border_disabled`, `c.std_border` |
 | Midnight 8 (Light) or Slate 10 (dark appearances), as the edge of controls | `c.border_weak`, `c.border_strong`, `c.border_hover`, `c.layer_04` |
-| Accent | `c.icon_accent`, `c.border_active` |
-| Accent-solid | `c.bg_accent`, and `c.bg_icon_button_contrast` for submit buttons |
+| Accent | `c.icon_accent`, `c.border_active`; in the dark appearances also `c.bg_accent` |
+| Accent-solid | `c.bg_icon_button_contrast` for submit buttons; in Light also `c.bg_accent` |
 | White, on accent fills | `c.submit_fg`, `c.submit_icon`, `c.knob`, `c.knob_on` |
 | Accent text | `c.text_accent` |
 | Link text | `roles.link` |
-| Surface (Light) or page (dark appearances), as text on contrast fills | `c.text_contrast`, `c.text_inverse`, `c.text_invert_strong`, `c.icon_contrast`, `c.icon_inverse`, `c.std_icon_invert` |
+| Surface (Light) or page (dark appearances), as text on contrast fills | `c.text_inverse`, `c.text_invert_strong`, `c.icon_contrast`, `c.icon_inverse`, `c.std_icon_invert` |
+| Surface (Light) or the page of Deep Dark (both dark appearances), as text on the accent | `c.text_contrast` |
 | Success, warning, danger, info | `bg`, `fg` and `icon` of `c.success`, `c.warning`, `c.danger`, `c.info` |
 | Corner radii 3, 6, 9 and 13 | `radius`; `xs` and `sm` are both 3 |
 | Strong focus ring | `c.border_focus`, `metrics.focus_ring`, `metrics.field` |
@@ -43,6 +44,21 @@ page, text and accent colours.
 A program generates the values from brand release v4.3.0 and compares the
 brand's source file with its token export. Building the crate downloads nothing
 from the brand.
+
+## Code and terminal panels
+
+No field of the `Kit` holds the colours of source text. `syntax_theme` and `ansi_palette` give them
+to Rune's views, and `ThemeOptions::panel_theme` gives the panel its surface:
+
+| Brand values | Where |
+|---|---|
+| Surface and plain text of code, dark and light | `panel_theme(Panel::Code, …)` |
+| Colours of keywords, types, functions, strings, numbers, operators and comments | `syntax_theme` |
+| Surface and text of a terminal, dark and light | `panel_theme(Panel::Terminal, …)` |
+| 16 terminal colours, dark and light | `ansi_palette`, with the feature `terminal` |
+
+Rune knows more kinds of source text than the brand. Attributes and headings look like
+keywords, links like functions, and properties, parameters and variables like plain text.
 
 ## Values for components of your own
 
@@ -73,13 +89,14 @@ set text in them.
 ## Read the coverage list
 
 [`docs/token-coverage.toml`](https://github.com/projectious-work/rune-theme-projectious/blob/main/docs/token-coverage.toml)
-has one entry for every field of the `Kit`:
+has one entry for every field of the `Kit`. Entries that start with `code.` are about panels,
+and those with `values.` about the module `values`:
 
 ```toml
 [[value]]
 path = "c.bg_accent"
 origin = "brand"
-token = { light = "core[name=Accent Solid].hex", navy = "core[name=Accent Solid].hex", deep = "core[name=Accent Solid].hex" }
+token = { light = "core[name=Accent Solid].hex", navy = "core[name=Accent].hex", deep = "core[name=Accent].hex" }
 
 [[value]]
 path = "c.black"
@@ -99,11 +116,18 @@ or does not reach a contrast minimum. It states the appearances, the reason and
 the effect on users, and for contrast the measured ratios. Tests compare the
 list with the `Kit`, so it cannot become outdated.
 
+## The component list
+
+[`docs/component-ledger.toml`](https://github.com/projectious-work/rune-theme-projectious/blob/main/docs/component-ledger.toml)
+names every component family of Rune Kit. `native` means that the family reads the
+theme's values itself and has an example in the gallery; `pending` means that the example
+is still missing. `kit_paths` lists the values that it reads.
+
 ## Known deviations
 
-**Text on the accent in dark appearances.** It reaches 3.28:1 in Navy Dark and
-3.82:1 in Deep Dark; text needs 4.5:1. Rune uses one text colour on the accent
-and on pale contrast fills, so it cannot suit both.
+**Swiped rows.** White text on the accent action behind a list row reaches 3.87:1 in the
+dark appearances; text needs 4.5:1. Rune fills it with the accent of badges but uses the
+text colour of submit buttons.
 
 **Quiet borders.** The brand's border colour reaches 1.4:1 to 1.8:1. Neutral
 buttons and fields use the brand's strong border with at least 3:1.
@@ -123,8 +147,12 @@ because Rune has one popup surface. Their edge and shadow set them apart.
 **Motion.** Hover and press follow the brand's ease-out curve. Controls, popups
 and folding sections use Rune's springs with the brand's durations.
 
-**Not mapped yet.** The `Kit` has no field for code and terminal panels, which
-are planned with RM-3.
+**Code panels.** An application has to apply the panel theme and the colours itself,
+because the `Kit` has no field for them. Rune has no kind for macros and invalid code and no
+bold or slanted text for each kind.
+
+**Black terminal text.** The brand's black and bright black are for surfaces and rules.
+A program that writes in them on a dark panel cannot be read.
 
 **Fixed distances.** Fields, badges, checkboxes, callouts, menus, dialogs and
 some more components have the brand's spacing steps. Rows of menus and lists, tabs,

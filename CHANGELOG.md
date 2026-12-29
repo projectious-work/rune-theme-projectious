@@ -6,6 +6,24 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Dark panels for code and terminal output, in every appearance: apply
+  `ThemeOptions::panel_theme` around them and give them the colours of `syntax_theme`.
+  `PanelTone::Light` gives the brand's light version (`base-components@v1`).
+- The Cargo feature `terminal`, off by default, with `ansi_palette`: the brand's 16
+  colours for terminal output.
+- `docs/component-ledger.toml`, a list of Rune's component families with their state, the
+  values that they read, and examples.
+
+### Changed
+
+- Text on accent badges reaches 4.66:1 in the dark appearances (before: 3.28:1 in Navy
+  Dark and 3.82:1 in Deep Dark). `Kit::c.bg_accent` is the brand's accent `#e05232` there, and
+  `text_contrast` is `#0e1720`. Switches, checkboxes, radio buttons and sliders become
+  brighter too. White text on `bg_accent`, which Rune draws behind a swiped row, now
+  reaches 3.87:1; submit buttons stay as they were.
+
 ## [0.1.0] - 2026-12-29
 
 The first release: the projectious.work brand v4.3.0 as a theme for Rune Kit, for

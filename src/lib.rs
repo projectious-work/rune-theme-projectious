@@ -37,11 +37,16 @@
 //!
 //! [`values`] has the brand's values that no `Kit` field holds, for libraries with components of their own.
 //!
-//! The colours of code panels are still Rune's own. `docs/token-coverage.toml` in the repository lists
-//! for each `Kit` field whether its value comes from the brand, and every known deviation.
+//! Code and terminal panels are dark in every appearance: apply [`ThemeOptions::panel_theme`] around
+//! them and give them the colours of [`syntax_theme`] or, with the Cargo feature `terminal`,
+//! `ansi_palette`.
+//!
+//! `docs/token-coverage.toml` in the repository lists for each `Kit` field whether its value comes from
+//! the brand, and every known deviation. `docs/component-ledger.toml` lists the components.
 
 mod appearance;
 mod brand;
+mod code;
 mod fonts;
 pub mod icons;
 mod mapping;
@@ -50,6 +55,9 @@ pub mod values;
 
 pub use appearance::{Appearance, AppearanceChoice};
 pub use brand::BRAND_RELEASE;
+#[cfg(feature = "terminal")]
+pub use code::ansi_palette;
+pub use code::{Panel, PanelTone, syntax_theme};
 pub use fonts::{FAMILIES, FONTS};
 pub use theme::ThemeOptions;
 
