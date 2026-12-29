@@ -11,7 +11,7 @@
 colours, fonts, icons, control heights, shadows, motion, corner radii and focus ring in
 three appearances, and an application can change the appearance while it runs.
 Accessibility preferences are still missing. The latest
-version is `v0.1.0`. The [roadmap](roadmap.yaml) lists what comes next, and
+version is `v0.2.0`. The [roadmap](roadmap.yaml) lists what comes next, and
 [Stability](docs-site/content/docs/stability.md) says what version 1.0.0 will promise.
 
 ## Use it
@@ -46,7 +46,7 @@ Available now:
 - **Icons:** 138 [Tabler](https://tabler.io/icons) icons in the module `icons`; Rune's controls show them too.
 - **Values for your own components:** the brand's spacing, text styles, breakpoints, motion and surfaces, and colours
   for charts, in the module `values`.
-- **Dark code and terminal panels** in every appearance, with a light version (not in v0.1.0).
+- **Dark code and terminal panels** in every appearance, with a light version.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 
 Planned:
