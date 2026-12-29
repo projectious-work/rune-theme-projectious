@@ -114,6 +114,7 @@ pub static GROUPS: [Group; 8] = [
         title: "Actions",
         pages: &[
             page("page-buttons", "Buttons", "Start an action.", &t::HAND_CLICK, &["button--"]),
+            page("page-links", "Links", "Lead to another place.", &t::LINK, &["link--"]),
             page(
                 "page-icon-buttons",
                 "Icon buttons",
@@ -131,9 +132,15 @@ pub static GROUPS: [Group; 8] = [
                 "Text fields",
                 "One line of text, with label, help and error.",
                 &t::CURSOR_TEXT,
-                &["text-input--", "field--"],
+                &["text-input--", "text-field--", "field--"],
             ),
-            page("page-text-areas", "Text areas", "Several lines of text.", &t::FILE_TEXT, &["textarea--"]),
+            page(
+                "page-text-areas",
+                "Text areas",
+                "Several lines of text.",
+                &t::FILE_TEXT,
+                &["textarea--", "text-area--"],
+            ),
             page(
                 "page-choices",
                 "Checkboxes and radios",
@@ -156,7 +163,13 @@ pub static GROUPS: [Group; 8] = [
                 &t::ADJUSTMENTS,
                 &["slider--", "range-slider--", "number-field--", "number-pad--"],
             ),
-            page("page-dates", "Dates", "Fields and a calendar for days and times.", &t::CALENDAR, &["date-picker--"]),
+            page(
+                "page-dates",
+                "Dates",
+                "Fields and a calendar for days and times.",
+                &t::CALENDAR,
+                &["date-picker--", "time-field--", "wheel-picker--"],
+            ),
             page(
                 "page-colours",
                 "Colours",
@@ -195,7 +208,22 @@ pub static GROUPS: [Group; 8] = [
                 "Panes and scrolling",
                 "Split a window and scroll its parts.",
                 &t::GRIP_VERTICAL,
-                &["split-view--", "scroll-bar--", "scroll-view--"],
+                &[
+                    "split-view--",
+                    "split-pane--",
+                    "dock--",
+                    "master-detail--",
+                    "scroll-bar--",
+                    "scroll-overflow--",
+                    "scroll-view--",
+                ],
+            ),
+            page(
+                "page-windows",
+                "Window parts",
+                "Bars at the top of a window, and pages on top of each other.",
+                &t::APP_WINDOW,
+                &["window-titlebar--", "toolbar--", "navigation-stack--"],
             ),
         ],
     },
@@ -214,7 +242,7 @@ pub static GROUPS: [Group; 8] = [
                 "Progress",
                 "Show that work goes on, and how far it is.",
                 &t::REFRESH,
-                &["progress--", "spinner--", "loader--", "skeleton--"],
+                &["progress--", "spinner--", "progress-circle--", "loader--", "skeleton--"],
             ),
             page(
                 "page-badges",
@@ -228,7 +256,7 @@ pub static GROUPS: [Group; 8] = [
                 "Dialogs",
                 "Ask for a decision before work continues.",
                 &t::ALERT_CIRCLE,
-                &["dialog--"],
+                &["dialog--", "drawer--", "sheet--"],
             ),
             page(
                 "page-popovers",
@@ -242,42 +270,62 @@ pub static GROUPS: [Group; 8] = [
     Group {
         title: "Data and content",
         pages: &[
-            page("page-tables", "Tables", "Compare many entries: sort, select, resize.", &t::TABLE, &["table--"]),
+            page(
+                "page-tables",
+                "Tables",
+                "Compare many entries: sort, select, resize.",
+                &t::TABLE,
+                &["table--", "editable-grid--"],
+            ),
             page("page-charts", "Charts", "Bars and lines.", &t::CHART_BAR, &["chart--"]),
             page(
                 "page-lists",
                 "Lists",
                 "Entries below each other, with search and actions.",
                 &t::LIST,
-                &["list--", "list-row--", "description-list--"],
+                &["list--", "list-row--", "description-list--", "sortable-list--", "swipe-row--"],
             ),
             page(
                 "page-cards",
                 "Cards and sections",
                 "Group content, or fold it away.",
                 &t::STACK_2,
-                &["card--", "accordion--", "collapsible--"],
+                &["card--", "accordion--", "collapsible--", "divider--"],
             ),
             page(
                 "page-markdown",
                 "Markdown",
                 "Formatted text from Markdown, also while it arrives.",
                 &t::TYPOGRAPHY,
-                &["markdown--"],
+                &["markdown--", "note--", "math--"],
             ),
             page(
                 "page-diagrams",
                 "Diagrams",
                 "Mermaid diagrams, drawn by Rune.",
                 &t::GIT_BRANCH,
-                &["markdown--mermaid", "markdown--diagrams"],
+                &["markdown--mermaid", "markdown--diagrams", "mermaid--"],
             ),
             page(
                 "page-code",
                 "Code and differences",
                 "Source text, terminal output and comparisons.",
                 &t::CODE,
-                &["code-view--", "diff--", "find-bar--"],
+                &["code-view--", "code-editor--", "log-view--", "diff-view--", "diff--", "find-bar--"],
+            ),
+            page(
+                "page-media",
+                "Pictures and video",
+                "Zoom into a picture, compare two and mark them.",
+                &t::VIDEO,
+                &["image-zoom--", "media-viewer--"],
+            ),
+            page(
+                "page-canvas",
+                "Canvases",
+                "Large surfaces to move over: drawings, graphs and timelines.",
+                &t::BRUSH,
+                &["canvas--", "node-graph--", "timeline--"],
             ),
         ],
     },
@@ -290,7 +338,7 @@ pub static GROUPS: [Group; 8] = [
                 "Keyboard and screen readers",
                 "Focus, key previews and spoken names.",
                 &t::KEYBOARD,
-                &["focus--", "a11y--"],
+                &["focus--", "a11y--", "shortcut-recorder--"],
             ),
         ],
     },
@@ -305,9 +353,15 @@ fn stripped(id: &str) -> &str {
     ["ui-", "projectious-", "rune-", "components-"].iter().find_map(|prefix| id.strip_prefix(prefix)).unwrap_or(id)
 }
 
+/// The family whose states an example shows: `button` for `states--button`.
+pub fn states_of(id: &str) -> Option<&str> {
+    id.strip_prefix("states--")
+}
+
 /// The page with this id, or the one that a story belongs to.
 pub fn page_of(id: &str) -> Option<&'static Page> {
-    let name = stripped(id);
+    let states = states_of(id).map(|family| format!("{family}--"));
+    let name = states.as_deref().unwrap_or_else(|| stripped(id));
     all()
         .flat_map(|page| page.stories.iter().map(move |start| (page, *start)))
         .filter(|(page, start)| page.id == id || name.starts_with(start))
@@ -323,17 +377,18 @@ pub fn group_of(page: &Page) -> Option<&'static Group> {
 /// A readable name for an example: "Button: all states" for `ui-button--all-states`. The family is left out where
 /// the page has only one.
 pub fn label(id: &str) -> String {
-    let name = stripped(id);
+    let name = states_of(id).map_or_else(|| stripped(id).to_owned(), |family| format!("{family}--every state"));
     let words = |part: &str| part.replace('-', " ");
     let upper_first = |text: String| {
         let mut chars = text.chars();
         chars.next().map_or_else(String::new, |first| first.to_uppercase().chain(chars).collect())
     };
     let Some((family, example)) = name.split_once("--") else {
-        return upper_first(words(name));
+        return upper_first(words(&name));
     };
     let families = page_of(id).map_or(1, |page| {
-        let mut families: Vec<_> = page.stories().map(|id| stripped(id).split("--").next()).collect();
+        let mut families: Vec<_> =
+            page.stories().map(|id| states_of(id).or_else(|| stripped(id).split("--").next())).collect();
         families.dedup();
         families.len()
     });

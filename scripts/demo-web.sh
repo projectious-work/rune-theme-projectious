@@ -5,7 +5,7 @@ set -euo pipefail
 
 usage="usage: demo-web.sh [--serve [PORT]] [--help]
 
-  (no option)     build demo/target/web/
+  (no option)     build demo/target/web/ (not possible with Rune 6e57ad7)
   --serve [PORT]  serve the built folder on http://localhost:PORT/ (8000 by default)
   --help          show this help"
 
@@ -34,6 +34,14 @@ case "${1:-}" in
 esac
 
 cd "$root/demo"
+# Rune 6e57ad7 uses a function in its browser build that it defines for other systems only. Remove this with the next
+# Rune revision that compiles for the browser.
+broken=6e57ad774e94b3409cd24ba138678b43e7e9ff5a
+if grep -q "rune?rev=$broken" Cargo.lock; then
+  echo "error: Rune ${broken:0:7}, which this project uses, does not compile for the browser (motion_wake_deadline is" \
+    "missing in rune-runtime); build the desktop demo instead: scripts/demo-macos.sh" >&2
+  exit 1
+fi
 target=${CARGO_TARGET_DIR:-$root/demo/target}
 export CARGO_TARGET_DIR=$target
 

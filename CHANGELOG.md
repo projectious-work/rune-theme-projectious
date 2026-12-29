@@ -11,6 +11,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `register_fonts` gives the brand's fonts to Rune and returns the names of those that
   Rune could not register, for example because the application does not turn on Rune's
   feature `woff2`. Use it in place of `AppSpec::fonts`; `FONTS` keeps working there.
+- Kitchen sink: one example for each of Rune's 78 component families that shows all of its states at once, also hover,
+  pressed and focus, and a switch that draws every example in Rune's neutral look and in each appearance side by side.
 
 ## [0.1.0] - 2026-12-29
 

@@ -4,13 +4,24 @@ Rune's standard components in the projectious.work theme, as a small website: pa
 of a page as its subpage. The pages under "Examples" combine components: a form, settings, a dashboard and an
 article. `../../scripts/demo-macos.sh` builds and opens it.
 
+Each page begins with the examples "every state": one for each of the 78 component families, with all of its states
+beside each other and their names. Hover, pressed and focus stand still there, so you need no pointer to see them.
+The switches at the bottom left change how every example looks:
+
+- "All looks side by side" draws each example five times: in Rune's neutral look, light and dark, and in Light, Navy
+  Dark and Deep Dark. Dialogs stand inside the panel of their look then.
+- "Rune without the theme" shows the neutral look alone, "More contrast" the higher contrast that the system can ask
+  for, and "Less motion" turns animations off.
+
 - A picture of one page, without a window: `kitchen-sink --snap out.png page=page-form light` (or `navy`, `deep`).  
-  `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch.
+  `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch. `compare`, `contrast` and
+  `neutral` turn the switches on. Formulas are set in the background: add `--at 30 --settle` for them.
 - A picture of one example, without header and navigation: `kitchen-sink --scene ui-button--all-states --snap out.png`.
 - The Mac app records what it draws, why, and the GPU, CPU and memory that takes. "Measure" at the bottom left opens
   ten pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
   folder for each start and at most five of them. A ZIP file in it holds the other files, for sending.
   `src/measure.rs` describes the files. Nothing leaves the computer.
+- The browser version cannot be built at the moment: Rune `6e57ad7` does not compile for it.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
 - The texts of a page are one selection: drag across them, or click into one and press Cmd+A. Cmd+C copies the text,
   with HTML beside it for programs that paste formatted text; Shift+Cmd+C copies the HTML source, and
@@ -24,6 +35,11 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 - `lib.rs`: the theme, its fonts and the start; the tests for Rune's own look are left out
 - `explorer.rs`, `explorer/shell.rs`: rewritten; the website around the stories, the choices System, Light, Navy
   Dark and Deep Dark, and Rune's neutral look to compare
+- `stories/states.rs`, `stories/states/`: new; every state of each component family, and `families.rs`, the list that
+  a test compares with them
+- `looks.rs`: new; the looks and settings of the comparison
+- `pose.rs`: new; shows a component as if the pointer or the keyboard were on it, with the values that Rune stored in
+  it. Like `looks.rs` and `copying.rs` it reads fields that Rune hides from its documentation: check them at an update
 - `copying.rs`, `copying/markdown.rs`: new; selecting a whole page, and copying it as HTML or Markdown
 - `pages.rs`: new; which page an example belongs to
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
