@@ -1,0 +1,49 @@
+slug = "accessibility-preferences"
+kind = "feature"
+version = 1
+status = "draft"
+basis = ["rune-theme-architecture@v4"]
+roadmap = ["RM-5"]
+decisions = ["ADR-0001", "ADR-0002"]
+
+[answers]
+figures = true
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The architecture already describes this part."
+module = "The architecture already describes this part."
+network = "Nothing opens a connection."
+data = "The theme stores nothing; an application saves the settings itself if it wants to."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Nothing stops working. Where the system asks for larger text or more contrast, the theme now follows it."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "High contrast in Light"
+file = "design/contrast.png"
+caption = "Text and edges become black, and grey text becomes nearly black"
+alt = "A form in Light from a trial build. The edges of fields, cards and radio buttons are black, and labels, hints and placeholders are nearly black."
+before = "design/before.png"
+before_alt = "The same form without the setting: grey hints, blue-grey field edges and pale card edges."
+
+[[view]]
+kind = "screen"
+title = "Text at 150 % with loose spacing"
+file = "design/text.png"
+caption = "Text and fields grow, and letters and lines stand further apart"
+alt = "The same form with text at 150 percent and more space between letters. The fields are taller and show their whole text; the radio button keeps its size."
+before = "design/before.png"
+before_alt = "The same form with text at 100 percent and usual spacing."
+
+[[view]]
+kind = "screen"
+title = "High contrast in Navy Dark"
+file = "design/contrast-navy.png"
+caption = "In the dark appearances text and edges become white"
+alt = "The form in Navy Dark with white text, white edges and nearly white hints. The chosen radio button stays orange."
