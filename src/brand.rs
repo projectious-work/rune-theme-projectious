@@ -411,6 +411,202 @@ pub(crate) const PAGE_CHANGE: f32 = 0.4;
 /// The curve `cubic-bezier(x1, y1, x2, y2)`: `motion.easing[name=ease-in].value`
 pub(crate) const EASE_IN: [f32; 4] = [0.32, 0.0, 0.67, 0.0];
 
+/// `scales.midnight.light`
+/// `scales.midnight.navy`
+/// `scales.midnight.dark`
+pub(crate) const MIDNIGHT: [Shades; 12] = [
+    Shades {
+        light: 0xf8f9fb,
+        navy: 0x132440,
+        deep: 0x0e1720,
+    },
+    Shades {
+        light: 0xf0f3f8,
+        navy: 0x1a2b3e,
+        deep: 0x131e2b,
+    },
+    Shades {
+        light: 0xe2e9f2,
+        navy: 0x20354d,
+        deep: 0x1a2b3e,
+    },
+    Shades {
+        light: 0xd3deec,
+        navy: 0x263f5a,
+        deep: 0x20354d,
+    },
+    Shades {
+        light: 0xc3d1e3,
+        navy: 0x2e4b68,
+        deep: 0x263f5a,
+    },
+    Shades {
+        light: 0xb0c1d6,
+        navy: 0x2e4b68,
+        deep: 0x2e4b68,
+    },
+    Shades {
+        light: 0x96abc6,
+        navy: 0x3a5c7e,
+        deep: 0x3a5c7e,
+    },
+    Shades {
+        light: 0x7490b2,
+        navy: 0x4d7098,
+        deep: 0x4d7098,
+    },
+    Shades {
+        light: 0x1d3352,
+        navy: 0x1d3352,
+        deep: 0x1d3352,
+    },
+    Shades {
+        light: 0x162944,
+        navy: 0x2b4d78,
+        deep: 0x2b4d78,
+    },
+    Shades {
+        light: 0x3a5a82,
+        navy: 0x8aacc8,
+        deep: 0x8aacc8,
+    },
+    Shades {
+        light: 0x142438,
+        navy: 0xc5daf0,
+        deep: 0xc5daf0,
+    },
+];
+
+/// `scales.orange.light`
+/// `scales.orange.dark`
+pub(crate) const ORANGE: [Shades; 12] = [
+    Shades {
+        light: 0xfef9f7,
+        navy: 0x1c110d,
+        deep: 0x1c110d,
+    },
+    Shades {
+        light: 0xfef0ea,
+        navy: 0x271610,
+        deep: 0x271610,
+    },
+    Shades {
+        light: 0xfde0d5,
+        navy: 0x3d1e13,
+        deep: 0x3d1e13,
+    },
+    Shades {
+        light: 0xfccebd,
+        navy: 0x522616,
+        deep: 0x522616,
+    },
+    Shades {
+        light: 0xf8baa5,
+        navy: 0x643019,
+        deep: 0x643019,
+    },
+    Shades {
+        light: 0xf0a48c,
+        navy: 0x7a3c20,
+        deep: 0x7a3c20,
+    },
+    Shades {
+        light: 0xe58a6e,
+        navy: 0x974b28,
+        deep: 0x974b28,
+    },
+    Shades {
+        light: 0xd86e4e,
+        navy: 0xb85c32,
+        deep: 0xb85c32,
+    },
+    Shades {
+        light: 0xe05232,
+        navy: 0xe05232,
+        deep: 0xe05232,
+    },
+    Shades {
+        light: 0xcc4528,
+        navy: 0xea7558,
+        deep: 0xea7558,
+    },
+    Shades {
+        light: 0xc04424,
+        navy: 0xf09878,
+        deep: 0xf09878,
+    },
+    Shades {
+        light: 0x6e2714,
+        navy: 0xfcddd2,
+        deep: 0xfcddd2,
+    },
+];
+
+/// `scales.slate.light`
+/// `scales.slate.dark`
+pub(crate) const SLATE: [Shades; 12] = [
+    Shades {
+        light: 0xf9f9fa,
+        navy: 0x111416,
+        deep: 0x111416,
+    },
+    Shades {
+        light: 0xf1f2f4,
+        navy: 0x171b1f,
+        deep: 0x171b1f,
+    },
+    Shades {
+        light: 0xe6e8eb,
+        navy: 0x20262c,
+        deep: 0x20262c,
+    },
+    Shades {
+        light: 0xdadce0,
+        navy: 0x283038,
+        deep: 0x283038,
+    },
+    Shades {
+        light: 0xcdd0d5,
+        navy: 0x303a43,
+        deep: 0x303a43,
+    },
+    Shades {
+        light: 0xbec2c8,
+        navy: 0x3a454f,
+        deep: 0x3a454f,
+    },
+    Shades {
+        light: 0xadb2ba,
+        navy: 0x47545f,
+        deep: 0x47545f,
+    },
+    Shades {
+        light: 0x9299a4,
+        navy: 0x5a6a78,
+        deep: 0x5a6a78,
+    },
+    Shades {
+        light: 0x546a82,
+        navy: 0x546a82,
+        deep: 0x546a82,
+    },
+    Shades {
+        light: 0x4a5e74,
+        navy: 0x627a92,
+        deep: 0x627a92,
+    },
+    Shades {
+        light: 0x5c6f82,
+        navy: 0x97a8b8,
+        deep: 0x97a8b8,
+    },
+    Shades {
+        light: 0x1e2b38,
+        navy: 0xd5dee8,
+        deep: 0xd5dee8,
+    },
+];
+
 /// `charts: series`
 pub(crate) const CHART_SERIES: [Shades; 5] = [
     Shades {

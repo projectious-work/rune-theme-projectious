@@ -69,6 +69,14 @@ pub(crate) struct List {
     pub(crate) places: &'static [Place],
 }
 
+/// One of the brand's colour scales: twelve steps, which the brand counts from 1.
+#[derive(Debug)]
+pub(crate) struct Scale {
+    pub(crate) name: &'static str,
+    /// The steps for Light, Navy Dark and Deep Dark, in this order.
+    pub(crate) places: [[Place; 12]; 3],
+}
+
 /// Every colour and radius that the generator reads from the snapshot.
 pub(crate) const TOKENS: &[Token] = &[
     Token {
@@ -1010,6 +1018,48 @@ pub(crate) const PUBLIC_MEASURES: &[Measure] = &[
     },
 ];
 
+/// The places of the steps 1 to 12 below a path in the source and one in the export.
+macro_rules! steps {
+    ($source:literal, $export:literal) => {
+        steps!($source, $export, 1 2 3 4 5 6 7 8 9 10 11 12)
+    };
+    ($source:literal, $export:literal, $($step:literal)+) => {
+        [$(Place {
+            source: concat!($source, ".", $step),
+            export: concat!($export, ".", $step),
+        }),+]
+    };
+}
+
+/// The colour scales. The brand has a ramp for Navy Dark only in Midnight; the other two use their
+/// dark ramp in both dark appearances.
+pub(crate) const SCALES: &[Scale] = &[
+    Scale {
+        name: "MIDNIGHT",
+        places: [
+            steps!("scales.midnight.light", "scale.midnight.light"),
+            steps!("scales.midnight.navy", "scale.midnight.navy"),
+            steps!("scales.midnight.dark", "scale.midnight.deep"),
+        ],
+    },
+    Scale {
+        name: "ORANGE",
+        places: [
+            steps!("scales.orange.light", "scale.orange.light"),
+            steps!("scales.orange.dark", "scale.orange.navy"),
+            steps!("scales.orange.dark", "scale.orange.deep"),
+        ],
+    },
+    Scale {
+        name: "SLATE",
+        places: [
+            steps!("scales.slate.light", "scale.slate.light"),
+            steps!("scales.slate.dark", "scale.slate.navy"),
+            steps!("scales.slate.dark", "scale.slate.deep"),
+        ],
+    },
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1080,7 +1130,7 @@ mod tests {
     #[test]
     fn the_public_values_are_those_of_its_fixture_in_its_order() {
         const PUBLIC: &str =
-            include_str!("../../../docs/specs/brand-values/v1/fixtures/brand-values.toml");
+            include_str!("../../../docs/specs/brand-values/v2/fixtures/brand-values.toml");
         let fixture: toml::Table = PUBLIC.parse().unwrap();
         let place = |place: &toml::Value| {
             let text = |key: &str| place[key].as_str().unwrap().to_owned();
@@ -1130,6 +1180,28 @@ mod tests {
             .map(|m| {
                 let kind = format!("{:?}", m.kind).to_lowercase();
                 (m.name.to_owned(), kind, own(&m.places[0]))
+            })
+            .collect();
+        assert_eq!(actual, expected);
+
+        let ramp = |ramp: &toml::Value| {
+            let (source, export) = place(ramp);
+            let steps =
+                (1..=12).map(|step| (format!("{source}.{step}"), format!("{export}.{step}")));
+            steps.collect::<Vec<_>>()
+        };
+        let expected: Vec<_> = entries("scale")
+            .iter()
+            .map(|e| (name(e), ["light", "navy", "deep"].map(|key| ramp(&e[key]))))
+            .collect();
+        let actual: Vec<_> = SCALES
+            .iter()
+            .map(|scale| {
+                let ramps = scale
+                    .places
+                    .each_ref()
+                    .map(|r| r.iter().map(own).collect::<Vec<_>>());
+                (scale.name.to_owned(), ramps)
             })
             .collect();
         assert_eq!(actual, expected);

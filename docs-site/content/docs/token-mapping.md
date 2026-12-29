@@ -57,6 +57,21 @@ as plain numbers and colours, for one appearance:
 | Durations and curves | `motion` |
 | Surfaces and light edges of the levels page, card, floating and dialog | `levels` |
 
+`scales` has the brand's three colour scales `midnight`, `orange` and `slate`. Each
+has twelve steps, and a step has the same purpose in every scale and appearance:
+
+| Steps | Index | Purpose |
+|---|---|---|
+| 1 and 2 | 0 and 1 | Backgrounds of the page and of sections |
+| 3 to 5 | 2 to 4 | Fill of an element: normal, on hover, active |
+| 6 to 8 | 5 to 7 | Borders: subtle, default, strong |
+| 9 and 10 | 8 and 9 | Solid fill, also on hover |
+| 11 and 12 | 10 and 11 | Quiet and strong text |
+
+Use only the steps 11 and 12 for text, and step 11 only on the page and on cards: on
+the levels `floating` and `dialog` it can miss 4.5:1. For ordered data such as a heat
+map, use the steps 3 to 8 of one scale.
+
 `charts` has colours for charts. The brand's own charts have only three series;
 the owner chose these five for applications. They are in `brand/charts.toml`.
 

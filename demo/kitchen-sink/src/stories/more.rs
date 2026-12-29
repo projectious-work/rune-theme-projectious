@@ -180,6 +180,17 @@ pub(super) fn brand_values(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let charts = named.map(|(name, fill)| {
         col().gap(4.0).child(row().size(72.0, 48.0).radius(k.radius.md).fill(fill)).child(label(name.to_owned()))
     });
+    let scales = values.scales;
+    let scales =
+        [("Midnight", scales.midnight), ("Orange", scales.orange), ("Slate", scales.slate)].map(|(name, steps)| {
+            let swatches = steps.into_iter().zip(1..).map(|(fill, step)| {
+                col()
+                    .gap(4.0)
+                    .child(row().size(44.0, 40.0).radius(k.radius.sm).fill(fill).border(1.0, c.border_base))
+                    .child(label(format!("{step}")))
+            });
+            col().gap(6.0).child(text(name).font(k.ty.ui).color(c.text_strong)).child(flex(4.0).children(swatches))
+        });
     let b = values.breakpoints;
     let m = values.motion;
     let numbers = col()
@@ -192,6 +203,7 @@ pub(super) fn brand_values(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .child(group(k, "Text styles", col().gap(8.0).children(styles)))
         .child(group(k, "Levels of depth", flex(16.0).children(levels)))
         .child(group(k, "Chart colours", flex(12.0).children(charts)))
+        .child(group(k, "Colour scales", col().gap(16.0).children(scales)))
         .child(group(k, "Layout and motion", numbers))
 }
 

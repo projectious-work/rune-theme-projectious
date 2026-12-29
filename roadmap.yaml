@@ -82,6 +82,13 @@ groups:
         devNote: docs/dev-notes/RM-11-chart-palette.md
         specs: [chart-colours@v2, chart-colours@v3]
         dependencies: [RM-7]
+      - id: RM-13
+        title: Colour scales
+        summary: An application reads the brand's three colour scales, with twelve steps each, for every appearance from this crate.
+        status: in_progress
+        devNote: docs/dev-notes/RM-13-colour-scales.md
+        specs: [brand-values@v2]
+        dependencies: [RM-7]
       - id: RM-12
         title: Broader extended coverage
         summary: Each newly released extended component is styled or listed with its gap, checked with dense data and large text.

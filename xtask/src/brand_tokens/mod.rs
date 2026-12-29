@@ -22,7 +22,7 @@ pub(crate) use error::{Error, MAX_BYTES, one_line};
 use render::Value;
 use tokens::{
     Kind, List, MEASURES, Measure, Measured, PUBLIC_LISTS, PUBLIC_MEASURES, PUBLIC_TOKENS, Place,
-    Places, TOKENS, Token, Unit,
+    Places, SCALES, Scale, TOKENS, Token, Unit,
 };
 
 const SOURCE: &str = "brand/source.toml";
@@ -75,6 +75,10 @@ pub(crate) fn run(root: &Path, mode: Mode) -> Result<(), Error> {
             .map(|list| Ok((list, numbers(&yaml, &json, list)?)))
             .collect::<Result<Vec<_>, Error>>()?,
         measures: measured(&yaml, &json, PUBLIC_MEASURES)?,
+        scales: SCALES
+            .iter()
+            .map(|scale| Ok((scale, steps(&yaml, &json, scale)?)))
+            .collect::<Result<Vec<_>, Error>>()?,
         charts,
     };
 
@@ -206,6 +210,16 @@ fn yaml(bytes: &[u8]) -> Result<Yaml, Error> {
     let documents = YamlLoader::load_from_str(text).map_err(|error| invalid(error.to_string()))?;
     // An empty file has no document; its values are then reported as missing.
     Ok(documents.into_iter().next().unwrap_or(Yaml::Null))
+}
+
+/// The digits of the steps of a scale, for Light, Navy Dark and Deep Dark.
+fn steps(yaml: &Yaml, json: &serde_json::Value, scale: &Scale) -> Result<[Vec<String>; 3], Error> {
+    let ramp = |places: &[Place; 12]| {
+        let step = |place| agreed(yaml, json, place, "colour", values::colour);
+        places.iter().map(step).collect::<Result<Vec<_>, _>>()
+    };
+    let [light, navy, deep] = &scale.places;
+    Ok([ramp(light)?, ramp(navy)?, ramp(deep)?])
 }
 
 fn json(bytes: &[u8]) -> Result<serde_json::Value, Error> {

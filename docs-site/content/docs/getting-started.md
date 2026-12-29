@@ -63,7 +63,8 @@ keep Rune's neutral values.
 
 Rune's components take what they need from the `Kit`. If you draw something
 yourself, or if your components come from another library, read the brand's
-spacing, text styles, surfaces, motion and chart colours from `values`:
+spacing, text styles, surfaces, motion, chart colours and colour scales from
+`values`:
 
 ```rust
 use rune_theme_projectious::{Appearance, values::BrandValues};
@@ -71,7 +72,12 @@ use rune_theme_projectious::{Appearance, values::BrandValues};
 let values = BrandValues::of(Appearance::NavyDark);
 let gap = values.spacing[3]; // 16
 let first_series = values.charts.series[0];
+let border = values.scales.midnight[6]; // step 7
+let heat_map = &values.scales.midnight[2..8]; // steps 3 to 8
 ```
+
+The brand counts the steps of a scale from 1, Rust counts from 0.
+[Token mapping](/docs/token-mapping.md) says what each step is for.
 
 `AppearanceChoice::resolve` gives you the `Appearance` of the user's choice.
 

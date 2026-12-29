@@ -1,4 +1,4 @@
-//! The public brand values (`brand-values@v1`) against the brand's token export, and their entries in the
+//! The public brand values (`brand-values@v2`) against the brand's token export, and their entries in the
 //! coverage list together with those of `chart-colours@v3`.
 
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
@@ -13,7 +13,7 @@ use serde_json::Value as Json;
 use toml::{Table, Value};
 
 fn spec(file: &str) -> Table {
-    toml(&format!("docs/specs/brand-values/v1/{file}"))
+    toml(&format!("docs/specs/brand-values/v2/{file}"))
 }
 
 fn values() -> [(&'static str, BrandValues); 3] {
@@ -139,15 +139,65 @@ fn each_level_has_the_surface_and_light_edge_of_its_appearance() {
 }
 
 #[test]
-fn the_values_differ_between_appearances_only_in_levels_and_charts() {
+fn the_values_differ_between_appearances_only_in_colours() {
     let light = BrandValues::of(Appearance::Light);
     for appearance in Appearance::all() {
         let mut values = BrandValues::of(*appearance);
         assert_eq!(values, BrandValues::of(*appearance));
         values.levels = light.levels;
         values.charts = light.charts;
+        values.scales = light.scales;
         assert_eq!(values, light);
     }
+}
+
+/// The scales by the names of their fields.
+fn scale(values: &BrandValues, path: &str) -> [Color; 12] {
+    match path {
+        "values.scales.midnight" => values.scales.midnight,
+        "values.scales.orange" => values.scales.orange,
+        "values.scales.slate" => values.scales.slate,
+        _ => panic!("unknown scale {path}"),
+    }
+}
+
+#[test]
+fn each_step_of_a_scale_is_the_brands_for_the_appearance() {
+    for (appearance, values) in values() {
+        for name in ["midnight", "orange", "slate"] {
+            let steps = scale(&values, &format!("values.scales.{name}"));
+            let ramp = entry("scale", &name.to_uppercase());
+            let ramp = ramp[appearance]["export"].as_str().expect("a path");
+            for (step, colour) in (1..).zip(steps) {
+                let expected = exported(&format!("{ramp}.{step}")).to_lowercase() + "ff";
+                assert_eq!(colour.hex(), expected, "{name} {step} in {appearance}");
+            }
+        }
+    }
+}
+
+#[test]
+fn the_steps_for_text_are_readable_on_the_page_and_on_cards() {
+    let fixture = spec("fixtures/contrast.toml");
+    let mut checked = 0;
+    for pair in list(&fixture, "scale") {
+        let minimum = pair["minimum"].as_float().expect("a number");
+        for (appearance, values) in values() {
+            for path in strings(pair, "fields") {
+                for step in pair["steps"].as_array().expect("a list") {
+                    let step = step.as_integer().expect("a number");
+                    let text = scale(&values, path)[usize::try_from(step - 1).expect("a step")];
+                    for on in strings(pair, "on") {
+                        let ratio = contrast(text, level(&values.levels, on));
+                        let what = format!("{path} {step} on {on} in {appearance}: {ratio}");
+                        assert!(ratio >= minimum, "{what}");
+                        checked += 1;
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(checked, 36);
 }
 
 #[test]

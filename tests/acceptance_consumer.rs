@@ -446,7 +446,7 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
     (items, modules)
 }
 
-/// The items of this contract and those that `icons@v1`, `brand-values@v1` and `font-registration@v1`
+/// The items of this contract and those that `icons@v1`, `brand-values@v2` and `font-registration@v1`
 /// add (TFN-034).
 fn assert_no_other_items(pages: &Path, index: &str) {
     let (items, modules) = items(pages);
@@ -485,9 +485,9 @@ fn assert_icons(pages: &Path) {
     assert_eq!(items(pages), (expected, BTreeSet::new()));
 }
 
-/// The module `values` has exactly the types and fields of `brand-values@v1`.
+/// The module `values` has exactly the types and fields of `brand-values@v2`.
 fn assert_values(pages: &Path) {
-    let spec = spec::table("docs/specs/brand-values/v1/interfaces.toml");
+    let spec = spec::table("docs/specs/brand-values/v2/interfaces.toml");
     let types: Vec<(&str, Vec<String>)> = list(&spec["item"])
         .iter()
         .filter_map(|item| {

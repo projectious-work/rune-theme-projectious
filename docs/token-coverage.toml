@@ -6,7 +6,7 @@
 # [[deviation]]: where the theme breaks a brand rule or a WCAG 2.2 contrast minimum. ratio gives the
 # measured contrast, rounded down. Sorted by target and against.
 #
-# Entries with "values." are about the module `values` (brand-values@v1, chart-colours@v3).
+# Entries with "values." are about the module `values` (brand-values@v2, chart-colours@v3).
 #
 # tests/coverage.rs and tests/values.rs compare this file with the Kit and the specifications.
 
@@ -934,6 +934,11 @@ token = "elevationAppearances"
 path = "values.motion"
 origin = "brand"
 token = "motion"
+
+[[value]]
+path = "values.scales"
+origin = "brand"
+token = "scales"
 
 [[value]]
 path = "values.spacing"
