@@ -2,7 +2,7 @@
 
 use rune::{Cx, El, col, text};
 use rune_kit::{Kit, KitCx as _, KitEnv, KitTheme};
-use rune_theme_projectious::{AppearanceChoice, BRAND_RELEASE, ThemeOptions};
+use rune_theme_projectious::{AppearanceChoice, BRAND_RELEASE, ThemeOptions, register_fonts};
 
 struct State {
     theme: KitTheme,
@@ -22,4 +22,9 @@ fn main() {
     let state = State { theme: options.kit_theme() };
     let view: fn(&State, &mut Cx<State>) -> El = view;
     println!("{} {} {}", kit.dark, state.theme.id(), view as usize != 0);
+    // This application does not turn on Rune's feature `woff2`, so all brand fonts are missing.
+    if let Err(error) = register_fonts() {
+        println!("{}", error.fonts().join("|"));
+        println!("{error}");
+    }
 }

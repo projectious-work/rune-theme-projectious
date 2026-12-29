@@ -1,0 +1,61 @@
+[[node]]
+id = "app"
+name = "Application"
+text = "places the panel"
+column = 0
+row = 0
+height = 2
+role = "outside"
+source = "BCO-004"
+
+[[node]]
+id = "theme"
+name = "Theme"
+text = "panel theme and colours"
+column = 1
+row = 0
+role = "main"
+source = "BCO-003"
+
+[[node]]
+id = "brand"
+name = "Brand"
+text = "one tagged release"
+column = 2
+row = 0
+role = "outside"
+source = "BCO-010"
+
+[[node]]
+id = "rune"
+name = "Rune"
+text = "code, terminal and difference views"
+column = 1
+row = 1
+role = "outside"
+source = "BCO-006"
+
+[[link]]
+from = "app"
+to = "theme"
+text = "takes colours"
+new = true
+source = "BCO-003"
+
+[[link]]
+from = "app"
+to = "rune"
+text = "draws code with"
+source = "BCO-006"
+
+[[link]]
+from = "theme"
+to = "rune"
+text = "depends on"
+source = "BCO-006"
+
+[[link]]
+from = "theme"
+to = "brand"
+text = "copies files by hand"
+source = "BCO-010"

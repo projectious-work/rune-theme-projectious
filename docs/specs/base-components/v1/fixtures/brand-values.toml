@@ -1,0 +1,115 @@
+# Brand values that base-components@v1 adds or changes. Normative (BCO-001, BCO-003, BCO-010).
+# source, export: as in fixtures/brand-values.toml of theme-foundation. Release v4.3.0.
+
+# Kit fields with another value than in theme-foundation. replaces: the entry of its fixture, and what of it.
+[[brand]]
+fields = ["c.bg_accent"]
+constant = "ACCENT_FILL"
+light = { source = "core[name=Accent Solid].hex", export = "color.accentSolid", value = "#cc4528" }
+navy = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
+deep = { source = "core[name=Accent].hex", export = "color.accent", value = "#e05232" }
+replaces = "c.bg_accent: navy and deep"
+
+[[brand]]
+fields = ["c.text_contrast"]
+constant = "ON_ACCENT_FILL"
+light = { source = "surfaces[token=--color-surface].light", export = "surface.surface.light", value = "#ffffff" }
+navy = { source = "surfaces[token=--color-bg].deep", export = "surface.bg.deep", value = "#0e1720" }
+deep = { source = "surfaces[token=--color-bg].deep", export = "surface.bg.deep", value = "#0e1720" }
+replaces = "c.text_contrast: navy"
+
+# Colours of panels, one constant of src/brand.rs each. TERMINAL_COLOURS has 16, in the order of the ANSI numbers.
+
+[[tones]]
+name = "CODE_SURFACE"
+dark = [{ source = "syntaxScopes.surface", export = "scale.midnight.deep.2", value = "#131e2b" }]
+light = [{ source = "syntaxLight.surface", export = "syntax.light.surface", value = "#f4f5f7" }]
+
+[[tones]]
+name = "CODE_PLAIN"
+dark = [{ source = "syntax[token=Plain].hex", export = "syntax.dark.plain", value = "#c5daf0" }]
+light = [{ source = "syntaxLight.roles[role=Plain].hex", export = "syntax.light.plain", value = "#0f1c2e" }]
+
+[[tones]]
+name = "CODE_KEYWORD"
+dark = [{ source = "syntax[token=Keywords].hex", export = "syntax.dark.keywords", value = "#d491b4" }]
+light = [{ source = "syntaxLight.roles[role=Keywords].hex", export = "syntax.light.keywords", value = "#c2117f" }]
+
+[[tones]]
+name = "CODE_TYPE"
+dark = [{ source = "syntax[token=Types and classes].hex", export = "syntax.dark.typesAndClasses", value = "#6cc090" }]
+light = [{ source = "syntaxLight.roles[role=Types and classes].hex", export = "syntax.light.typesAndClasses", value = "#08804e" }]
+
+[[tones]]
+name = "CODE_FUNCTION"
+dark = [{ source = "syntax[token=Functions].hex", export = "syntax.dark.functions", value = "#8aacc8" }]
+light = [{ source = "syntaxLight.roles[role=Functions].hex", export = "syntax.light.functions", value = "#1668d8" }]
+
+[[tones]]
+name = "CODE_STRING"
+dark = [{ source = "syntax[token=Strings].hex", export = "syntax.dark.strings", value = "#ea7558" }]
+light = [{ source = "syntaxLight.roles[role=Strings].hex", export = "syntax.light.strings", value = "#c94208" }]
+
+[[tones]]
+name = "CODE_NUMBER"
+dark = [{ source = "syntax[token=Numbers].hex", export = "syntax.dark.numbers", value = "#e0a92a" }]
+light = [{ source = "syntaxLight.roles[role=Numbers].hex", export = "syntax.light.numbers", value = "#94620a" }]
+
+[[tones]]
+name = "CODE_OPERATOR"
+dark = [{ source = "syntax[token=Operators].hex", export = "syntax.dark.operators", value = "#97a8b8" }]
+light = [{ source = "syntaxLight.roles[role=Operators].hex", export = "syntax.light.operators", value = "#54697f" }]
+
+[[tones]]
+name = "CODE_COMMENT"
+dark = [{ source = "syntax[token=Comments].hex", export = "syntax.dark.comments", value = "#7d90a3" }]
+light = [{ source = "syntaxLight.roles[role=Comments].hex", export = "syntax.light.comments", value = "#5e7082" }]
+
+[[tones]]
+name = "TERMINAL_SURFACE"
+dark = [{ source = "terminal.surface", export = "terminal.dark.surface", value = "#0e1720" }]
+light = [{ source = "terminalLight.surface", export = "terminal.light.surface", value = "#f4f5f7" }]
+
+[[tones]]
+name = "TERMINAL_TEXT"
+dark = [{ source = "terminal.chrome[role=Foreground].hex", export = "terminal.dark.foreground", value = "#c5daf0" }]
+light = [{ source = "terminalLight.chrome.foreground", export = "terminal.light.foreground", value = "#142438" }]
+
+[[tones]]
+name = "TERMINAL_COLOURS"
+dark = [
+  { source = "terminal.ansi.1.normal", export = "terminal.dark.ansi0", value = "#0e1720" },
+  { source = "terminal.ansi.2.normal", export = "terminal.dark.ansi1", value = "#e55b5b" },
+  { source = "terminal.ansi.3.normal", export = "terminal.dark.ansi2", value = "#3f9d74" },
+  { source = "terminal.ansi.4.normal", export = "terminal.dark.ansi3", value = "#c08a1e" },
+  { source = "terminal.ansi.5.normal", export = "terminal.dark.ansi4", value = "#6289b3" },
+  { source = "terminal.ansi.6.normal", export = "terminal.dark.ansi5", value = "#bd6d96" },
+  { source = "terminal.ansi.7.normal", export = "terminal.dark.ansi6", value = "#3f97a3" },
+  { source = "terminal.ansi.8.normal", export = "terminal.dark.ansi7", value = "#97a8b8" },
+  { source = "terminal.ansi.1.bright", export = "terminal.dark.ansi8", value = "#2e4b68" },
+  { source = "terminal.ansi.2.bright", export = "terminal.dark.ansi9", value = "#f08b80" },
+  { source = "terminal.ansi.3.bright", export = "terminal.dark.ansi10", value = "#6cc090" },
+  { source = "terminal.ansi.4.bright", export = "terminal.dark.ansi11", value = "#e0a92a" },
+  { source = "terminal.ansi.5.bright", export = "terminal.dark.ansi12", value = "#8aacc8" },
+  { source = "terminal.ansi.6.bright", export = "terminal.dark.ansi13", value = "#d491b4" },
+  { source = "terminal.ansi.7.bright", export = "terminal.dark.ansi14", value = "#74c0c9" },
+  { source = "terminal.ansi.8.bright", export = "terminal.dark.ansi15", value = "#c5daf0" },
+]
+light = [
+  { source = "terminalLight.ansi.1.hex", export = "terminal.light.ansi0", value = "#1e2b38" },
+  { source = "terminalLight.ansi.2.hex", export = "terminal.light.ansi1", value = "#b8352f" },
+  { source = "terminalLight.ansi.3.hex", export = "terminal.light.ansi2", value = "#276754" },
+  { source = "terminalLight.ansi.4.hex", export = "terminal.light.ansi3", value = "#8b6508" },
+  { source = "terminalLight.ansi.5.hex", export = "terminal.light.ansi4", value = "#3a5a82" },
+  { source = "terminalLight.ansi.6.hex", export = "terminal.light.ansi5", value = "#8a3f6e" },
+  { source = "terminalLight.ansi.7.hex", export = "terminal.light.ansi6", value = "#1c6b6b" },
+  { source = "terminalLight.ansi.8.hex", export = "terminal.light.ansi7", value = "#546a82" },
+  { source = "terminalLight.ansi.9.hex", export = "terminal.light.ansi8", value = "#4a5e74" },
+  { source = "terminalLight.ansi.10.hex", export = "terminal.light.ansi9", value = "#a8261c" },
+  { source = "terminalLight.ansi.11.hex", export = "terminal.light.ansi10", value = "#1f7a52" },
+  { source = "terminalLight.ansi.12.hex", export = "terminal.light.ansi11", value = "#6f5106" },
+  { source = "terminalLight.ansi.13.hex", export = "terminal.light.ansi12", value = "#1d3352" },
+  { source = "terminalLight.ansi.14.hex", export = "terminal.light.ansi13", value = "#752f5c" },
+  { source = "terminalLight.ansi.15.hex", export = "terminal.light.ansi14", value = "#125555" },
+  { source = "terminalLight.ansi.16.hex", export = "terminal.light.ansi15", value = "#142438" },
+]
