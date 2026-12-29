@@ -102,3 +102,6 @@ and [trademark guidelines](https://github.com/projectious-work/brand/blob/main/T
 cover them. Fonts and icons keep their own licenses: the SIL Open Font License
 ([`brand/fonts/licenses/`](brand/fonts/licenses/)) for the fonts, and the MIT License of
 [Tabler Icons](brand/icons/LICENSE) for the icons.
+
+An application that you build with this theme contains these fonts and icons, and parts of Rune.
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) says what to ship with it.
