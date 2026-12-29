@@ -1,0 +1,15 @@
+# extended-values@v2 makes nothing observable. It names what v1 had and v2 removes.
+catalog_version = 1
+
+[removed]
+cargo_features = ["extended", "charts"]
+dependency = "rune-kit-extended"
+compatibility_key = "extended"
+coverage_prefix = "extended."
+gallery_group = "Extended"
+requirements = ["EXV-013"]
+
+[successor]
+values = "brand-values@v1 of this repository"
+translation = "projectious-theme@v1 of projectious-work/rune-kit-extended"
+last_commit_with_the_feature = "79c552a, tag spec/theme-foundation/v4"
