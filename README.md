@@ -47,11 +47,9 @@ Available now:
 - **Values for your own components:** the brand's spacing, text styles, breakpoints, motion and surfaces, and colours
   for charts, in the module `values`.
 - **Dark code and terminal panels** in every appearance, with a light version.
+- **Accessibility preferences:** high contrast, text size and spacing, underlined links, less motion and less
+  transparency. The strong focus ring is always on.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
-
-Planned:
-
-- **Accessibility preferences:** contrast, text size, spacing, motion and transparency. The strong focus ring is already always on.
 
 Not in scope: components and their behaviour, and support for a component library
 other than Rune Kit. A library such as

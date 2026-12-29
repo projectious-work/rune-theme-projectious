@@ -304,6 +304,110 @@ pub(crate) const CONTROL_HEIGHT_LARGE: f32 = 40.0;
 /// `supplement: control-height.extra-large`
 pub(crate) const CONTROL_HEIGHT_EXTRA_LARGE: f32 = 48.0;
 
+/// `supplement: contrast.text`
+pub(crate) const CONTRAST_TEXT: Shades = Shades {
+    light: 0x000000,
+    navy: 0xffffff,
+    deep: 0xffffff,
+};
+
+/// `supplement: contrast.text-secondary`
+pub(crate) const CONTRAST_TEXT_SECONDARY: Shades = Shades {
+    light: 0x1e2b38,
+    navy: 0xe2e9f2,
+    deep: 0xe2e9f2,
+};
+
+/// `supplement: contrast.edge`
+pub(crate) const CONTRAST_EDGE: Shades = Shades {
+    light: 0x000000,
+    navy: 0xffffff,
+    deep: 0xffffff,
+};
+
+/// `supplement: contrast.link`
+pub(crate) const CONTRAST_LINK: Shades = Shades {
+    light: 0x10203a,
+    navy: 0xc5daf0,
+    deep: 0xc5daf0,
+};
+
+/// `supplement: contrast.accent-text`
+pub(crate) const CONTRAST_ACCENT_TEXT: Shades = Shades {
+    light: 0xa02f16,
+    navy: 0xffb49c,
+    deep: 0xffb49c,
+};
+
+/// `supplement: contrast.accent`
+pub(crate) const CONTRAST_ACCENT: Shades = Shades {
+    light: 0xa02f16,
+    navy: 0xff8161,
+    deep: 0xff8161,
+};
+
+/// `supplement: contrast.success`
+pub(crate) const CONTRAST_SUCCESS: Shades = Shades {
+    light: 0x0f4d3a,
+    navy: 0xa8e6c4,
+    deep: 0xa8e6c4,
+};
+
+/// `supplement: contrast.warning`
+pub(crate) const CONTRAST_WARNING: Shades = Shades {
+    light: 0x4a3400,
+    navy: 0xffdf94,
+    deep: 0xffdf94,
+};
+
+/// `supplement: contrast.danger`
+pub(crate) const CONTRAST_DANGER: Shades = Shades {
+    light: 0x7a1610,
+    navy: 0xffc0b8,
+    deep: 0xffc0b8,
+};
+
+/// `supplement: contrast.info`
+pub(crate) const CONTRAST_INFO: Shades = Shades {
+    light: 0x10203a,
+    navy: 0xc5daf0,
+    deep: 0xc5daf0,
+};
+
+/// `supplement: contrast.focus`
+pub(crate) const CONTRAST_FOCUS: Shades = Shades {
+    light: 0x1d3352,
+    navy: 0xffffff,
+    deep: 0xffffff,
+};
+
+/// `supplement: transparency.scrim`
+pub(crate) const OPAQUE_SCRIM: u32 = 0x142438;
+
+/// `supplement: transparency.scrim-opacity`
+pub(crate) const OPAQUE_SCRIM_OPACITY: f32 = 0.94;
+
+/// `supplement: contrast.focus-width`
+pub(crate) const CONTRAST_FOCUS_WIDTH: f32 = 3.0;
+
+/// `supplement: text-size.large`
+pub(crate) const TEXT_SIZE_LARGE: f32 = 1.125;
+
+/// `supplement: text-size.larger`
+pub(crate) const TEXT_SIZE_LARGER: f32 = 1.25;
+
+/// `supplement: text-size.huge`
+pub(crate) const TEXT_SIZE_HUGE: f32 = 1.5;
+
+/// `supplement: text-size.double`
+pub(crate) const TEXT_SIZE_DOUBLE: f32 = 2.0;
+
+/// `supplement: text-spacing.line-height`
+pub(crate) const LOOSE_LINE_HEIGHT: f32 = 1.5;
+
+/// `supplement: text-spacing.letters`
+pub(crate) const LOOSE_LETTERS: f32 = 0.12;
+
 /// `elevationAppearances.light.surfaces.3`
 /// `elevationAppearances.navy.surfaces.3`
 /// `elevationAppearances.deep.surfaces.3`

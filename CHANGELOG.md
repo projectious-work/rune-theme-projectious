@@ -6,6 +6,19 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Accessibility preferences (`accessibility-preferences@v1`): `Preferences` with high
+  contrast, text size, looser text, underlined links, less motion and less
+  transparency, `ThemeOptions::with_preferences`, and `WindowTheme` for a whole window.
+
+### Changed
+
+- **Text follows the system's text size**, in steps from 100 to 200 %. Check layouts
+  with fixed sizes, or set `text_size` to `TextSize::Normal`.
+- When the system asks for more contrast, the theme shows the brand's high-contrast
+  colours instead of Rune's weaker rule.
+
 ## [0.2.0] - 2026-12-29
 
 Code and terminal output look like the brand, accent badges are readable in the dark

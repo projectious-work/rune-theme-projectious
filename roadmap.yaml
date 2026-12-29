@@ -56,7 +56,8 @@ groups:
       - id: RM-5
         title: Accessibility preferences
         summary: Users can adjust contrast, text size, text spacing, link underlines, motion and transparency.
-        status: planned
+        status: in_progress
+        specs: [accessibility-preferences@v1]
         dependencies: [RM-3]
       - id: RM-6
         title: Theme gallery

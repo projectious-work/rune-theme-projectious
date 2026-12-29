@@ -720,7 +720,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.increased_contrast"
 origin = "derived"
-rule = "Kit::increased_contrast while KitEnv asks for it"
+rule = "Kit::increased_contrast while the user or the system asks for high contrast"
 
 [[value]]
 path = "metrics.keybind"
@@ -810,7 +810,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.text_scale"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "the brand's step of text size that the user chose, or the one nearest to the system's"
 
 [[value]]
 path = "metrics.touch_controls"
@@ -1123,16 +1123,40 @@ reason = "Rune has no kind for macros and invalid code and no type style for eac
 effect = "Macros look like functions, invalid code is not marked, and keywords are not bold nor comments slanted."
 
 [[deviation]]
+target = "loose text spacing"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's text styles have no space between words, its Kit has none between paragraphs, and some components set the letter spacing or line height themselves"
+effect = "With loose text spacing, words and paragraphs stand further apart only as far as letters and lines make them. Tabs and the titles of dialogs and sheets with a description keep their letter spacing. Hints under fields, descriptions of radio buttons, the text of selects and segmented controls, switches, checkboxes, badges and Markdown text keep their line height."
+
+[[deviation]]
 target = "motion.*"
 appearances = ["light", "navy", "deep"]
 reason = "Rune moves controls, overlays and disclosures with springs, which take a duration but no curve"
 effect = "Switches, dialogs and folding sections take the brand's time but slow down along a slightly different path."
 
 [[deviation]]
+target = "reduced motion"
+appearances = ["light", "navy", "deep"]
+reason = "Rune keeps short fades of colour and opacity when motion is reduced"
+effect = "With reduced motion, controls and panels jump to their place, but colours still change over a short moment, where the brand changes them at once. Spinners hold still, unless the application or Rune marks them as essential."
+
+[[deviation]]
+target = "text size"
+appearances = ["light", "navy", "deep"]
+reason = "Rune scales text and the controls that hold it, but not switches, checkboxes, radio buttons and paddings"
+effect = "At 200 % text, the box of a checkbox and a switch stay small beside their label. The label can be pressed too where the application uses Rune's label."
+
+[[deviation]]
 target = "ty.*"
 appearances = ["light", "navy", "deep"]
 reason = "Rune's control layouts need text smaller than the brand's body size"
 effect = "Text in controls is 12 to 15 instead of 16, so an application sets running text itself."
+
+[[deviation]]
+target = "underlined links"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's Kit has no setting for the underline of links"
+effect = "A link has a line at rest only where the application passes on Preferences::link_underline. In Markdown text, links always have a pale line."
 
 [[deviation]]
 target = "values.charts.series"
