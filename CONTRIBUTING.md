@@ -19,7 +19,7 @@ The dev container is described by `aibox.toml` and managed with
 run `aibox apply` on the host.
 
 To work on the documentation without the container, install Hugo Extended
-0.157 or newer, Go 1.22 or newer, and Node.js 20 or newer with npm.
+0.158 or newer, Go 1.22 or newer, and Node.js 20 or newer with npm.
 
 ```sh
 ./scripts/serve-docs.sh    # live preview
