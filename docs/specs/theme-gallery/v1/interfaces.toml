@@ -84,7 +84,7 @@ requirements = ["GAL-002", "GAL-010"]
 
 # These open over the whole window, one at a time, when the person presses a button of the example (GAL-002, GAL-006).
 [exceptions]
-on_request = ["drawer", "sheet", "media-viewer"]
+on_request = ["drawer", "sheet"]
 requirements = ["GAL-002", "GAL-006"]
 
 # The looks of the comparison, in their order (GAL-005).
