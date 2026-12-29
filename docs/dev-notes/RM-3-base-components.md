@@ -33,7 +33,12 @@ that the application has to apply them.
 
 ### Conformance
 
-Checked by the author of the specification and the code; an independent check is still open.
+Checked by the author of the specification and the code. On commit 01263f8 a Claude agent that wrote
+neither of them checked the code against base-components@v1: it conforms. Its one finding was that
+`kit_paths` in the component ledger was incomplete, first seen at `number-pad`. The list had left out
+subfolders of Rune's source and values that a component reads through a method of `Kit`. All 78
+families were read again. For `scroll-bar` nothing was missing: `c.border_hover` and `c.surface_hover`
+stand only in comments there.
 
 | Requirements | Evidence |
 |---|---|

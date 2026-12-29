@@ -31,7 +31,8 @@
 //! a key. Rune fades from the old colours to the new ones, unless the change calls
 //! [`Tx::instant`](rune::Tx::instant).
 //!
-//! For the brand's fonts, give [`FONTS`] and [`FAMILIES`] to the application's `AppSpec`.
+//! For the brand's fonts, call [`register_fonts`] at the start, which reports the fonts that are missing,
+//! and give [`FAMILIES`] to the application's `AppSpec`.
 //!
 //! [`icons`] has a selection of the brand's icons, which the controls of Rune Kit show too.
 //!
@@ -58,7 +59,7 @@ pub use brand::BRAND_RELEASE;
 #[cfg(feature = "terminal")]
 pub use code::ansi_palette;
 pub use code::{Panel, PanelTone, syntax_theme};
-pub use fonts::{FAMILIES, FONTS};
+pub use fonts::{FAMILIES, FONTS, UnregisteredFonts, register_fonts};
 pub use theme::ThemeOptions;
 
 /// The release of Tabler Icons that [`icons`] comes from.

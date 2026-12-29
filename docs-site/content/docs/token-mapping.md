@@ -38,7 +38,7 @@ page, text and accent colours.
 | Durations 100, 200 and 300 ms, ease-out | `motion` |
 | Control heights 32, 40 and 48; 20 and 24 are proposals | `metrics.button`, `metrics.icon_button`, `metrics.field` |
 | Spacing steps 4, 8, 12 and 16 | `metrics.accordion`, `metrics.badge`, `metrics.callout`, `metrics.checkbox_metrics`, `metrics.dialog`, `metrics.field`, `metrics.keybind`, `metrics.menu`, `metrics.segmented`, `metrics.text_area` |
-| Plus Jakarta Sans, Source Sans 3, IBM Plex Mono | `ty`, with `FONTS` and `FAMILIES` |
+| Plus Jakarta Sans, Source Sans 3, IBM Plex Mono | `ty`, with `register_fonts` and `FAMILIES` |
 | Tabler icons | `glyph`, the signs in Rune's controls; the module `icons` has more |
 
 A program generates the values from brand release v4.3.0 and compares the

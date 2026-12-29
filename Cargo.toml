@@ -46,8 +46,9 @@ rune = { workspace = true }
 rune-kit = { workspace = true }
 
 [dev-dependencies]
-# Rune with its default features: the headless runtime for tests, and windows for the examples.
-rune = { workspace = true, features = ["default"] }
+# Rune with its default features: the headless runtime for tests, and windows for the examples. `woff2`
+# reads the brand's fonts.
+rune = { workspace = true, features = ["default", "woff2"] }
 # Rune's menu, whose distances the tests measure, and Markdown for an example in the documentation.
 rune-kit = { workspace = true, features = ["markdown", "menu"] }
 # Reads the brand's token export in tests.

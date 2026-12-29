@@ -15,6 +15,9 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   colours for terminal output.
 - `docs/component-ledger.toml`, a list of Rune's component families with their state, the
   values that they read, and examples.
+- `register_fonts` gives the brand's fonts to Rune and returns the names of those that
+  Rune could not register, for example because the application does not turn on Rune's
+  feature `woff2`. Use it in place of `AppSpec::fonts`; `FONTS` keeps working there.
 
 ### Changed
 

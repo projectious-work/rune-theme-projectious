@@ -88,19 +88,32 @@ The fonts are WOFF2 files. Turn on the feature that reads them, in your
 rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a", features = ["woff2"] }
 ```
 
-Then give the fonts to your application once, when you start it:
+Then register the fonts at the start, before the first window opens, and name
+their families:
 
 ```rust
-use rune_theme_projectious::{FAMILIES, FONTS};
+use rune_theme_projectious::{FAMILIES, register_fonts};
 
-rune::AppSpec {
-    fonts: FONTS,
-    families: FAMILIES,
-    // your other settings
+fn main() {
+    if let Err(error) = register_fonts() {
+        eprintln!("warning: {error}");
+    }
+    rune::run(rune::AppSpec {
+        families: FAMILIES,
+        // your other settings
+    });
 }
 ```
 
-Without the feature or the fonts, text appears in the system's fonts.
+If a font is missing, `register_fonts` returns an error, and `error.fonts()`
+has the names. All three are missing if the feature `woff2` is off. The
+application still works and shows its text in another font; you decide whether
+it logs the error, shows it or stops. Calling `register_fonts` again changes
+nothing.
+
+`register_fonts` comes with the version after `v0.1.0`. In `v0.1.0`, set
+`fonts: FONTS` beside `families` instead. That still works later, but does not
+report a missing font.
 
 ## Use the icons
 
@@ -116,7 +129,8 @@ icon(&icons::CHART_CANDLE, 16.0).color(kit.c.icon_base)
 
 The constants have Tabler's names in capitals, so `chart-candle` is
 `CHART_CANDLE`. `icons::all()` lists them, and `icons::by_name("chart-candle")`
-finds one by its name.
+finds one by its name. Icons are part of the program: they need no registration
+and cannot be missing.
 
 ## Show code and terminal output
 
