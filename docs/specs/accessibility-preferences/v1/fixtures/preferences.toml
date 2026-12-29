@@ -1,0 +1,196 @@
+# Entries that this feature adds to brand/supplement.toml, after those of theme-foundation@v8, in this order. A colour is a
+# text, everything else a number. Lines are those of the brand's style sheet at the release v4.3.0.
+
+# High contrast: a colour for the light appearance and one for both dark ones.
+[[value]]
+name = "contrast.text.light"
+value = "#000000"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 688
+
+[[value]]
+name = "contrast.text.dark"
+value = "#ffffff"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 699
+
+[[value]]
+name = "contrast.text-secondary.light"
+value = "#1e2b38"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 688
+
+[[value]]
+name = "contrast.text-secondary.dark"
+value = "#e2e9f2"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 699
+
+[[value]]
+name = "contrast.edge.light"
+value = "#000000"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 691
+
+[[value]]
+name = "contrast.edge.dark"
+value = "#ffffff"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 702
+
+# --midnight-11.
+[[value]]
+name = "contrast.link.light"
+value = "#10203a"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 692
+
+[[value]]
+name = "contrast.link.dark"
+value = "#c5daf0"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 703
+
+# --orange-11.
+[[value]]
+name = "contrast.accent-text.light"
+value = "#a02f16"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 693
+
+[[value]]
+name = "contrast.accent-text.dark"
+value = "#ffb49c"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 704
+
+# --orange-11 in Light, --orange-9 in the dark appearances.
+[[value]]
+name = "contrast.accent.light"
+value = "#a02f16"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 693
+
+[[value]]
+name = "contrast.accent.dark"
+value = "#ff8161"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 704
+
+[[value]]
+name = "contrast.success.light"
+value = "#0f4d3a"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 694
+
+[[value]]
+name = "contrast.success.dark"
+value = "#a8e6c4"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 705
+
+[[value]]
+name = "contrast.warning.light"
+value = "#4a3400"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 694
+
+[[value]]
+name = "contrast.warning.dark"
+value = "#ffdf94"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 705
+
+[[value]]
+name = "contrast.danger.light"
+value = "#7a1610"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 695
+
+[[value]]
+name = "contrast.danger.dark"
+value = "#ffc0b8"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 706
+
+[[value]]
+name = "contrast.info.light"
+value = "#10203a"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 695
+
+[[value]]
+name = "contrast.info.dark"
+value = "#c5daf0"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 706
+
+# var(--midnight-9) in Light.
+[[value]]
+name = "contrast.focus.light"
+value = "#1d3352"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 732
+
+[[value]]
+name = "contrast.focus.dark"
+value = "#ffffff"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 734
+
+# rgba(20,36,56,0.94): the backdrop with less transparency.
+[[value]]
+name = "transparency.scrim"
+value = "#142438"
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 747
+
+[[value]]
+name = "transparency.scrim-opacity"
+value = 0.94
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 747
+
+[[value]]
+name = "contrast.focus-width"
+value = 3
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 732
+
+# The steps of text size.
+[[value]]
+name = "text-size.large"
+value = 1.125
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 656
+
+[[value]]
+name = "text-size.larger"
+value = 1.25
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 657
+
+[[value]]
+name = "text-size.huge"
+value = 1.5
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 658
+
+[[value]]
+name = "text-size.double"
+value = 2
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 659
+
+# Loose spacing, as multiples of the size of the text.
+[[value]]
+name = "text-spacing.line-height"
+value = 1.5
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 752
+
+[[value]]
+name = "text-spacing.letters"
+value = 0.12
+path = "input/projectious.work Design System/colors_and_type.css"
+line = 753
