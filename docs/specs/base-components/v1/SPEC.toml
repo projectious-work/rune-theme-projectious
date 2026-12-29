@@ -1,7 +1,7 @@
 slug = "base-components"
 kind = "feature"
 version = 1
-status = "draft"
+status = "frozen"
 basis = ["rune-theme-architecture@v3"]
 roadmap = ["RM-3"]
 decisions = ["ADR-0001", "ADR-0002"]
