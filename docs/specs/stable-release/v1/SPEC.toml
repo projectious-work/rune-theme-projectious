@@ -1,7 +1,7 @@
 slug = "stable-release"
 kind = "feature"
 version = 1
-status = "draft"
+status = "frozen"
 basis = ["rune-theme-architecture@v4"]
 roadmap = ["RM-8"]
 decisions = ["ADR-0003"]
