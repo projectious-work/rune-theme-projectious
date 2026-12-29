@@ -11,8 +11,9 @@ unset and `KitEnv::increased_contrast` is `true`.
 
 ## Interface
 
-- **PRE-001** The crate root SHALL offer exactly the items of `interfaces.toml` `[[item]]` in addition to those of other
-  specifications. `Preferences` and `TextSize` SHALL be plain values that the crate does not save (`RTA-017`).
+- **PRE-001** The types `Preferences`, `TextSize` and `WindowTheme` SHALL be public at the crate root, and they and
+  `ThemeOptions` SHALL have the members of `interfaces.toml` `[[item]]`. `Preferences` and `TextSize` SHALL be plain values
+  that the crate does not save (`RTA-017`).
 - **PRE-002** `ThemeOptions::new` SHALL have the preferences of `Preferences::new`: every optional one unset, the others
   `false`. Each builder method of `ThemeOptions` SHALL change only its own value.
 - **PRE-003** Each preference SHALL work independently of the others, in every appearance. The rules below hold for
