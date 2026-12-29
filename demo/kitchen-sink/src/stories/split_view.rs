@@ -21,10 +21,7 @@ pub(super) fn flat_main(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             .build(k)
             .key(name)
     });
-    let sidebar = Sidebar::new()
-        .label("Explorer")
-        .section(SidebarSection::new("shell").rows(rows))
-        .build(k);
+    let sidebar = Sidebar::new().label("Explorer").section(SidebarSection::new("shell").rows(rows)).build(k);
     let mut toggle = SidebarToggle::new();
     if localized {
         toggle = toggle.labels("Afficher le panneau", "Masquer le panneau");
@@ -73,13 +70,9 @@ pub(super) fn flat_main(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .color(c.text_muted),
         )
         .child(
-            text(if localized {
-                "Toggle: Afficher / Masquer"
-            } else {
-                "Toggle: Show / Hide sidebar"
-            })
-            .font(k.ty.small)
-            .color(c.text_muted),
+            text(if localized { "Toggle: Afficher / Masquer" } else { "Toggle: Show / Hide sidebar" })
+                .font(k.ty.small)
+                .color(c.text_muted),
         );
     let toolbar = Toolbar::new().title("Workspace").trailing(
         IconButton::new(&shell::INSPECTOR)
@@ -97,11 +90,5 @@ pub(super) fn flat_main(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .sidebar_toggle(toggle)
         .flat_main(flat)
         .build(k);
-    col()
-        .key("split-frame")
-        .w(672.0)
-        .h(340.0)
-        .border(1.0, c.border_weak)
-        .clip_soft(0.0)
-        .child(shell)
+    col().key("split-frame").w(672.0).h(340.0).border(1.0, c.border_weak).clip_soft(0.0).child(shell)
 }

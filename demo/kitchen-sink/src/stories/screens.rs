@@ -128,7 +128,7 @@ fn errors(s: &G) -> Errors {
         name: form.name.text.trim().is_empty().then_some("Enter your name."),
         email: (!email_ok).then_some("Enter an address such as ada@example.com."),
         password: (form.password.text.chars().count() < 8).then_some("Use at least 8 characters."),
-        role: s.pick.get("form-role").is_none().then_some("Choose a role."),
+        role: (!s.pick.contains_key("form-role")).then_some("Choose a role."),
         terms: (!s.is("form-terms")).then_some("Agree to the terms to continue."),
     }
 }
@@ -369,8 +369,12 @@ pub(super) fn settings(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         .footer(
             row()
                 .gap(8.0)
-                .child(Button::new("Cancel").variant(ButtonVariant::Ghost).on_press(close).build(k).key("set-delete-no"))
-                .child(Button::new("Delete").variant(ButtonVariant::Danger).on_press(close).build(k).key("set-delete-yes")),
+                .child(
+                    Button::new("Cancel").variant(ButtonVariant::Ghost).on_press(close).build(k).key("set-delete-no"),
+                )
+                .child(
+                    Button::new("Delete").variant(ButtonVariant::Danger).on_press(close).build(k).key("set-delete-yes"),
+                ),
         )
         .build(k, layer);
     let danger = section(k, "Delete workspace", "Removes all projects and files. This cannot be undone.").child(
@@ -479,15 +483,22 @@ pub(super) fn dashboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         }
     })
     .build(s, k);
-    let projects =
-        section(k, "Projects", "Select a row with the pointer or the arrow keys.").child(col().w_full().h(208.0).child(table.grow(1.0).min_h(0.0)));
+    let projects = section(k, "Projects", "Select a row with the pointer or the arrow keys.")
+        .child(col().w_full().h(208.0).child(table.grow(1.0).min_h(0.0)));
 
     let entry = |icon: &'static rune::Icon, title: &str, when: &str| {
         row()
             .w_full()
             .gap(12.0)
             .center_y()
-            .child(row().size(36.0, 36.0).center().radius(18.0).fill(k.c.layer_02).child(rune::icon(icon, 18.0).color(k.c.icon_base)))
+            .child(
+                row()
+                    .size(36.0, 36.0)
+                    .center()
+                    .radius(18.0)
+                    .fill(k.c.layer_02)
+                    .child(rune::icon(icon, 18.0).color(k.c.icon_base)),
+            )
             .child(
                 col()
                     .w(0.0)
@@ -564,7 +575,10 @@ pub(super) fn article(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .code_block_padding(20.0, 16.0)
         .code_margin(8.0, 24.0)
         .table_full_width(true);
-    col().w_full().max_w(680.0).child(Markdown::new(ARTICLE).selectable(true).style(style).on_link(|_: &mut G, _| {}).build(k))
+    col()
+        .w_full()
+        .max_w(680.0)
+        .child(Markdown::new(ARTICLE).selectable(true).style(style).on_link(|_: &mut G, _| {}).build(k))
 }
 
 /// Drawings of this page. Rune compiles SVG itself: shapes, gradients, clips, masks and text.
@@ -603,9 +617,8 @@ pub(super) fn svg(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let mut page = col().w_full().gap(24.0);
     for (i, (title, about, _)) in DRAWINGS.iter().enumerate() {
         page = page.child(
-            section(k, title, about).child(
-                flex(28.0).children([320.0, 160.0, 80.0, 40.0].map(|w| picture(i, title, w))),
-            ),
+            section(k, title, about)
+                .child(flex(28.0).children([320.0, 160.0, 80.0, 40.0].map(|w| picture(i, title, w)))),
         );
     }
     let sizes = [16.0, 20.0, 24.0, 32.0, 48.0, 72.0];

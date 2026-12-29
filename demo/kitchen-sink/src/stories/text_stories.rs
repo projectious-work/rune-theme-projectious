@@ -16,19 +16,51 @@ const SERVE: &str = "opencode serve --port 4096 --hostname 0.0.0.0";
 /// highlight a selection, and an icon-only copy button that explains itself on hover.
 pub(crate) fn text_selectable_help(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let c = &k.c;
-    col().w(480.0).gap(8.0)
+    col()
+        .w(480.0)
+        .gap(8.0)
         .child(caption(k, "Run the server from a terminal"))
         .child(
-            row().key("command-row").h(36.0).pl(12.0).pr(4.0).gap(8.0).center_y()
-                .fill(c.surface_base).radius(k.radius.md).border(1.0, c.border_weak)
-                .child(text(SERVE).key("command").font(k.ty.mono).color(c.text_base).grow(1.0).shrink()
-                    .selectable(true).selection_color(k.selection()))
-                .child(IconButton::new(&ic::COPY).variant(IconButtonVariant::Ghost).control_size(ControlSize::Small)
-                    .label("Copy command").on_press(|_: &mut G, tx: &mut Tx| tx.copy(SERVE)).build(k)
-                    .key("copy").help("Copy command")),
+            row()
+                .key("command-row")
+                .h(36.0)
+                .pl(12.0)
+                .pr(4.0)
+                .gap(8.0)
+                .center_y()
+                .fill(c.surface_base)
+                .radius(k.radius.md)
+                .border(1.0, c.border_weak)
+                .child(
+                    text(SERVE)
+                        .key("command")
+                        .font(k.ty.mono)
+                        .color(c.text_base)
+                        .grow(1.0)
+                        .shrink()
+                        .selectable(true)
+                        .selection_color(k.selection()),
+                )
+                .child(
+                    IconButton::new(&ic::COPY)
+                        .variant(IconButtonVariant::Ghost)
+                        .control_size(ControlSize::Small)
+                        .label("Copy command")
+                        .on_press(|_: &mut G, tx: &mut Tx| tx.copy(SERVE))
+                        .build(k)
+                        .key("copy")
+                        .help("Copy command"),
+                ),
         )
-        .child(row().w(280.0).child(TextInput::new(&s.edits[7]).placeholder("Selected like a field")
-            .on_edit(|s: &mut G| &mut s.edits[7]).build(k).key("field")))
+        .child(
+            row().w(280.0).child(
+                TextInput::new(&s.edits[7])
+                    .placeholder("Selected like a field")
+                    .on_edit(|s: &mut G| &mut s.edits[7])
+                    .build(k)
+                    .key("field"),
+            ),
+        )
 }
 
 const LONG_PATH: &str = "~/Projects/rune/crates/rune-kit/src/components/settings/appearance_panel.rs";
@@ -37,10 +69,16 @@ const LONG_PATH: &str = "~/Projects/rune/crates/rune-kit/src/components/settings
 /// with a `Type::caption` line under it.
 pub(crate) fn text_truncate_middle(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let c = &k.c;
-    let path = |w: f32, cut: fn(El) -> El, how: &str| col().w(w)
-        .child(cut(text(LONG_PATH).font(k.ty.ui).color(c.text_base)).selectable(true).selection_color(k.selection()))
-        .child(text(format!("{how}, {w} pt")).font(k.ty.caption()).color(c.text_weak));
-    col().gap(12.0)
+    let path = |w: f32, cut: fn(El) -> El, how: &str| {
+        col()
+            .w(w)
+            .child(
+                cut(text(LONG_PATH).font(k.ty.ui).color(c.text_base)).selectable(true).selection_color(k.selection()),
+            )
+            .child(text(format!("{how}, {w} pt")).font(k.ty.caption()).color(c.text_weak))
+    };
+    col()
+        .gap(12.0)
         .child(path(360.0, El::truncate_middle, "Middle"))
         .child(path(240.0, El::truncate_middle, "Middle"))
         .child(path(160.0, El::truncate_middle, "Middle"))
@@ -63,11 +101,7 @@ pub(crate) fn text_max_lines_elide(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
             .fill(c.surface_base)
             .border(1.0, c.border_weak)
             .child(text(title).font(k.ty.caption()).color(c.text_weak))
-            .child(
-                build(text(label).font(k.ty.ui).color(c.text_base))
-                    .selectable(true)
-                    .selection_color(k.selection()),
-            )
+            .child(build(text(label).font(k.ty.ui).color(c.text_base)).selectable(true).selection_color(k.selection()))
     };
     row()
         .gap(12.0)
@@ -105,33 +139,30 @@ pub(crate) const NOWRAP_CODE: &str = concat!(
 pub(crate) fn text_nowrap_input(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let c = &k.c;
     let border = if s.nowrap_code.focused { c.border_strong } else { c.border_weak };
-    col()
-        .gap(6.0)
-        .child(caption(k, "Unwrapped multi-line text_input (.nowrap() inside .scroll_xy())"))
-        .child(
-            col()
-                .key("nowrap-viewport")
-                .w(340.0)
-                .h(140.0)
-                .radius(k.radius.md)
-                .fill(c.surface_base)
-                .border(1.0, border)
-                .scroll_xy()
-                .child(
-                    rune::text_input(&s.nowrap_code, k.ty.mono)
-                        .key("nowrap-code")
-                        .label("Code editor")
-                        .nowrap()
-                        .padding(10.0)
-                        .color(c.text_base)
-                        .caret(c.text_base, k.selection())
-                        .on_edit(|s: &mut G| &mut s.nowrap_code)
-                        .on_submit(|s: &mut G, _| {
-                            s.nowrap_code.insert("\n");
-                        }),
-                )
-                .scroll_bar_styled(ScrollBarStyle::from_kit(k)),
-        )
+    col().gap(6.0).child(caption(k, "Unwrapped multi-line text_input (.nowrap() inside .scroll_xy())")).child(
+        col()
+            .key("nowrap-viewport")
+            .w(340.0)
+            .h(140.0)
+            .radius(k.radius.md)
+            .fill(c.surface_base)
+            .border(1.0, border)
+            .scroll_xy()
+            .child(
+                rune::text_input(&s.nowrap_code, k.ty.mono)
+                    .key("nowrap-code")
+                    .label("Code editor")
+                    .nowrap()
+                    .padding(10.0)
+                    .color(c.text_base)
+                    .caret(c.text_base, k.selection())
+                    .on_edit(|s: &mut G| &mut s.nowrap_code)
+                    .on_submit(|s: &mut G, _| {
+                        s.nowrap_code.insert("\n");
+                    }),
+            )
+            .scroll_bar_styled(ScrollBarStyle::from_kit(k)),
+    )
 }
 
 /// Tall 48 pt single-line `text_input` fields showing opt-in `El::align_y`: vertically centred
@@ -140,34 +171,63 @@ pub(crate) fn text_nowrap_input(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 pub(crate) fn text_align_y_input(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let c = &k.c;
     let st = TextStyle::new(14.0, 400.0).lh(20.0);
-    let field = |key: &'static str, label: &'static str, edit: &TextEdit, placeholder: &'static str, align: rune::Align, idx: usize| {
+    let field = |key: &'static str,
+                 label: &'static str,
+                 edit: &TextEdit,
+                 placeholder: &'static str,
+                 align: rune::Align,
+                 idx: usize| {
         let border = if edit.focused { c.border_strong } else { c.border_weak };
-        col()
-            .gap(4.0)
-            .child(caption(k, label))
-            .child(
-                rune::text_input(edit, st)
-                    .single_line()
-                    .key(key)
-                    .label(label)
-                    .w(340.0)
-                    .h(48.0)
-                    .px(12.0)
-                    .align_y(align)
-                    .radius(k.radius.md)
-                    .fill(c.surface_base)
-                    .border(1.0, border)
-                    .color(c.text_base)
-                    .placeholder(placeholder, c.text_faint)
-                    .caret(c.text_base, k.selection())
-                    .on_edit(rune::edit_access(move |s: &mut G| &mut s.align_y_edits[idx])),
-            )
+        col().gap(4.0).child(caption(k, label)).child(
+            rune::text_input(edit, st)
+                .single_line()
+                .key(key)
+                .label(label)
+                .w(340.0)
+                .h(48.0)
+                .px(12.0)
+                .align_y(align)
+                .radius(k.radius.md)
+                .fill(c.surface_base)
+                .border(1.0, border)
+                .color(c.text_base)
+                .placeholder(placeholder, c.text_faint)
+                .caret(c.text_base, k.selection())
+                .on_edit(rune::edit_access(move |s: &mut G| &mut s.align_y_edits[idx])),
+        )
     };
     col()
         .gap(12.0)
-        .child(field("align-y-center", "48 pt single_line · align_y(Align::Center) (text + caret)", &s.align_y_edits[0], "Type here…", rune::Align::Center, 0))
-        .child(field("align-y-placeholder", "48 pt single_line · align_y(Align::Center) (placeholder)", &s.align_y_edits[1], "Search notes…", rune::Align::Center, 1))
-        .child(field("align-y-end", "48 pt single_line · align_y(Align::End)", &s.align_y_edits[2], "Bottom-aligned…", rune::Align::End, 2))
-        .child(field("align-y-start", "48 pt single_line · default (Align::Start)", &s.align_y_edits[3], "Top-aligned…", rune::Align::Start, 3))
+        .child(field(
+            "align-y-center",
+            "48 pt single_line · align_y(Align::Center) (text + caret)",
+            &s.align_y_edits[0],
+            "Type here…",
+            rune::Align::Center,
+            0,
+        ))
+        .child(field(
+            "align-y-placeholder",
+            "48 pt single_line · align_y(Align::Center) (placeholder)",
+            &s.align_y_edits[1],
+            "Search notes…",
+            rune::Align::Center,
+            1,
+        ))
+        .child(field(
+            "align-y-end",
+            "48 pt single_line · align_y(Align::End)",
+            &s.align_y_edits[2],
+            "Bottom-aligned…",
+            rune::Align::End,
+            2,
+        ))
+        .child(field(
+            "align-y-start",
+            "48 pt single_line · default (Align::Start)",
+            &s.align_y_edits[3],
+            "Top-aligned…",
+            rune::Align::Start,
+            3,
+        ))
 }
-

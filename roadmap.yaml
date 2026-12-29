@@ -57,7 +57,8 @@ groups:
       - id: RM-6
         title: Theme gallery
         summary: Every component state can be inspected in Rune's neutral theme and in each appearance and preference, using real rendering.
-        status: planned
+        status: in_progress
+        specs: [theme-gallery@v1]
         dependencies: [RM-3]
   - id: extended
     title: Values beyond Rune Kit

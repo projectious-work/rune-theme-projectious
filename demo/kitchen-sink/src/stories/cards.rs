@@ -25,52 +25,85 @@ fn about(k: &Kit, words: &str) -> El {
 }
 
 /// A message card: its icon stands on the colour of its meaning.
-fn message(k: &Kit, tone: Option<StateColors>, mark: &'static Icon, name: &str, words: &str, action: &'static str) -> El {
+fn message(
+    k: &Kit,
+    tone: Option<StateColors>,
+    mark: &'static Icon,
+    name: &str,
+    words: &str,
+    action: &'static str,
+) -> El {
     let (back, ink) = tone.map_or((k.c.layer_02, k.c.icon_base), |tone| (tone.bg, tone.icon));
-    card(k)
-        .label(name.to_owned())
-        .w_full()
-        .max_w(520.0)
-        .padding(20.0)
-        .child(
-            row()
-                .w_full()
-                .gap(16.0)
-                .items_start()
-                .child(row().size(40.0, 40.0).center().radius(k.radius.lg).fill(back).child(icon(mark, 22.0).color(ink)))
-                .child(
-                    col()
-                        .w(0.0)
-                        .grow(1.0)
-                        .gap(4.0)
-                        .items_start()
-                        .child(title(k, name))
-                        .child(about(k, words).w_full())
-                        .child(
-                            Button::new(action)
-                                .variant(ButtonVariant::Outline)
-                                .on_press(pressed(action))
-                                .build(k)
-                                .mt(12.0),
-                        ),
-                ),
-        )
+    card(k).label(name.to_owned()).w_full().max_w(520.0).padding(20.0).child(
+        row()
+            .w_full()
+            .gap(16.0)
+            .items_start()
+            .child(row().size(40.0, 40.0).center().radius(k.radius.lg).fill(back).child(icon(mark, 22.0).color(ink)))
+            .child(
+                col()
+                    .w(0.0)
+                    .grow(1.0)
+                    .gap(4.0)
+                    .items_start()
+                    .child(title(k, name))
+                    .child(about(k, words).w_full())
+                    .child(
+                        Button::new(action).variant(ButtonVariant::Outline).on_press(pressed(action)).build(k).mt(12.0),
+                    ),
+            ),
+    )
 }
 
 pub(super) fn card_normal(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    message(k, None, &t::BRIEFCASE, "Customer portal", "Twelve people work on this project. The next review is on Friday.", "Open project")
+    message(
+        k,
+        None,
+        &t::BRIEFCASE,
+        "Customer portal",
+        "Twelve people work on this project. The next review is on Friday.",
+        "Open project",
+    )
 }
 pub(super) fn card_error(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    message(k, Some(k.c.danger), &t::ALERT_CIRCLE, "Payment failed", "The bank declined the card that ends in 4821. Nothing was charged.", "Change card")
+    message(
+        k,
+        Some(k.c.danger),
+        &t::ALERT_CIRCLE,
+        "Payment failed",
+        "The bank declined the card that ends in 4821. Nothing was charged.",
+        "Change card",
+    )
 }
 pub(super) fn card_warning(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    message(k, Some(k.c.warning), &t::ALERT_TRIANGLE, "Storage is almost full", "9.2 of 10 GB are in use. New files cannot be added soon.", "Free up space")
+    message(
+        k,
+        Some(k.c.warning),
+        &t::ALERT_TRIANGLE,
+        "Storage is almost full",
+        "9.2 of 10 GB are in use. New files cannot be added soon.",
+        "Free up space",
+    )
 }
 pub(super) fn card_success(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    message(k, Some(k.c.success), &t::CIRCLE_CHECK, "Domain is connected", "Visitors reach the site at its new address from now on.", "Visit site")
+    message(
+        k,
+        Some(k.c.success),
+        &t::CIRCLE_CHECK,
+        "Domain is connected",
+        "Visitors reach the site at its new address from now on.",
+        "Visit site",
+    )
 }
 pub(super) fn card_info(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    message(k, Some(k.c.info), &t::INFO_CIRCLE, "Maintenance on Sunday", "The service rests from 2 to 4 in the morning.", "Read more")
+    message(
+        k,
+        Some(k.c.info),
+        &t::INFO_CIRCLE,
+        "Maintenance on Sunday",
+        "The service rests from 2 to 4 in the morning.",
+        "Read more",
+    )
 }
 
 fn initials(k: &Kit, letters: &str, size: f32) -> El {
@@ -96,7 +129,13 @@ fn project(k: &Kit) -> El {
             .padding(20.0)
             .gap(14.0)
             .child(
-                row().w_full().gap(8.0).center_y().justify_between().child(title(k, "Website launch")).child(Badge::new("Active").build(k)),
+                row()
+                    .w_full()
+                    .gap(8.0)
+                    .center_y()
+                    .justify_between()
+                    .child(title(k, "Website launch"))
+                    .child(Badge::new("Active").build(k)),
             )
             .child(about(k, "New pages, a faster shop and a clear way to get in touch."))
             .child(Progress::new(Some(0.68)).label("Progress").show_value().build(k).w_full())
@@ -134,7 +173,12 @@ fn plan(k: &Kit) -> El {
         )
         .child(col().gap(8.0).children(["Unlimited projects", "100 GB for files", "Help within one day"].map(line)))
         .child(
-            Button::new("Choose Team").variant(ButtonVariant::Submit).control_size(ControlSize::Large).on_press(pressed("Choose Team")).build(k).w_full(),
+            Button::new("Choose Team")
+                .variant(ButtonVariant::Submit)
+                .control_size(ControlSize::Large)
+                .on_press(pressed("Choose Team"))
+                .build(k)
+                .w_full(),
         )
 }
 
@@ -144,7 +188,12 @@ fn figure(k: &Kit) -> El {
         .padding(20.0)
         .gap(10.0)
         .child(
-            row().w_full().center_y().justify_between().child(about(k, "Open invoices")).child(icon(&t::CREDIT_CARD, 20.0).color(k.c.icon_muted)),
+            row()
+                .w_full()
+                .center_y()
+                .justify_between()
+                .child(about(k, "Open invoices"))
+                .child(icon(&t::CREDIT_CARD, 20.0).color(k.c.icon_muted)),
         )
         .child(text("12 480 €").font(heading(k, 30.0, 700.0)).color(k.c.text_strong))
         .child(
@@ -152,9 +201,13 @@ fn figure(k: &Kit) -> El {
                 .gap(8.0)
                 .center_y()
                 .child(
-                    row().px(8.0).h(24.0).center().radius(12.0).fill(k.c.success.bg).child(
-                        text("−8 %").font(TextStyle { weight: 600.0, ..k.ty.text_small }).color(k.c.success.fg),
-                    ),
+                    row()
+                        .px(8.0)
+                        .h(24.0)
+                        .center()
+                        .radius(12.0)
+                        .fill(k.c.success.bg)
+                        .child(text("−8 %").font(TextStyle { weight: 600.0, ..k.ty.text_small }).color(k.c.success.fg)),
                 )
                 .child(about(k, "less than last month")),
         )
@@ -176,7 +229,13 @@ fn person(k: &Kit) -> El {
             row()
                 .w_full()
                 .gap(8.0)
-                .child(Button::new("Message").icon(&t::MAIL).variant(ButtonVariant::Outline).on_press(pressed("Message")).build(k))
+                .child(
+                    Button::new("Message")
+                        .icon(&t::MAIL)
+                        .variant(ButtonVariant::Outline)
+                        .on_press(pressed("Message"))
+                        .build(k),
+                )
                 .child(Button::new("Profile").variant(ButtonVariant::Ghost).on_press(pressed("Profile")).build(k)),
         )
 }

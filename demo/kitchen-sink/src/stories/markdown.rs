@@ -213,7 +213,9 @@ pub(super) fn markdown_styled(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .image_margin(12.0, 12.0)
         .code_block_radius(0.0)
         .table_full_width(true);
-    col().w(680.0).child(Markdown::new(STYLED_MARKDOWN).selectable(true).style(style).on_link(|_: &mut G, _| {}).build(k))
+    col()
+        .w(680.0)
+        .child(Markdown::new(STYLED_MARKDOWN).selectable(true).style(style).on_link(|_: &mut G, _| {}).build(k))
 }
 
 pub(super) fn markdown_walkthrough(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
@@ -223,7 +225,9 @@ pub(super) fn markdown_walkthrough(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
 pub(super) fn markdown_streaming(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let n: usize = s.picked("md-stream", "60").parse().unwrap_or(60);
     let end = MARKDOWN.char_indices().map(|(i, _)| i).nth(n).unwrap_or(MARKDOWN.len());
-    col().w(560.0).gap(12.0)
+    col()
+        .w(560.0)
+        .gap(12.0)
         .child(
             Button::new("Stream more")
                 .on_press(move |s: &mut G| {
@@ -249,7 +253,9 @@ const TAIL_STREAM: [&str; 5] = [
 pub(super) fn markdown_stream_tail(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let n: usize = s.picked("md-tail-stream", "0").parse().unwrap_or(0);
     let src = TAIL_STREAM[..n.min(TAIL_STREAM.len())].concat();
-    col().w(560.0).gap(12.0)
+    col()
+        .w(560.0)
+        .gap(12.0)
         .child(
             Button::new("Stream more")
                 .on_press(move |s: &mut G| {
@@ -279,51 +285,70 @@ pub(super) fn markdown_wrap_and_frames(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let c = &k.c;
     let style = MarkdownStyle::from_kit(k).table_min_column(80.0);
     let panel = |label: &str, wrap: bool| {
-        col().w(240.0).gap(6.0)
-            .child(caption(k, label))
-            .child(col().w_full().padding(10.0).radius(k.radius.md).fill(c.layer_01).border(1.0, c.border_weak).clip_soft(k.radius.md)
-                .child(Markdown::new(WRAP_SAMPLE).selectable(true).style(style.clone()).wrap_anywhere(wrap).build(k)))
+        col().w(240.0).gap(6.0).child(caption(k, label)).child(
+            col()
+                .w_full()
+                .padding(10.0)
+                .radius(k.radius.md)
+                .fill(c.layer_01)
+                .border(1.0, c.border_weak)
+                .clip_soft(k.radius.md)
+                .child(Markdown::new(WRAP_SAMPLE).selectable(true).style(style.clone()).wrap_anywhere(wrap).build(k)),
+        )
     };
     let (hdr_font, weak, kit) = (k.ty.small_medium, c.text_weak, k.clone());
-    let framed = Markdown::new(DIFF_FRAME_SAMPLE).selectable(true)
+    let framed = Markdown::new(DIFF_FRAME_SAMPLE)
+        .selectable(true)
         .code_frame(move |card, cf| {
             let lang = cf.language.unwrap_or("text");
-            col().key(format!("code-{}", cf.index)).w_full().gap(4.0)
+            col()
+                .key(format!("code-{}", cf.index))
+                .w_full()
+                .gap(4.0)
                 .child(text(format!("Code #{} ({lang})", cf.index + 1)).font(hdr_font).color(weak))
                 .child(card)
         })
         .diff_frame(move |card, df| {
             let patch = df.source.to_owned();
             let lines = df.source.lines().count();
-            let hdr = row().w_full().center_y().justify_between()
-                .child(text(format!("Diff #{} · {lines} lines", df.index + 1)).font(kit.ty.small_medium).color(kit.c.text_base))
-                .child(Button::new("Copy patch").variant(ButtonVariant::Ghost).control_size(ControlSize::Small)
-                    .on_press(move |_: &mut G, tx: &mut Tx| tx.copy(&patch)).build(&kit).key(format!("copy-diff-{}", df.index)));
+            let hdr = row()
+                .w_full()
+                .center_y()
+                .justify_between()
+                .child(
+                    text(format!("Diff #{} · {lines} lines", df.index + 1))
+                        .font(kit.ty.small_medium)
+                        .color(kit.c.text_base),
+                )
+                .child(
+                    Button::new("Copy patch")
+                        .variant(ButtonVariant::Ghost)
+                        .control_size(ControlSize::Small)
+                        .on_press(move |_: &mut G, tx: &mut Tx| tx.copy(&patch))
+                        .build(&kit)
+                        .key(format!("copy-diff-{}", df.index)),
+                );
             col().key(format!("diff-{}", df.index)).w_full().gap(4.0).child(hdr).child(card)
         })
         .build(k);
-    col().w(500.0).gap(16.0)
-        .child(row().gap(16.0).child(panel("Default (clips overflow)", false)).child(panel("wrap_anywhere(true)", true)))
+    col()
+        .w(500.0)
+        .gap(16.0)
+        .child(
+            row().gap(16.0).child(panel("Default (clips overflow)", false)).child(panel("wrap_anywhere(true)", true)),
+        )
         .child(col().w_full().gap(6.0).child(caption(k, "Custom diff_frame + independent code_frame")).child(framed))
 }
-pub const SHORTCUT_SPANS: rune_knobs::Knob =
-    rune_knobs::Knob::choice("Shortcut spans", &["Keycaps", "Code"], 0)
-        .about("Render shortcut-only inline code spans as keycap chips or inline code boxes");
+pub const SHORTCUT_SPANS: rune_knobs::Knob = rune_knobs::Knob::choice("Shortcut spans", &["Keycaps", "Code"], 0)
+    .about("Render shortcut-only inline code spans as keycap chips or inline code boxes");
 
-pub const SHORTCUT_KNOB_GROUPS: &[rune_knobs::Group] = &[
-    rune_knobs::Group::new("Markdown", "md-shortcuts", &[SHORTCUT_SPANS]),
-];
+pub const SHORTCUT_KNOB_GROUPS: &[rune_knobs::Group] =
+    &[rune_knobs::Group::new("Markdown", "md-shortcuts", &[SHORTCUT_SPANS])];
 
 const SHORTCUTS_SAMPLE: &str = "Open `⌘⇧K › Composer chrome` to compare presets, press `⌥⌘K` to toggle live tuning, `⌘⏎` to send the prompt, or `Esc` to dismiss.";
 
 pub(super) fn markdown_shortcuts(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let keycaps = s.knobs.get(&SHORTCUT_SPANS) < 0.5;
-    let style = MarkdownStyle::from_kit(k)
-        .inline_code_font(1.0, 530.0)
-        .inline_code_pad(4.0)
-        .shortcut_keycaps(keycaps);
-    col()
-        .key("md-shortcuts")
-        .w(492.0)
-        .child(Markdown::new(SHORTCUTS_SAMPLE).selectable(true).style(style).build(k))
+    let style = MarkdownStyle::from_kit(k).inline_code_font(1.0, 530.0).inline_code_pad(4.0).shortcut_keycaps(keycaps);
+    col().key("md-shortcuts").w(492.0).child(Markdown::new(SHORTCUTS_SAMPLE).selectable(true).style(style).build(k))
 }

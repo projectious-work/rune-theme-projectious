@@ -12,9 +12,9 @@ mod caret_browsing;
 pub(crate) mod colours;
 mod combobox;
 mod controls;
+mod dialogs;
 mod diff;
 mod display;
-mod dialogs;
 pub(crate) mod field_menu;
 pub(crate) mod popup_menu;
 
@@ -29,35 +29,65 @@ mod link_hover;
 mod link_popover;
 mod markdown;
 mod metrics;
-pub(crate) mod notes;
 pub(crate) mod more;
+pub(crate) mod notes;
 mod overlay_metrics;
 mod overlays;
 pub(crate) mod screens;
 mod scroll_bar;
 pub(crate) mod sidebar;
 mod split_view;
+pub(crate) mod states;
 mod table;
 mod text_stories;
 
-use controls::{button_all_states, button_focus, button_icon, button_playground, button_shortcuts, button_sizes, button_variants, checkbox_basic, checkbox_custom_icon, checkbox_hidden_label, checkbox_states, icon_button_all_states, icon_button_playground, icon_button_sizes, icon_button_variants, radio_basic, radio_controlled, radio_states, radio_surfaces, slider_basic, slider_sizes, slider_states, switch_appearances, switch_basic, switch_hidden_label, switch_sizes, switch_states, switch_web};
 use cards::{card_error, card_info, card_normal, card_success, card_warning};
-use display::{a11y_aria_properties, accordion_basic, accordion_multiple, accordion_single, badge_accent, badge_appearances, badge_basic, badge_high_contrast, badge_subtle, collapsible_basic, collapsible_ghost, keybind_all, keybind_keep_case, keybind_multiple, keybind_playground, keybind_symbols, keybind_variants, list_active_icon, list_basic, list_delegated_a11y, list_divider, list_empty, list_grouped, list_no_search, list_with_add, loader_basic, loader_sizes, progress_basic, progress_indeterminate, progress_no_label, rolling_text_basic, scroll_view_thumb, segmented_basic, segmented_controlled, segmented_rich, spinner_basic, spinner_sizes};
-use inputs::{field_direct_child, field_invalid, field_text_input, field_textarea, number_field_scrub, select_disabled, select_grouped, select_invalid, select_playground, select_states, select_step_closed, select_with_field, text_input_appearances, text_input_controlled, text_input_copy, text_input_hooks, text_input_playground, text_input_read_only, text_input_states, text_input_with_field, textarea_code_keys, textarea_composer, textarea_controlled, textarea_focus_caret, textarea_playground, textarea_states, textarea_with_field};
-use markdown::{
-    markdown_basic, markdown_code, markdown_diagrams, markdown_lenient, markdown_mermaid_charts, markdown_mermaid_data, markdown_mermaid_flows, markdown_mermaid_git, markdown_mermaid_hover, markdown_mermaid_large, markdown_mermaid_maps, markdown_mermaid_plan, markdown_mermaid_plan_zoomed, markdown_mermaid_shapes, markdown_mermaid_streaming, markdown_mermaid_systems, markdown_stream_tail, markdown_streaming, markdown_styled, markdown_table_styles,
-    markdown_shortcuts, markdown_walkthrough, markdown_wrap_and_frames,
+use controls::{
+    button_all_states, button_focus, button_icon, button_playground, button_shortcuts, button_sizes, button_variants,
+    checkbox_basic, checkbox_custom_icon, checkbox_hidden_label, checkbox_states, icon_button_all_states,
+    icon_button_playground, icon_button_sizes, icon_button_variants, radio_basic, radio_controlled, radio_states,
+    radio_surfaces, slider_basic, slider_sizes, slider_states, switch_appearances, switch_basic, switch_hidden_label,
+    switch_sizes, switch_states, switch_web,
 };
-pub use markdown::{SHORTCUT_KNOB_GROUPS as KNOB_GROUPS, SHORTCUT_SPANS};
+use dialogs::{
+    dialog_basic, dialog_close_disabled, dialog_fit, motion_focus_modal, motion_stagger_list, popup_list_composer,
+};
+use display::{
+    a11y_aria_properties, accordion_basic, accordion_multiple, accordion_single, badge_accent, badge_appearances,
+    badge_basic, badge_high_contrast, badge_subtle, collapsible_basic, collapsible_ghost, keybind_all,
+    keybind_keep_case, keybind_multiple, keybind_playground, keybind_symbols, keybind_variants, list_active_icon,
+    list_basic, list_delegated_a11y, list_divider, list_empty, list_grouped, list_no_search, list_with_add,
+    loader_basic, loader_sizes, progress_basic, progress_indeterminate, progress_no_label, rolling_text_basic,
+    scroll_view_thumb, segmented_basic, segmented_controlled, segmented_rich, spinner_basic, spinner_sizes,
+};
 use field_menu::{menu_field_menu_fallback, menu_submenu_small_window};
-use popup_menu::menu_popup_menu_fallback;
-pub(crate) use text_stories::{focus_caret_sample, NOWRAP_CODE};
-use overlays::{focus_keyboard, hover_card_basic, hover_card_placements, menu_appearances, menu_basic, menu_checkbox, menu_radio, menu_rich, menu_submenu, menu_submenu_options, overlays_tx_callbacks, popover_basic, popover_bounded, popover_controlled, popover_wheel_outside, popup_list_rich_inline, toast_all, tooltip_help_arrow, tooltip_keybind, tooltip_path, tooltip_simple, tooltip_title_description};
-use dialogs::{dialog_basic, dialog_close_disabled, dialog_fit, motion_focus_modal, motion_stagger_list, popup_list_composer};
 pub(crate) use helpers::contains_ignore_case;
 use helpers::{STATES, cap_first, caption, flex, title_case};
+use inputs::{
+    field_direct_child, field_invalid, field_text_input, field_textarea, number_field_scrub, select_disabled,
+    select_grouped, select_invalid, select_playground, select_states, select_step_closed, select_with_field,
+    text_input_appearances, text_input_controlled, text_input_copy, text_input_hooks, text_input_playground,
+    text_input_read_only, text_input_states, text_input_with_field, textarea_code_keys, textarea_composer,
+    textarea_controlled, textarea_focus_caret, textarea_playground, textarea_states, textarea_with_field,
+};
+pub use markdown::{SHORTCUT_KNOB_GROUPS as KNOB_GROUPS, SHORTCUT_SPANS};
+use markdown::{
+    markdown_basic, markdown_code, markdown_diagrams, markdown_lenient, markdown_mermaid_charts, markdown_mermaid_data,
+    markdown_mermaid_flows, markdown_mermaid_git, markdown_mermaid_hover, markdown_mermaid_large,
+    markdown_mermaid_maps, markdown_mermaid_plan, markdown_mermaid_plan_zoomed, markdown_mermaid_shapes,
+    markdown_mermaid_streaming, markdown_mermaid_systems, markdown_shortcuts, markdown_stream_tail, markdown_streaming,
+    markdown_styled, markdown_table_styles, markdown_walkthrough, markdown_wrap_and_frames,
+};
+use overlays::{
+    focus_keyboard, hover_card_basic, hover_card_placements, menu_appearances, menu_basic, menu_checkbox, menu_radio,
+    menu_rich, menu_submenu, menu_submenu_options, overlays_tx_callbacks, popover_basic, popover_bounded,
+    popover_controlled, popover_wheel_outside, popup_list_rich_inline, toast_all, tooltip_help_arrow, tooltip_keybind,
+    tooltip_path, tooltip_simple, tooltip_title_description,
+};
+use popup_menu::menu_popup_menu_fallback;
+pub(crate) use text_stories::{NOWRAP_CODE, focus_caret_sample};
 
-pub(super) type Story = fn(&G, &Kit, &mut Vec<El>) -> El;
+pub(super) type Story = fn(&G, &'static Kit, &mut Vec<El>) -> El;
 
 macro_rules! stories {
     ($($id:literal => $f:path,)*) => {
@@ -228,6 +258,85 @@ stories! {
     "projectious-settings--page" => screens::settings,
     "projectious-dashboard--projects" => screens::dashboard,
     "projectious-article--text" => screens::article,
+    // Each family with all its states; they come first on their page.
+    "states--button" => states::button,
+    "states--icon-button" => states::icon_button,
+    "states--copy-button" => states::copy_button,
+    "states--link" => states::link,
+    "states--checkbox" => states::checkbox,
+    "states--radio" => states::radio,
+    "states--switch" => states::switch,
+    "states--slider" => states::slider,
+    "states--range-slider" => states::range_slider,
+    "states--segmented-control" => states::segmented_control,
+    "states--select" => states::select,
+    "states--combobox" => states::combobox,
+    "states--popup-list" => states::popup_list,
+    "states--text-field" => states::text_field,
+    "states--text-area" => states::text_area,
+    "states--number-field" => states::number_field,
+    "states--date-picker" => states::date_picker,
+    "states--time-field" => states::time_field,
+    "states--field" => states::field,
+    "states--find-bar" => states::find_bar,
+    "states--color-picker" => states::color_picker,
+    "states--shortcut-recorder" => states::shortcut_recorder,
+    "states--menu" => states::menu,
+    "states--popover" => states::popover,
+    "states--tooltip" => states::tooltip,
+    "states--hover-card" => states::hover_card,
+    "states--dialog" => states::dialog,
+    "states--drawer" => states::drawer,
+    "states--sheet" => states::sheet,
+    "states--toast" => states::toast,
+    "states--badge" => states::badge,
+    "states--divider" => states::divider,
+    "states--callout" => states::callout,
+    "states--card" => states::card,
+    "states--accordion" => states::accordion,
+    "states--collapsible" => states::collapsible,
+    "states--description-list" => states::description_list,
+    "states--keybind" => states::keybind,
+    "states--list" => states::list,
+    "states--list-row" => states::list_row,
+    "states--rolling-text" => states::rolling_text,
+    "states--note" => states::note,
+    "states--table" => states::table,
+    "states--editable-grid" => states::editable_grid,
+    "states--tree" => states::tree,
+    "states--tab-strip" => states::tab_strip,
+    "states--toolbar" => states::toolbar,
+    "states--sidebar" => states::sidebar,
+    "states--split-view" => states::split_view,
+    "states--split-pane" => states::split_pane,
+    "states--dock" => states::dock,
+    "states--master-detail" => states::master_detail,
+    "states--navigation-stack" => states::navigation_stack,
+    "states--window-titlebar" => states::window_titlebar,
+    "states--progress" => states::progress,
+    "states--progress-circle" => states::progress_circle,
+    "states--spinner" => states::spinner,
+    "states--loader" => states::loader,
+    "states--skeleton" => states::skeleton,
+    "states--scroll-bar" => states::scroll_bar,
+    "states--scroll-overflow" => states::scroll_overflow,
+    "states--sortable-list" => states::sortable_list,
+    "states--swipe-row" => states::swipe_row,
+    "states--timeline" => states::timeline,
+    "states--wheel-picker" => states::wheel_picker,
+    "states--number-pad" => states::number_pad,
+    "states--node-graph" => states::node_graph,
+    "states--media-viewer" => states::media_viewer,
+    "states--image-zoom" => states::image_zoom,
+    "states--canvas" => states::canvas,
+    "states--chart" => states::chart,
+    "states--markdown" => states::markdown,
+    "states--mermaid" => states::mermaid,
+    "states--math" => states::math,
+    "states--code-view" => states::code_view,
+    "states--code-editor" => states::code_editor,
+    "states--log-view" => states::log_view,
+    "states--diff-view" => states::diff_view,
     "projectious-brand--overview" => more::brand,
     "projectious-brand--values" => more::brand_values,
     "projectious-icons--tabler" => screens::icons,
