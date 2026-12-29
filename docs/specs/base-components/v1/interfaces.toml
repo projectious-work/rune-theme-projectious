@@ -1,0 +1,166 @@
+# Everything base-components@v1 makes observable.
+catalog_version = 1
+
+# Public items of rune_theme_projectious, added to those of theme-foundation.
+[[item]]
+path = "Panel"
+signature = "#[non_exhaustive] pub enum Panel { Code, Terminal }"
+derives = ["Clone", "Copy", "Debug", "PartialEq", "Eq", "Hash"]
+requirements = ["BCO-003", "BCO-008"]
+
+[[item]]
+path = "PanelTone"
+signature = "#[non_exhaustive] pub enum PanelTone { Dark, Light }"
+derives = ["Clone", "Copy", "Debug", "Default", "PartialEq", "Eq", "Hash"]
+default = "Dark"
+requirements = ["BCO-004", "BCO-008"]
+
+[[item]]
+path = "ThemeOptions::panel_kit"
+signature = "pub fn panel_kit(&self, panel: Panel, tone: PanelTone, env: &rune_kit::KitEnv) -> rune_kit::Kit"
+errors = "none; never panics"
+requirements = ["BCO-003", "BCO-004", "BCO-005", "BCO-008"]
+
+[[item]]
+path = "ThemeOptions::panel_theme"
+signature = "pub fn panel_theme(&self, panel: Panel, tone: PanelTone) -> rune_kit::KitTheme"
+errors = "none; never panics"
+requirements = ["BCO-005", "BCO-008"]
+
+[[item]]
+path = "syntax_theme"
+signature = "pub fn syntax_theme(tone: PanelTone) -> rune_kit::syntax::SyntaxTheme"
+errors = "none; never panics"
+requirements = ["BCO-006", "BCO-008"]
+
+[[item]]
+path = "ansi_palette"
+signature = "pub fn ansi_palette(tone: PanelTone) -> rune_kit::AnsiPalette"
+cargo_feature = "terminal"
+errors = "none; never panics"
+requirements = ["BCO-007", "BCO-008"]
+
+[cargo_features]
+terminal = ["rune-kit/ansi-log"]
+default = []
+requirements = ["BCO-007"]
+
+[panel]
+surface_fields = ["c.page", "c.bg_base", "c.bg_deep", "c.layer_01"]
+text_fields = ["c.text_base", "c.text_strong"]
+code = { surface = "CODE_SURFACE", text = "CODE_PLAIN" }
+terminal = { surface = "TERMINAL_SURFACE", text = "TERMINAL_TEXT" }
+appearance = { dark = "DeepDark", light = "Light" }
+requirements = ["BCO-003", "BCO-004"]
+
+# Kinds of rune_kit::syntax::Syntax and the constant with their colour.
+[syntax]
+Keyword = "CODE_KEYWORD"
+Attribute = "CODE_KEYWORD"
+Heading = "CODE_KEYWORD"
+String = "CODE_STRING"
+Regex = "CODE_STRING"
+Number = "CODE_NUMBER"
+Comment = "CODE_COMMENT"
+Type = "CODE_TYPE"
+Function = "CODE_FUNCTION"
+Link = "CODE_FUNCTION"
+Punctuation = "CODE_OPERATOR"
+Operator = "CODE_OPERATOR"
+Property = "CODE_PLAIN"
+Parameter = "CODE_PLAIN"
+Variable = "CODE_PLAIN"
+Inserted = "c.success.fg of the appearance in [panel]"
+Deleted = "c.danger.fg of the appearance in [panel]"
+requirements = ["BCO-006"]
+
+[terminal]
+colors = "TERMINAL_COLOURS, in the order of the ANSI numbers 0 to 15"
+default_fg = "TERMINAL_TEXT"
+default_bg = "TERMINAL_SURFACE"
+dim_alpha = 0.7
+requirements = ["BCO-007", "BCO-011"]
+
+# The component list.
+[ledger]
+file = "docs/component-ledger.toml"
+order = "[[family]] entries sorted by family"
+internal = "top-level list: parts that Rune builds inside another component"
+requirements = ["BCO-012", "BCO-013", "BCO-014"]
+
+[ledger.keys]
+family = "name"
+components = "list of types of rune_kit"
+state = "native (Rune reads the theme's values itself) or pending (no example yet); adapter and requested (RTA-043) are not used in this version"
+kit_paths = "sorted list of paths of the coverage list that the family reads"
+evidence = "list of examples of demo/kitchen-sink; empty while pending"
+gap = "optional: what the application does itself, or what is open; required while pending"
+
+[fixtures]
+files = ["fixtures/brand-values.toml", "fixtures/contrast.toml"]
+requirements = ["BCO-001", "BCO-002", "BCO-010", "BCO-011"]
+
+# Entries of docs/token-coverage.toml, sorted with the others. A table token has the keys of its fixture entry.
+[[coverage]]
+path = "c.bg_accent"
+origin = "brand"
+token = "the sources in fixtures/brand-values.toml for light, navy and deep"
+requirements = ["BCO-015"]
+
+[[coverage]]
+path = "c.text_contrast"
+origin = "brand"
+token = "the sources in fixtures/brand-values.toml for light, navy and deep"
+requirements = ["BCO-015"]
+
+[[coverage]]
+path = "code.<constant in lower case>, for each [[tones]] entry of the fixture except TERMINAL_COLOURS"
+origin = "brand"
+token = "the sources in the fixture for dark and light"
+requirements = ["BCO-015"]
+
+[[coverage]]
+path = "code.terminal_colours"
+origin = "brand"
+token = { dark = "terminal.ansi", light = "terminalLight.ansi" }
+requirements = ["BCO-015"]
+
+[[coverage]]
+path = "code.terminal_dim"
+origin = "derived"
+rule = "opacity 0.7, so that dim text stays at 4.5:1 or more in both tones"
+requirements = ["BCO-015"]
+
+# In place of the deviation "code and terminal panels" of theme-foundation. Each has an effect in the list too.
+[[deviation]]
+target = "code and terminal panels"
+appearances = ["light"]
+reason = "Rune's Kit has no field for code colours, so the application applies the panel theme and the colours itself"
+requirements = ["BCO-015"]
+
+[[deviation]]
+target = "code.terminal_colours"
+appearances = ["light", "navy", "deep"]
+reason = "the brand's dark black and bright black are for surfaces and rules, but a program may write in them"
+requirements = ["BCO-011", "BCO-015"]
+
+[[deviation]]
+target = "kinds and type style of source text"
+appearances = ["light", "navy", "deep"]
+reason = "Rune has no kind for macros and invalid code and no type style for each kind, and the theme has one weight of the brand's code font"
+requirements = ["BCO-015"]
+
+[[deviation]]
+target = "c.submit_fg"
+against = "c.bg_accent"
+appearances = ["navy", "deep"]
+reason = "that of fixtures/contrast.toml"
+requirements = ["BCO-002", "BCO-015"]
+
+[compatibility]
+features = ["terminal"]
+requirements = ["BCO-016"]
+
+[documentation]
+pages = ["docs-site/content/docs/getting-started.md", "docs-site/content/docs/appearances.md", "docs-site/content/docs/token-mapping.md"]
+requirements = ["BCO-017"]

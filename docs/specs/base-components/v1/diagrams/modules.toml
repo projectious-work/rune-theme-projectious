@@ -1,0 +1,67 @@
+[[node]]
+id = "theme"
+name = "theme"
+text = "public entry points"
+column = 0
+row = 0
+source = "BCO-003"
+
+[[node]]
+id = "code"
+name = "code"
+text = "colours of code and terminal panels"
+column = 1
+row = 0
+height = 2
+new = true
+source = "BCO-006"
+
+[[node]]
+id = "mapping"
+name = "mapping"
+text = "values for Rune's components"
+column = 0
+row = 1
+height = 2
+source = "BCO-003"
+
+[[node]]
+id = "brand"
+name = "brand"
+text = "generated values"
+column = 1
+row = 2
+source = "BCO-010"
+
+[[link]]
+from = "theme"
+to = "code"
+text = "uses"
+new = true
+source = "BCO-003"
+
+[[link]]
+from = "theme"
+to = "mapping"
+text = "uses"
+source = "BCO-003"
+
+[[link]]
+from = "mapping"
+to = "code"
+text = "uses"
+new = true
+source = "BCO-003"
+
+[[link]]
+from = "mapping"
+to = "brand"
+text = "reads"
+source = "BCO-001"
+
+[[link]]
+from = "code"
+to = "brand"
+text = "reads"
+new = true
+source = "BCO-006"

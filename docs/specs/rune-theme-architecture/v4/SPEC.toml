@@ -1,0 +1,46 @@
+slug = "rune-theme-architecture"
+kind = "architecture"
+version = 4
+status = "frozen"
+supersedes = "rune-theme-architecture@v3"
+basis = ["rune-theme-projectious@v4"]
+roadmap = ["RM-1", "RM-2", "RM-3", "RM-4", "RM-5", "RM-6", "RM-7", "RM-8"]
+decisions = ["ADR-0001", "ADR-0002", "ADR-0003", "ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = true
+module = true
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications change nothing."
+costs = false
+
+[[view]]
+kind = "context"
+title = "The theme and what it depends on"
+file = "diagrams/context.toml"
+caption = "Rune is the only thing the theme depends on"
+alt = "An application depends on the theme and on Rune. A component library may depend on both. The theme depends on Rune. A maintainer copies files from a brand release into it."
+
+[[view]]
+kind = "container"
+title = "The way of a brand value"
+file = "diagrams/containers.toml"
+caption = "A generator checks the brand's files and writes the values that the theme crate contains"
+alt = "The copied brand files are read by the generator, which writes the generated values. The theme crate contains them and depends on Rune. The application depends on the theme crate, and so does the gallery in the folder demo."
+
+[[view]]
+kind = "component"
+title = "The parts of the theme crate"
+file = "diagrams/modules.toml"
+caption = "The preferences are new; the mapping reads them"
+alt = "The part theme uses appearance and mapping. Mapping reads brand and uses icons. The new part preferences is read by mapping. The public part values uses appearance and brand. Fonts stands alone."

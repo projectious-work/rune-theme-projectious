@@ -32,7 +32,9 @@ groups:
       - id: RM-10
         title: Brand type, spacing, shapes, shadows and motion
         summary: Rune Kit shows the brand's type scale, spacing, corner radii, shadows, control sizes and motion in all three appearances.
-        status: in_progress
+        status: released
+        release: v0.1.0
+        devNote: docs/dev-notes/RM-10-brand-type-and-spacing.md
         specs: [theme-foundation@v7, component-spacing@v1]
         dependencies: [RM-2]
       - id: RM-4
@@ -65,13 +67,17 @@ groups:
       - id: RM-7
         title: Brand values for other components
         summary: An application or a library with components of its own reads the brand's spacing, text styles, breakpoints, motion, surfaces and chart colours from this crate.
-        status: in_progress
+        status: released
+        release: v0.1.0
+        devNote: docs/dev-notes/RM-7-brand-values.md
         specs: [brand-values@v1, extended-values@v1, extended-values@v2]
-        dependencies: [RM-3]
+        dependencies: [RM-10]
       - id: RM-11
         title: Chart palette proposal
         summary: The brand owner can approve a data palette for charts, with its contrast and colour-vision evidence.
-        status: in_progress
+        status: released
+        release: v0.1.0
+        devNote: docs/dev-notes/RM-11-chart-palette.md
         specs: [chart-colours@v2, chart-colours@v3]
         dependencies: [RM-7]
       - id: RM-12
@@ -84,6 +90,6 @@ groups:
     items:
       - id: RM-8
         title: Stable release
-        summary: Applications can depend on a signed, stable release with an API stability policy, migration notes and a software bill of materials.
+        summary: Applications can depend on a stable release with an API stability policy, migration notes and a software bill of materials.
         status: planned
         dependencies: [RM-5, RM-6, RM-11]

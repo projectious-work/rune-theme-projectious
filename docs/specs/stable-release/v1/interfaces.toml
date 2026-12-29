@@ -1,0 +1,78 @@
+# Everything stable-release@v1 makes observable.
+catalog_version = 1
+
+[stable]
+items = [
+  "public items of the crate root and of the modules icons and values, as the interface catalogs of the feature specifications list them: path, signature, derived traits, and the values of BRAND_RELEASE and TABLER_RELEASE as the name of a release",
+  "names and meaning of the Cargo features, and which of them are on by default",
+  "the variants of public enums and the order in which their function all returns them",
+  "that a function without a documented panic does not panic",
+]
+requirements = ["STR-001", "STR-005"]
+
+[not_stable]
+items = [
+  "exact values: colours, sizes, durations, font files, icon drawings",
+  "text of Debug output",
+  "the format of docs/token-coverage.toml, docs/component-ledger.toml and compatibility.toml",
+  "xtask, scripts, demo and examples",
+  "everything of Rune that is reachable through this crate's types",
+]
+requirements = ["STR-003"]
+
+[policy]
+file = "docs-site/content/docs/stability.md"
+title = "Stability"
+headings = ["What stays the same", "What can change", "Rune revisions", "Deprecation", "Support"]
+linked_from = ["README.md", "docs-site/content/docs/getting-started.md", "the documentation of the crate root"]
+requirements = ["STR-006", "STR-007"]
+
+[migration]
+file = "CHANGELOG.md"
+heading = "### Migration"
+place = "inside the section of the release, before the lists of changes"
+entry = "who is affected; what to do; before and after as code where code or a manifest changes"
+requirements = ["STR-008"]
+
+[[condition]]
+id = "features"
+what = "RM-3, RM-4, RM-5 and RM-6 are released"
+proof = "roadmap.yaml"
+
+[[condition]]
+id = "ledger"
+what = "no family in docs/component-ledger.toml has the state pending"
+proof = "docs/component-ledger.toml"
+
+[[condition]]
+id = "coverage"
+what = "the owner has approved the deviations and derived values of docs/token-coverage.toml as they stand"
+proof = "the owner's approval, named in the release notes (RTP-031)"
+
+[[condition]]
+id = "checks"
+what = "scripts/check.sh passes on macOS and Linux, the release checks of the architecture pass, among them that of the gallery"
+proof = "output for the commit of the release"
+
+[[condition]]
+id = "specifications"
+what = "the specifications have been reviewed as a whole (SPL-050)"
+proof = "a dated development note"
+
+[[condition]]
+id = "interface"
+what = "each public item is in one interface catalog, has documentation and a name that can stay"
+proof = "the test of the public interface, and a review recorded in the development note of RM-8"
+
+[[condition]]
+id = "candidate"
+what = "a release candidate with the same code has been published and used by a separate application"
+proof = "tag v1.0.0-rc.<N>"
+
+[[release_file]]
+name = "rune-theme-projectious-v<version>.cdx.json"
+content = "software bill of materials, CycloneDX, of the crate with all features"
+
+[[release_file]]
+name = "SHA256SUMS"
+content = "SHA-256 of every other file, in the format of sha256sum"

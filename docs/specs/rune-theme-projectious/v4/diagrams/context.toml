@@ -1,0 +1,69 @@
+[[node]]
+id = "app"
+name = "Application"
+text = "made with Rune"
+column = 0
+row = 0
+role = "person"
+source = "RTP-002"
+
+[[node]]
+id = "library"
+name = "Component library"
+text = "for example rune-kit-extended"
+column = 0
+row = 1
+role = "outside"
+source = "RTP-038"
+
+[[node]]
+id = "theme"
+name = "Theme"
+text = "rune-theme-projectious"
+column = 1
+row = 0
+height = 2
+role = "main"
+source = "RTP-003"
+
+[[node]]
+id = "rune"
+name = "Rune"
+text = "toolkit with Rune Kit"
+column = 2
+row = 0
+role = "outside"
+source = "RTP-004"
+
+[[node]]
+id = "brand"
+name = "Brand"
+text = "one release"
+column = 2
+row = 1
+role = "outside"
+source = "RTP-006"
+
+[[link]]
+from = "app"
+to = "theme"
+text = "takes the look"
+source = "RTP-001"
+
+[[link]]
+from = "library"
+to = "theme"
+text = "reads brand values"
+source = "RTP-039"
+
+[[link]]
+from = "theme"
+to = "rune"
+text = "gives values"
+source = "RTP-004"
+
+[[link]]
+from = "theme"
+to = "brand"
+text = "copies values"
+source = "RTP-006"

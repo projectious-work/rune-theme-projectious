@@ -1,0 +1,3 @@
+$ my-app
+rune-text: dropping WOFF2 font because WOFF2 decoding is disabled; enable the `woff2` Cargo feature
+warning: Rune could not register the brand fonts Plus Jakarta Sans, Source Sans 3, IBM Plex Mono; it reads them only with its Cargo feature `woff2`
