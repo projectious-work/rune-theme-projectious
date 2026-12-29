@@ -2,7 +2,7 @@
 
 Normative, *EARS* style. IDs `FRG-NNN` are unique in this slug and never reused. Basis:
 `rune-theme-architecture@v3` (`RTA-NNN`) and through it `rune-theme-projectious@v3` (`RTP-NNN`). This feature adds to
-`theme-foundation@v7` as its `TFN-034` allows; `FONTS` and `FAMILIES` keep the contract of its `TFN-033`. Names and texts are
+`theme-foundation@v8` as its `TFN-034` allows; `FONTS` and `FAMILIES` keep the contract of its `TFN-033`. Names and texts are
 in `interfaces.toml`, which prevails for them.
 
 ## Registration
