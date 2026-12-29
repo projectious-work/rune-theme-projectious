@@ -1,0 +1,204 @@
+# Everything accessibility-preferences@v1 makes observable.
+catalog_version = 1
+
+# Public items of the library rune_theme_projectious.
+[[item]]
+path = "Preferences"
+kind = "struct, #[non_exhaustive], public fields in this order"
+fields = ["high_contrast: Option<bool>", "text_size: Option<TextSize>", "loose_text_spacing: bool", "underlined_links: bool", "reduced_motion: Option<bool>", "reduced_transparency: Option<bool>"]
+traits = ["Clone", "Copy", "Debug", "Default", "PartialEq", "Eq", "Hash"]
+requirements = ["PRE-001", "PRE-002"]
+
+[[item]]
+path = "Preferences::new"
+signature = "pub const fn new() -> Preferences"
+note = "equal to Preferences::default()"
+requirements = ["PRE-002"]
+
+[[item]]
+path = "Preferences::link_underline"
+signature = "pub fn link_underline(&self, kit: &rune_kit::Kit) -> rune_kit::LinkUnderline"
+requirements = ["PRE-015"]
+
+[[item]]
+path = "TextSize"
+kind = "enum, #[non_exhaustive]"
+variants = ["Normal", "Large", "Larger", "Huge", "Double"]
+default = "Normal"
+traits = ["Clone", "Copy", "Debug", "Default", "PartialEq", "Eq", "Hash"]
+requirements = ["PRE-001", "PRE-010"]
+
+[[item]]
+path = "TextSize::all"
+signature = "pub const fn all() -> &'static [TextSize]"
+note = "every variant once, in the order of the enum"
+requirements = ["PRE-001"]
+
+[[item]]
+path = "TextSize::scale"
+signature = "pub const fn scale(self) -> f32"
+values = { Normal = 1.0, Large = 1.125, Larger = 1.25, Huge = 1.5, Double = 2.0 }
+requirements = ["PRE-010"]
+
+[[item]]
+path = "TextSize::nearest"
+signature = "pub fn nearest(scale: f32) -> TextSize"
+requirements = ["PRE-011"]
+
+[[item]]
+path = "ThemeOptions::with_preferences"
+signature = "pub const fn with_preferences(self, preferences: Preferences) -> ThemeOptions"
+requirements = ["PRE-002"]
+
+[[item]]
+path = "ThemeOptions::preferences"
+signature = "pub const fn preferences(&self) -> Preferences"
+requirements = ["PRE-002"]
+
+[[item]]
+path = "ThemeOptions::window_theme"
+signature = "pub fn window_theme(&self) -> WindowTheme"
+requirements = ["PRE-019"]
+
+[[item]]
+path = "WindowTheme"
+kind = "struct, private fields"
+traits = ["Clone", "Debug"]
+requirements = ["PRE-001", "PRE-016", "PRE-018"]
+
+[[item]]
+path = "WindowTheme::show"
+signature = "pub fn show<S, R>(&self, cx: &mut rune::Cx<S>, build: impl FnOnce(&mut rune::Cx<S>) -> R) -> R"
+requirements = ["PRE-016", "PRE-018", "PRE-019"]
+
+[[item]]
+path = "WindowTheme::preferences"
+signature = "pub const fn preferences(&self) -> Preferences"
+note = "the preferences of the ThemeOptions that it was made from"
+requirements = ["PRE-001"]
+
+# What this feature changes in theme-foundation@v8 (TFN-034) and in component-spacing@v2 (SPA-002).
+[[replaces]]
+target = "TFN-012"
+by = ["PRE-005", "PRE-006", "PRE-007", "PRE-008"]
+condition = "high contrast is on, or high_contrast is Some(false)"
+
+[[replaces]]
+target = "TFN-013, for KitEnv::text_scale; the system's accent colour is still ignored"
+by = ["PRE-010", "PRE-011", "PRE-012"]
+condition = "always"
+
+[[replaces]]
+target = "TFN-014, TFN-015 and fixtures/contrast.toml"
+by = ["PRE-005", "PRE-006", "PRE-009"]
+condition = "high contrast is on"
+
+[[replaces]]
+target = "TFN-015 for heights and icon sizes, TFN-033 for Kit::ty"
+by = ["PRE-010", "PRE-013"]
+condition = "the text size is not Normal, or loose_text_spacing is true"
+
+[[replaces]]
+target = "component-spacing@v2, SPA-002: height of metrics.segmented, metrics.badge and metrics.keybind; style of metrics.text_area; label of metrics.keybind"
+by = ["PRE-010", "PRE-013"]
+condition = "the text size is not Normal, or loose_text_spacing is true"
+
+[[replaces]]
+target = "[[coverage.origins]] of every other path, for the value of c.scrim"
+by = ["PRE-017", "PRE-018"]
+condition = "reduced_transparency is Some(true), or unset while the system asks for it in WindowTheme::show"
+
+[[replaces]]
+target = "[[coverage.origins]] of metrics.increased_contrast, and of every other path for metrics.text_scale"
+by = ["PRE-023"]
+condition = "always"
+
+[[replaces]]
+target = "[[supplement.value]] and [supplement_rules] names and value: the 31 entries of fixtures/preferences.toml are added after the three there, are known names, and are checked after them in the order of the fixture, before unknown names"
+by = ["PRE-021", "PRE-022"]
+condition = "always"
+
+[[replaces]]
+target = "ThemeOptions: its traits stay; the crate root gets the items above"
+by = ["PRE-001"]
+condition = "always"
+
+# Constants of src/brand.rs, private to the crate, right after those of the supplement's other entries and in the order of the
+# fixture. shades: a Shades from <name>.light and <name>.dark, with the dark value for both dark appearances; colour: a u32;
+# numbers: an f32.
+[constants]
+shades = { "contrast.text" = "CONTRAST_TEXT", "contrast.text-secondary" = "CONTRAST_TEXT_SECONDARY", "contrast.edge" = "CONTRAST_EDGE", "contrast.link" = "CONTRAST_LINK", "contrast.accent-text" = "CONTRAST_ACCENT_TEXT", "contrast.accent" = "CONTRAST_ACCENT", "contrast.success" = "CONTRAST_SUCCESS", "contrast.warning" = "CONTRAST_WARNING", "contrast.danger" = "CONTRAST_DANGER", "contrast.info" = "CONTRAST_INFO", "contrast.focus" = "CONTRAST_FOCUS" }
+colour = { "transparency.scrim" = "OPAQUE_SCRIM" }
+numbers = { "transparency.scrim-opacity" = "OPAQUE_SCRIM_OPACITY", "contrast.focus-width" = "CONTRAST_FOCUS_WIDTH", "text-size.large" = "TEXT_SIZE_LARGE", "text-size.larger" = "TEXT_SIZE_LARGER", "text-size.huge" = "TEXT_SIZE_HUGE", "text-size.double" = "TEXT_SIZE_DOUBLE", "text-spacing.line-height" = "LOOSE_LINE_HEIGHT", "text-spacing.letters" = "LOOSE_LETTERS" }
+requirements = ["PRE-021"]
+
+# Format of value in the added entries; name, path and line are as in theme-foundation@v8.
+[supplement_rules]
+colour = "a text: # and six lower-case hexadecimal digits; for each name in shades and colour of [constants]"
+opacity = "a number from 0 to 1; for transparency.scrim-opacity"
+number = "a number from 0 to 9999; for every other name"
+requirements = ["PRE-022"]
+
+[[coverage]]
+path = "metrics.increased_contrast"
+origin = "derived"
+rule = "Kit::increased_contrast while the user or the system asks for high contrast"
+requirements = ["PRE-023"]
+
+[[coverage]]
+path = "metrics.text_scale"
+origin = "derived"
+rule = "the brand's step of text size that the user chose, or the one nearest to the system's"
+requirements = ["PRE-023"]
+
+# Origin and rule of the values that a preference changes. The coverage list has one entry for each path and does not repeat
+# them; the page token-mapping.md shows them.
+[under_preferences]
+high_contrast = { fields = "fixtures/contrast.toml [[colour]] fields", origin = "brand", token = "supplement:<from>" }
+focus_ring = { fields = "width of metrics.focus_ring, focus_width of metrics.field", origin = "brand", token = "supplement:contrast.focus-width" }
+text_size = { fields = "ty.* and the measures that Rune scales", origin = "derived", rule = "Kit::with_text_scale with a step of the brand" }
+loose_text_spacing = { fields = "ty.*, metrics.text_area, metrics.keybind", origin = "derived", rule = "supplement:text-spacing times the size of the text" }
+reduced_transparency = { fields = "c.scrim", origin = "brand", token = "supplement:transparency.scrim with supplement:transparency.scrim-opacity" }
+requirements = ["PRE-023", "PRE-024"]
+
+[[deviation]]
+target = "loose text spacing"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's text styles have no space between words, its Kit has none between paragraphs, and some components set the letter spacing or line height themselves"
+effect = "With loose text spacing, words and paragraphs stand further apart only as far as letters and lines make them. Tabs and the titles of dialogs and sheets with a description keep their letter spacing. Hints under fields, descriptions of radio buttons, the text of selects and segmented controls, switches, checkboxes, badges and Markdown text keep their line height."
+requirements = ["PRE-023"]
+
+[[deviation]]
+target = "reduced motion"
+appearances = ["light", "navy", "deep"]
+reason = "Rune keeps short fades of colour and opacity when motion is reduced"
+effect = "With reduced motion, controls and panels jump to their place, but colours still change over a short moment, where the brand changes them at once. Spinners hold still, unless the application or Rune marks them as essential."
+requirements = ["PRE-023"]
+
+[[deviation]]
+target = "text size"
+appearances = ["light", "navy", "deep"]
+reason = "Rune scales text and the controls that hold it, but not switches, checkboxes, radio buttons and paddings"
+effect = "At 200 % text, the box of a checkbox and a switch stay small beside their label. The label can be pressed too where the application uses Rune's label."
+requirements = ["PRE-023"]
+
+[[deviation]]
+target = "underlined links"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's Kit has no setting for the underline of links"
+effect = "A link has a line at rest only where the application passes on Preferences::link_underline. In Markdown text, links always have a pale line."
+requirements = ["PRE-023"]
+
+[documentation]
+pages = ["docs-site/content/docs/appearances.md", "docs-site/content/docs/getting-started.md", "docs-site/content/docs/token-mapping.md"]
+requirements = ["PRE-024"]
+
+[[fixture]]
+path = "fixtures/preferences.toml"
+content = "the entries that this feature adds to brand/supplement.toml"
+requirements = ["PRE-006", "PRE-010", "PRE-013", "PRE-017", "PRE-021"]
+
+[[fixture]]
+path = "fixtures/contrast.toml"
+content = "Kit fields in high contrast, and contrast pairs with minimum and ratios"
+requirements = ["PRE-005", "PRE-009"]
