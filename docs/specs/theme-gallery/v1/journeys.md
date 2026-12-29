@@ -27,7 +27,7 @@
 
 | Requirements | Method | Proof |
 |---|---|---|
-| `GAL-001`, `GAL-009` | test | Comparison of the examples with the ledger and with Rune's API index; S1, S3 |
+| `GAL-001`, `GAL-009` | test | Comparison of the examples with the ledger, and of the ledger with the public types of Rune Kit; S1, S3 |
 | `GAL-002`, `GAL-010` | test | Every example is built in every look and searched for the names of its states; S1, S3 |
 | `GAL-003`, `GAL-004` | inspection | Review of the pictures of all families; S1 |
 | `GAL-005`, `GAL-006`, `GAL-008` | test | Panels and their overlays are counted for an example with a menu and one with a dialog; S1, S2 |

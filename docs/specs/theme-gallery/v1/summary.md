@@ -26,7 +26,7 @@ theme before a release without clicking through hundreds of examples.
 
 | Point | What it means |
 |---|---|
-| The existing gallery grows | There will be no second gallery. The plan named a small one inside the theme; it would show the same things twice. |
+| Five looks in the comparison | Rune's light look stands beside Light, Rune's dark look beside Navy Dark, then Deep Dark. Nothing else can be put into the comparison. |
 | Pictures of a state | Hover, pressed and focus are shown standing still. For some components the gallery has to look into Rune's internals for that, which must be checked at each Rune update. |
 | Drawers and sheets | They cover the whole window, so they open one at a time, in the look where you press the button. |
 
@@ -34,9 +34,8 @@ theme before a release without clicking through hundreds of examples.
 
 | Step | State | Deviation |
 |---|---|---|
-| Comparison of all looks | done | A trial build; the pictures come from it |
-| States of buttons, inputs and selection | in progress | None |
-| States of all other components | not started | None |
+| Comparison of all looks | done | Built and tested, but not merged; the pictures come from it |
+| States of all 78 kinds of component | done | Built and tested, but not merged |
 | Larger text, underlined links and the other preferences | not started | They follow the preferences of the theme, which are a specification of their own |
 
 ## Promises

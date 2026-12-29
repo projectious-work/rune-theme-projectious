@@ -1,7 +1,7 @@
 # theme-gallery: requirements (feature, v1)
 
 Normative, *EARS* style. IDs `GAL-NNN` are unique in this slug and never reused. Basis:
-`rune-theme-architecture@v4` (`RTA-NNN`) and through it `rune-theme-projectious@v3` (`RTP-NNN`); this feature fulfils
+`rune-theme-architecture@v4` (`RTA-NNN`) and through it `rune-theme-projectious@v4` (`RTP-NNN`); this feature fulfils
 `RTP-021`. Names are in `interfaces.toml`, which prevails for them. The **gallery** is the application in
 `demo/kitchen-sink/`. A **look** is Rune's neutral theme, light or dark, or an appearance of this theme. A **family** is an
 entry of `[families]`. An **example** is one named picture of the gallery, live and drawn by Rune.

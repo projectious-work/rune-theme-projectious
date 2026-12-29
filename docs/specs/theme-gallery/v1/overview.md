@@ -24,7 +24,7 @@ In scope: the components of Rune Kit in the pinned revision, the comparison of l
 ## Assumptions and dependencies
 
 - The component ledger comes with RM-3. Until it is there, the gallery's test compares with the families of
-  `interfaces.toml` only.
+  `interfaces.toml` only, and no test names a new component of Rune.
 - The preferences come with RM-5. Until then the gallery has increased contrast and less motion, which exist today.
 - Some states are read from fields that Rune hides from its documentation. The exact revision is pinned.
 
