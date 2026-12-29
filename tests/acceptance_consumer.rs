@@ -411,6 +411,7 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
     assert_no_other_items(&pages, &page("index.html"));
     assert_icons(&pages.join("icons"));
     assert_values(&pages.join("values"));
+    assert_unregistered_fonts(&page("struct.UnregisteredFonts.html"));
     for name in ["Appearance", "AppearanceChoice", "ThemeOptions"] {
         let kind = if name == "ThemeOptions" {
             "struct"
@@ -445,7 +446,8 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
     (items, modules)
 }
 
-/// The items of this contract and those that `icons@v1` and `brand-values@v1` add (TFN-034).
+/// The items of this contract and those that `icons@v1`, `brand-values@v1` and `font-registration@v1`
+/// add (TFN-034).
 fn assert_no_other_items(pages: &Path, index: &str) {
     let (items, modules) = items(pages);
     assert_eq!(
@@ -459,7 +461,9 @@ fn assert_no_other_items(pages: &Path, index: &str) {
         "constant.TABLER_RELEASE",
         "enum.Appearance",
         "enum.AppearanceChoice",
+        "fn.register_fonts",
         "struct.ThemeOptions",
+        "struct.UnregisteredFonts",
     ];
     assert_eq!(items, BTreeSet::from(expected.map(str::to_owned)));
     assert!(
@@ -514,6 +518,26 @@ fn assert_values(pages: &Path) {
         let derives = spec::texts(&spec["derives"]["traits"]);
         assert_eq!(traits, derives.into_iter().collect(), "traits of {name}");
     }
+}
+
+/// `UnregisteredFonts` has the function and the traits of `font-registration@v1`, and no public field.
+fn assert_unregistered_fonts(page: &str) {
+    let spec = spec::table("docs/specs/font-registration/v1/interfaces.toml");
+    let item = list(&spec["item"])
+        .iter()
+        .find(|item| text(&item["path"]) == "UnregisteredFonts");
+    let expected = spec::texts(&item.expect("the type is in the catalog")["traits"]);
+    assert_eq!(ids(page, "structfield."), Vec::<String>::new());
+    let own = section(page, "implementations", "trait-implementations");
+    assert_eq!(ids(own, "method."), ["fonts"]);
+    let traits = section(page, "trait-implementations", "synthetic-implementations");
+    let traits: BTreeSet<String> = ids(traits, "impl-")
+        .iter()
+        .filter_map(|id| id.strip_suffix("-for-UnregisteredFonts"))
+        .filter(|name| *name != "StructuralPartialEq")
+        .map(str::to_owned)
+        .collect();
+    assert_eq!(traits, expected.into_iter().collect());
 }
 
 /// Compares variants, functions and traits of a type with the contract.

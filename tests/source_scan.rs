@@ -205,6 +205,16 @@ fn the_crate_uses_no_network_files_or_processes() {
     }
 }
 
+/// The theme reports missing fonts as a value and leaves the output to the application (FRG-009).
+#[test]
+fn the_crate_prints_nothing() {
+    for (name, code) in modules() {
+        for output in ["print!", "println!", "dbg!", "std::io"] {
+            assert!(!code.contains(output), "src/{name}.rs uses {output}");
+        }
+    }
+}
+
 #[test]
 fn the_scan_finds_what_it_looks_for() {
     let names = |code, root| members(code, root).into_iter().collect::<Vec<_>>();
