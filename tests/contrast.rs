@@ -80,6 +80,8 @@ fn the_focus_ring_is_two_units_wide_and_two_units_outside() {
             large_height: 40.0,
             focus_width: 2.0,
             focus_offset: 2.0,
+            // component-spacing@v1.
+            padding_x: 12.0,
             ..FieldMetrics::kit(&kit)
         };
         assert_eq!(kit.metrics.field, Some(field));
@@ -103,6 +105,13 @@ fn increased_contrast_is_runes_own_rule_on_the_same_kit() {
             // Debug shows every other field.
             let mut expected = plain.increased_contrast();
             expected.elevation = increased.elevation.clone();
+            // The unused border colour of a shortcut follows the stronger palette too (SPA-002).
+            let keybind = increased.metrics.keybind;
+            assert_eq!(
+                keybind.map(|k| k.border_color),
+                Some(increased.c.border_base)
+            );
+            expected.metrics.keybind = keybind;
             assert_eq!(format!("{increased:?}"), format!("{expected:?}"));
             assert_ne!(increased.c.text_muted, plain.c.text_muted);
         }

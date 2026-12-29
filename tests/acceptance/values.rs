@@ -5,6 +5,7 @@ use rune_kit::{FieldMetrics, FocusRingMetrics, Kit, KitEnv, PaletteFocus, Palett
 use rune_theme_projectious::{Appearance, AppearanceChoice, ThemeOptions};
 
 use crate::kit::{Brand, assert_brand_values, brand_values, fields};
+use crate::spec::{self, list, text};
 
 /// Every choice with both system settings, and the index of the appearance it resolves to.
 fn cases() -> Vec<(ThemeOptions, bool, usize)> {
@@ -74,6 +75,8 @@ fn assert_theme_values(kit: &Kit, appearance: usize, context: &str) {
             large_height: 40.0,
             focus_width: 2.0,
             focus_offset: 2.0,
+            // SPA-001.
+            padding_x: 12.0,
             ..FieldMetrics::kit(kit)
         }),
         "{context}"
@@ -117,11 +120,14 @@ fn tfn_010_kit_theme_builds_the_same_values_as_kit() {
 #[test]
 fn tfn_011_every_other_value_is_runes_own_derivation() {
     let brand = brand_values();
+    let distances = spec::table("docs/specs/component-spacing/v1/interfaces.toml"); // SPA-001
+    let distances = list(&distances["distance"]);
     let is_assigned = |path: &str| {
         brand.iter().any(|value| value.path == path)
             || ["elevation.", "motion.", "ty.", "glyph."] // glyph: ICO-010
                 .iter()
                 .any(|group| path.starts_with(group))
+            || distances.iter().any(|field| text(&field["group"]) == path)
             || [
                 "ring",
                 "metrics.button",

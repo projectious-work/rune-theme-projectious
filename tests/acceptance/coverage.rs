@@ -28,6 +28,10 @@ fn coverage() -> Table {
     coverage
 }
 
+fn spacing() -> Table {
+    spec::table("docs/specs/component-spacing/v1/interfaces.toml")
+}
+
 /// The rule text of the origin with this `match` in `[[coverage.origins]]`.
 fn rule(interfaces: &Table, matches: &str) -> String {
     let origins = list(&interfaces["coverage"]["origins"]);
@@ -73,9 +77,20 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
             .into()
         });
     }
+    // Added by component-spacing@v1 (TFN-034, SPA-005).
+    let spacing = spacing();
+    let mut distances = list(&spacing["distance"]).iter();
+    if distances.any(|field| text(&field["group"]) == path) {
+        let is_field = text(&spacing["coverage"]["field_rule_for"]) == path;
+        let rule = if is_field { "field_rule" } else { "rule" };
+        return table(&[
+            ("path", path.into()),
+            ("origin", "derived".into()),
+            ("rule", spacing["coverage"][rule].clone()),
+        ]);
+    }
     match path {
         "metrics.focus_ring" => brand("focusRing".into()),
-        "metrics.field" => derived("metrics.field"),
         "metrics.hour_cycle" | "metrics.touch_controls" => {
             derived("metrics.hour_cycle, metrics.touch_controls")
         }
@@ -257,6 +272,11 @@ fn expected_deviations() -> BTreeMap<(String, String), (String, BTreeSet<String>
         if target(deviation) == resolved {
             continue;
         }
+        let reason = text(&deviation["reason"]).to_owned();
+        let key = (target(deviation), String::new());
+        expected.insert(key, (reason, appearances(deviation)));
+    }
+    for deviation in list(&spacing()["deviation"]) {
         let reason = text(&deviation["reason"]).to_owned();
         let key = (target(deviation), String::new());
         expected.insert(key, (reason, appearances(deviation)));
