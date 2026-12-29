@@ -91,5 +91,6 @@ groups:
       - id: RM-8
         title: Stable release
         summary: Applications can depend on a stable release with an API stability policy, migration notes and a software bill of materials.
-        status: planned
+        status: in_progress
+        specs: [stable-release@v1]
         dependencies: [RM-5, RM-6, RM-11]

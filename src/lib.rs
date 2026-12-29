@@ -37,6 +37,9 @@
 //!
 //! [`values`] has the brand's values that no `Kit` field holds, for libraries with components of their own.
 //!
+//! What stays the same from version 1.0.0 on is on the page "Stability" of the documentation,
+//! `docs-site/content/docs/stability.md` in the repository.
+//!
 //! The colours of code panels are still Rune's own. `docs/token-coverage.toml` in the repository lists
 //! for each `Kit` field whether its value comes from the brand, and every known deviation.
 
