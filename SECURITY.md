@@ -2,8 +2,7 @@
 
 ## Supported versions
 
-Nothing has been released yet. After the first release, only the latest
-release will receive security fixes.
+Only the latest release receives security fixes.
 
 ## Report a vulnerability
 

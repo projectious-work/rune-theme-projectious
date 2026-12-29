@@ -1,6 +1,6 @@
 //! The brand values that the generator reads, in the order in which it checks them.
 //!
-//! Paths in `brand.yaml` use the syntax of `theme-foundation@v7` `[source_paths]`.
+//! Paths in `brand.yaml` use the syntax of `theme-foundation@v8` `[source_paths]`.
 
 /// Where one value stands in the brand's source and in its export.
 #[derive(Debug)]
@@ -1015,7 +1015,7 @@ mod tests {
     use super::*;
 
     const FIXTURE: &str =
-        include_str!("../../../docs/specs/theme-foundation/v7/fixtures/brand-values.toml");
+        include_str!("../../../docs/specs/theme-foundation/v8/fixtures/brand-values.toml");
 
     #[test]
     fn the_list_names_exactly_the_places_of_the_fixture_in_its_order() {

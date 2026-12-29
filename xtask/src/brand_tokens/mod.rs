@@ -1,6 +1,6 @@
 //! Generates `src/brand.rs` from the brand snapshot (ADR-0002).
 //!
-//! The order of the steps and the causes of failure are those of `theme-foundation@v7`; only the
+//! The order of the steps and the causes of failure are those of `theme-foundation@v8`; only the
 //! first cause is reported.
 
 mod charts;

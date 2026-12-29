@@ -1,0 +1,46 @@
+# Everything font-registration@v1 makes observable. The items stand at the root of the library rune_theme_projectious.
+catalog_version = 1
+
+[[item]]
+path = "register_fonts"
+signature = "pub fn register_fonts() -> Result<(), UnregisteredFonts>"
+call = "at the start of the application, before the first window; needs no window and no other call"
+requirements = ["FRG-001", "FRG-002", "FRG-003", "FRG-004", "FRG-005", "FRG-006"]
+
+[[item]]
+path = "UnregisteredFonts"
+signature = "pub struct UnregisteredFonts"
+fields = "private"
+traits = ["Clone", "Debug", "Display", "Eq", "Error", "PartialEq"]
+requirements = ["FRG-001", "FRG-003"]
+
+[[item]]
+path = "UnregisteredFonts::fonts"
+signature = "pub fn fonts(&self) -> &[&'static str]"
+requirements = ["FRG-001", "FRG-007"]
+
+# In the order of FONTS. name is what the report says, family what the file calls itself.
+[[font]]
+name = "Plus Jakarta Sans"
+family = "Plus Jakarta Sans"
+requirements = ["FRG-002", "FRG-007"]
+
+[[font]]
+name = "Source Sans 3"
+family = "SourceSans3VF"
+requirements = ["FRG-002", "FRG-007"]
+
+[[font]]
+name = "IBM Plex Mono"
+family = "IBM Plex Mono"
+requirements = ["FRG-002", "FRG-007"]
+
+# {fonts} is the list of UnregisteredFonts::fonts, separated by a comma and a space.
+[message]
+text = "Rune could not register the brand fonts {fonts}; it reads them only with its Cargo feature `woff2`"
+requirements = ["FRG-008", "FRG-009"]
+
+[documentation]
+pages = ["docs-site/content/docs/getting-started.md"]
+facts = ["register_fonts", "FAMILIES", "woff2"]
+requirements = ["FRG-010"]
