@@ -1,4 +1,4 @@
-//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v7`,
+//! Acceptance tests of the packages and the recorded brand release (`theme-foundation@v8`,
 //! TFN-001, TFN-003, TFN-021 and TFN-031). They only read the repository.
 
 #![expect(
@@ -33,7 +33,7 @@ fn table(path: &str) -> Table {
 }
 
 fn interfaces() -> Table {
-    table("docs/specs/theme-foundation/v7/interfaces.toml")
+    table("docs/specs/theme-foundation/v8/interfaces.toml")
 }
 
 /// `2` and `2.0` are the same number in these files.
@@ -77,14 +77,30 @@ fn package<'a>(metadata: &'a Json, name: &str) -> &'a Json {
         .unwrap_or_else(|| panic!("no package {name}"))
 }
 
+/// The version of the newest section of the changelog, without the number of a release candidate.
+fn newest_version() -> String {
+    let changelog = String::from_utf8(read("CHANGELOG.md")).expect("the changelog is UTF-8");
+    let section = changelog
+        .lines()
+        .filter_map(|line| line.strip_prefix("## [")?.split_once(']'))
+        .map(|(name, _)| name)
+        .find(|name| *name != "Unreleased")
+        .expect("a section for a version");
+    let version = section
+        .split_once('-')
+        .map_or(section, |(version, _)| version);
+    version.to_owned()
+}
+
 #[test]
 fn tfn_001_the_workspace_is_the_theme_crate_and_xtask() {
     let metadata = metadata();
     let packages = metadata["packages"].as_array().expect("a list of packages");
     assert_eq!(packages.len(), 2, "the only other member is xtask");
+    let version = newest_version();
     for name in ["rune-theme-projectious", "xtask"] {
         let package = package(&metadata, name);
-        assert_eq!(package["version"], "0.1.0", "{name}");
+        assert_eq!(package["version"], version.as_str(), "{name}");
         assert_eq!(package["license"], "MIT", "{name}");
         assert_eq!(
             package["publish"],

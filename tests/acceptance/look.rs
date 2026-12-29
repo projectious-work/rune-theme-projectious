@@ -42,7 +42,7 @@ fn number(value: &Value) -> f32 {
 
 /// The entry of a `[[measure]]`.
 fn entry(name: &str) -> Value {
-    let fixture = spec::table("docs/specs/theme-foundation/v7/fixtures/brand-values.toml");
+    let fixture = spec::table("docs/specs/theme-foundation/v8/fixtures/brand-values.toml");
     let entry = list(&fixture["measure"])
         .iter()
         .find(|entry| text(&entry["name"]) == name);
