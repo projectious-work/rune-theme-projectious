@@ -37,6 +37,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The brand's values come from brand v4.2.0. In Navy Dark and Deep Dark, secondary text, status text and accent
+  text are lighter and easier to read. Links are blue in every appearance, as in the brand; until now they
+  were orange (`theme-foundation@v6`).
+- Source Sans 3 and IBM Plex Mono are the complete original files, with their correct license texts. An application
+  that includes `FONTS` grows by 176 KB. `FAMILIES` names the new files.
 - Company standards v5.0.0. `scripts/check.sh` prints how much each check covered and
   fails if it found nothing to check.
 

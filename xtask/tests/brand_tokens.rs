@@ -156,8 +156,8 @@ fn the_file_starts_with_a_notice_and_the_identity_of_the_release() {
     let notice: String = text.lines().take_while(|l| l.starts_with("//!")).collect();
     let positions = [
         "Generated".to_owned(),
-        "v3.0.2".to_owned(),
-        "b8b6b4eb4f91df25b9c2d5231f4edce4cea1ddd6".to_owned(),
+        "v4.2.0".to_owned(),
+        "6bf08e50b51aa3a643848b442e837d2b7dcba1dc".to_owned(),
         workspace.hash("brand/brand.yaml"),
         workspace.hash("brand/tokens.json"),
     ]
@@ -284,7 +284,7 @@ fn invalid_toml_is_reported_for_each_file() {
 #[test]
 fn an_invalid_source_record_names_the_key() {
     let workspace = Workspace::new("invalid-source");
-    workspace.edit("brand/source.toml", "\"v3.0.2\"", "\"latest\"");
+    workspace.edit("brand/source.toml", "\"v4.2.0\"", "\"latest\"");
     workspace.fails("error: brand/source.toml: source.tag is missing or invalid");
 }
 
@@ -380,17 +380,17 @@ fn other_content_of_the_snapshot_is_ignored() {
 #[test]
 fn a_supplement_value_is_written_and_a_wrong_one_is_named() {
     let workspace = Workspace::new("supplement");
-    workspace.edit("brand/supplement.toml", "value = 2", "value = 3.5");
+    workspace.edit("brand/supplement.toml", "value = 32", "value = 33.5");
     workspace.succeeds(&["brand-tokens"]);
-    let width = "FOCUS_RING_WIDTH: f32 = 3.5;";
-    assert!(workspace.read("src/brand.rs").contains(width));
+    let regular = "CONTROL_HEIGHT_REGULAR: f32 = 33.5;";
+    assert!(workspace.read("src/brand.rs").contains(regular));
 
     workspace.edit(
         "brand/supplement.toml",
-        "\"focus-ring.offset\"",
-        "\"focus\"",
+        "\"control-height.large\"",
+        "\"height\"",
     );
-    workspace.fails("error: brand/supplement.toml: focus-ring.offset is missing or invalid");
+    workspace.fails("error: brand/supplement.toml: control-height.large is missing or invalid");
 }
 
 #[test]

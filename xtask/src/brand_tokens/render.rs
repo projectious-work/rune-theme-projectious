@@ -146,7 +146,7 @@ fn constant(name: &str, value: &Value) -> String {
 fn numbers_of(measure: &Measure, numbers: &[f64]) -> String {
     let Measure { name, kind, place } = measure;
     match (kind, numbers) {
-        (Kind::Duration, [seconds]) => number(name, place.source, *seconds),
+        (Kind::Duration | Kind::Length, [value]) => number(name, place.source, *value),
         (kind, _) => {
             let what = if *kind == Kind::Shadow {
                 "Vertical offset, blur and opacity in black"

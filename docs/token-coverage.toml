@@ -73,7 +73,7 @@ token = { light = "surfaces[token=--color-border].light", navy = "surfaces[token
 [[value]]
 path = "c.border_focus"
 origin = "brand"
-token = { light = "scales.midnight.light.9", navy = "scales.midnight.dark.12", deep = "scales.midnight.dark.12" }
+token = { light = "focusRing.light.color", navy = "focusRing.navy.color", deep = "focusRing.deep.color" }
 
 [[value]]
 path = "c.border_hover"
@@ -118,12 +118,12 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "c.danger.fg"
 origin = "brand"
-token = { light = "semantic[role=Danger].lightOnTint", navy = "semantic[role=Danger].darkSolid", deep = "semantic[role=Danger].darkSolid" }
+token = { light = "semantic[role=Danger].lightOnTint", navy = "semantic[role=Danger].darkOnTint", deep = "semantic[role=Danger].darkOnTint" }
 
 [[value]]
 path = "c.danger.icon"
 origin = "brand"
-token = { light = "semantic[role=Danger].lightOnTint", navy = "semantic[role=Danger].darkSolid", deep = "semantic[role=Danger].darkSolid" }
+token = { light = "semantic[role=Danger].lightOnTint", navy = "semantic[role=Danger].darkOnTint", deep = "semantic[role=Danger].darkOnTint" }
 
 [[value]]
 path = "c.depth_bottom"
@@ -188,12 +188,12 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "c.info.fg"
 origin = "brand"
-token = { light = "semantic[role=Info].lightOnTint", navy = "semantic[role=Info].darkSolid", deep = "semantic[role=Info].darkSolid" }
+token = { light = "semantic[role=Info].lightOnTint", navy = "semantic[role=Info].darkOnTint", deep = "semantic[role=Info].darkOnTint" }
 
 [[value]]
 path = "c.info.icon"
 origin = "brand"
-token = { light = "semantic[role=Info].lightOnTint", navy = "semantic[role=Info].darkSolid", deep = "semantic[role=Info].darkSolid" }
+token = { light = "semantic[role=Info].lightOnTint", navy = "semantic[role=Info].darkOnTint", deep = "semantic[role=Info].darkOnTint" }
 
 [[value]]
 path = "c.knob"
@@ -298,12 +298,12 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "c.success.fg"
 origin = "brand"
-token = { light = "semantic[role=Success].lightOnTint", navy = "semantic[role=Success].darkSolid", deep = "semantic[role=Success].darkSolid" }
+token = { light = "semantic[role=Success].lightOnTint", navy = "semantic[role=Success].darkOnTint", deep = "semantic[role=Success].darkOnTint" }
 
 [[value]]
 path = "c.success.icon"
 origin = "brand"
-token = { light = "semantic[role=Success].lightOnTint", navy = "semantic[role=Success].darkSolid", deep = "semantic[role=Success].darkSolid" }
+token = { light = "semantic[role=Success].lightOnTint", navy = "semantic[role=Success].darkOnTint", deep = "semantic[role=Success].darkOnTint" }
 
 [[value]]
 path = "c.surface_base"
@@ -348,7 +348,7 @@ token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[toke
 [[value]]
 path = "c.text_accent"
 origin = "brand"
-token = { light = "scales.orange.light.11", navy = "scales.orange.dark.11", deep = "scales.orange.dark.11" }
+token = { light = "surfaces[token=--color-text-accent].light", navy = "surfaces[token=--color-text-accent].navy", deep = "surfaces[token=--color-text-accent].deep" }
 
 [[value]]
 path = "c.text_base"
@@ -403,12 +403,12 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "c.warning.fg"
 origin = "brand"
-token = { light = "semantic[role=Warning].lightOnTint", navy = "semantic[role=Warning].darkSolid", deep = "semantic[role=Warning].darkSolid" }
+token = { light = "semantic[role=Warning].lightOnTint", navy = "semantic[role=Warning].darkOnTint", deep = "semantic[role=Warning].darkOnTint" }
 
 [[value]]
 path = "c.warning.icon"
 origin = "brand"
-token = { light = "semantic[role=Warning].lightOnTint", navy = "semantic[role=Warning].darkSolid", deep = "semantic[role=Warning].darkSolid" }
+token = { light = "semantic[role=Warning].lightOnTint", navy = "semantic[role=Warning].darkOnTint", deep = "semantic[role=Warning].darkOnTint" }
 
 [[value]]
 path = "c.white"
@@ -618,7 +618,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.field"
 origin = "derived"
-rule = "FieldMetrics::kit with the brand's control heights and the width and offset of supplement:focus-ring"
+rule = "FieldMetrics::kit with the brand's control heights and the width and offset of focusRing"
 
 [[value]]
 path = "metrics.fill_fields"
@@ -628,7 +628,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.focus_ring"
 origin = "brand"
-token = "supplement:focus-ring"
+token = "focusRing"
 
 [[value]]
 path = "metrics.hour_cycle"
@@ -827,8 +827,8 @@ rule = "Kit::from_palette_focus"
 
 [[value]]
 path = "roles.link"
-origin = "derived"
-rule = "Kit::from_palette_focus"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-link].light", navy = "surfaces[token=--color-text-link].navy", deep = "surfaces[token=--color-text-link].deep" }
 
 [[value]]
 path = "roles.meta"
@@ -1024,22 +1024,6 @@ appearances = ["navy", "deep"]
 ratio = { light = 4.71, navy = 3.28, deep = 3.82 }
 reason = "Rune uses one text colour on the accent and on pale contrast fills"
 effect = "In the dark appearances, text on an accent fill, such as an accent badge, is hard to read for people with low vision."
-
-[[deviation]]
-target = "c.text_muted"
-against = "values.levels.dialog"
-appearances = ["navy", "deep"]
-ratio = { light = 5.58, navy = 3.70, deep = 3.70 }
-reason = "the brand's surfaces above a card are too light for its secondary text in the dark appearances"
-effect = "Secondary text that a library draws on the brand's dialog surface is hard to read in Navy Dark and Deep Dark. Rune's own dialogs have a darker surface."
-
-[[deviation]]
-target = "c.text_muted"
-against = "values.levels.floating"
-appearances = ["navy"]
-ratio = { light = 5.58, navy = 4.43, deep = 5.13 }
-reason = "the brand's surfaces above a card are too light for its secondary text in the dark appearances"
-effect = "Secondary text that a library draws on the brand's floating surface is slightly too pale in Navy Dark. Rune's own popups have a darker surface."
 
 [[deviation]]
 target = "code and terminal panels"

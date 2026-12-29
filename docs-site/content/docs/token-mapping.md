@@ -27,7 +27,8 @@ page, text and accent colours.
 | Accent | `c.icon_accent`, `c.border_active` |
 | Accent-solid | `c.bg_accent`, and `c.bg_icon_button_contrast` for submit buttons |
 | White, on accent fills | `c.submit_fg`, `c.submit_icon`, `c.knob`, `c.knob_on` |
-| Orange, step 11 | `c.text_accent` |
+| Accent text | `c.text_accent` |
+| Link text | `roles.link` |
 | Surface (Light) or page (dark appearances), as text on contrast fills | `c.text_contrast`, `c.text_inverse`, `c.text_invert_strong`, `c.icon_contrast`, `c.icon_inverse`, `c.std_icon_invert` |
 | Success, warning, danger, info | `bg`, `fg` and `icon` of `c.success`, `c.warning`, `c.danger`, `c.info` |
 | Corner radii 3, 6, 9 and 13 | `radius`; `xs` and `sm` are both 3 |
@@ -38,7 +39,7 @@ page, text and accent colours.
 | Plus Jakarta Sans, Source Sans 3, IBM Plex Mono | `ty`, with `FONTS` and `FAMILIES` |
 | Tabler icons | `glyph`, the signs in Rune's controls; the module `icons` has more |
 
-A program generates the values from brand release v3.0.2 and compares the
+A program generates the values from brand release v4.2.0 and compares the
 brand's source file with its token export. Building the crate downloads nothing
 from the brand.
 
@@ -86,7 +87,7 @@ rule = "Kit::from_palette_focus"
 ```
 
 - `origin = "brand"`: `token` is the path of the value in the brand's
-  [`brand.yaml`](https://github.com/projectious-work/brand/blob/v3.0.2/src/data/brand.yaml).
+  [`brand.yaml`](https://github.com/projectious-work/brand/blob/v4.2.0/src/data/brand.yaml).
   `supplement:` marks a value that the brand states only in its documentation, and
   `tabler:` an icon.
 - `origin = "derived"`: `rule` says how the value is made. It is a proposal
@@ -123,11 +124,6 @@ and folding sections use Rune's springs with the brand's durations.
 
 **Not mapped yet.** The `Kit` has no field for code and terminal panels, which
 are planned with RM-3.
-
-**Quiet text on raised brand surfaces.** `values.levels` has the brand's surfaces for
-floating parts and dialogs. Its secondary text reaches 4.43:1 on the floating one in
-Navy Dark, and 3.70:1 on the dialog one in both dark appearances. Rune's own popups
-and dialogs have a darker surface.
 
 **Chart colours.** The brand allows three series in its own colours; `values.charts`
 has five others.

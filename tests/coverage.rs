@@ -155,7 +155,7 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
     }
     if path == "metrics.focus_ring" {
         set("origin", "brand".into());
-        set("token", "supplement:focus-ring".into());
+        set("token", "focusRing".into());
         return entry;
     }
     if let Some(name) = icon(path) {
@@ -166,7 +166,7 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
     set("origin", "derived".into());
     let rule = match path {
         "metrics.field" => {
-            "FieldMetrics::kit with the brand's control heights and the width and offset of supplement:focus-ring"
+            "FieldMetrics::kit with the brand's control heights and the width and offset of focusRing"
         }
         "metrics.hour_cycle" | "metrics.touch_controls" => "KitEnv",
         "metrics.increased_contrast" => "Kit::increased_contrast while KitEnv asks for it",

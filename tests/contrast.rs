@@ -17,7 +17,7 @@ fn environments(dark: bool) -> [KitEnv; 2] {
 fn the_brand_release_is_the_one_of_the_source_record() {
     let record = common::toml("brand/source.toml");
     assert_eq!(BRAND_RELEASE, string(list(&record, "source")[0], "tag"));
-    assert_eq!(BRAND_RELEASE, "v3.0.2");
+    assert_eq!(BRAND_RELEASE, "v4.2.0");
 }
 
 #[test]
@@ -193,10 +193,7 @@ fn the_fonts_are_the_files_of_the_brand_with_their_licences() {
     );
     assert_eq!(
         FAMILIES,
-        (
-            "'Source Sans 3 ExtraLight', 'Source Sans 3'",
-            "IBM Plex Mono"
-        )
+        ("'SourceSans3VF', 'Source Sans 3'", "IBM Plex Mono")
     );
     let kit = kit(AppearanceChoice::Light);
     assert_eq!(kit.ty.ui_medium.family, Family::Named("Plus Jakarta Sans"));

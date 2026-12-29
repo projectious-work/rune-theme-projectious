@@ -1,4 +1,4 @@
-//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v4`, TFN-021 to TFN-025, TFN-028).
+//! Acceptance tests of `xtask brand-tokens` (`theme-foundation@v6`, TFN-021 to TFN-025, TFN-028).
 //!
 //! Every test runs the program in its own temporary copy of the files it needs, never in the
 //! repository itself.
@@ -25,9 +25,7 @@ const YAML: &str = "brand/brand.yaml";
 const JSON: &str = "brand/tokens.json";
 const SUPPLEMENT: &str = "brand/supplement.toml";
 const OUTPUT: &str = "src/brand.rs";
-const SUPPLEMENT_NAMES: [&str; 5] = [
-    "focus-ring.width",
-    "focus-ring.offset",
+const SUPPLEMENT_NAMES: [&str; 3] = [
     "control-height.regular",
     "control-height.large",
     "control-height.extra-large",
@@ -106,7 +104,7 @@ impl Workspace {
             "Cargo.toml",
             "brand",
             "src",
-            "docs/specs/theme-foundation/v4",
+            "docs/specs/theme-foundation/v6",
         ] {
             copy_tree(&repository.join(path), &root.join(path));
         }
@@ -386,6 +384,7 @@ impl Token {
             "shadow" => "0 7px 9px rgba(0,0,0,0.55)",
             "duration" => "4321ms",
             "curve" => "cubic-bezier(0.11, 0.22, 0.44, 0.88)",
+            "length" => "4321px",
             other => panic!("unknown kind {other}"),
         }
     }
@@ -411,7 +410,7 @@ impl Token {
 }
 
 fn tokens() -> Vec<Token> {
-    let path = repository().join("docs/specs/theme-foundation/v4/fixtures/brand-values.toml");
+    let path = repository().join("docs/specs/theme-foundation/v6/fixtures/brand-values.toml");
     let fixture: Table =
         toml::from_str(&fs::read_to_string(path).expect("read fixture")).expect("fixture");
     let mut tokens = Vec::new();
@@ -435,7 +434,7 @@ fn tokens() -> Vec<Token> {
     }
     for measure in entries(&fixture, "measure") {
         let text = |key: &str| measure[key].as_str().expect("a text").to_owned();
-        let kind = ["shadow", "duration", "curve"]
+        let kind = ["shadow", "duration", "curve", "length"]
             .into_iter()
             .find(|kind| *kind == text("kind"))
             .expect("a kind of measure");
@@ -747,9 +746,9 @@ fn tfn_024_every_key_of_the_source_record_is_checked() {
                 "",
                 "3.0.2",
                 "v3.0",
-                "v3.0.2.1",
+                "v4.2.0.1",
                 "v3.0.x",
-                "v3.0.2-rc1",
+                "v4.2.0-rc1",
                 "main",
             ],
         ),
@@ -758,7 +757,7 @@ fn tfn_024_every_key_of_the_source_record_is_checked() {
             "commit",
             &[
                 "",
-                "b8b6b4e",
+                "6bf08e5",
                 &long,
                 "B8B6B4EB4F91DF25B9C2D5231F4EDCE4CEA1DDD6",
             ],
@@ -1086,6 +1085,7 @@ fn tfn_024_values_without_the_required_format() {
         "0 1px 3px 1px rgba(0,0,0,0.06)",
     ];
     let durations = ["", "100", "0.1s", "-1ms", "10000ms", "100 ms"];
+    let lengths = ["", "2", "2em", "-1px", "10000px", "2 px"];
     let curves = [
         "",
         "ease-out",
@@ -1101,6 +1101,7 @@ fn tfn_024_values_without_the_required_format() {
         ("shadow", &shadows[..]),
         ("duration", &durations[..]),
         ("curve", &curves[..]),
+        ("length", &lengths[..]),
     ] {
         let token = all
             .iter()
@@ -1219,10 +1220,7 @@ fn tfn_024_every_key_of_a_supplement_value_is_checked() {
                 1.into(),
             ],
         ),
-        (
-            "line",
-            vec![0.into(), (-1).into(), 1.5.into(), "126".into()],
-        ),
+        ("line", vec![0.into(), (-1).into(), 1.5.into(), "27".into()]),
     ];
     let workspace = Workspace::new();
     let original = workspace.read(SUPPLEMENT);
@@ -1249,7 +1247,7 @@ fn tfn_024_supplement_values_at_the_limits_are_valid() {
     let workspace = Workspace::new();
     for value in [Value::Integer(0), Value::Integer(9999), Value::Float(2.5)] {
         workspace.edit_table(SUPPLEMENT, |table| {
-            supplement_entry(table, "focus-ring.width").insert("value".into(), value);
+            supplement_entry(table, "control-height.regular").insert("value".into(), value);
         });
         workspace.assert_success(RUN);
     }
@@ -1276,23 +1274,23 @@ fn tfn_024_missing_repeated_and_unknown_supplement_names() {
 
     workspace.write(SUPPLEMENT, &original);
     workspace.edit_table(SUPPLEMENT, |table| {
-        let mut unknown = supplement_entry(table, "focus-ring.width").clone();
-        unknown.insert("name".into(), "focus-ring.colour".into());
+        let mut unknown = supplement_entry(table, "control-height.regular").clone();
+        unknown.insert("name".into(), "control-height.other".into());
         entries_mut(table, "value").insert(0, unknown.into());
     });
-    workspace.assert_input_error(&invalid_supplement("focus-ring.colour"));
+    workspace.assert_input_error(&invalid_supplement("control-height.other"));
     // Known names come before unknown ones.
     workspace.edit_table(SUPPLEMENT, |table| {
-        supplement_entry(table, "focus-ring.offset").remove("line");
+        supplement_entry(table, "control-height.large").remove("line");
     });
-    workspace.assert_input_error(&invalid_supplement("focus-ring.offset"));
+    workspace.assert_input_error(&invalid_supplement("control-height.large"));
 }
 
 #[test]
 fn tfn_024_a_supplement_value_without_a_name_is_reported_as_value() {
     let workspace = Workspace::new();
     workspace.edit_table(SUPPLEMENT, |table| {
-        let mut nameless = supplement_entry(table, "focus-ring.width").clone();
+        let mut nameless = supplement_entry(table, "control-height.regular").clone();
         nameless.remove("name");
         entries_mut(table, "value").push(nameless.into());
     });
@@ -1300,7 +1298,7 @@ fn tfn_024_a_supplement_value_without_a_name_is_reported_as_value() {
 }
 
 #[test]
-fn tfn_024_the_focus_ring_width_is_checked_before_its_offset() {
+fn tfn_024_the_supplement_names_are_checked_in_their_order() {
     let workspace = Workspace::new();
     workspace.edit_table(SUPPLEMENT, |table| {
         entries_mut(table, "value").reverse();
@@ -1308,7 +1306,7 @@ fn tfn_024_the_focus_ring_width_is_checked_before_its_offset() {
             supplement_entry(table, name).remove("value");
         }
     });
-    workspace.assert_input_error(&invalid_supplement("focus-ring.width"));
+    workspace.assert_input_error(&invalid_supplement("control-height.regular"));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1336,9 +1334,9 @@ fn tfn_024_only_the_first_cause_in_the_order_of_work_is_reported() {
         "error: src/brand.rs: not up to date; fix: run cargo run -p xtask -- brand-tokens",
     );
     workspace.edit_table(SUPPLEMENT, |table| {
-        supplement_entry(table, "focus-ring.width").remove("value");
+        supplement_entry(table, "control-height.regular").remove("value");
     });
-    workspace.assert_input_error(&invalid_supplement("focus-ring.width"));
+    workspace.assert_input_error(&invalid_supplement("control-height.regular"));
     let last = tokens().pop().expect("a token");
     workspace.edit_json(|json| remove_json(json, &last.export));
     workspace.assert_input_error(&last.invalid(JSON));

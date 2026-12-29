@@ -60,4 +60,4 @@ a decision about what to ship.
 | Source | Revision |
 |---|---|
 | Rune | [`6e57ad7`](https://github.com/anomalyco/rune/commit/6e57ad774e94b3409cd24ba138678b43e7e9ff5a) |
-| Brand | [v3.0.2](https://github.com/projectious-work/brand/releases/tag/v3.0.2) (`b8b6b4e`) |
+| Brand | [v4.2.0](https://github.com/projectious-work/brand/releases/tag/v4.2.0) (`6bf08e5`) |

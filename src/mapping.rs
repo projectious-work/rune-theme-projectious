@@ -155,6 +155,7 @@ fn borders_and_accent(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
     c.bg_icon_button_contrast = colour(brand::ACCENT_SOLID);
     c.icon_accent = colour(brand::ACCENT);
     c.text_accent = colour(brand::ACCENT_TEXT);
+    kit.roles.link = Some(colour(brand::LINK));
 }
 
 fn states(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {

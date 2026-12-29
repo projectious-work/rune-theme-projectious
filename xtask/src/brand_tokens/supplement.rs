@@ -8,9 +8,7 @@ use super::values::in_range;
 
 /// The names the supplement must have, in the order in which they are checked, each with its constant in
 /// `brand.rs`.
-pub(crate) const NAMES: [(&str, &str); 5] = [
-    ("focus-ring.width", "FOCUS_RING_WIDTH"),
-    ("focus-ring.offset", "FOCUS_RING_OFFSET"),
+pub(crate) const NAMES: [(&str, &str); 3] = [
     ("control-height.regular", "CONTROL_HEIGHT_REGULAR"),
     ("control-height.large", "CONTROL_HEIGHT_LARGE"),
     ("control-height.extra-large", "CONTROL_HEIGHT_EXTRA_LARGE"),
@@ -86,29 +84,29 @@ mod tests {
 
     #[test]
     fn the_committed_supplement_holds_every_value() {
-        let expected = [2.0, 2.0, 32.0, 40.0, 48.0];
+        let expected = [32.0, 40.0, 48.0];
         assert_eq!(read(&SUPPLEMENT.parse().unwrap()).unwrap(), expected);
     }
 
     #[test]
     fn a_member_with_a_wrong_format_names_its_entry() {
         for (valid, invalid) in [
-            ("value = 2", "value = -1"),
-            ("value = 2", "value = 10000"),
-            ("value = 2", "value = nan"),
-            ("value = 2", "value = \"2\""),
-            ("value = 2", ""),
+            ("value = 32", "value = -1"),
+            ("value = 32", "value = 10000"),
+            ("value = 32", "value = nan"),
+            ("value = 32", "value = \"2\""),
+            ("value = 32", ""),
             ("path = \"src/", "path = \"../src/"),
             ("path = \"src/", "path = \"/src/"),
-            ("line = 126", "line = 0"),
-            ("line = 126", "line = 1.5"),
-            ("line = 126", ""),
-            ("line = 126", "line = 126\nnote = \"x\""),
+            ("line = 27", "line = 0"),
+            ("line = 27", "line = 1.5"),
+            ("line = 27", ""),
+            ("line = 27", "line = 27\nnote = \"x\""),
         ] {
             let changed = SUPPLEMENT.replacen(valid, invalid, 1);
             assert_eq!(
                 cause(&changed).as_deref(),
-                Some("focus-ring.width"),
+                Some("control-height.regular"),
                 "{invalid}"
             );
         }
@@ -116,28 +114,34 @@ mod tests {
 
     #[test]
     fn missing_repeated_unknown_and_nameless_entries_are_reported() {
-        assert_eq!(cause("").as_deref(), Some("focus-ring.width"));
-        assert_eq!(cause("value = 1").as_deref(), Some("focus-ring.width"));
+        assert_eq!(cause("").as_deref(), Some("control-height.regular"));
+        assert_eq!(
+            cause("value = 1").as_deref(),
+            Some("control-height.regular")
+        );
 
         let entry =
             |name: &str| format!("[[value]]\n{name}\nvalue = 1.5\npath = \"a.md\"\nline = 1\n");
-        let width = entry("name = \"focus-ring.width\"");
-        let offset = entry("name = \"focus-ring.offset\"");
-        let heights: String = NAMES[2..]
+        let regular = entry("name = \"control-height.regular\"");
+        let large = entry("name = \"control-height.large\"");
+        let rest: String = NAMES[2..]
             .iter()
             .map(|(name, _)| entry(&format!("name = \"{name}\"")))
             .collect();
-        let offset = format!("{offset}{heights}");
+        let large = format!("{large}{rest}");
         let other = entry("name = \"other\"");
         let nameless = entry("");
-        assert_eq!(cause(&format!("{offset}{width}")), None);
+        assert_eq!(cause(&format!("{large}{regular}")), None);
         for (supplement, name) in [
-            (width.clone(), "focus-ring.offset"),
-            (format!("{width}{offset}{width}"), "focus-ring.width"),
-            (format!("{other}{width}"), "focus-ring.offset"),
-            (format!("{width}{heights}"), "focus-ring.offset"),
-            (format!("{other}{width}{offset}"), "other"),
-            (format!("{nameless}{width}{offset}"), "value"),
+            (regular.clone(), "control-height.large"),
+            (
+                format!("{regular}{large}{regular}"),
+                "control-height.regular",
+            ),
+            (format!("{other}{regular}"), "control-height.large"),
+            (format!("{regular}{rest}"), "control-height.large"),
+            (format!("{other}{regular}{large}"), "other"),
+            (format!("{nameless}{regular}{large}"), "value"),
         ] {
             assert_eq!(cause(&supplement).as_deref(), Some(name), "{supplement}");
         }
