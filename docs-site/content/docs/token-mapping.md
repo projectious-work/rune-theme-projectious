@@ -40,7 +40,7 @@ page, text and accent colours.
 | Plus Jakarta Sans, Source Sans 3, IBM Plex Mono | `ty`, with `FONTS` and `FAMILIES` |
 | Tabler icons | `glyph`, the signs in Rune's controls; the module `icons` has more |
 
-A program generates the values from brand release v4.2.0 and compares the
+A program generates the values from brand release v4.3.0 and compares the
 brand's source file with its token export. Building the crate downloads nothing
 from the brand.
 
@@ -88,7 +88,7 @@ rule = "Kit::from_palette_focus"
 ```
 
 - `origin = "brand"`: `token` is the path of the value in the brand's
-  [`brand.yaml`](https://github.com/projectious-work/brand/blob/v4.2.0/src/data/brand.yaml).
+  [`brand.yaml`](https://github.com/projectious-work/brand/blob/v4.3.0/src/data/brand.yaml).
   `supplement:` marks a value that the brand states only in its documentation, and
   `tabler:` an icon.
 - `origin = "derived"`: `rule` says how the value is made. It is a proposal
@@ -106,7 +106,7 @@ list with the `Kit`, so it cannot become outdated.
 and on pale contrast fills, so it cannot suit both.
 
 **Quiet borders.** The brand's border colour reaches 1.4:1 to 1.8:1. Neutral
-buttons and fields use a stronger step of the brand's scales with at least 3:1.
+buttons and fields use the brand's strong border with at least 3:1.
 Cards, popups, dividers and outline buttons keep the brand's border; Rune draws
 outline buttons and dividers in the same colour.
 

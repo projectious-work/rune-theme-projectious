@@ -1,6 +1,6 @@
 //! The brand's fonts, as files of the pinned brand release (`brand/fonts/`), under the SIL Open Font
-//! License 1.1. Plus Jakarta Sans covers Latin only, the other two are the complete
-//! files of their makers; other scripts come from the system.
+//! License 1.1. They are the complete files of their makers; scripts that a file lacks come from the
+//! system.
 
 /// The font files of Plus Jakarta Sans, Source Sans 3 and IBM Plex Mono, for `AppSpec::fonts`.
 ///

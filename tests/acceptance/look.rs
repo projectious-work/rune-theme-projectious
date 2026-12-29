@@ -40,18 +40,38 @@ fn number(value: &Value) -> f32 {
     value.as_float().expect("a number") as f32
 }
 
-/// The numbers in the text of a `[[measure]]`, in order.
-fn measure(name: &str) -> Vec<f32> {
-    let fixture = spec::table("docs/specs/theme-foundation/v6/fixtures/brand-values.toml");
+/// The entry of a `[[measure]]`.
+fn entry(name: &str) -> Value {
+    let fixture = spec::table("docs/specs/theme-foundation/v7/fixtures/brand-values.toml");
     let entry = list(&fixture["measure"])
         .iter()
-        .find(|entry| text(&entry["name"]) == name)
-        .unwrap_or_else(|| panic!("no measure {name}"));
+        .find(|entry| text(&entry["name"]) == name);
+    entry.unwrap_or_else(|| panic!("no measure {name}")).clone()
+}
+
+/// The key of the fixture for the appearance that a context of [`kits`] names.
+fn appearance(context: &str) -> &'static str {
+    let keys = [
+        ("Light", "light"),
+        ("NavyDark", "navy"),
+        ("DeepDark", "deep"),
+    ];
+    let key = keys.into_iter().find(|(name, _)| context.contains(name));
+    key.expect("an appearance").1
+}
+
+/// The numbers in the text of a `value`, in order.
+fn numbers(entry: &Value) -> Vec<f32> {
     text(&entry["value"])
         .split(|c: char| !c.is_ascii_digit() && c != '.')
         .filter(|part| !part.is_empty())
         .map(|part| part.parse().expect("a number"))
         .collect()
+}
+
+/// The numbers of a `[[measure]]` that is the same in every appearance.
+fn measure(name: &str) -> Vec<f32> {
+    numbers(&entry(name))
 }
 
 #[test]
@@ -121,22 +141,24 @@ fn tfn_032_f3_5_every_shadow_list_has_the_specified_drop_and_edge() {
         assert_eq!(lists.as_table().expect("a table").len(), actual.len());
         for (name, shadows) in actual {
             let mut expected = Vec::new();
+            if let Some(edge) = lists[name].get("edge") {
+                expected.push(Shadow {
+                    spread: 1.0,
+                    color: colour(&kit, &format!("c.{}", text(edge))),
+                    ..Shadow::default()
+                });
+            }
             if let Some(drop) = lists[name].get("drop") {
                 // `0 <y>px <blur>px rgba(0,0,0,<alpha>)`
-                let [_, y, blur, _, _, _, alpha] = measure(text(drop))[..] else {
+                let [_, y, blur, _, _, _, alpha] =
+                    numbers(&entry(text(drop))[appearance(&context)])[..]
+                else {
                     panic!("{name}: not a shadow");
                 };
                 expected.push(Shadow {
                     y,
                     blur,
                     color: Color::BLACK.alpha(alpha),
-                    ..Shadow::default()
-                });
-            }
-            if let Some(edge) = lists[name].get("edge") {
-                expected.push(Shadow {
-                    spread: 1.0,
-                    color: colour(&kit, &format!("c.{}", text(edge))),
                     ..Shadow::default()
                 });
             }

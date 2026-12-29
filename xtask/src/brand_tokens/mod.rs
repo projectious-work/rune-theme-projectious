@@ -1,6 +1,6 @@
 //! Generates `src/brand.rs` from the brand snapshot (ADR-0002).
 //!
-//! The order of the steps and the causes of failure are those of `theme-foundation@v6`; only the
+//! The order of the steps and the causes of failure are those of `theme-foundation@v7`; only the
 //! first cause is reported.
 
 mod charts;
@@ -21,8 +21,8 @@ use yaml_rust2::{Yaml, YamlLoader};
 pub(crate) use error::{Error, MAX_BYTES, one_line};
 use render::Value;
 use tokens::{
-    Kind, List, MEASURES, Measure, PUBLIC_LISTS, PUBLIC_MEASURES, PUBLIC_TOKENS, Place, Places,
-    TOKENS, Token, Unit,
+    Kind, List, MEASURES, Measure, Measured, PUBLIC_LISTS, PUBLIC_MEASURES, PUBLIC_TOKENS, Place,
+    Places, TOKENS, Token, Unit,
 };
 
 const SOURCE: &str = "brand/source.toml";
@@ -103,7 +103,7 @@ fn measured(
     yaml: &Yaml,
     json: &serde_json::Value,
     measures: &'static [Measure],
-) -> Result<Vec<(&'static Measure, Vec<f64>)>, Error> {
+) -> Result<Vec<Measured>, Error> {
     measures
         .iter()
         .map(|measure| {
@@ -113,7 +113,9 @@ fn measured(
                 Kind::Curve => ("curve", values::curve),
                 Kind::Length => ("length", values::length),
             };
-            Ok((measure, agreed(yaml, json, &measure.place, kind, parse)?))
+            let numbers = |place| agreed(yaml, json, place, kind, parse);
+            let numbers = measure.places.iter().map(numbers);
+            Ok((measure, numbers.collect::<Result<_, _>>()?))
         })
         .collect()
 }

@@ -5,6 +5,6 @@ toolchain = "1.99.1"
 
 [[combination]]
 rune = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a"
-brand = "v4.2.0"
+brand = "v4.3.0"
 features = []
 status = "tested on Linux"

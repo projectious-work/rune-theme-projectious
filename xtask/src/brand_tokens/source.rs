@@ -146,10 +146,10 @@ mod tests {
     #[test]
     fn the_committed_record_is_valid() {
         let source = read(&RECORD.parse().unwrap()).unwrap();
-        assert_eq!(source.tag, "v4.2.0");
-        assert_eq!(source.commit, "6bf08e50b51aa3a643848b442e837d2b7dcba1dc");
-        assert!(source.sha256[0].starts_with("cddc5571"));
-        assert!(source.sha256[1].starts_with("b09828ee"));
+        assert_eq!(source.tag, "v4.3.0");
+        assert_eq!(source.commit, "31e63c7acd4a9b66c8ae8b24de3642efcd7bae46");
+        assert!(source.sha256[0].starts_with("3a84a691"));
+        assert!(source.sha256[1].starts_with("7152a81d"));
     }
 
     #[test]
@@ -161,17 +161,17 @@ mod tests {
                 "http://github.com",
                 "source.repository",
             ),
-            ("v4.2.0", "3.0.2", "source.tag"),
-            ("v4.2.0", "v3.0", "source.tag"),
-            ("v4.2.0", "v4.2.0-rc1", "source.tag"),
-            ("\"6bf08e", "\"6BF08E", "source.commit"),
-            ("\"6bf08e", "\"", "source.commit"),
+            ("v4.3.0", "3.0.2", "source.tag"),
+            ("v4.3.0", "v3.0", "source.tag"),
+            ("v4.3.0", "v4.3.0-rc1", "source.tag"),
+            ("\"31e63c", "\"31E63C", "source.commit"),
+            ("\"31e63c", "\"", "source.commit"),
             ("source = \"brand\"", "source = \"other\"", "file.source"),
             ("\"brand.yaml\"", "\"other.yaml\"", "file.name"),
             ("\"tokens.json\"", "\"brand.yaml\"", "file.name"),
             ("\"src/data/", "\"/src/data/", "file.path"),
             ("\"src/data/", "\"src/../data/", "file.path"),
-            ("\"b09828", "\"B09828", "file.sha256"),
+            ("\"7152a8", "\"7152A8", "file.sha256"),
             ("\"fonts/ibm", "\"fonts/IBM", "file.name"),
         ] {
             assert_eq!(

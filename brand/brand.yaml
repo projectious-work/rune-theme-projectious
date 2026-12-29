@@ -202,7 +202,35 @@ surfaces:
     deep: "#263f5a"
     dark: "#263f5a"
     step: slate 5 / midnight-dark 5
-    use: Dividers and component borders
+    use: Dividers and card borders
+  - token: --border-strong
+    light: "#7490b2"
+    navy: "#627a92"
+    deep: "#627a92"
+    dark: "#627a92"
+    step: midnight 8 / slate-dark 10
+    contrast: "3.13:1 / 4.06:1"
+    use: Boundary of inputs and neutral buttons
+
+# Categorical chart series, in order. There is no fourth. Contrast is the lower of
+# page and card; a mark needs 3:1 on both. Step 9 of midnight and slate is too dark
+# on the dark surfaces, so series 1 and 3 have values of their own there.
+charts:
+  - series: 1
+    token: --chart-1
+    light: { color: "#1d3352", step: midnight 9, contrast: "12.10:1" }
+    navy: { color: "#c5daf0", step: midnight-dark 12, contrast: "10.05:1" }
+    deep: { color: "#c5daf0", step: midnight-dark 12, contrast: "11.74:1" }
+  - series: 2
+    token: --chart-2
+    light: { color: "#e05232", step: orange 9, contrast: "3.68:1" }
+    navy: { color: "#e05232", step: orange-dark 9, contrast: "3.72:1" }
+    deep: { color: "#e05232", step: orange-dark 9, contrast: "4.34:1" }
+  - series: 3
+    token: --chart-3
+    light: { color: "#546a82", step: slate 9, contrast: "5.30:1" }
+    navy: { color: "#627a92", step: slate-dark 10, contrast: "3.23:1" }
+    deep: { color: "#627a92", step: slate-dark 10, contrast: "3.78:1" }
 
 # Tag pairs. A tag is 12px at weight 500, so the text needs 4.5:1 on its own
 # tint. Light accent text is orange 12: orange 11 is a text role on the app and
@@ -340,18 +368,22 @@ radius:
     value: 9999px
     use: Pills, avatars
 
+# `dark` is for navy and deep: the light values hardly show on a dark page.
 elevation:
   - name: shadow-0
     value: none
     use: Flat surfaces, default
   - name: shadow-1
     value: 0 1px 3px rgba(0,0,0,0.06)
+    dark: 0 1px 3px rgba(0,0,0,0.40)
     use: Cards under hover
   - name: shadow-2
     value: 0 4px 12px rgba(0,0,0,0.08)
+    dark: 0 4px 12px rgba(0,0,0,0.50)
     use: Popovers and dropdowns
   - name: shadow-3
     value: 0 8px 24px rgba(0,0,0,0.12)
+    dark: 0 8px 24px rgba(0,0,0,0.60)
     use: Modals
 
 elevationAppearances:

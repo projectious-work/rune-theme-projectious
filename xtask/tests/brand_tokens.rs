@@ -156,8 +156,8 @@ fn the_file_starts_with_a_notice_and_the_identity_of_the_release() {
     let notice: String = text.lines().take_while(|l| l.starts_with("//!")).collect();
     let positions = [
         "Generated".to_owned(),
-        "v4.2.0".to_owned(),
-        "6bf08e50b51aa3a643848b442e837d2b7dcba1dc".to_owned(),
+        "v4.3.0".to_owned(),
+        "31e63c7acd4a9b66c8ae8b24de3642efcd7bae46".to_owned(),
         workspace.hash("brand/brand.yaml"),
         workspace.hash("brand/tokens.json"),
     ]
@@ -284,7 +284,7 @@ fn invalid_toml_is_reported_for_each_file() {
 #[test]
 fn an_invalid_source_record_names_the_key() {
     let workspace = Workspace::new("invalid-source");
-    workspace.edit("brand/source.toml", "\"v4.2.0\"", "\"latest\"");
+    workspace.edit("brand/source.toml", "\"v4.3.0\"", "\"latest\"");
     workspace.fails("error: brand/source.toml: source.tag is missing or invalid");
 }
 

@@ -12,7 +12,7 @@ use rune_kit::{
 };
 
 use crate::appearance::Appearance;
-use crate::brand::{self, Shades};
+use crate::brand::{self, Drops, Shades};
 use crate::icons;
 
 /// The brand's family for headings, titles and button labels; `crate::FONTS` has its file.
@@ -53,7 +53,7 @@ pub(crate) fn kit(appearance: Appearance) -> Kit {
     controls(&mut kit);
     focus_ring(&mut kit);
     distances(&mut kit);
-    elevation(&mut kit);
+    elevation(&mut kit, appearance);
     glyphs(&mut kit);
     kit
 }
@@ -141,13 +141,13 @@ fn borders_and_accent(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
     c.border_muted = border;
     c.border_disabled = border;
 
-    // The brand's border is too weak for the edge of a control (design-layer@v1 of
-    // rune-kit-extended: at least 3 to 1). Rune draws a switch that is off in `layer_04`.
+    // The brand's quiet border is too weak for the edge of a control, which needs 3 to 1.
     let edge = colour(brand::CONTROL_EDGE);
     c.border_weak = edge;
     c.border_strong = edge;
     c.border_hover = edge;
-    c.layer_04 = edge;
+    // Rune draws a switch that is off in `layer_04`.
+    c.layer_04 = colour(brand::SWITCH_OFF);
 
     c.border_focus = colour(brand::FOCUS);
 
@@ -258,13 +258,20 @@ fn controls(kit: &mut Kit) {
 
 /// The brand's shadows. Rune draws the edge of cards, popups, buttons and fields as part of their
 /// shadow, so each list has an edge from the palette of `kit`: call this again when it changes.
-pub(crate) fn elevation(kit: &mut Kit) {
+pub(crate) fn elevation(kit: &mut Kit, appearance: Appearance) {
     let black = kit.c.black;
-    let drop = |[y, blur, alpha]: [f32; 3]| Shadow {
-        y,
-        blur,
-        color: black.alpha(alpha),
-        ..Shadow::default()
+    let drop = |drops: Drops| {
+        let [y, blur, alpha] = match appearance {
+            Appearance::Light => drops.light,
+            Appearance::NavyDark => drops.navy,
+            Appearance::DeepDark => drops.deep,
+        };
+        Shadow {
+            y,
+            blur,
+            color: black.alpha(alpha),
+            ..Shadow::default()
+        }
     };
     let edge = |color| Shadow {
         spread: 1.0,
@@ -274,13 +281,14 @@ pub(crate) fn elevation(kit: &mut Kit) {
     let quiet = edge(kit.c.border_base);
     let control = edge(kit.c.border_weak);
 
+    // Rune paints the first shadow on top, so the edge comes before the drop, which would darken it.
     // Rune would paint every edge in one colour; here controls have a stronger one.
     kit.ring = None;
     let e = &mut kit.elevation;
-    e.raised = vec![drop(brand::SHADOW_1), quiet];
-    e.floating = vec![drop(brand::SHADOW_2), quiet];
-    e.overlay = vec![drop(brand::SHADOW_3), quiet];
-    e.md = vec![drop(brand::SHADOW_2), quiet];
+    e.raised = vec![quiet, drop(brand::SHADOW_1)];
+    e.floating = vec![quiet, drop(brand::SHADOW_2)];
+    e.overlay = vec![quiet, drop(brand::SHADOW_3)];
+    e.md = vec![quiet, drop(brand::SHADOW_2)];
     e.button_neutral = vec![control];
     e.button_contrast = Vec::new();
     e.elements = vec![drop(brand::SHADOW_1)];
