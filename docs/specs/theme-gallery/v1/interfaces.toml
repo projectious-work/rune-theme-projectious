@@ -1,0 +1,146 @@
+# Everything theme-gallery@v1 makes observable.
+catalog_version = 1
+
+# Families of components (GAL-001). The example of a family is "states--" and its name.
+[families]
+# actions
+"actions" = ["button", "icon-button", "copy-button", "link"]
+# choices
+"choices" = ["checkbox", "radio", "switch", "slider", "range-slider", "segmented-control", "select", "combobox", "popup-list"]
+# fields
+"fields" = ["text-field", "text-area", "number-field", "date-picker", "time-field", "field", "find-bar", "color-picker", "shortcut-recorder"]
+# overlays
+"overlays" = ["menu", "popover", "tooltip", "hover-card", "dialog", "drawer", "sheet", "toast"]
+# content
+"content" = ["badge", "divider", "callout", "card", "accordion", "collapsible", "description-list", "keybind", "list", "list-row", "rolling-text", "note"]
+# layout
+"layout" = ["table", "editable-grid", "tree", "tab-strip", "toolbar", "sidebar", "split-view", "split-pane", "dock", "master-detail", "navigation-stack", "window-titlebar"]
+# feedback and gestures
+"feedback" = ["progress", "progress-circle", "spinner", "loader", "skeleton", "scroll-bar", "scroll-overflow", "sortable-list", "swipe-row", "timeline", "wheel-picker", "number-pad"]
+# media and code
+"media" = ["node-graph", "media-viewer", "image-zoom", "canvas", "chart", "markdown", "mermaid", "math", "code-view", "code-editor", "log-view", "diff-view"]
+requirements = ["GAL-001", "GAL-009"]
+
+# What counts as a state (GAL-002). A family shows those that its components have.
+[[state]]
+id = "default"
+meaning = "at rest"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "hover"
+meaning = "the pointer is over it"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "pressed"
+meaning = "it is held down"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "focus"
+meaning = "the keyboard is on it"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "disabled"
+meaning = "it cannot be used"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "chosen"
+meaning = "checked, on, selected, current or expanded"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "open"
+meaning = "its menu, list, calendar or panel is open"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "empty"
+meaning = "it has no value or no content"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "invalid"
+meaning = "its value is refused, or it reports an error"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "read-only"
+meaning = "its value can be read but not changed"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "busy"
+meaning = "it loads or shows progress, also of an unknown length"
+requirements = ["GAL-002", "GAL-010"]
+
+[[state]]
+id = "variant"
+meaning = "each look that the caller can choose, such as neutral, warning or danger"
+requirements = ["GAL-002", "GAL-010"]
+
+# These open over the whole window, one at a time, when the person presses a button of the example (GAL-002, GAL-006).
+[exceptions]
+on_request = ["drawer", "sheet", "media-viewer"]
+requirements = ["GAL-002", "GAL-006"]
+
+# The looks of the comparison, in their order (GAL-005).
+[[look]]
+id = "rune-light"
+name = "Rune, light"
+requirements = ["GAL-005"]
+
+[[look]]
+id = "light"
+name = "Light"
+requirements = ["GAL-005"]
+
+[[look]]
+id = "rune-dark"
+name = "Rune, dark"
+requirements = ["GAL-005"]
+
+[[look]]
+id = "navy"
+name = "Navy Dark"
+requirements = ["GAL-005"]
+
+[[look]]
+id = "deep"
+name = "Deep Dark"
+requirements = ["GAL-005"]
+
+# Arguments of the command line (GAL-008). They come after those of Rune, such as --size and --snap.
+[[argument]]
+name = "page=ID"
+meaning = "starts with this page or example"
+requirements = ["GAL-008"]
+
+[[argument]]
+name = "open=NAME"
+meaning = "starts with this menu or dialog open"
+requirements = ["GAL-008"]
+
+[[argument]]
+name = "compare"
+meaning = "starts with all looks side by side"
+requirements = ["GAL-008"]
+
+[[argument]]
+name = "contrast"
+meaning = "starts with increased contrast"
+requirements = ["GAL-008"]
+
+[[argument]]
+name = "neutral"
+meaning = "starts with Rune's neutral look"
+requirements = ["GAL-008"]
+
+[[control]]
+place = "sidebar"
+names = ["Rune without the theme", "All looks side by side", "More contrast", "Less motion"]
+also = "one control for each preference of the theme, from RM-5 on"
+requirements = ["GAL-005", "GAL-007"]

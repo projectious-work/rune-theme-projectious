@@ -1,0 +1,40 @@
+slug = "theme-gallery"
+kind = "feature"
+version = 1
+status = "draft"
+basis = ["rune-theme-architecture@v4"]
+roadmap = ["RM-6"]
+decisions = ["ADR-0001"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = true
+architecture = "The gallery exists already and talks to nothing new."
+module = "The theme gets no new module; only the gallery grows."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "A person opens a page and looks; there are no steps to follow."
+messages = "No messages are exchanged."
+code = false
+breaking = "The theme stays as it is; the gallery is only a tool for its development, and it keeps all its examples."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "One component in every look"
+file = "design/compare.png"
+caption = "Each state of the switch, in Rune's own look and in the three appearances at once"
+alt = "The page Switches of the gallery, from a trial build. Five panels, named Rune light, Light, Rune dark, Navy Dark and Deep Dark, each show the switch off and on, at rest, hovered, pressed, focused and disabled. At the bottom left are switches for the neutral look, for all looks side by side, for more contrast and for less motion."
+before = "design/compare-before.png"
+before_alt = "The same page today: a few examples of the switch in one look only, and at the bottom left only the switches for the neutral look and for less motion."
+
+[[view]]
+kind = "screen"
+title = "Dialogs side by side"
+file = "design/dialogs.png"
+caption = "An open dialog stands inside the panel of its look"
+alt = "The page Dialogs, from a trial build. Every panel shows the same open dialog that asks whether to delete an item, with the colours, type and corners of its own look."
