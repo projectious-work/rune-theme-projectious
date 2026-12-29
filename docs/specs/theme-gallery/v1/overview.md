@@ -38,7 +38,7 @@ In scope: the components of Rune Kit in the pinned revision, the comparison of l
    a picture could not show them.
 4. **Five looks in the comparison.** Each neutral look stands beside an appearance of the same brightness.
 5. **Dialogs inside their panel while comparing.** Outside the comparison they cover the window as in an application.
-6. **Drawers and sheets open one at a time,** in the look of the button that was pressed.
+6. **Drawers, sheets and the dialogs of the media viewer open one at a time,** in the look of the button that was pressed.
    Rune measures them against the whole window.
 
 ## Risks
