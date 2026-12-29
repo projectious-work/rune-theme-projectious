@@ -15,12 +15,14 @@ In scope: the adoption of brand v4.1.0 for everything that this feature already 
 - Plus Jakarta Sans stays the Latin subset that the brand ships.
 - The control heights stay in the supplement, because `brand.yaml` still lacks them.
 - The brand's spacing (RM-10), code and terminal panels (RM-3) and preferences (RM-5) stay open.
-- The values for rune-kit-extended follow in `extended-values@v2`, which belongs to the same change.
+- The values for rune-kit-extended are not part of this version. The theme is to be separated from it before the
+  next release, with specifications of its own.
 
 ## Success criteria
 
 - In the kitchen sink, secondary text in both dark appearances has the new colour.
-- `docs/token-coverage.toml` holds 15 deviations; none of them concerns secondary text.
+- `docs/token-coverage.toml` names `focusRing` as the origin of the focus ring, and its deviations are exactly those
+  that the specifications name.
 - `THIRD_PARTY_NOTICES.md` needs no correction to a licence text any more.
 
 ## Assumptions and dependencies
@@ -29,6 +31,8 @@ In scope: the adoption of brand v4.1.0 for everything that this feature already 
 - Rune reads the variable file of Source Sans 3 under the name `SourceSans3VF`. A trial build of the kitchen sink
   with this release drew it correctly.
 - The Rune revision stays the same.
+- `extended-values@v1` requires a deviation of secondary text that brand v4.1.0 removes. The implementation is therefore
+  merged together with the separation from rune-kit-extended or after it.
 
 ## Decisions and alternatives
 

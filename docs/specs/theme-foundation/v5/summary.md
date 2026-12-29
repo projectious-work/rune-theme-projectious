@@ -10,7 +10,7 @@ becomes easier to read.
 
 | Figure | What it says |
 |---|---|
-| 2 fewer | Known deviations, together with the values for rune-kit-extended: 15 instead of 17 |
+| 7.82:1 | Contrast of secondary text on the page in Navy Dark; it was 6.35:1, and 4.5:1 is required |
 | 176 KB more | Size of the three fonts in every application that supplies them: 247 KB instead of 71 KB |
 
 ## What changes
@@ -18,7 +18,6 @@ becomes easier to read.
 | Topic | Before | After |
 |---|---|---|
 | Secondary text, captions and quiet icons in Navy Dark and Deep Dark | Grey-blue `#97a8b8` | Lighter grey-blue `#acbac6` |
-| Contrast of secondary text on the page in Navy Dark | 6.35:1 | 7.82:1 |
 | Fonts for running text and code | Reduced files with Latin letters only | The makers' complete files, also with Cyrillic letters |
 | Position of running text in its line | As in the reduced file | Less than half a pixel lower at normal size |
 | Licence texts of these two fonts | Incomplete or with the wrong owner | Correct |
