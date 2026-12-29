@@ -1,18 +1,18 @@
-# rune-theme-projectious: requirements (concept, v2)
+# rune-theme-projectious: requirements (concept, v3)
 
 Normative, *EARS* style. IDs `RTP-NNN` are unique in this slug and never reused.
 
 Terms: **Rune** is the Rust UI toolkit `anomalyco/rune`. **Kit** is the value set that Rune's
 component library, Rune Kit, reads its colours, type, radii, sizes, motion and icons from.
 **Brand release** is a tagged version of `projectious-work/brand`. **Appearance** is one of Light,
-Navy Dark and Deep Dark. **Extended** is the component library `rune-kit-extended`. A **crate** is a
-Rust package, **Cargo** is Rust's build and package tool, and a **revision** is one exact version of
+Navy Dark and Deep Dark. A **component library** is a crate with components beyond Rune Kit, for
+example `rune-kit-extended`. A **crate** is a Rust package, **Cargo** is Rust's build and package tool, and a **revision** is one exact version of
 source code.
 
 ## Problem
 
 - **RTP-001** The product SHALL let a Rune application look like projectious.work without the
-  application defining brand colours, type, radii, sizes, motion or icons itself.
+  application defining brand colours, type, spacing, radii, sizes, motion or icons itself.
 
 ## Users
 
@@ -23,8 +23,8 @@ source code.
 ## Scope
 
 - **RTP-003** The product SHALL be one Rust library crate, `rune-theme-projectious`, with its
-  documentation, examples and a theme gallery. It SHALL NOT add a separate crate for token types:
-  Extended defines its token types, and this product supplies their values.
+  documentation, examples and a theme gallery. It SHALL NOT add a separate crate for the token types
+  or values of a component library.
 - **RTP-004** The product SHALL supply values to Rune Kit through Rune's public theme interface.
 - **RTP-005** The product SHALL supply the appearances Light, Navy Dark and Deep Dark.
 - **RTP-006** Each brand value the product supplies SHALL come from one pinned brand release, and the
@@ -33,8 +33,11 @@ source code.
 - **RTP-007** Where the brand does not define a value that Rune needs, the product SHALL list that
   value as derived, with the rule that produced it. A derived value is a proposal until the brand
   owner approves it.
-- **RTP-008** Where Extended is used, the product SHALL supply brand values for its components. An
-  application SHALL be able to use the product without Extended, and Extended support SHALL be off by default.
+- **RTP-038** The product SHALL work with Rune alone. It SHALL NOT depend on a component library, know its
+  token types or offer an option for one. A component library MAY depend on the product.
+- **RTP-039** The product SHALL offer the brand's values that no Rune Kit value can hold, among them
+  spacing, text styles, surfaces and chart colours, to any application or component library as plain values of
+  each appearance.
 - **RTP-028** The product SHALL support macOS and Linux. Windows, web and mobile SHALL NOT be claimed
   until they are tested.
 
@@ -43,8 +46,7 @@ source code.
 - **RTP-009** The product SHALL NOT implement component behaviour, such as buttons, grids, charts,
   scheduling, document rendering or diagrams. Where a brand variant cannot be expressed through
   existing settings, the product MAY offer a thin adapter: a named brand variant that only configures
-  the public interface of a Rune or Extended component. A missing style option is requested from Rune
-  or Extended as a generic one.
+  the public interface of a Rune component. A missing style option is requested from Rune as a generic one.
 - **RTP-010** The product SHALL NOT be a fork of Rune or contain a copy of Rune source code.
 - **RTP-011** The product SHALL NOT be the authority for brand values. A wrong brand value is
   corrected in `projectious-work/brand` and then adopted here.
@@ -58,8 +60,7 @@ source code.
   is light and Navy Dark when the system is dark. Following the system SHALL be the default.
 - **RTP-015** The product SHALL show Deep Dark only when the application or its user chooses it.
 - **RTP-016** Changing the appearance or a preference while the application runs SHALL NOT reset the
-  application's state, including entered text, selection and scroll position, and, for Extended
-  components, grid filters and chart viewports. No value of the previous appearance SHALL remain.
+  application's state, including entered text, selection and scroll position. No value of the previous appearance SHALL remain.
 - **RTP-034** An application SHALL be able to apply the theme to a whole window or to a part of it, and
   to obtain the resolved values for an appearance and its preferences directly.
 - **RTP-029** Code and terminal panels SHALL stay dark in every appearance, as the brand requires,
@@ -69,9 +70,8 @@ source code.
 
 - **RTP-017** In every appearance, each Rune Kit component SHALL show brand values. Each property
   that cannot show one SHALL be listed as a known deviation.
-- **RTP-035** The product SHALL keep a component ledger: for each component family of Rune Kit, and of
-  Extended once supported, whether it is styled through existing settings, through a thin adapter, by
-  a pending request to Rune or Extended, or not yet, with the evidence for each state.
+- **RTP-035** The product SHALL keep a component ledger: for each component family of Rune Kit,
+  whether it is styled through existing settings, through a thin adapter, by a pending request to Rune, or not yet, with the evidence for each state.
 - **RTP-018** Text and the parts needed to recognise and operate a control SHALL meet the contrast
   minimums of *WCAG 2.2 AA*. A pair that does not meet them SHALL be listed as a known deviation.
 - **RTP-030** Where a brand default does not meet `RTP-018` and the brand offers a stronger variant,
@@ -93,19 +93,19 @@ source code.
   notices. Registering the fonts SHALL be safe to repeat, and SHALL tell the application which fonts or
   icons could not be registered.
 - **RTP-021** The gallery SHALL show the states of each supported component in Rune's neutral theme and
-  in each appearance, with each preference, drawn by Rune itself. For Extended components it SHALL use
-  the stories and fixture data that Extended defines, so that both repositories show the same views.
+  in each appearance, with each preference, drawn by Rune itself. It SHALL show Rune's own components
+  and the values of `RTP-039`, and no components of a component library.
 - **RTP-036** Proposals for brand values that the brand does not define, such as a data palette for
   charts, SHALL state their source, their contrast and their effect for people with colour-vision
-  deficiencies. Charts SHALL NOT use status colours for ordinary data series.
+  deficiencies. The colours that the product offers for ordinary data series SHALL NOT be
+  status colours.
 
 ## Capabilities: building and releasing
 
 - **RTP-022** Building or running the product SHALL NOT download brand values, fonts or icons. Cargo
   may download the source of declared dependencies.
 - **RTP-023** The product SHALL name one exact Rune revision that it is built and tested against.
-- **RTP-024** The product SHALL use the same Rune revision as the Extended revision it supports. A
-  compatibility record SHALL list the supported combinations of Rune, Extended, brand release and
+- **RTP-024** A compatibility record SHALL list the supported combinations of Rune, brand release and
   Rust toolchain, with their test status.
 - **RTP-025** While Rune is not available from crates.io, the product SHALL be released as a signed
   Git tag `vX.Y.Z` that applications depend on through Cargo. Publishing to crates.io requires an
@@ -117,6 +117,13 @@ source code.
 
 - **RTP-037** Changing the appearance SHALL NOT take noticeably long: its cost SHALL be measured and
   recorded with each release, on a named reference machine.
+
+## Quality
+
+- **Compatibility** (co-existence): the dependency tree of the product contains no component library: 0 packages
+  (`RTP-038`).
+- **Usability** (accessibility): text reaches at least 4.5:1 and the parts needed to operate a control at least 3:1,
+  except for the listed deviations (`RTP-018`); the focus ring reaches 3:1 without exception (`RTP-030`).
 
 ## Security and data
 

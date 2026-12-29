@@ -1,16 +1,14 @@
-# chart-colours: requirements (feature, v2)
+# chart-colours: requirements (feature, v3)
 
 Normative, *EARS* style. IDs `CHC-NNN` are unique in this slug and never reused. Basis:
-`rune-theme-architecture@v2` (`RTA-NNN`) and through it `rune-theme-projectious@v2` (`RTP-NNN`). This feature adds to
-`theme-foundation@v3` as its `TFN-034` allows. Names are in `interfaces.toml`, values in `fixtures/palette.toml`; both
-prevail for them.
+`rune-theme-architecture@v3` (`RTA-NNN`) and through it `rune-theme-projectious@v3` (`RTP-NNN`). This feature adds to
+`theme-foundation@v5` as its `TFN-034` allows, and gives the colours of `ChartColours` in `brand-values@v1`. Names are in
+`interfaces.toml`, values in `fixtures/palette.toml`; both prevail for them.
 
 ## Values
 
-- **CHC-001** Where the Cargo feature `charts` is on, each `Kit` of the theme SHALL carry `ChartTokens` with the values
-  of `chart_tokens` for its appearance. Every other field SHALL equal `ChartTokens::derive` of the same `Kit`.
-- **CHC-002** With increased contrast, `series`, `gain`, `loss` and the ends of the ramps SHALL keep their values, and
-  every other field SHALL equal `ChartTokens::derive` of the `Kit` with increased contrast.
+- **CHC-014** `BrandValues::of` of `brand-values@v1` SHALL give in `charts` the colours of `fixtures/palette.toml` for the
+  appearance: `series`, `gain` and `loss`. They SHALL NOT depend on increased contrast or on a Cargo feature.
 - **CHC-003** Each colour of `series`, `gain` and `loss` SHALL have a contrast of at least 3:1 against the page and the
   surface of its appearance, and the ratio of the fixture (`RTP-018`, `RTA-022`).
 - **CHC-004** Any two colours of `series` SHALL differ by at least 15 for normal sight and by at least 8 for protan and
@@ -21,21 +19,23 @@ prevail for them.
 
 ## Structure
 
-- **CHC-010** `ChartTokens` SHALL be attached beside the `Design` of `extended-values@v1`. While `charts` is off,
-  the feature `extended` SHALL be as `extended-values@v1` gives it. Every other value SHALL stay the same with it.
-- **CHC-013** The theme crate SHALL have the Cargo feature `charts`, off by default, which turns on `extended` and the
-  feature `charts-core` of `rune-kit-extended`, and no other feature of that crate. `compatibility.toml` SHALL name both.
 - **CHC-011** The coverage list SHALL have the entries of `interfaces.toml` `[[coverage]]`: `derived`, with this
-  specification as the rule, until a brand release contains the colours (`RTP-007`, `RTA-020`). It SHALL NOT have the
-  deviation `extended.chart.series`, which this feature resolves.
+  specification as the rule, until a brand release contains the colours (`RTP-007`, `RTA-020`). It SHALL have the
+  `[[deviation]]` of `interfaces.toml`, because the brand allows three series and no colours of a chart's own
+  (`RTA-036`).
 - **CHC-012** `brand/charts.toml` SHALL hold the colours of `fixtures/palette.toml` as `interfaces.toml` `[source]` says,
   and the generator `brand-tokens` SHALL write them to `src/brand.rs` as the constants of `[constants]` (`RTA-012`). If
   the file is not valid, then the generator SHALL fail as `[[error]]` says and write nothing.
 
+## Quality
+
+- **Usability** (accessibility): each colour has at least 3:1 against page and card (`CHC-003`), and the colours of series
+  differ by at least 8 for people with red-green colour blindness (`CHC-004`).
+
 ## Security and data
 
 **Surfaces and trust boundaries (*STRIDE*):** no input of an application; the feature adds constants. The generator
-reads one more file of this repository, with the checks and the size limit of `theme-foundation@v3` (*Tampering*,
+reads one more file of this repository, with the checks and the size limit of `theme-foundation@v5` (*Tampering*,
 *Denial of service*). The other threats do not apply: nothing is stored, sent or run.
 
 **Data and class:** colours, public. **Retention and deletion:** nothing is stored. **Secrets, authentication,

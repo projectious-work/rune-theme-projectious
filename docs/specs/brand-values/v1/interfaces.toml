@@ -16,7 +16,7 @@ requirements = ["BVA-001", "BVA-002"]
 [[item]]
 path = "values::BrandValues::of"
 signature = "pub fn of(appearance: Appearance) -> BrandValues"
-requirements = ["BVA-002", "BVA-004"]
+requirements = ["BVA-002", "BVA-004", "BVA-005"]
 
 [[item]]
 path = "values::TextStyles"
@@ -73,7 +73,7 @@ breakpoints = "BREAKPOINTS"
 "levels.page, card, floating, dialog: light_edge" = ["0", "RIM_CARD", "RIM_FLOATING", "RIM_DIALOG"]
 requirements = ["BVA-003"]
 
-# Entries of docs/token-coverage.toml, sorted with the others.
+# Entries of docs/token-coverage.toml, sorted with the others (BVA-010).
 [[coverage]]
 path = "values.breakpoints"
 origin = "brand"
@@ -111,6 +111,10 @@ page = "Brand"
 story = "projectious-brand--values"
 shows = ["spacing", "text", "levels", "charts", "breakpoints", "motion"]
 requirements = ["BVA-009"]
+
+[documentation]
+pages = ["docs-site/content/docs/getting-started.md", "docs-site/content/docs/token-mapping.md"]
+requirements = ["BVA-011"]
 
 [[fixture]]
 path = "fixtures/brand-values.toml"

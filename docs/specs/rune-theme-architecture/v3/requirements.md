@@ -1,7 +1,7 @@
-# rune-theme-architecture: requirements (architecture, v2)
+# rune-theme-architecture: requirements (architecture, v3)
 
 Normative, *EARS* style. IDs `RTA-NNN` are unique in this slug and never reused. Basis:
-`rune-theme-projectious@v2` (`RTP-NNN`). Sections follow *arc42*; diagrams are *C4* views in
+`rune-theme-projectious@v3` (`RTP-NNN`). Sections follow *arc42*; diagrams are *C4* views in
 `diagrams/`. `interfaces.toml` defines the containers, modules and checks that this file names.
 
 Terms: **Kit**, **KitTheme** and **KitEnv** are types of Rune Kit. A `KitTheme` is a function from a
@@ -9,7 +9,7 @@ window's environment (`KitEnv`) to the values (`Kit`) its components read. **Sna
 files in `brand/` that are copied unchanged from one brand release and, from RM-4, from one Tabler
 release. **Supplement** is the file
 `brand/supplement.toml` with brand values that the release states only in prose or CSS. **Consumer** is an application that depends
-on the theme crate.
+on the theme crate. **Component library** is a crate with components beyond Rune Kit, for example `rune-kit-extended`.
 
 ## Quality goals (arc42 §1)
 
@@ -29,17 +29,19 @@ Ranked; each is an *ISO/IEC 25010* characteristic with a *Quality Attribute Scen
   first Rust 1.99.1, which the pinned Rune revision uses.
 - **RTA-003** All crates in this repository SHALL forbid `unsafe` code.
 - **RTA-004** The repository SHALL depend on `rune` and `rune-kit` by one full commit hash of
-  `https://github.com/anomalyco/rune`, defined once in the root `Cargo.toml` (`ADR-0003`). The first
-  hash is `834d403ecb1afe59c8ede55881e1de23bc844483`.
+  `https://github.com/anomalyco/rune`, defined once in the root `Cargo.toml` (`ADR-0003`). The
+  hash is `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`.
 - **RTA-005** The theme crate SHALL turn off the default features of `rune` and `rune-kit`, so that it
   does not add optional Rune features to a consumer. Tests and the gallery may turn features on.
 
 ## Context and scope (arc42 §3)
 
-See `diagrams/context.md`.
+See `diagrams/context.toml`.
 
 - **RTA-006** A consumer SHALL depend on this crate, and this crate SHALL NOT depend on any
-  application. `rune-kit-extended` SHALL NOT be changed to depend on this crate.
+  application. A component library MAY depend on this crate.
+- **RTA-046** This crate SHALL NOT depend on a component library, neither optionally nor for its tests, its examples or
+  the demo in `demo/`, and SHALL NOT name one in its source (`ADR-0004`).
 - **RTA-007** The only contact with the brand repository SHALL be a maintainer copying files from one
   tagged release into the snapshot: the structured source `src/data/brand.yaml`, the token export for
   the cross-check, and for RM-4 the fonts with their licences.
@@ -59,7 +61,7 @@ See `diagrams/context.md`.
 
 ## Building blocks (arc42 §5)
 
-See `diagrams/containers.md`.
+See `diagrams/containers.toml` and `diagrams/modules.toml`.
 
 - **RTA-010** The repository root SHALL be the theme crate and a Cargo workspace whose only other
   member is `xtask`, the development tool that holds the generator (`publish = false`). Galleries and
@@ -72,7 +74,7 @@ See `diagrams/containers.md`.
   review checks it for numbers.
 - **RTA-013** Module `mapping` SHALL be the only place that assigns values to `Kit` fields.
 - **RTA-041** Module `adapters` SHALL hold the thin adapters of `RTP-009`. An adapter SHALL take a `Kit`
-  and return the settings of a Rune or Extended component's public interface. It SHALL NOT handle
+  and return the settings of a Rune component's public interface. It SHALL NOT handle
   input, keep state or draw anything itself.
 - **RTA-033** A code or terminal panel takes its surface from `Kit` and its token colours from Rune's
   `SyntaxTheme` or `AnsiPalette`. The crate SHALL supply all three: a panel `KitTheme`, built by
@@ -80,22 +82,24 @@ See `diagrams/containers.md`.
   sets, from `code`. All SHALL be dark in every appearance unless the consumer chooses the brand's
   light variant (`RTP-029`). The terminal palette SHALL need
   the Cargo feature `terminal`, off by default, which turns on `ansi-log` of `rune-kit`.
-- **RTA-014** Modules for later features (`code`, `preferences`, `fonts`, `icons`, `adapters`, `extended`) SHALL be added
+- **RTA-014** Modules for later features (`code`, `preferences`, `fonts`, `icons`, `adapters`, `values`) SHALL be added
   by the feature that needs them, not as empty placeholders.
-- **RTA-015** Support for `rune-kit-extended` SHALL be the Cargo feature `extended`, off by default.
-  While it is off, `rune-kit-extended` SHALL NOT be in the consumer's dependency tree.
+- **RTA-047** Module `values` SHALL offer the brand's values that no `Kit` field holds, for a given appearance, as
+  numbers and types of `rune` only. It SHALL need no Cargo feature, and it SHALL NOT change a `Kit`. Which value fits
+  which token of a component library is the library's decision or the consumer's.
 
 ## Runtime view (arc42 §6)
 
-See `diagrams/appearance-change.md`.
+When a person chooses another appearance, the consumer asks the theme for a new `KitTheme`, replaces the old one and sets
+the window's colour scheme. Rune builds the view again and asks that `KitTheme` for the `Kit` of the window's `KitEnv`.
+Elements keep their keys, so Rune keeps scroll position, text and selection.
 
 - **RTA-016** The theme SHALL be built from one options value, which holds the appearance choice and,
   from RM-5, the preferences. From it the consumer SHALL get a `KitTheme`, which builds each `Kit` from
   the environment Rune passes to it, or the resolved `Kit` for a given environment directly. Both SHALL
   give equal values for equal inputs and keep no mutable state. A `KitTheme` can be applied to a
   window or to part of it with Rune's `with_kit`.
-- **RTA-042** Each `Kit` SHALL be built completely for its appearance and preferences, including the
-  values for Extended. No value SHALL be carried over from a `Kit` of another appearance.
+- **RTA-042** Each `Kit` SHALL be built completely for its appearance and preferences. No value SHALL be carried over from a `Kit` of another appearance.
 - **RTA-017** The consumer SHALL own the appearance choice and the user's preferences. The crate SHALL
   offer them as plain values and SHALL NOT save them.
 - **RTA-034** Contrast SHALL follow `KitEnv`; from RM-5 on, text size SHALL too. From RM-5 on, a
@@ -113,7 +117,7 @@ See `diagrams/appearance-change.md`.
 
 - **RTA-019** The mapping SHALL assign a brand value by its purpose, not because names are alike.
 - **RTA-020** The coverage list `docs/token-coverage.toml` SHALL have one `[[value]]` entry for each field
-  of `Kit`, including the fields of its nested groups, and for each value of `code` and `extended`. An
+  of `Kit`, including the fields of its nested groups, and for each value of `code` and each group of `values`. An
   optional group that Rune may leave unset, a colour, an icon, a text style, a list of shadows and a
   motion curve each count as one value; a feature may list them in more detail.
   Its `origin` SHALL be `brand`, with the token, or `derived`, with the rule.
@@ -121,7 +125,7 @@ See `diagrams/appearance-change.md`.
   `[[deviation]]` entry with its target, appearances, reason and effect on users, and for contrast the
   pair and ratio. The target may be a value or a property that Rune does not let a theme set.
 - **RTA-043** From RM-3 on, the component ledger `docs/component-ledger.toml` SHALL have one entry for each component
-  family of Rune Kit, and of Extended once supported, with its state (`native`, `adapter`,
+  family of Rune Kit, with its state (`native`, `adapter`,
   `requested`, `pending`), the `Kit` paths or adapter it uses, and its evidence: a gallery story, a
   test, or the link to a request.
 - **RTA-021** If Rune adds, removes or renames a `Kit` field, the local gate SHALL fail until the
@@ -148,8 +152,7 @@ See `diagrams/appearance-change.md`.
 - **RTA-031** Before a release, `scripts/check.sh` SHALL have passed on macOS and Linux
   (`RTP-028`) for the commit to be released, and the owner SHALL have approved that commit's coverage
   list (`RTP-031`). The message of the release tag names the two systems and the approval.
-- **RTA-044** `compatibility.toml` SHALL record the Rune revision, the Extended revision once used, the
-  brand release, the Rust toolchain and the Cargo features tested together. A check SHALL fail if it
+- **RTA-044** `compatibility.toml` SHALL record the Rune revision, the brand release, the Rust toolchain and the Cargo features tested together. A check SHALL fail if it
   differs from `Cargo.lock`, `rust-toolchain.toml` or `brand/source.toml`.
 - **RTA-045** Before a release, the example `switch-cost` SHALL measure the time from replacing the
   `KitTheme` to the next finished frame, and the release notes SHALL state it with the machine.
@@ -163,7 +166,8 @@ See `diagrams/appearance-change.md`.
 
 ## Decisions (arc42 §9)
 
-`ADR-0001` structure, `ADR-0002` brand values, `ADR-0003` Rune revision, in `docs/adrs/`.
+`ADR-0001` structure, `ADR-0002` brand values, `ADR-0003` Rune revision,
+`ADR-0004` no component library, in `docs/adrs/`.
 
 ## Risks and technical debt (arc42 §11)
 
@@ -171,11 +175,20 @@ See `diagrams/appearance-change.md`.
 |---|---|---|
 | Rune is at version 0.0.1 and has no stability promise | An upgrade can break the mapping | Exact revision (`RTA-004`); `RTA-021` finds changed fields |
 | A consumer uses another Rune revision | Cargo builds two Rune copies; their types do not match, and compilation fails | The documentation names the revision; `RTP-026` makes a change breaking |
-| `rune-kit-extended` moves to another revision | Feature `extended` does not compile | Both repositories change the revision together (`RTP-024`) |
+| A component library uses another Rune revision than this crate | An application with both does not compile | `compatibility.toml` and the documentation name the revision (`RTA-044`) |
+| `values` is public, so its names cannot change freely | A renamed field breaks applications and libraries | `#[non_exhaustive]` allows additions (`RTA-024`); a new name is a breaking change (`RTP-026`) |
 | `KitEnv` knows light and dark, but not Deep Dark | Deep Dark cannot follow a system setting | Explicit choice (`RTP-015`, `RTA-017`) |
 | Rune uses springs for controls, overlays and disclosures; the brand defines durations. Only hover and press accept timed curves | Some motion cannot match exactly | `[[deviation]]` in the coverage list |
 | This repository's container runs Linux only | macOS results need a person with such a machine | `RTA-031` requires them only before a release |
 | Rune takes long to compile for the first time: 19 minutes with 4 jobs in the project's container, measured on 2026-12-20 | Slow first check | Later checks reuse the build. The checks use as few Rune feature sets as possible |
+
+## Quality
+
+- **Functional suitability** (functional correctness): 0 generated values differ from the pinned brand release
+  (`RTA-009`, `RTA-040`).
+- **Maintainability** (modularity): the modules have 0 dependencies that the catalog does not allow (`RTA-011`), and the
+  workspace contains 0 component libraries (`RTA-046`).
+- **Compatibility** (co-existence): the dependency tree has exactly one `rune` and one `rune-kit` (`RTA-004`).
 
 ## Security and data
 

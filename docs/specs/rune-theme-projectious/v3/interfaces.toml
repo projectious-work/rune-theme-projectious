@@ -1,4 +1,4 @@
-# Public surfaces of rune-theme-projectious at user level (concept v2).
+# Public surfaces of rune-theme-projectious at user level (concept v3).
 # Names of functions and types are fixed by the feature specifications.
 # "planned" means decided but not implemented.
 
@@ -9,8 +9,8 @@ package = "rune-theme-projectious"
 import = "rune_theme_projectious"
 status = "planned"
 targets = ["macOS", "Linux"]
-requirements = ["RTP-001", "RTP-003", "RTP-004", "RTP-009", "RTP-034", "RTP-010", "RTP-012", "RTP-027", "RTP-028"]
-check = "an application that depends on the crate shows brand values in Rune Kit components and defines no brand value itself; the crate exports no component and no way to replace brand colours, contains no Rune source, and opens no connection, file or process; no thin adapter contains component behaviour; the theme can be applied to a window or a part of it, and its resolved values can be read directly"
+requirements = ["RTP-001", "RTP-003", "RTP-004", "RTP-009", "RTP-038", "RTP-034", "RTP-010", "RTP-012", "RTP-027", "RTP-028"]
+check = "an application that depends on the crate shows brand values in Rune Kit components and defines no brand value itself; the crate exports no component and no way to replace brand colours, contains no Rune source and depends on no component library, and opens no connection, file or process; no thin adapter contains component behaviour; the theme can be applied to a window or a part of it, and its resolved values can be read directly"
 
 [[surface]]
 id = "appearance-choice"
@@ -43,13 +43,12 @@ requirements = ["RTP-013", "RTP-020", "RTP-022"]
 check = "text and icons render correctly with no network and no brand font installed on the system; licence notices are in the repository; no logo is"
 
 [[surface]]
-id = "extended-values"
-name = "Values for rune-kit-extended"
+id = "brand-values"
+name = "Brand values for other components"
 status = "planned"
-optional = true
-default = "off"
-requirements = ["RTP-007", "RTP-008", "RTP-016", "RTP-024", "RTP-036"]
-check = "with the option off, rune-kit-extended is absent from the application's dependency tree; with it on, data grid, chart, planning, document and graph components show the listed values and one Rune revision is resolved; grid filters and chart viewports survive a change of appearance; a chart palette proposal states source, contrast and colour-vision effect"
+content = ["spacing", "text styles", "breakpoints", "motion", "surfaces of the levels of depth", "chart colours"]
+requirements = ["RTP-007", "RTP-036", "RTP-039"]
+check = "an application reads each value for each appearance without an option; each equals the named brand release or is listed as derived; a chart palette proposal states source, contrast and colour-vision effect"
 
 [[surface]]
 id = "coverage-list"
@@ -62,23 +61,23 @@ check = "every Kit value is listed as brand, derived, or known deviation; each b
 id = "gallery"
 name = "Theme gallery"
 status = "planned"
-requirements = ["RTP-021", "RTP-030"]
+requirements = ["RTP-021", "RTP-030", "RTP-039"]
 views = ["Rune neutral", "Light", "Navy Dark", "Deep Dark", "each preference"]
-check = "each supported component state can be opened in each view; Extended components use the stories and fixtures of Extended; the focus ring is clearly visible in all three appearances"
+check = "each supported component state can be opened in each view; no component of another library appears; the focus ring is clearly visible in all three appearances"
 
 [[surface]]
 id = "component-ledger"
 name = "Component ledger"
 status = "planned"
-states = ["existing settings", "thin adapter", "requested from Rune or Extended", "not yet"]
+states = ["existing settings", "thin adapter", "requested from Rune", "not yet"]
 requirements = ["RTP-009", "RTP-035"]
-check = "every component family of Rune Kit, and of Extended once supported, has a state and evidence"
+check = "every component family of Rune Kit has a state and evidence"
 
 [[surface]]
 id = "compatibility"
 name = "Compatibility record"
 status = "planned"
-content = ["Rune revision", "Extended revision", "brand release", "Rust toolchain", "test status"]
+content = ["Rune revision", "brand release", "Rust toolchain", "test status"]
 requirements = ["RTP-023", "RTP-024"]
 check = "the record names the combination that the repository builds and tests"
 

@@ -150,6 +150,13 @@ fn the_values_differ_between_appearances_only_in_levels_and_charts() {
     }
 }
 
+#[test]
+fn the_theme_attaches_no_extension_to_a_kit() {
+    for (_, choice) in APPEARANCES {
+        assert!(format!("{:?}", kit(choice)).contains("KitExtensions { len: 0 }"));
+    }
+}
+
 fn level(levels: &Levels, path: &str) -> Color {
     let level = match path {
         "values.levels.page" => levels.page,

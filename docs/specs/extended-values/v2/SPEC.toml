@@ -1,0 +1,29 @@
+slug = "extended-values"
+kind = "feature"
+version = 2
+status = "draft"
+supersedes = "extended-values@v1"
+basis = ["rune-theme-architecture@v3"]
+roadmap = ["RM-7"]
+decisions = ["ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The architecture already describes the removal."
+module = "The architecture already describes the removal."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "No step remains."
+messages = "No messages are exchanged."
+code = false
+breaking = true
+costs = false
+
+[[view]]
+kind = "screen"
+none = "The feature ends. The pages of rune-kit-extended disappear from the gallery and stay in that project's own gallery."

@@ -1,8 +1,46 @@
 slug = "rune-theme-architecture"
 kind = "architecture"
-version = 2
-status = "frozen"
-supersedes = "rune-theme-architecture@v1"
-basis = ["rune-theme-projectious@v2"]
+version = 3
+status = "draft"
+supersedes = "rune-theme-architecture@v2"
+basis = ["rune-theme-projectious@v3"]
 roadmap = ["RM-1", "RM-2", "RM-3", "RM-4", "RM-5", "RM-6", "RM-7", "RM-8"]
-decisions = ["ADR-0001", "ADR-0002", "ADR-0003"]
+decisions = ["ADR-0001", "ADR-0002", "ADR-0003", "ADR-0004"]
+
+[answers]
+figures = false
+options = true
+plan = false
+concept = false
+incident = false
+running = true
+architecture = true
+module = true
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = true
+costs = false
+
+[[view]]
+kind = "context"
+title = "The theme and what it depends on"
+file = "diagrams/context.toml"
+caption = "Rune is the only thing the theme depends on"
+alt = "An application depends on the theme and on Rune. A component library may depend on both. The theme depends on Rune. A maintainer copies files from a brand release into it."
+
+[[view]]
+kind = "container"
+title = "The way of a brand value"
+file = "diagrams/containers.toml"
+caption = "A generator checks the brand's files and writes the values that the theme crate contains"
+alt = "The copied brand files are read by the generator, which writes the generated values. The theme crate contains them and depends on Rune. The application depends on the theme crate, and the demo uses it."
+
+[[view]]
+kind = "component"
+title = "The parts of the theme crate"
+file = "diagrams/modules.toml"
+caption = "The part for rune-kit-extended is gone; the public values are new and touch nothing else"
+alt = "The part theme uses appearance and mapping. Mapping uses appearance, brand and icons. The new public part values uses appearance and brand. Fonts stands alone."

@@ -1,8 +1,32 @@
 slug = "chart-colours"
 kind = "feature"
-version = 2
-supersedes = "chart-colours@v1"
-status = "frozen"
-basis = ["rune-theme-architecture@v2"]
+version = 3
+status = "draft"
+supersedes = "chart-colours@v2"
+basis = ["rune-theme-architecture@v3"]
 roadmap = ["RM-11"]
-decisions = ["ADR-0002"]
+decisions = ["ADR-0002", "ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = true
+architecture = "The theme's structure is the subject of the architecture."
+module = "No module is added or removed here."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way of the colours into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = true
+costs = false
+
+[[view]]
+kind = "screen"
+title = "The chart colours in the three appearances"
+file = "design/preview.png"
+caption = "The colours are the ones you chose on 2026-12-25; none changes"
+alt = "Charts with made-up data in Light, Navy Dark and Deep Dark. Five lines are blue, ochre, lilac, teal and plum. Rising values are green, falling ones rose."

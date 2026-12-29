@@ -1,50 +1,61 @@
-# chart-colours: overview (feature, v2)
+# chart-colours: overview (feature, v3)
 
-Non-normative. RM-11: the brand has no colours for charts yet. These are the ones the owner chose, with their evidence.
+Non-normative. RM-11.
 
-## What this delivers
+## Goal
 
-`rune-kit-extended` draws charts in the colours of its `ChartTokens`. Without a theme it takes status colours for
-ordinary series: the second line of a chart looks like a warning, the fourth like a failure. `RTP-036` forbids that.
-This feature supplies five colours for series, one for rising and one for falling values, and the ends of colour ramps,
-for Light, Navy Dark and Deep Dark. The other tokens keep their derivation from the theme's `Kit`.
+Charts in applications have five clear colours for lines and bars, and one each for rising and falling values, in every
+appearance, also for people with red-green colour blindness.
 
-## Choices made here
+## Scope and non-goals
 
-1. **Five hues beside the status colours:** blue, ochre, lilac, teal, plum. None is the brand's orange, which means
-   "action", and none is the green, amber or red of a status.
-2. **Falling values are rose, not the red of a failure.** That red is hard to tell from the brand's orange, and a price
-   that falls is no error. Rising values keep the brand's green.
-3. **Navy Dark and Deep Dark share their colours.** They meet the minimum on both.
-4. **Measured, not judged by eye.** `fixtures/palette.toml` holds the contrast against page and surface and the distances
-   for normal and for red-green colour-blind sight. The colours were searched for by a program that kept to these limits.
-5. **Colour never stands alone.** For red-green colour blindness, rose and green are the closest of the pairs that matter
-   most (9.4 to 10.0). `rune-kit-extended` therefore draws rising candles hollow and falling ones filled, and gives lines
-   their own dash pattern; text shows ▲ and ▼.
+In scope: the seven colours for Light, Navy Dark and Deep Dark, their evidence and their place in the theme.
 
-`design/preview.png` shows the proposal in Light, Navy Dark and Deep Dark, drawn by Rune with this theme and
-`rune-kit-extended` at `831fb88`; the data are made up.
+- Axes, labels, ramps and the rest of a chart belong to whoever draws it.
+- Text in the colour of a gain or loss needs 4.5:1 and is not covered; an application takes the status text colours.
+- The brand's own charts, on its website and in presentations, stay as they are.
 
-## How to turn it on
+## Success criteria
 
-```toml
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", rev = "<commit>", features = ["charts"] }
-```
+- rune-kit-extended draws its charts in these colours without a switch in the theme.
+- The coverage list says that the colours are not the brand's.
 
-`ChartTokens` exists in `rune-kit-extended` only with its feature `charts-core`, and `extended` may not turn on a
-component (`EXV-002`). So the colours have a feature of their own, `charts`. With `extended` alone, charts keep the
-colours that `rune-kit-extended` derives.
+## Assumptions and dependencies
 
-## Boundaries
+- `brand-values@v1` is frozen with this version; its `ChartColours` carries the colours.
+- The brand may take over the palette later. Then a new version of this specification moves it into the snapshot.
 
-- The colours of grids, plans, documents and diagrams derive from the `Kit`; `Design` belongs to `extended-values@v1`,
-  which also has the Cargo feature and the dependency.
-- Text in the colour of a gain or loss needs 4.5:1 and is no matter of `ChartTokens`; an application takes the status
-  text colours or its own.
+## Decisions and alternatives
 
-## Decided by the owner on 2026-12-25
+1. **Correction of an earlier statement.** v1 and v2 said that the brand has no colours for charts. That is wrong. Since
+   release v3.0.2 at the latest, its page on colour gives three series, `midnight-9`, `orange-9` and `slate-9`, says that
+   a chart palette "introduces no new colours" and that "There is no fourth series". This version lists the
+   difference as a deviation.
+2. **Keep the five colours.** The owner chose them on 2026-12-25 for applications that need more than three series. The
+   brand's orange also marks actions and its slate is close to orange in brightness (1.44:1 by its own measurement).
+   Taking the brand's three series instead stays possible with a new version.
+3. **Five hues beside the status colours:** blue, ochre, lilac, teal, plum. None is the brand's orange, and none is the
+   green, amber or red of a status.
+4. **Falling values are rose, not the red of a failure.** A price that falls is no error.
+5. **Navy Dark and Deep Dark share their colours.** They meet the minimum on both.
+6. **Measured, not judged by eye.** The fixture holds the contrast and the distances.
+7. **Colour never stands alone.** Rose and green are the closest of the important pairs for red-green colour blindness
+   (9.4 to 10.0), so whoever draws a chart adds a second sign, such as hollow and filled candles.
 
-1. These are the chart colours of the theme.
-2. They go into the next brand release, which is then adopted here (`RTP-011`). Until then they are listed as `derived`,
-   and `brand/charts.toml` holds them.
-3. RM-11 comes before the complete base theme (RM-3), because Signalious needs it; it touches no control.
+## Risks
+
+| Risk | Level | Response |
+|---|---|---|
+| The brand decides for other colours, and charts change again | medium | The colours stand in one file; listed as derived until then (`CHC-011`) |
+| Charts of an application and of the website look different side by side | low | Listed as a deviation with its effect (`CHC-011`) |
+
+## Open points
+
+| Point | Who decides | By when |
+|---|---|---|
+| Whether the palette is proposed to the brand for its next release | Bernhard | Before version 1.0; changes no requirement of this version |
+
+## Release and rollback
+
+Applications that turned on the option `charts` remove it and read the colours from the module `values`, or get them
+through the projectious theme of rune-kit-extended. No release had that option.

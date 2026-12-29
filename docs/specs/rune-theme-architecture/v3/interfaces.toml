@@ -235,8 +235,8 @@ requirements = ["RTA-005", "RTA-026"]
 
 [[check]]
 id = "one-rune"
-command = "cargo tree --locked, for the workspace with all features and for the theme crate with default features, read by scripts/check.sh"
-fails_when = "packages rune or rune-kit resolve to more than one source revision, or to one other than the root Cargo.toml names; or the workspace, with all features and development dependencies, contains rune-kit-extended; or the theme crate depends on xtask or, with default features, on a default feature of rune-kit"
+command = "cargo tree --locked, for the workspace with all features and for the theme crate with default features, and demo/Cargo.lock, read by scripts/check.sh"
+fails_when = "packages rune or rune-kit resolve to more than one source revision, or to one other than the root Cargo.toml names; or the workspace, with all features and development dependencies, or demo/Cargo.lock contains rune-kit-extended; or the theme crate depends on xtask or, with default features, on a default feature of rune-kit"
 requirements = ["RTA-004", "RTA-005", "RTA-006", "RTA-046", "RTA-026"]
 
 [[check]]

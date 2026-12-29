@@ -56,8 +56,10 @@ check_one_rune() {
     one_revision "${package}" "${revisions}" "${theme}" || return 1
   done
 
-  if grep -E '^rune-kit-extended ' <<<"${workspace}" || grep -E '^xtask ' <<<"${theme}"; then
-    echo "error: the theme depends on the package above" >&2
+  if grep -E '^rune-kit-extended ' <<<"${workspace}" ||
+    grep -Hx 'name = "rune-kit-extended"' demo/Cargo.lock ||
+    grep -E '^xtask ' <<<"${theme}"; then
+    echo "error: the theme or the demo depends on the package above" >&2
     return 1
   fi
   if grep -E '^rune-kit .* features=(.*,)?(default|syntax|studio)(,|$| )' <<<"${theme}"; then

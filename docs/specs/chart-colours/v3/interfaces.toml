@@ -1,5 +1,5 @@
 # Everything chart-colours@v3 makes observable.
-catalog_version = 3
+catalog_version = 1
 
 # How an application reads the colours: BrandValues::of(appearance).charts, of the module `values` (brand-values@v1).
 # "palette" is fixtures/palette.toml, in the table of the appearance.

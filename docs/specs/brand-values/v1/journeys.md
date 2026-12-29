@@ -1,0 +1,46 @@
+# brand-values: acceptance journeys (feature, v1)
+
+## B1 Draw something in the brand's look
+
+1. An application depends on the theme without any Cargo feature. It reads `BrandValues::of(Appearance::NavyDark)` and
+   gets distances, text styles and chart colours (`BVA-001`, `BVA-002`, `BVA-004`).
+2. The fourth distance is 16, and the title style H5 has 17 units (`BVA-003`).
+3. For another appearance only `levels` and `charts` differ (`BVA-003`).
+4. The `Kit` of the application is the one it had before (`BVA-005`).
+
+## B2 Use a component library
+
+1. A library that depends on the theme fills its own token types from the values. The theme's dependency tree does not
+   contain the library (`BVA-004`).
+2. The documentation shows how to read the values, and names no option for a library (`BVA-011`).
+
+## B3 Read it easily
+
+1. Primary text on every level reaches 4.5:1 in every appearance (`BVA-007`).
+2. With brand v3.0.2, secondary text on the floating surface in Navy Dark and on the dialog surface in both dark
+   appearances does not. The coverage list has both cases with their ratios (`BVA-008`).
+3. A brand release with a lighter secondary text is adopted: the test fails until the two entries are removed
+   (`BVA-008`).
+4. The coverage list names the origin of each group of values (`BVA-010`).
+
+## B4 Keep the values current
+
+1. The generator writes the constants of the fixture. If source and export of a value differ, or one is missing, it fails
+   and writes nothing (`BVA-006`).
+
+## B5 Look at it
+
+1. The gallery's page "Brand" has a story with all values; it changes with the appearance (`BVA-009`).
+
+## Verification
+
+| Requirements | Method | Proof |
+|---|---|---|
+| `BVA-001` | test | Comparison of the public interface with the catalog; B1 |
+| `BVA-002`, `BVA-003` | test | Comparison with the brand's token export; B1 |
+| `BVA-004` | test | Dependency tree and build without features; B1, B2 |
+| `BVA-005` | test | Comparison of the `Kit` with Rune's and the brand's values; B1 |
+| `BVA-006` | test | Tests of the generator; B4 |
+| `BVA-007`, `BVA-008`, `BVA-010` | test | Tests of contrast and coverage list; B3 |
+| `BVA-009` | test, demonstration | The story is drawn in each appearance; B5 |
+| `BVA-011` | inspection | Review of the documentation; B2 |

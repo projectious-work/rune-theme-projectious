@@ -1,0 +1,96 @@
+[[node]]
+id = "snapshot"
+name = "Brand files"
+type = "brand/"
+text = "copies with hashes"
+column = 0
+row = 0
+source = "RTA-028"
+
+[[node]]
+id = "generator"
+name = "Generator"
+type = "xtask/"
+text = "checks and writes"
+column = 1
+row = 0
+source = "RTA-029"
+
+[[node]]
+id = "values"
+name = "Generated values"
+type = "src/brand.rs"
+column = 2
+row = 0
+source = "RTA-009"
+
+[[node]]
+id = "demo"
+name = "Demo"
+type = "demo/"
+text = "gallery"
+column = 1
+row = 2
+source = "RTA-046"
+
+[[node]]
+id = "app"
+name = "Application"
+column = 1
+row = 1
+role = "outside"
+source = "RTA-006"
+
+[[node]]
+id = "theme"
+name = "Theme crate"
+type = "repository root"
+column = 2
+row = 1
+height = 2
+role = "main"
+source = "RTA-010"
+
+[[node]]
+id = "rune"
+name = "Rune"
+column = 2
+row = 3
+role = "outside"
+source = "RTA-004"
+
+[[link]]
+from = "generator"
+to = "snapshot"
+text = "reads"
+source = "RTA-040"
+
+[[link]]
+from = "generator"
+to = "values"
+text = "writes"
+source = "RTA-009"
+
+[[link]]
+from = "theme"
+to = "values"
+text = "contains"
+source = "RTA-012"
+
+[[link]]
+from = "app"
+to = "theme"
+text = "depends on"
+source = "RTA-006"
+
+[[link]]
+from = "demo"
+to = "theme"
+text = "depends on"
+source = "RTA-046"
+
+[[link]]
+from = "theme"
+to = "rune"
+text = "depends on"
+source = "RTA-004"
