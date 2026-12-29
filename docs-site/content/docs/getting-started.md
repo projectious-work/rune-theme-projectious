@@ -235,5 +235,6 @@ use the revision above for `rune` and `rune-kit`.
 
 - [Appearances](/docs/appearances.md): the three colour modes.
 - [Token mapping](/docs/token-mapping.md): which values come from the brand, and the known deviations.
+- [Stability](/docs/stability.md): what stays the same from version 1.0.0 on.
 - [Architecture](/docs/architecture.md): what the theme owns and what it does not.
 - [Contribution guide](https://github.com/projectious-work/rune-theme-projectious/blob/main/CONTRIBUTING.md): how to work on the project.

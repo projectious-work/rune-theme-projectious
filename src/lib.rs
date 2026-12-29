@@ -44,6 +44,9 @@
 //!
 //! `docs/token-coverage.toml` in the repository lists for each `Kit` field whether its value comes from
 //! the brand, and every known deviation. `docs/component-ledger.toml` lists the components.
+//!
+//! What stays the same from version 1.0.0 on is on the page "Stability" of the documentation,
+//! `docs-site/content/docs/stability.md` in the repository.
 
 mod appearance;
 mod brand;
