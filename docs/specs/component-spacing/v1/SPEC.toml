@@ -1,0 +1,33 @@
+slug = "component-spacing"
+kind = "feature"
+version = 1
+status = "frozen"
+basis = ["rune-theme-architecture@v3"]
+roadmap = ["RM-10"]
+decisions = ["ADR-0001", "ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "No module is added or removed."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications change nothing. Some components become a few pixels larger or smaller."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "Components with the brand's distances"
+file = "design/after.png"
+caption = "Fields, small badges and compact menus get more room; checkboxes and messages move closer together"
+alt = "Menus, badges, checkboxes, messages and text fields in Light, from a trial build. Text in fields starts 12 pixels from the edge, small badges have 8 pixels at each side, and checkbox labels stand 8 pixels from the box."
+before = "design/before.png"
+before_alt = "The same components with Rune's own distances: 8 pixels in fields, 4 in small badges, and 12 between a checkbox and its label."
