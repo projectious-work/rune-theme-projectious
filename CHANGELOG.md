@@ -6,6 +6,37 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-29
+
+The first release: the projectious.work brand v4.3.0 as a theme for Rune Kit, for
+applications on macOS and Linux. The theme is not complete, and its interface can
+still change before version 1.0. The code is the same as in v0.1.0-rc.2.
+
+- **Use:** depend on the tag `v0.1.0` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1.
+- **From v0.1.0-rc.2:** change the tag. From v0.1.0-rc.1, also read "Removed" and
+  "Changed" under 0.1.0-rc.2.
+- **Not included yet:** the brand's dark code and terminal panels, and accessibility
+  preferences. `docs/token-coverage.toml` lists 16 known deviations; the main one is
+  text on accent fills, which is too pale in the dark appearances.
+- **Tested:** all checks on macOS (Apple silicon) and Linux x86_64 with v0.1.0-rc.2.
+  Windows is not supported.
+
+### Highlights
+
+- Three appearances: Light, Navy Dark and Deep Dark. An application can follow the
+  system or let the user choose, also while it runs.
+- The brand's colours, type, control sizes, distances, corner radii, shadows, motion
+  and focus ring in Rune's components, with edges of neutral buttons and fields that have a
+  contrast of at least 3 to 1.
+- The brand's fonts, and 138 Tabler icons, which Rune's controls show too.
+- The module `values` with the brand's values for components of your own, and colours
+  for charts.
+- The theme depends only on Rune. `THIRD_PARTY_NOTICES.md` says what an application
+  has to ship with it.
+
+The complete list of changes is under 0.1.0-rc.2 and 0.1.0-rc.1.
+
 ## [0.1.0-rc.2] - 2026-12-29
 
 Second release candidate, for testing what is to become v0.1.0. The theme now
@@ -120,6 +151,7 @@ preferences are still missing.
   promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
-[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.1.0-rc.2...main
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.1.0...main
+[0.1.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0
 [0.1.0-rc.2]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.2
 [0.1.0-rc.1]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.1

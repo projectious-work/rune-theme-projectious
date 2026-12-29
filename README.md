@@ -11,7 +11,7 @@
 colours, fonts, icons, control heights, shadows, motion, corner radii and focus ring in
 three appearances, and an application can change the appearance while it runs.
 The colours of code panels are still Rune's own. The latest
-version is `v0.1.0-rc.2`. The [roadmap](roadmap.yaml) lists what comes next.
+version is `v0.1.0`. The [roadmap](roadmap.yaml) lists what comes next.
 
 ## Use it
 

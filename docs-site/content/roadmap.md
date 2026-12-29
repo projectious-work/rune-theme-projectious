@@ -4,7 +4,7 @@ description: Planned work, in order. Nothing here is a delivery date.
 ---
 
 The theme works and is not complete. The latest version
-is `v0.1.0-rc.2`.
+is `v0.1.0`.
 
 {{% roadmap %}}
 
