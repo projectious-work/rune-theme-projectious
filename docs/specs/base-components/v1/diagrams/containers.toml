@@ -1,0 +1,80 @@
+[[node]]
+id = "snapshot"
+name = "Brand files"
+type = "brand/"
+text = "copies with hashes"
+column = 0
+row = 0
+source = "BCO-010"
+
+[[node]]
+id = "generator"
+name = "Generator"
+type = "xtask/"
+text = "also reads code colours"
+column = 1
+row = 0
+source = "BCO-010"
+
+[[node]]
+id = "values"
+name = "Generated values"
+type = "src/brand.rs"
+column = 2
+row = 0
+source = "BCO-010"
+
+[[node]]
+id = "app"
+name = "Application"
+column = 1
+row = 1
+role = "outside"
+source = "BCO-003"
+
+[[node]]
+id = "theme"
+name = "Theme crate"
+type = "repository root"
+column = 2
+row = 1
+role = "main"
+source = "BCO-003"
+
+[[node]]
+id = "rune"
+name = "Rune"
+column = 2
+row = 2
+role = "outside"
+source = "BCO-006"
+
+[[link]]
+from = "generator"
+to = "snapshot"
+text = "reads"
+source = "BCO-010"
+
+[[link]]
+from = "generator"
+to = "values"
+text = "writes"
+source = "BCO-010"
+
+[[link]]
+from = "theme"
+to = "values"
+text = "contains"
+source = "BCO-010"
+
+[[link]]
+from = "app"
+to = "theme"
+text = "depends on"
+source = "BCO-003"
+
+[[link]]
+from = "theme"
+to = "rune"
+text = "depends on"
+source = "BCO-006"
