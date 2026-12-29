@@ -21,6 +21,8 @@ its interface can still change before version 1.0.
   deviations; new are white text on the accent behind a swiped row, black text in a dark
   terminal, and kinds of source text that Rune does not know.
 - **Tested:** all checks on macOS (Apple silicon) and Linux x86_64. Windows is not supported.
+- **Cost of an appearance change:** median 0.55 ms, at most 1.08 ms, without a window, on a
+  cloud machine with 4 cores.
 
 ### Added
 
