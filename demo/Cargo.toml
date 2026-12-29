@@ -35,12 +35,6 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 debug = false
 
-# Rune's paint code compares its records in debug builds and stops when a page changes at an unlucky moment ("clean
-# span own mismatch", Rune 6e57ad7). Released applications do not run this comparison, so the demo leaves it out too.
-# Try without this at the next Rune update: the test `switching_stories_keeps_running` shows the case.
-[profile.dev.package.rune-runtime-paint]
-debug-assertions = false
-
 # Fast code without the long link-time optimisation: the first build is long enough.
 [profile.release]
 debug = false

@@ -7,8 +7,8 @@ mod select;
 
 pub(super) use hooks::text_input_hooks;
 pub(super) use select::{
-    number_field_scrub, select_disabled, select_grouped, select_invalid, select_playground, select_states,
-    select_step_closed, select_with_field,
+    number_field_scrub, select_disabled, select_grouped, select_invalid, select_playground,
+    select_states, select_step_closed, select_with_field,
 };
 
 // TextInput, Textarea, Field
@@ -33,7 +33,11 @@ pub(super) fn text_input_copy(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
 }
 
 pub(super) fn text_input_controlled(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let value: &str = if s.edits[1].text.is_empty() && !s.is("typed") { "Controlled value" } else { &s.edits[1].text };
+    let value: &str = if s.edits[1].text.is_empty() && !s.is("typed") {
+        "Controlled value"
+    } else {
+        &s.edits[1].text
+    };
     col()
         .gap(12.0)
         .child(TextInput::new(&edit(value)).placeholder("Type here…").build(k))
@@ -72,10 +76,10 @@ pub(super) fn text_input_with_field(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// keyboard navigation (arrows, Shift+arrows, Home/End, word steps), pointer selection, and Copy,
 /// while refusing edits, Cut, Paste, Undo/Redo, and IME.
 pub(super) fn text_input_read_only(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let status = s.pick.get("ro-status").map_or(
-        "Arrows, Shift+arrows, Home/End, Cmd/Ctrl+A and Cmd/Ctrl+C work; typing, Cut and Paste are blocked.",
-        String::as_str,
-    );
+    let status = s
+        .pick
+        .get("ro-status")
+        .map_or("Arrows, Shift+arrows, Home/End, Cmd/Ctrl+A and Cmd/Ctrl+C work; typing, Cut and Paste are blocked.", String::as_str);
     let report = |name: &'static str, idx: usize| {
         move |s: &mut G, _: &mut Tx| {
             let e = &s.read_only_edits[idx];
@@ -286,8 +290,10 @@ pub(super) fn textarea_code_keys(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let line_home_end = !s.is("code-keys-native");
     let edit = &s.edits[11];
     let mode = if line_home_end { "line_home_end(true)" } else { "line_home_end(false) (native macOS)" };
-    let status =
-        format!("Mode: {mode} · Caret: {}..{} · Shift+Insert pastes on Linux/Windows.", edit.anchor, edit.focus);
+    let status = format!(
+        "Mode: {mode} · Caret: {}..{} · Shift+Insert pastes on Linux/Windows.",
+        edit.anchor, edit.focus
+    );
     grid(12.0, 340.0)
         .child(
             Checkbox::new(line_home_end)
@@ -302,9 +308,7 @@ pub(super) fn textarea_code_keys(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .control(
                     TextArea::new(edit)
                         .label("Code editor")
-                        .description(
-                            "Home and End jump to visual line edges when enabled; Cmd+Home/End jump to document ends",
-                        )
+                        .description("Home and End jump to visual line edges when enabled; Cmd+Home/End jump to document ends")
                         .width(None)
                         .rows(4)
                         .line_home_end(line_home_end)
@@ -323,8 +327,10 @@ pub(super) fn textarea_focus_caret(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let reveal = !s.is("focus-caret-off");
     let edit = &s.focus_caret_edit;
     let mode = if reveal { "reveal_caret_on_focus(true)" } else { "reveal_caret_on_focus(false) (default)" };
-    let status =
-        format!("Mode: {mode} · Caret byte: {} · Press Tab from the buttons or click Focus editor.", edit.focus);
+    let status = format!(
+        "Mode: {mode} · Caret byte: {} · Press Tab from the buttons or click Focus editor.",
+        edit.focus
+    );
     grid(12.0, 360.0)
         .child(
             Checkbox::new(reveal)

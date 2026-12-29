@@ -17,13 +17,7 @@ pub(crate) fn list_delegated_a11y(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let rows = ITEMS.iter().map(|&(id, name, disabled)| {
         let active = selected == id;
         let fill = if active { k.c.layer_02 } else { rune::Color::TRANSPARENT };
-        let fg = if disabled {
-            k.c.text_faint
-        } else if active {
-            k.c.text_strong
-        } else {
-            k.c.text_base
-        };
+        let fg = if disabled { k.c.text_faint } else if active { k.c.text_strong } else { k.c.text_base };
         row()
             .key(id)
             .role("option")
@@ -41,14 +35,7 @@ pub(crate) fn list_delegated_a11y(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     col()
         .w(280.0)
         .gap(8.0)
-        .child(
-            text("Workspace files")
-                .key("list-heading")
-                .role("heading")
-                .level(3)
-                .font(k.ty.ui_medium)
-                .color(k.c.text_strong),
-        )
+        .child(text("Workspace files").key("list-heading").role("heading").level(3).font(k.ty.ui_medium).color(k.c.text_strong))
         .child(
             col()
                 .key("delegated-list")
@@ -71,8 +58,7 @@ pub(crate) fn list_delegated_a11y(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 })
                 .on_key(|s: &mut G, ev, _| {
                     let enabled: Vec<&str> = ITEMS.iter().filter(|(_, _, d)| !d).map(|(id, _, _)| *id).collect();
-                    let cur =
-                        enabled.iter().position(|id| *id == s.picked("delegated-a11y", "opt-readme")).unwrap_or(0);
+                    let cur = enabled.iter().position(|id| *id == s.picked("delegated-a11y", "opt-readme")).unwrap_or(0);
                     let next = match ev.key {
                         rune::Key::Down => (cur + 1).min(enabled.len() - 1),
                         rune::Key::Up => cur.saturating_sub(1),
@@ -107,20 +93,15 @@ pub(crate) fn list_delegated_a11y(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// `El::has_popup`, `El::controls`, `El::owns`, `El::multiselectable`, and `El::required`.
 pub(crate) fn a11y_aria_properties(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     const TABS: [(&str, &str, &str); 3] = [
-        (
-            "tab-overview",
-            "Overview",
-            "aria_disabled keeps a pending button in the Tab order while reading as disabled.",
-        ),
+        ("tab-overview", "Overview", "aria_disabled keeps a pending button in the Tab order while reading as disabled."),
         ("tab-relations", "Relations", "controls and owns resolve nearest scope first, falling back to root overlays."),
-        (
-            "tab-lists",
-            "Lists",
-            "multiselectable, required, has_popup and orientation reach native accessibility and web.",
-        ),
+        ("tab-lists", "Lists", "multiselectable, required, has_popup and orientation reach native accessibility and web."),
     ];
-    const FRUITS: [(&str, &str); 3] =
-        [("fruit-apple", "Apple"), ("fruit-banana", "Banana"), ("fruit-cherry", "Cherry")];
+    const FRUITS: [(&str, &str); 3] = [
+        ("fruit-apple", "Apple"),
+        ("fruit-banana", "Banana"),
+        ("fruit-cherry", "Cherry"),
+    ];
     let pending = !s.is("aria-ready");
     let active_tab = s.picked("aria-tab", "tab-overview");
     let panel_copy = TABS.iter().find(|(id, _, _)| *id == active_tab).map_or(TABS[0].2, |(_, _, body)| *body);
@@ -144,11 +125,11 @@ pub(crate) fn a11y_aria_properties(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .border(1.0, k.c.border_weak)
         .focusable(true)
         .aria_disabled(pending)
-        .child(text(if pending { "Saving…" } else { "Save" }).font(k.ty.ui_medium).color(if pending {
-            k.c.text_muted
-        } else {
-            k.c.text_strong
-        }));
+        .child(
+            text(if pending { "Saving…" } else { "Save" })
+                .font(k.ty.ui_medium)
+                .color(if pending { k.c.text_muted } else { k.c.text_strong }),
+        );
     if !pending {
         pending_btn = pending_btn.on_press(|s: &mut G| s.flip("aria-ready"));
     }
@@ -166,54 +147,31 @@ pub(crate) fn a11y_aria_properties(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             .focusable(true)
             .focus_selected(selected)
             .controls("aria-tabpanel")
-            .on_press(move |s: &mut G| {
-                s.pick.insert("aria-tab".into(), id.into());
-            })
+            .on_press(move |s: &mut G| { s.pick.insert("aria-tab".into(), id.into()); })
             .child(text(label).font(k.ty.ui_compact).color(if selected { k.c.text_strong } else { k.c.text_weak }))
     });
 
     let mut combo = rune::text_input(&s.aria_combo_edit, k.ty.ui_compact)
-        .single_line()
-        .key("aria-combo")
-        .role("combobox")
-        .label("Fruit filter")
-        .placeholder("Filter fruit…", k.c.text_faint)
-        .color(k.c.text_base)
-        .caret(k.c.text_base, k.selection())
-        .grow(1.0)
-        .h(32.0)
-        .px(10.0)
-        .radius(k.radius.sm)
-        .fill(k.c.bg_base)
-        .border(1.0, k.c.border_weak)
-        .expanded(popup_open)
-        .has_popup(rune::HasPopup::Listbox)
-        .controls("aria-popup-list")
+        .single_line().key("aria-combo").role("combobox").label("Fruit filter")
+        .placeholder("Filter fruit…", k.c.text_faint).color(k.c.text_base).caret(k.c.text_base, k.selection())
+        .grow(1.0).h(32.0).px(10.0).radius(k.radius.sm).fill(k.c.bg_base).border(1.0, k.c.border_weak)
+        .expanded(popup_open).has_popup(rune::HasPopup::Listbox).controls("aria-popup-list")
         .on_edit(|s: &mut G| &mut s.aria_combo_edit);
-    if let Some(mode) = ac {
-        combo = combo.auto_complete(mode);
-    }
+    if let Some(mode) = ac { combo = combo.auto_complete(mode); }
     let mode_btns = ["list", "inline", "both", "none"].into_iter().map(|m| {
-        Button::new(m)
-            .variant(if ac_mode == m { ButtonVariant::Neutral } else { ButtonVariant::Ghost })
-            .on_press(move |s: &mut G| {
-                s.pick.insert("aria-ac".into(), m.into());
-            })
-            .build(k)
-            .key(format!("aria-ac-{m}"))
+        Button::new(m).variant(if ac_mode == m { ButtonVariant::Neutral } else { ButtonVariant::Ghost })
+            .on_press(move |s: &mut G| { s.pick.insert("aria-ac".into(), m.into()); })
+            .build(k).key(format!("aria-ac-{m}"))
     });
 
     let mut root = col()
         .w(360.0)
         .gap(12.0)
         .child(
-            col()
-                .gap(6.0)
+            col().gap(6.0)
                 .child(text("Pending vs disabled buttons").font(k.ty.small_medium).color(k.c.text_weak))
                 .child(
-                    row()
-                        .gap(8.0)
-                        .center_y()
+                    row().gap(8.0).center_y()
                         .child(pending_btn)
                         .child(
                             Button::new(if pending { "Finish save" } else { "Start save" })
@@ -222,12 +180,16 @@ pub(crate) fn a11y_aria_properties(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                                 .build(k)
                                 .key("aria-toggle-pending"),
                         )
-                        .child(Button::new("Disabled").disabled(true).build(k).key("aria-hard-disabled")),
+                        .child(
+                            Button::new("Disabled")
+                                .disabled(true)
+                                .build(k)
+                                .key("aria-hard-disabled"),
+                        ),
                 ),
         )
         .child(
-            col()
-                .gap(6.0)
+            col().gap(6.0)
                 .child(
                     row()
                         .key("aria-tablist")
@@ -256,8 +218,7 @@ pub(crate) fn a11y_aria_properties(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 ),
         )
         .child(
-            col()
-                .gap(6.0)
+            col().gap(6.0)
                 .child(row().gap(6.0).center_y().child(combo))
                 .child(row().gap(4.0).center_y().children(mode_btns)),
         )
@@ -284,11 +245,7 @@ pub(crate) fn a11y_aria_properties(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                         .has_popup(rune::HasPopup::Listbox)
                         .controls("aria-popup-list")
                         .on_press(|s: &mut G| s.flip("aria-popup-closed"))
-                        .child(
-                            text(if popup_open { "Hide fruit list" } else { "Show fruit list" })
-                                .font(k.ty.ui_compact)
-                                .color(k.c.text_base),
-                        ),
+                        .child(text(if popup_open { "Hide fruit list" } else { "Show fruit list" }).font(k.ty.ui_compact).color(k.c.text_base)),
                 ),
         );
 
@@ -314,11 +271,7 @@ pub(crate) fn a11y_aria_properties(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                     }
                     s.flip(id);
                 })
-                .child(
-                    text(if selected { format!("✓ {label}") } else { label.to_owned() })
-                        .font(k.ty.ui_compact)
-                        .color(k.c.text_base),
-                )
+                .child(text(if selected { format!("✓ {label}") } else { label.to_owned() }).font(k.ty.ui_compact).color(k.c.text_base))
         });
         root = root.child(
             col()

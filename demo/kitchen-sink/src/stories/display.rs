@@ -112,10 +112,7 @@ pub(super) fn accordion_multiple(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// The web story passes `value="first"` without `multiple` or `collapsible` and renders closed.
 pub(super) fn accordion_single(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     Accordion::new()
-        .item(AccordionItem::new("First").expanded(false).child(accordion_content(
-            k,
-            "This section holds the text that belongs to its header. It opens and closes without leaving the page.",
-        )))
+        .item(AccordionItem::new("First").expanded(false).child(accordion_content(k, "This section holds the text that belongs to its header. It opens and closes without leaving the page.")))
         .build(k)
 }
 
@@ -344,11 +341,7 @@ pub(super) fn segmented_rich(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             col()
                 .gap(6.0)
                 .items_start()
-                .child(
-                    text("Icons, trailing badge & status dot, shortcut tooltips")
-                        .font(k.ty.small_medium)
-                        .color(k.c.text_weak),
-                )
+                .child(text("Icons, trailing badge & status dot, shortcut tooltips").font(k.ty.small_medium).color(k.c.text_weak))
                 .child(
                     SegmentedControl::new(&["Comments", "Checks", "Sound", "Versions"], Some(view))
                         .label("Inspector view")
@@ -376,11 +369,7 @@ pub(super) fn segmented_rich(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             col()
                 .gap(6.0)
                 .items_start()
-                .child(
-                    text("Icon-only segments (tooltip names each segment)")
-                        .font(k.ty.small_medium)
-                        .color(k.c.text_weak),
-                )
+                .child(text("Icon-only segments (tooltip names each segment)").font(k.ty.small_medium).color(k.c.text_weak))
                 .child(
                     SegmentedControl::new(&["", "", ""], Some(icon_view))
                         .label("Layout mode")
@@ -441,13 +430,10 @@ pub(super) fn segmented_rich(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// "Copy password" → "Copied, clears in 0:30" → "… 0:29", and the countdown "0:30" → "0:29" → ….
 pub(super) fn rolling_text_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let step: u32 = s.picked("roll", "0").parse().unwrap_or(0);
-    let label =
-        if step == 0 { "Copy password".to_owned() } else { format!("Copied, clears in 0:{:02}", 31 - step.min(31)) };
+    let label = if step == 0 { "Copy password".to_owned() } else { format!("Copied, clears in 0:{:02}", 31 - step.min(31)) };
     let count = format!("0:{:02}", 30 - step.min(30));
     let big = TextStyle::new(28.0, 600.0);
-    let line = |name: &str, e: El| {
-        row().gap(12.0).center_y().child(text(name).font(k.ty.small).color(k.c.text_faint).w(56.0)).child(e)
-    };
+    let line = |name: &str, e: El| row().gap(12.0).center_y().child(text(name).font(k.ty.small).color(k.c.text_faint).w(56.0)).child(e);
     col()
         .gap(14.0)
         .child(
@@ -462,21 +448,12 @@ pub(super) fn rolling_text_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                         .build(k)
                         .key("roll"),
                 )
-                .child(
-                    Button::new(label.clone())
-                        .rolling("roll-button")
-                        .on_press(pressed("The rolling button"))
-                        .build(k)
-                        .key("rolling-button"),
-                )
+                .child(Button::new(label.clone()).rolling("roll-button").on_press(pressed("The rolling button")).build(k).key("rolling-button"))
                 .child(Button::new("Cancel").on_press(pressed("Cancel")).build(k).key("cancel")),
         )
         .child(line("Sans", RollingText::new("roll-sans", label.clone()).font(k.ty.body).build(k)))
         .child(line("Mono", RollingText::new("roll-mono", label.clone()).font(k.ty.mono).build(k)))
-        .child(line(
-            "Centred",
-            row().w(260.0).center().child(RollingText::new("roll-centre", label).font(k.ty.body).build(k)),
-        ))
+        .child(line("Centred", row().w(260.0).center().child(RollingText::new("roll-centre", label).font(k.ty.body).build(k))))
         .child(line("Count", RollingText::new("count-sans", count.clone()).font(big).from(Edge::Top).build(k)))
         .child(line("", RollingText::new("count-mono", count).font(big.mono()).from(Edge::Top).build(k)))
 }
@@ -484,21 +461,9 @@ pub(super) fn rolling_text_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// `ScrollBarStyle::scroll_view`: the `@opencode/ui` ScrollView thumb, hidden at rest and shown while
 /// the pointer is over the list or it scrolls.
 pub(super) fn scroll_view_thumb(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let rows = (1..=24).map(|i| {
-        row()
-            .key(format!("row{i}"))
-            .h(28.0)
-            .px(12.0)
-            .center_y()
-            .child(text(format!("Row {i}")).font(k.ty.ui_compact).color(k.c.text_base))
-    });
-    col()
-        .key("list")
-        .w(240.0)
-        .h(180.0)
-        .radius(k.radius.md)
-        .fill(k.c.bg_base)
-        .border(1.0, k.c.border_weak)
+    let rows = (1..=24).map(|i| row().key(format!("row{i}")).h(28.0).px(12.0).center_y()
+        .child(text(format!("Row {i}")).font(k.ty.ui_compact).color(k.c.text_base)));
+    col().key("list").w(240.0).h(180.0).radius(k.radius.md).fill(k.c.bg_base).border(1.0, k.c.border_weak)
         .scroll(rune::ScrollSpec { stick_bottom: false })
         .child(col().children(rows))
         .scroll_bar_styled(ScrollBarStyle::scroll_view(k))

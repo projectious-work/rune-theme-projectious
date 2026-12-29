@@ -13,11 +13,9 @@ pub(crate) fn scroll_bar_basic(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// A feed whose button lengthens or shortens what follows its rows, so its thumb glides to each
 /// new length.
 pub(crate) fn scroll_bar_grow(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    col().gap(8.0).child(Button::new("Change rows").on_press(flip("more")).build(k).key("more")).child(scroll_feed(
-        k,
-        12,
-        Some(if s.is("more") { 600.0 } else { 0.0 }),
-    ))
+    col().gap(8.0)
+        .child(Button::new("Change rows").on_press(flip("more")).build(k).key("more"))
+        .child(scroll_feed(k, 12, Some(if s.is("more") { 600.0 } else { 0.0 })))
 }
 
 /// An always-visible thin scroll bar with custom `track_inset`, `min_thumb`, and `track` /
@@ -55,7 +53,13 @@ pub(crate) fn scroll_bar_xy(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                     .single_line()
             }))
     }));
-    let viewport = col().key("xy-feed").w_full().grow(1.0).min_h(0.0).scroll_xy().child(grid);
+    let viewport = col()
+        .key("xy-feed")
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .scroll_xy()
+        .child(grid);
     let viewport = if always {
         let style = ScrollBarStyle::from_kit(k).always_visible();
         viewport.scroll_bars_xy_styled(style, style.horizontal())

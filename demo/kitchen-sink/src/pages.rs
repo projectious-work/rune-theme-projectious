@@ -52,294 +52,78 @@ pub static GROUPS: [Group; 8] = [
         title: "Examples",
         pages: &[
             page("page-form", "Form", "Every standard form control together, with validation.", &t::FORMS, &["form--"]),
-            page(
-                "page-settings",
-                "Settings",
-                "Switches, selects and sliders on a settings page.",
-                &t::SETTINGS,
-                &["settings--"],
-            ),
-            page(
-                "page-dashboard",
-                "Dashboard",
-                "Figures, charts, a table and a list of activity.",
-                &t::LAYOUT_DASHBOARD,
-                &["dashboard--"],
-            ),
-            page(
-                "page-article",
-                "Article",
-                "Headings, running text, lists, quotes, code and tables.",
-                &t::ARTICLE,
-                &["article--"],
-            ),
+            page("page-settings", "Settings", "Switches, selects and sliders on a settings page.", &t::SETTINGS, &["settings--"]),
+            page("page-dashboard", "Dashboard", "Figures, charts, a table and a list of activity.", &t::LAYOUT_DASHBOARD, &["dashboard--"]),
+            page("page-article", "Article", "Headings, running text, lists, quotes, code and tables.", &t::ARTICLE, &["article--"]),
         ],
     },
     Group {
         title: "Foundations",
         pages: &[
-            page(
-                "page-brand",
-                "Brand",
-                "Colours, type, radii and shadows of projectious.work.",
-                &t::PALETTE,
-                &["brand--"],
-            ),
-            page(
-                "page-icons",
-                "Icons",
-                "Tabler icons, and the sample icons of Rune's own gallery.",
-                &t::STAR,
-                &["icons--", "icon--", "file-icon--", "tree-icon--"],
-            ),
+            page("page-brand", "Brand", "Colours, type, radii and shadows of projectious.work.", &t::PALETTE, &["brand--"]),
+            page("page-icons", "Icons", "Tabler icons, and the sample icons of Rune's own gallery.", &t::STAR, &["icons--", "icon--", "file-icon--", "tree-icon--"]),
             page("page-svg", "SVG", "Drawings that stay sharp at every size.", &t::SVG, &["svg--"]),
             page("page-images", "Images", "How Rune decodes and scales pictures.", &t::PHOTO, &["image--"]),
-            page(
-                "page-motion",
-                "Motion",
-                "Movement that explains a change.",
-                &t::ROCKET,
-                &["motion-", "rolling-text--"],
-            ),
-            page(
-                "page-metrics",
-                "Control sizes",
-                "The measures that a theme gives to controls.",
-                &t::RULER_2,
-                &["metrics--"],
-            ),
+            page("page-motion", "Motion", "Movement that explains a change.", &t::ROCKET, &["motion-", "rolling-text--"]),
+            page("page-metrics", "Control sizes", "The measures that a theme gives to controls.", &t::RULER_2, &["metrics--"]),
         ],
     },
     Group {
         title: "Actions",
         pages: &[
             page("page-buttons", "Buttons", "Start an action.", &t::HAND_CLICK, &["button--"]),
-            page("page-links", "Links", "Lead to another place.", &t::LINK, &["link--"]),
-            page(
-                "page-icon-buttons",
-                "Icon buttons",
-                "Compact actions with an icon and a spoken name.",
-                &t::PLUS,
-                &["icon-button--", "copy-button--"],
-            ),
+            page("page-icon-buttons", "Icon buttons", "Compact actions with an icon and a spoken name.", &t::PLUS, &["icon-button--", "copy-button--"]),
         ],
     },
     Group {
         title: "Inputs",
         pages: &[
-            page(
-                "page-text-fields",
-                "Text fields",
-                "One line of text, with label, help and error.",
-                &t::CURSOR_TEXT,
-                &["text-input--", "text-field--", "field--"],
-            ),
-            page(
-                "page-text-areas",
-                "Text areas",
-                "Several lines of text.",
-                &t::FILE_TEXT,
-                &["textarea--", "text-area--"],
-            ),
-            page(
-                "page-choices",
-                "Checkboxes and radios",
-                "Pick one or several of a few options.",
-                &t::CHECKS,
-                &["checkbox--", "radio--"],
-            ),
+            page("page-text-fields", "Text fields", "One line of text, with label, help and error.", &t::CURSOR_TEXT, &["text-input--", "field--"]),
+            page("page-text-areas", "Text areas", "Several lines of text.", &t::FILE_TEXT, &["textarea--"]),
+            page("page-choices", "Checkboxes and radios", "Pick one or several of a few options.", &t::CHECKS, &["checkbox--", "radio--"]),
             page("page-switches", "Switches", "Turn a setting on or off at once.", &t::TOGGLE_LEFT, &["switch--"]),
-            page(
-                "page-selects",
-                "Selects",
-                "Pick from a longer list, also by typing.",
-                &t::LIST_CHECK,
-                &["select--", "combobox--", "popup-list--"],
-            ),
-            page(
-                "page-numbers",
-                "Sliders and numbers",
-                "Set a value or a range.",
-                &t::ADJUSTMENTS,
-                &["slider--", "range-slider--", "number-field--", "number-pad--"],
-            ),
-            page(
-                "page-dates",
-                "Dates",
-                "Fields and a calendar for days and times.",
-                &t::CALENDAR,
-                &["date-picker--", "time-field--", "wheel-picker--"],
-            ),
-            page(
-                "page-colours",
-                "Colours",
-                "Choose a colour from a palette or by its exact values.",
-                &t::PALETTE,
-                &["colour-choice--", "color-picker--"],
-            ),
+            page("page-selects", "Selects", "Pick from a longer list, also by typing.", &t::LIST_CHECK, &["select--", "combobox--", "popup-list--"]),
+            page("page-numbers", "Sliders and numbers", "Set a value or a range.", &t::ADJUSTMENTS, &["slider--", "range-slider--", "number-field--", "number-pad--"]),
+            page("page-dates", "Dates", "Fields and a calendar for days and times.", &t::CALENDAR, &["date-picker--"]),
+            page("page-colours", "Colours", "Choose a colour from a palette or by its exact values.", &t::PALETTE, &["colour-choice--", "color-picker--"]),
         ],
     },
     Group {
         title: "Navigation",
         pages: &[
-            page(
-                "page-tabs",
-                "Tabs and segments",
-                "Switch between views of the same place.",
-                &t::APP_WINDOW,
-                &["tab-strip--", "segmented-control--"],
-            ),
-            page(
-                "page-menus",
-                "Menus",
-                "Commands in a list that opens on demand.",
-                &t::MENU_2,
-                &["menu--", "menubar--"],
-            ),
-            page(
-                "page-trees",
-                "Sidebars and trees",
-                "Move through nested or sortable entries.",
-                &t::LAYOUT_SIDEBAR,
-                &["sidebar--", "tree--"],
-            ),
-            page(
-                "page-scrolling",
-                "Panes and scrolling",
-                "Split a window and scroll its parts.",
-                &t::GRIP_VERTICAL,
-                &[
-                    "split-view--",
-                    "split-pane--",
-                    "dock--",
-                    "master-detail--",
-                    "scroll-bar--",
-                    "scroll-overflow--",
-                    "scroll-view--",
-                ],
-            ),
-            page(
-                "page-windows",
-                "Window parts",
-                "Bars at the top of a window, and pages on top of each other.",
-                &t::APP_WINDOW,
-                &["window-titlebar--", "toolbar--", "navigation-stack--"],
-            ),
+            page("page-tabs", "Tabs and segments", "Switch between views of the same place.", &t::APP_WINDOW, &["tab-strip--", "segmented-control--"]),
+            page("page-menus", "Menus", "Commands in a list that opens on demand.", &t::MENU_2, &["menu--", "menubar--"]),
+            page("page-trees", "Sidebars and trees", "Move through nested or sortable entries.", &t::LAYOUT_SIDEBAR, &["sidebar--", "tree--"]),
+            page("page-scrolling", "Panes and scrolling", "Split a window and scroll its parts.", &t::GRIP_VERTICAL, &["split-view--", "scroll-bar--", "scroll-view--"]),
         ],
     },
     Group {
         title: "Feedback",
         pages: &[
-            page(
-                "page-messages",
-                "Messages",
-                "Tell people what happened and what to do next.",
-                &t::MESSAGE,
-                &["callout--", "toast--"],
-            ),
-            page(
-                "page-progress",
-                "Progress",
-                "Show that work goes on, and how far it is.",
-                &t::REFRESH,
-                &["progress--", "spinner--", "progress-circle--", "loader--", "skeleton--"],
-            ),
-            page(
-                "page-badges",
-                "Badges and keys",
-                "Short labels, states and keyboard shortcuts.",
-                &t::TAG,
-                &["badge--", "keybind--"],
-            ),
-            page(
-                "page-dialogs",
-                "Dialogs",
-                "Ask for a decision before work continues.",
-                &t::ALERT_CIRCLE,
-                &["dialog--", "drawer--", "sheet--"],
-            ),
-            page(
-                "page-popovers",
-                "Popovers and tooltips",
-                "Help and options next to the element they belong to.",
-                &t::HELP_CIRCLE,
-                &["popover--", "hover-card--", "tooltip--", "overlays--"],
-            ),
+            page("page-messages", "Messages", "Tell people what happened and what to do next.", &t::MESSAGE, &["callout--", "toast--"]),
+            page("page-progress", "Progress", "Show that work goes on, and how far it is.", &t::REFRESH, &["progress--", "spinner--", "loader--", "skeleton--"]),
+            page("page-badges", "Badges and keys", "Short labels, states and keyboard shortcuts.", &t::TAG, &["badge--", "keybind--"]),
+            page("page-dialogs", "Dialogs", "Ask for a decision before work continues.", &t::ALERT_CIRCLE, &["dialog--"]),
+            page("page-popovers", "Popovers and tooltips", "Help and options next to the element they belong to.", &t::HELP_CIRCLE, &["popover--", "hover-card--", "tooltip--", "overlays--"]),
         ],
     },
     Group {
         title: "Data and content",
         pages: &[
-            page(
-                "page-tables",
-                "Tables",
-                "Compare many entries: sort, select, resize.",
-                &t::TABLE,
-                &["table--", "editable-grid--"],
-            ),
+            page("page-tables", "Tables", "Compare many entries: sort, select, resize.", &t::TABLE, &["table--"]),
             page("page-charts", "Charts", "Bars and lines.", &t::CHART_BAR, &["chart--"]),
-            page(
-                "page-lists",
-                "Lists",
-                "Entries below each other, with search and actions.",
-                &t::LIST,
-                &["list--", "list-row--", "description-list--", "sortable-list--", "swipe-row--"],
-            ),
-            page(
-                "page-cards",
-                "Cards and sections",
-                "Group content, or fold it away.",
-                &t::STACK_2,
-                &["card--", "accordion--", "collapsible--", "divider--"],
-            ),
-            page(
-                "page-markdown",
-                "Markdown",
-                "Formatted text from Markdown, also while it arrives.",
-                &t::TYPOGRAPHY,
-                &["markdown--", "note--", "math--"],
-            ),
-            page(
-                "page-diagrams",
-                "Diagrams",
-                "Mermaid diagrams, drawn by Rune.",
-                &t::GIT_BRANCH,
-                &["markdown--mermaid", "markdown--diagrams", "mermaid--"],
-            ),
-            page(
-                "page-code",
-                "Code and differences",
-                "Source text, terminal output and comparisons.",
-                &t::CODE,
-                &["code-view--", "code-editor--", "log-view--", "diff-view--", "diff--", "find-bar--"],
-            ),
-            page(
-                "page-media",
-                "Pictures and video",
-                "Zoom into a picture, compare two and mark them.",
-                &t::VIDEO,
-                &["image-zoom--", "media-viewer--"],
-            ),
-            page(
-                "page-canvas",
-                "Canvases",
-                "Large surfaces to move over: drawings, graphs and timelines.",
-                &t::BRUSH,
-                &["canvas--", "node-graph--", "timeline--"],
-            ),
+            page("page-lists", "Lists", "Entries below each other, with search and actions.", &t::LIST, &["list--", "list-row--", "description-list--"]),
+            page("page-cards", "Cards and sections", "Group content, or fold it away.", &t::STACK_2, &["card--", "accordion--", "collapsible--"]),
+            page("page-markdown", "Markdown", "Formatted text from Markdown, also while it arrives.", &t::TYPOGRAPHY, &["markdown--"]),
+            page("page-diagrams", "Diagrams", "Mermaid diagrams, drawn by Rune.", &t::GIT_BRANCH, &["markdown--mermaid", "markdown--diagrams"]),
+            page("page-code", "Code and differences", "Source text, terminal output and comparisons.", &t::CODE, &["code-view--", "diff--", "find-bar--"]),
         ],
     },
     Group {
         title: "Text and keyboard",
         pages: &[
             page("page-text", "Text", "Select, shorten and move through text.", &t::TYPOGRAPHY, &["text--"]),
-            page(
-                "page-keyboard",
-                "Keyboard and screen readers",
-                "Focus, key previews and spoken names.",
-                &t::KEYBOARD,
-                &["focus--", "a11y--", "shortcut-recorder--"],
-            ),
+            page("page-keyboard", "Keyboard and screen readers", "Focus, key previews and spoken names.", &t::KEYBOARD, &["focus--", "a11y--"]),
         ],
     },
 ];
@@ -353,15 +137,9 @@ fn stripped(id: &str) -> &str {
     ["ui-", "projectious-", "rune-", "components-"].iter().find_map(|prefix| id.strip_prefix(prefix)).unwrap_or(id)
 }
 
-/// The family whose states an example shows: `button` for `states--button`.
-pub fn states_of(id: &str) -> Option<&str> {
-    id.strip_prefix("states--")
-}
-
 /// The page with this id, or the one that a story belongs to.
 pub fn page_of(id: &str) -> Option<&'static Page> {
-    let states = states_of(id).map(|family| format!("{family}--"));
-    let name = states.as_deref().unwrap_or_else(|| stripped(id));
+    let name = stripped(id);
     all()
         .flat_map(|page| page.stories.iter().map(move |start| (page, *start)))
         .filter(|(page, start)| page.id == id || name.starts_with(start))
@@ -377,18 +155,17 @@ pub fn group_of(page: &Page) -> Option<&'static Group> {
 /// A readable name for an example: "Button: all states" for `ui-button--all-states`. The family is left out where
 /// the page has only one.
 pub fn label(id: &str) -> String {
-    let name = states_of(id).map_or_else(|| stripped(id).to_owned(), |family| format!("{family}--every state"));
+    let name = stripped(id);
     let words = |part: &str| part.replace('-', " ");
     let upper_first = |text: String| {
         let mut chars = text.chars();
         chars.next().map_or_else(String::new, |first| first.to_uppercase().chain(chars).collect())
     };
     let Some((family, example)) = name.split_once("--") else {
-        return upper_first(words(&name));
+        return upper_first(words(name));
     };
     let families = page_of(id).map_or(1, |page| {
-        let mut families: Vec<_> =
-            page.stories().map(|id| states_of(id).or_else(|| stripped(id).split("--").next())).collect();
+        let mut families: Vec<_> = page.stories().map(|id| stripped(id).split("--").next()).collect();
         families.dedup();
         families.len()
     });

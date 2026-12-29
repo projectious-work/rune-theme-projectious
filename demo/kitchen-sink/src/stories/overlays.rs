@@ -5,8 +5,8 @@ use super::*;
 mod menus;
 
 pub(super) use menus::{
-    menu_appearances, menu_basic, menu_checkbox, menu_radio, menu_rich, menu_submenu, menu_submenu_options,
-    popup_list_rich_inline,
+    menu_appearances, menu_basic, menu_checkbox, menu_radio, menu_rich, menu_submenu,
+    menu_submenu_options, popup_list_rich_inline,
 };
 
 fn trigger_text(k: &Kit, s: &str) -> El {
@@ -60,9 +60,7 @@ pub(super) fn popover_bounded(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
                 .gap(4.0)
                 .child(text("Row details").font(k.ty.ui_medium).color(k.c.text_strong))
                 .child(text("Authored: Right / Start").font(k.ty.small).color(k.c.text_weak))
-                .child(
-                    text(placement_label.clone()).key("bounded-placement").font(k.ty.small_medium).color(k.c.text_base),
-                ),
+                .child(text(placement_label.clone()).key("bounded-placement").font(k.ty.small_medium).color(k.c.text_base)),
             k.radius.md,
         )
         .key("bounded-card")
@@ -77,7 +75,11 @@ pub(super) fn popover_bounded(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         .on_press(toggle("popover-bounded"))
         .build(k)
         .key("bounded-trigger");
-    let trigger_row = if at_left { row().w_full().child(trigger) } else { row().w_full().justify_end().child(trigger) };
+    let trigger_row = if at_left {
+        row().w_full().child(trigger)
+    } else {
+        row().w_full().justify_end().child(trigger)
+    };
     let list_pane = col()
         .key("bounded-list-pane")
         .w(380.0)
@@ -114,12 +116,7 @@ pub(super) fn popover_bounded(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         .fill(k.c.surface_base)
         .border(1.0, k.c.border_weak)
         .child(text("Inspector drawer").font(k.ty.ui_medium).color(k.c.text_strong))
-        .child(
-            text("The anchored card stays inside the list pane and flips left instead of covering this drawer.")
-                .font(k.ty.small)
-                .color(k.c.text_weak)
-                .wrap(),
-        );
+        .child(text("The anchored card stays inside the list pane and flips left instead of covering this drawer.").font(k.ty.small).color(k.c.text_weak).wrap());
     row().gap(8.0).child(list_pane).child(drawer_pane)
 }
 
@@ -132,8 +129,11 @@ pub(super) fn popover_wheel_outside(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
     if open {
         let mut details = col().gap(4.0);
         for i in 1..=10 {
-            details =
-                details.child(text(format!("Metadata field {i}: value-{i:02}")).font(k.ty.small).color(k.c.text_weak));
+            details = details.child(
+                text(format!("Metadata field {i}: value-{i:02}"))
+                    .font(k.ty.small)
+                    .color(k.c.text_weak),
+            );
         }
         let body = col()
             .w(220.0)
@@ -189,7 +189,12 @@ pub(super) fn popover_wheel_outside(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         k,
         "wheel-outside-list-area",
         "wheel-outside-list",
-        col().key("wheel-outside-list").w_full().h(220.0).scroll(rune::ScrollSpec { stick_bottom: false }).child(rows),
+        col()
+            .key("wheel-outside-list")
+            .w_full()
+            .h(220.0)
+            .scroll(rune::ScrollSpec { stick_bottom: false })
+            .child(rows),
     )
     .w(320.0)
     .radius(k.radius.md)
@@ -244,26 +249,17 @@ fn tip_trigger(k: &Kit, id: &'static str) -> El {
 }
 
 pub(super) fn tooltip_simple(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-simple")
-        .trigger(tip_trigger(k, "tip-simple"))
-        .on_escape(|s: &mut G, _| s.open = None)
-        .open(is_open(s, "tip-simple"));
+    let t = Tooltip::new("tip-simple").trigger(tip_trigger(k, "tip-simple")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-simple"));
     tip_frame(t.text(k, "Tooltip Text").build(k, layer))
 }
 
 pub(super) fn tooltip_keybind(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-keybind")
-        .trigger(tip_trigger(k, "tip-keybind"))
-        .on_escape(|s: &mut G, _| s.open = None)
-        .open(is_open(s, "tip-keybind"));
+    let t = Tooltip::new("tip-keybind").trigger(tip_trigger(k, "tip-keybind")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-keybind"));
     tip_frame(t.text(k, "Tooltip Text").child(Keybind::new(&["⌘", "⌘"]).build(k)).build(k, layer))
 }
 
 pub(super) fn tooltip_path(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-path")
-        .trigger(tip_trigger(k, "tip-path"))
-        .on_escape(|s: &mut G, _| s.open = None)
-        .open(is_open(s, "tip-path"));
+    let t = Tooltip::new("tip-path").trigger(tip_trigger(k, "tip-path")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-path"));
     let font = t.font(k);
     let parts = row()
         .gap(3.0)
@@ -274,10 +270,7 @@ pub(super) fn tooltip_path(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
 }
 
 pub(super) fn tooltip_title_description(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let t = Tooltip::new("tip-title-description")
-        .trigger(tip_trigger(k, "tip-title-description"))
-        .on_escape(|s: &mut G, _| s.open = None)
-        .open(is_open(s, "tip-title-description"));
+    let t = Tooltip::new("tip-title-description").trigger(tip_trigger(k, "tip-title-description")).on_escape(|s: &mut G, _| s.open = None).open(is_open(s, "tip-title-description"));
     let font = t.font(k);
     tip_frame(
         t.child(text("Title").font(font).color(k.c.text_base))
@@ -346,61 +339,61 @@ pub(super) fn hover_card_basic(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
 /// HoverCard with `LeftStart`, `LeftEnd`, and `RightEnd` placements, custom gutter/width,
 /// accessible role/label, and `on_hover_tx` so moving onto the surface keeps the card open.
 pub(super) fn hover_card_placements(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
-    let card =
-        |id: &'static str, title: &'static str, placement: Placement, gutter: f32, width: f32, layer: &mut Vec<El>| {
-            let trig_flag = format!("{id}-t");
-            let surf_flag = format!("{id}-s");
-            let open = is_open(s, id) || s.is(&trig_flag) || s.is(&surf_flag);
-            let t_flag = trig_flag.clone();
-            let s_flag = surf_flag.clone();
-            let trigger = Button::new(title).variant(ButtonVariant::Outline).build(k).on_hover_change(
-                move |s: &mut G, over, _| {
-                    if over {
-                        s.on.insert(t_flag.clone());
-                        s.open = Some(id.to_owned());
-                    } else {
-                        s.on.remove(&t_flag);
-                        if !s.is(&s_flag) && s.open.as_deref() == Some(id) {
-                            s.open = None;
-                        }
+    let card = |id: &'static str, title: &'static str, placement: Placement, gutter: f32, width: f32, layer: &mut Vec<El>| {
+        let trig_flag = format!("{id}-t");
+        let surf_flag = format!("{id}-s");
+        let open = is_open(s, id) || s.is(&trig_flag) || s.is(&surf_flag);
+        let t_flag = trig_flag.clone();
+        let s_flag = surf_flag.clone();
+        let trigger = Button::new(title)
+            .variant(ButtonVariant::Outline)
+            .build(k)
+            .on_hover_change(move |s: &mut G, over, _| {
+                if over {
+                    s.on.insert(t_flag.clone());
+                    s.open = Some(id.to_owned());
+                } else {
+                    s.on.remove(&t_flag);
+                    if !s.is(&s_flag) && s.open.as_deref() == Some(id) {
+                        s.open = None;
                     }
-                },
-            );
-            let t_flag_s = trig_flag;
-            let s_flag_s = surf_flag;
-            HoverCard::new(id)
-                .trigger(trigger)
-                .placement(placement)
-                .gutter(gutter)
-                .width(width)
-                .role("dialog")
-                .label(format!("{title} preview"))
-                .open(open)
-                .on_hover_tx(move |s: &mut G, over, tx: &mut Tx| {
-                    if over {
-                        s.on.insert(s_flag_s.clone());
-                        tx.instant();
-                    } else {
-                        s.on.remove(&s_flag_s);
-                        if !s.is(&t_flag_s) && s.open.as_deref() == Some(id) {
-                            s.open = None;
-                        }
+                }
+            });
+        let t_flag_s = trig_flag;
+        let s_flag_s = surf_flag;
+        HoverCard::new(id)
+            .trigger(trigger)
+            .placement(placement)
+            .gutter(gutter)
+            .width(width)
+            .role("dialog")
+            .label(format!("{title} preview"))
+            .open(open)
+            .on_hover_tx(move |s: &mut G, over, tx: &mut Tx| {
+                if over {
+                    s.on.insert(s_flag_s.clone());
+                    tx.instant();
+                } else {
+                    s.on.remove(&s_flag_s);
+                    if !s.is(&t_flag_s) && s.open.as_deref() == Some(id) {
+                        s.open = None;
                     }
-                })
-                .child(
-                    col()
-                        .gap(6.0)
-                        .padding(4.0)
-                        .child(text(format!("{title} ({placement:?})")).font(k.ty.body_medium).color(k.c.text_strong))
-                        .child(
-                            text("Move the pointer onto this surface: on_hover_tx keeps it open.")
-                                .font(k.ty.text_small)
-                                .color(k.c.text_weak)
-                                .wrap(),
-                        ),
-                )
-                .build(k, layer)
-        };
+                }
+            })
+            .child(
+                col()
+                    .gap(6.0)
+                    .padding(4.0)
+                    .child(text(format!("{title} ({placement:?})")).font(k.ty.body_medium).color(k.c.text_strong))
+                    .child(
+                        text("Move the pointer onto this surface: on_hover_tx keeps it open.")
+                            .font(k.ty.text_small)
+                            .color(k.c.text_weak)
+                            .wrap(),
+                    ),
+            )
+            .build(k, layer)
+    };
     col()
         .w_full()
         .py(48.0)
@@ -450,11 +443,7 @@ pub(super) fn overlays_tx_callbacks(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
             tx.focus("tx-after", true);
         })
         .build(k, layer);
-    let target = Button::new("Focus target after close")
-        .on_press(super::notes::pressed("Focus target"))
-        .variant(ButtonVariant::Outline)
-        .build(k)
-        .key("tx-after");
+    let target = Button::new("Focus target after close").on_press(super::notes::pressed("Focus target")).variant(ButtonVariant::Outline).build(k).key("tx-after");
     row().gap(16.0).center_y().child(popover).child(select).child(target)
 }
 
@@ -474,9 +463,7 @@ pub(super) fn focus_keyboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(
                     Button::new("Apply (Return)")
                         .variant(ButtonVariant::Contrast)
-                        .on_press(|s: &mut G| {
-                            s.pick.insert("focus-btn".into(), "Apply (Return)".into());
-                        })
+                        .on_press(|s: &mut G| { s.pick.insert("focus-btn".into(), "Apply (Return)".into()); })
                         .build(k)
                         .key("return-btn")
                         .press_on_return(),
@@ -484,18 +471,14 @@ pub(super) fn focus_keyboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(
                     Button::new("Ordinary (Space)")
                         .variant(ButtonVariant::Outline)
-                        .on_press(|s: &mut G| {
-                            s.pick.insert("focus-btn".into(), "Ordinary (Space)".into());
-                        })
+                        .on_press(|s: &mut G| { s.pick.insert("focus-btn".into(), "Ordinary (Space)".into()); })
                         .build(k)
                         .key("ordinary-btn"),
                 )
                 .child(
                     Button::new("Default")
                         .variant(ButtonVariant::Ghost)
-                        .on_press(|s: &mut G| {
-                            s.pick.insert("focus-btn".into(), "Default".into());
-                        })
+                        .on_press(|s: &mut G| { s.pick.insert("focus-btn".into(), "Default".into()); })
                         .build(k)
                         .key("default-btn")
                         .default_button(),
@@ -503,8 +486,7 @@ pub(super) fn focus_keyboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         )
         .child(text(format!("Last button: {last_btn}")).font(k.ty.small).color(k.c.text_muted));
 
-    const ITEMS: [(&str, &str); 4] =
-        [("alpha", "Alpha"), ("alpine", "Alpine"), ("bravo", "Bravo"), ("charlie", "Charlie")];
+    const ITEMS: [(&str, &str); 4] = [("alpha", "Alpha"), ("alpine", "Alpine"), ("bravo", "Bravo"), ("charlie", "Charlie")];
     let mut menu = col()
         .key("focus-menu")
         .role("menu")
@@ -531,9 +513,7 @@ pub(super) fn focus_keyboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .px(8.0)
                 .center_y()
                 .radius(4.0)
-                .on_press(move |s: &mut G| {
-                    s.pick.insert("focus-item".into(), label.into());
-                })
+                .on_press(move |s: &mut G| { s.pick.insert("focus-item".into(), label.into()); })
                 .child(text(label).font(k.ty.ui_compact).color(k.c.text_base)),
         );
     }

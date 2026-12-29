@@ -38,8 +38,7 @@ pub fn from_html(html: &str) -> String {
 
 fn unescape(text: &str) -> String {
     let mut text = text.to_owned();
-    for (from, to) in [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&nbsp;", " "), ("&amp;", "&")]
-    {
+    for (from, to) in [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&nbsp;", " "), ("&amp;", "&")] {
         text = text.replace(from, to);
     }
     text
@@ -175,18 +174,9 @@ mod tests {
     #[test]
     fn blocks_and_marks_keep_their_form() {
         for (html, markdown) in [
-            (
-                "<h2>Use &amp; share</h2><p>A <strong>bold</strong> <a href=\"https://a.b\">link</a></p>",
-                "## Use & share\n\nA **bold** [link](https://a.b)\n",
-            ),
-            (
-                "<ul><li>One<ol><li>In</li><li>Two</li></ol></li><li>Last</li></ul><p>End</p>",
-                "- One\n   1. In\n   2. Two\n- Last\n\nEnd\n",
-            ),
-            (
-                "<table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>x|y</td></tr></tbody></table>",
-                "| A | B |\n| --- | --- |\n| 1 | x\\|y |\n",
-            ),
+            ("<h2>Use &amp; share</h2><p>A <strong>bold</strong> <a href=\"https://a.b\">link</a></p>", "## Use & share\n\nA **bold** [link](https://a.b)\n"),
+            ("<ul><li>One<ol><li>In</li><li>Two</li></ol></li><li>Last</li></ul><p>End</p>", "- One\n   1. In\n   2. Two\n- Last\n\nEnd\n"),
+            ("<table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>x|y</td></tr></tbody></table>", "| A | B |\n| --- | --- |\n| 1 | x\\|y |\n"),
             ("<pre><code>let a = 1;\n*b</code></pre>", "```\nlet a = 1;\n*b\n```\n"),
             ("<ul><li><input type=\"checkbox\" checked disabled> Done</li></ul>", "- [x] Done\n"),
             ("<ul><li>One<br>more</li></ul><p>a<br>b</p>", "- One\\\n   more\n\na\\\nb\n"),

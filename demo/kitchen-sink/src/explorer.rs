@@ -91,7 +91,11 @@ impl Appearance {
 }
 
 fn contains_ignore_ascii_case(haystack: &str, needle: &str) -> bool {
-    needle.is_empty() || haystack.as_bytes().windows(needle.len()).any(|w| w.eq_ignore_ascii_case(needle.as_bytes()))
+    needle.is_empty()
+        || haystack
+            .as_bytes()
+            .windows(needle.len())
+            .any(|w| w.eq_ignore_ascii_case(needle.as_bytes()))
 }
 
 /// Whether every word of `query` is in one of the texts.

@@ -15,14 +15,7 @@ fn option(k: &Kit, name: &str, control: El) -> El {
         .child(control)
 }
 
-fn choices(
-    s: &G,
-    k: &Kit,
-    key: &'static str,
-    label: &str,
-    names: &'static [&'static str],
-    first: usize,
-) -> (usize, El) {
+fn choices(s: &G, k: &Kit, key: &'static str, label: &str, names: &'static [&'static str], first: usize) -> (usize, El) {
     let at = s.pick.get(key).and_then(|i| i.parse().ok()).unwrap_or(first).min(names.len() - 1);
     let control = SegmentedControl::new(names, Some(at))
         .label(label)
@@ -89,8 +82,12 @@ pub(super) fn button_playground(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     if s.is("pg-icon") {
         button = button.icon(&ic::PLUS);
     }
-    let options =
-        col().w_full().gap(14.0).child(option(k, "Variant", variants)).child(option(k, "Size", sizes)).child(option(
+    let options = col()
+        .w_full()
+        .gap(14.0)
+        .child(option(k, "Variant", variants))
+        .child(option(k, "Size", sizes))
+        .child(option(
             k,
             "More",
             row().gap(24.0).child(check(s, k, "pg-icon", "With icon")).child(check(s, k, "pg-disabled", "Disabled")),
@@ -118,20 +115,13 @@ pub(super) fn button_sizes(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .child(Button::new("Small").control_size(ControlSize::Small).on_press(pressed("Small")).build(k))
         .child(Button::new("Regular").on_press(pressed("Regular")).build(k))
         .child(Button::new("Large").control_size(ControlSize::Large).on_press(pressed("Large")).build(k))
-        .child(
-            Button::new("Extra large").control_size(ControlSize::ExtraLarge).on_press(pressed("Extra large")).build(k),
-        )
+        .child(Button::new("Extra large").control_size(ControlSize::ExtraLarge).on_press(pressed("Extra large")).build(k))
 }
 
 pub(super) fn button_icon(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    flex(12.0).child(Button::new("Regular").icon(&ic::PLUS).on_press(pressed("Regular")).build(k)).child(
-        Button::new("Large")
-            .variant(ButtonVariant::Contrast)
-            .control_size(ControlSize::Large)
-            .icon(&ic::PLUS)
-            .on_press(pressed("Large"))
-            .build(k),
-    )
+    flex(12.0)
+        .child(Button::new("Regular").icon(&ic::PLUS).on_press(pressed("Regular")).build(k))
+        .child(Button::new("Large").variant(ButtonVariant::Contrast).control_size(ControlSize::Large).icon(&ic::PLUS).on_press(pressed("Large")).build(k))
 }
 
 pub(super) fn button_shortcuts(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
@@ -141,74 +131,17 @@ pub(super) fn button_shortcuts(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .child(
             flex(12.0)
                 .child(Button::new("Save").shortcut("cmd+s").show_shortcut().on_press(pressed("Save")).build(k))
-                .child(
-                    Button::new("End it now")
-                        .variant(Contrast)
-                        .shortcut("⏎")
-                        .show_shortcut()
-                        .on_press(pressed("End it now"))
-                        .build(k),
-                )
-                .child(
-                    Button::new("Submit")
-                        .variant(Submit)
-                        .shortcut("cmd+enter")
-                        .show_shortcut()
-                        .on_press(pressed("Submit"))
-                        .build(k),
-                )
-                .child(
-                    Button::new("End run")
-                        .variant(Danger)
-                        .shortcut("cmd+d")
-                        .show_shortcut()
-                        .on_press(pressed("End run"))
-                        .build(k),
-                )
-                .child(
-                    Button::new("Retry")
-                        .variant(Warning)
-                        .shortcut("cmd+r")
-                        .show_shortcut()
-                        .on_press(pressed("Retry"))
-                        .build(k),
-                ),
+                .child(Button::new("End it now").variant(Contrast).shortcut("⏎").show_shortcut().on_press(pressed("End it now")).build(k))
+                .child(Button::new("Submit").variant(Submit).shortcut("cmd+enter").show_shortcut().on_press(pressed("Submit")).build(k))
+                .child(Button::new("End run").variant(Danger).shortcut("cmd+d").show_shortcut().on_press(pressed("End run")).build(k))
+                .child(Button::new("Retry").variant(Warning).shortcut("cmd+r").show_shortcut().on_press(pressed("Retry")).build(k)),
         )
         .child(
             flex(12.0)
-                .child(
-                    Button::new("New")
-                        .icon(&ic::PLUS)
-                        .variant(Outline)
-                        .shortcut("cmd+n")
-                        .show_shortcut()
-                        .on_press(pressed("New"))
-                        .build(k),
-                )
-                .child(
-                    Button::new("Stay")
-                        .variant(Ghost)
-                        .shortcut("esc")
-                        .show_shortcut()
-                        .on_press(pressed("Stay"))
-                        .build(k),
-                )
-                .child(
-                    Button::new("Edit")
-                        .variant(GhostMuted)
-                        .shortcut("E")
-                        .show_shortcut()
-                        .on_press(pressed("Edit"))
-                        .build(k),
-                )
-                .child(
-                    Button::new("More")
-                        .variant(GhostFaint)
-                        .shortcut("M")
-                        .show_shortcut()
-                        .on_press(pressed("More"))
-                        .build(k),
-                )
+                .child(Button::new("New").icon(&ic::PLUS).variant(Outline).shortcut("cmd+n").show_shortcut().on_press(pressed("New")).build(k))
+                .child(Button::new("Stay").variant(Ghost).shortcut("esc").show_shortcut().on_press(pressed("Stay")).build(k))
+                .child(Button::new("Edit").variant(GhostMuted).shortcut("E").show_shortcut().on_press(pressed("Edit")).build(k))
+                .child(Button::new("More").variant(GhostFaint).shortcut("M").show_shortcut().on_press(pressed("More")).build(k))
                 .child(Button::new("Disabled").shortcut("cmd+k").show_shortcut().disabled(true).build(k)),
         )
 }
@@ -228,9 +161,7 @@ pub(super) fn button_focus(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(
                     Button::new("Toolbar action")
                         .variant(ButtonVariant::Contrast)
-                        .on_press(|s: &mut G| {
-                            s.pick.insert("btn-focus".into(), "Toolbar action".into());
-                        })
+                        .on_press(|s: &mut G| { s.pick.insert("btn-focus".into(), "Toolbar action".into()); })
                         .build(k)
                         .key("kbd-only-btn")
                         .keyboard_focus_only(),
@@ -238,9 +169,7 @@ pub(super) fn button_focus(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(
                     Button::new("Normal button")
                         .variant(ButtonVariant::Outline)
-                        .on_press(|s: &mut G| {
-                            s.pick.insert("btn-focus".into(), "Normal button".into());
-                        })
+                        .on_press(|s: &mut G| { s.pick.insert("btn-focus".into(), "Normal button".into()); })
                         .build(k)
                         .key("normal-focus-btn"),
                 ),
@@ -354,31 +283,11 @@ pub(super) fn icon_button_variants(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
 
 pub(super) fn icon_button_sizes(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     flex(12.0)
-        .child(
-            IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Mini).on_press(pressed("Mini")).build(k),
-        )
-        .child(
-            IconButton::new(&ic::PLUS)
-                .label("Add")
-                .control_size(ControlSize::Small)
-                .on_press(pressed("Small"))
-                .build(k),
-        )
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Mini).on_press(pressed("Mini")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Small).on_press(pressed("Small")).build(k))
         .child(IconButton::new(&ic::PLUS).label("Add").on_press(pressed("Regular")).build(k))
-        .child(
-            IconButton::new(&ic::PLUS)
-                .label("Add")
-                .control_size(ControlSize::Large)
-                .on_press(pressed("Large"))
-                .build(k),
-        )
-        .child(
-            IconButton::new(&ic::PLUS)
-                .label("Add")
-                .control_size(ControlSize::ExtraLarge)
-                .on_press(pressed("ExtraLarge"))
-                .build(k),
-        )
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::Large).on_press(pressed("Large")).build(k))
+        .child(IconButton::new(&ic::PLUS).label("Add").control_size(ControlSize::ExtraLarge).on_press(pressed("ExtraLarge")).build(k))
 }
 
 pub(super) fn icon_button_all_states(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
@@ -388,9 +297,7 @@ pub(super) fn icon_button_all_states(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
     for (name, v) in variants {
         let mut r = row().gap(8.0).flex_wrap();
         for (state, st) in STATES {
-            r = r.child(
-                IconButton::new(&ic::PLUS).label("Add").variant(v).state(st).build(k).key([name, "-", state].concat()),
-            );
+            r = r.child(IconButton::new(&ic::PLUS).label("Add").variant(v).state(st).build(k).key([name, "-", state].concat()));
         }
         c = c.child(col().gap(8.0).child(caption(k, &title_case(name))).child(r));
     }
@@ -425,28 +332,14 @@ pub(super) fn switch_states(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 
 /// Every control size off, on, hovered and pressed.
 pub(super) fn switch_sizes(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let sizes = [
-        ("Mini", ControlSize::Mini),
-        ("Small", ControlSize::Small),
-        ("Regular", ControlSize::Regular),
-        ("Large", ControlSize::Large),
-        ("Extra large", ControlSize::ExtraLarge),
-    ];
+    let sizes = [("Mini", ControlSize::Mini), ("Small", ControlSize::Small), ("Regular", ControlSize::Regular),
+        ("Large", ControlSize::Large), ("Extra large", ControlSize::ExtraLarge)];
     col().gap(12.0).children(sizes.into_iter().map(|(name, size)| {
         let key = format!("size-{name}");
         let sw = |on: bool, st: State| Switch::new(on).label(name).hide_label().control_size(size).state(st).build(k);
-        row()
-            .gap(12.0)
-            .center_y()
+        row().gap(12.0).center_y()
             .child(caption(k, name).w(80.0))
-            .child(
-                Switch::new(s.is(&key))
-                    .control_size(size)
-                    .label(name)
-                    .hide_label()
-                    .on_toggle(move |s: &mut G| s.flip(&key))
-                    .build(k),
-            )
+            .child(Switch::new(s.is(&key)).control_size(size).label(name).hide_label().on_toggle(move |s: &mut G| s.flip(&key)).build(k))
             .child(sw(true, State::Rest))
             .child(sw(false, State::Hover))
             .child(sw(true, State::Pressed))
@@ -456,21 +349,12 @@ pub(super) fn switch_sizes(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 /// The compact switch as the web draws it (`Switch::web`): off and on, at rest, hovered,
 /// keyboard-focused and disabled.
 pub(super) fn switch_web(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let states =
-        [("Rest", State::Rest), ("Hover", State::Hover), ("Focus", State::Focus), ("Disabled", State::Disabled)];
-    col()
-        .gap(12.0)
-        .child(
-            row()
-                .gap(12.0)
-                .center_y()
-                .child(caption(k, "Live").w(80.0))
-                .child(Switch::new(s.is("web")).web().label("Web").hide_label().on_toggle(flip("web")).build(k)),
-        )
+    let states = [("Rest", State::Rest), ("Hover", State::Hover), ("Focus", State::Focus), ("Disabled", State::Disabled)];
+    col().gap(12.0)
+        .child(row().gap(12.0).center_y().child(caption(k, "Live").w(80.0))
+            .child(Switch::new(s.is("web")).web().label("Web").hide_label().on_toggle(flip("web")).build(k)))
         .children(states.into_iter().map(|(name, st)| {
-            row()
-                .gap(16.0)
-                .center_y()
+            row().gap(16.0).center_y()
                 .child(caption(k, name).w(80.0))
                 .child(Switch::new(false).web().label(format!("{name} off")).hide_label().state(st).build(k))
                 .child(Switch::new(true).web().label(format!("{name} on")).hide_label().state(st).build(k))
@@ -624,11 +508,7 @@ pub(super) fn radio_surfaces(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
                     .build(k),
             )
     };
-    row()
-        .gap(32.0)
-        .items_start()
-        .child(column("Base", RadioSurface::Base))
-        .child(column("Layer 1", RadioSurface::Layer1))
+    row().gap(32.0).items_start().child(column("Base", RadioSurface::Base)).child(column("Layer 1", RadioSurface::Layer1))
 }
 
 // Slider
@@ -645,9 +525,7 @@ pub(super) fn slider_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     col()
         .gap(16.0)
         .child(
-            row()
-                .gap(12.0)
-                .center_y()
+            row().gap(12.0).center_y()
                 .child(
                     Slider::new("slider-vol", vol)
                         .range(0.0..=100.0)
@@ -659,9 +537,7 @@ pub(super) fn slider_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(caption(k, &format!("{vol:.0}%")).w(44.0)),
         )
         .child(
-            row()
-                .gap(12.0)
-                .center_y()
+            row().gap(12.0).center_y()
                 .child(
                     Slider::new("slider-thumb", thumb)
                         .range(160.0..=420.0)
@@ -674,9 +550,7 @@ pub(super) fn slider_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(caption(k, &format!("{thumb:.0} px")).w(52.0)),
         )
         .child(
-            row()
-                .gap(12.0)
-                .center_y()
+            row().gap(12.0).center_y()
                 .child(
                     Slider::new("slider-scrub", scrub)
                         .range(0.0..=120.0)
@@ -690,9 +564,7 @@ pub(super) fn slider_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(caption(k, &format!("{scrub:.1} s")).w(52.0)),
         )
         .child(
-            row()
-                .gap(12.0)
-                .center_y()
+            row().gap(12.0).center_y()
                 .child(
                     Slider::new("slider-mixed", mixed_val)
                         .range(0.0..=100.0)
@@ -717,13 +589,15 @@ pub(super) fn slider_basic(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
                 .child(caption(k, &mixed_text).w(48.0)),
         )
         .child(
-            row().gap(12.0).center_y().child(caption(k, "Hidden label").w(88.0)).child(
-                Slider::new("slider-hidden", hidden)
-                    .label("Hidden label")
-                    .hide_label()
-                    .on_change(|s: &mut G, v, _| s.set_value("slider-hidden", v))
-                    .build(k),
-            ),
+            row().gap(12.0).center_y()
+                .child(caption(k, "Hidden label").w(88.0))
+                .child(
+                    Slider::new("slider-hidden", hidden)
+                        .label("Hidden label")
+                        .hide_label()
+                        .on_change(|s: &mut G, v, _| s.set_value("slider-hidden", v))
+                        .build(k),
+                ),
         )
 }
 
@@ -739,14 +613,16 @@ pub(super) fn slider_sizes(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         let key = format!("slider-size-{name}");
         let v = s.value(&key, 0.5);
         let key_cb = key.clone();
-        row().gap(12.0).center_y().child(caption(k, name).w(80.0)).child(
-            Slider::new(key, v)
-                .control_size(size)
-                .label(name)
-                .hide_label()
-                .on_change(move |s: &mut G, v, _| s.set_value(&key_cb, v))
-                .build(k),
-        )
+        row().gap(12.0).center_y()
+            .child(caption(k, name).w(80.0))
+            .child(
+                Slider::new(key, v)
+                    .control_size(size)
+                    .label(name)
+                    .hide_label()
+                    .on_change(move |s: &mut G, v, _| s.set_value(&key_cb, v))
+                    .build(k),
+            )
     }))
 }
 
@@ -765,22 +641,39 @@ pub(super) fn slider_states(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .gap(12.0)
         .children(STATES.into_iter().map(|(name, st)| {
             let label = cap_first(name);
-            row()
-                .gap(12.0)
-                .center_y()
+            row().gap(12.0).center_y()
                 .child(caption(k, &label).w(104.0))
-                .child(Slider::new(format!("slider-state-{name}"), 0.55).label(label).hide_label().state(st).build(k))
+                .child(
+                    Slider::new(format!("slider-state-{name}"), 0.55)
+                        .label(label)
+                        .hide_label()
+                        .state(st)
+                        .build(k),
+                )
         }))
         .children(knobless.into_iter().map(|(name, id, st)| {
-            row()
-                .gap(12.0)
-                .center_y()
+            row().gap(12.0).center_y()
                 .child(caption(k, name).w(104.0))
-                .child(Slider::new(id, 0.55).label(name).hide_label().knobless().state(st).build(k))
+                .child(
+                    Slider::new(id, 0.55)
+                        .label(name)
+                        .hide_label()
+                        .knobless()
+                        .state(st)
+                        .build(k),
+                )
         }))
         .children(mixed.into_iter().map(|(name, id, st)| {
-            row().gap(12.0).center_y().child(caption(k, name).w(104.0)).child(
-                Slider::new(id, 0.55).label(name).hide_label().value_text("Mixed").mixed(true).state(st).build(k),
-            )
+            row().gap(12.0).center_y()
+                .child(caption(k, name).w(104.0))
+                .child(
+                    Slider::new(id, 0.55)
+                        .label(name)
+                        .hide_label()
+                        .value_text("Mixed")
+                        .mixed(true)
+                        .state(st)
+                        .build(k),
+                )
         }))
 }

@@ -6,8 +6,8 @@ use rune_kit::*;
 use rune_theme_opencode::icons as ic;
 use rune_theme_projectious::values::BrandValues;
 
-use super::helpers::{caption, flex};
 use super::notes::pressed;
+use super::helpers::{caption, flex};
 use crate::G;
 
 /// State of these stories.
@@ -161,22 +161,19 @@ pub(super) fn brand_values(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         text(format!("{name} {}", style.size)).font(font).color(c.text_strong)
     });
     let levels = values.levels;
-    let levels =
-        [("Page", levels.page), ("Card", levels.card), ("Floating", levels.floating), ("Dialog", levels.dialog)].map(
-            |(name, level)| {
-                col()
-                    .size(136.0, 72.0)
-                    .center()
-                    .radius(k.radius.md)
-                    .fill(level.surface)
-                    .border(1.0, c.border_base)
-                    .child(text(name).font(k.ty.ui).color(c.text_strong))
-                    .child(label("Quiet text".to_owned()))
-            },
-        );
+    let levels = [("Page", levels.page), ("Card", levels.card), ("Floating", levels.floating), ("Dialog", levels.dialog)]
+        .map(|(name, level)| {
+            col()
+                .size(136.0, 72.0)
+                .center()
+                .radius(k.radius.md)
+                .fill(level.surface)
+                .border(1.0, c.border_base)
+                .child(text(name).font(k.ty.ui).color(c.text_strong))
+                .child(label("Quiet text".to_owned()))
+        });
     let charts = values.charts;
-    let named =
-        ["1", "2", "3", "4", "5"].into_iter().zip(charts.series).chain([("Gain", charts.gain), ("Loss", charts.loss)]);
+    let named = ["1", "2", "3", "4", "5"].into_iter().zip(charts.series).chain([("Gain", charts.gain), ("Loss", charts.loss)]);
     let charts = named.map(|(name, fill)| {
         col().gap(4.0).child(row().size(72.0, 48.0).radius(k.radius.md).fill(fill)).child(label(name.to_owned()))
     });

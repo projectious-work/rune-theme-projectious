@@ -141,9 +141,7 @@ pub(crate) fn menu_submenu_options(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         }
     };
     let versions = vec![
-        MenuEntry::item(
-            MenuItem::new("HTTP/1.1").key("http-1").checked(http == "HTTP/1.1").on_select(pick_http("HTTP/1.1")),
-        ),
+        MenuEntry::item(MenuItem::new("HTTP/1.1").key("http-1").checked(http == "HTTP/1.1").on_select(pick_http("HTTP/1.1"))),
         MenuEntry::item(MenuItem::new("HTTP/2").key("http-2").checked(http == "HTTP/2").on_select(pick_http("HTTP/2"))),
         MenuEntry::item(MenuItem::new("HTTP/3").key("http-3").checked(http == "HTTP/3").on_select(pick_http("HTTP/3"))),
     ];
@@ -204,7 +202,10 @@ pub(crate) fn popup_list_rich_inline(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             .center_y()
             .child(text(hit).font(k.ty.ui_medium).color(k.c.text_accent))
             .child(text(rest).font(k.ty.ui_compact).color(k.c.text_base));
-        let mut item = PopupItem::new(id, full).label_with(rich).description(desc).disabled(disabled);
+        let mut item = PopupItem::new(id, full)
+            .label_with(rich)
+            .description(desc)
+            .disabled(disabled);
         if !hint.is_empty() {
             item = item.trailing(text(hint).font(k.ty.small_medium).color(k.c.text_faint));
         }
@@ -215,12 +216,8 @@ pub(crate) fn popup_list_rich_inline(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .max_height(160.0)
         .items(items)
         .active(Some(active))
-        .on_active(|s: &mut G, i| {
-            s.pick.insert("rich-inline-active".into(), i.to_string());
-        })
-        .on_choose(|s: &mut G, id, _| {
-            s.pick.insert("rich-inline-chosen".into(), format!("/{id}"));
-        })
+        .on_active(|s: &mut G, i| { s.pick.insert("rich-inline-active".into(), i.to_string()); })
+        .on_choose(|s: &mut G, id, _| { s.pick.insert("rich-inline-chosen".into(), format!("/{id}")); })
         .build_list(k);
     col()
         .gap(8.0)

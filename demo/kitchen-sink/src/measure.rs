@@ -76,10 +76,7 @@ fn restart(_: &Path) -> std::io::Result<()> {
 /// Whether `name` is one that [`restart`] gives, such as `2026-12-24_22-15-03`.
 fn is_session(name: &str) -> bool {
     name.len() == 19
-        && name
-            .bytes()
-            .zip(b"0000-00-00_00-00-00")
-            .all(|(is, like)| if *like == b'0' { is.is_ascii_digit() } else { is == *like })
+        && name.bytes().zip(b"0000-00-00_00-00-00").all(|(is, like)| if *like == b'0' { is.is_ascii_digit() } else { is == *like })
 }
 
 fn remove_old(logs: &Path) -> std::io::Result<()> {
@@ -99,11 +96,8 @@ const FILES: [&str; 4] = ["summary.md", "samples.jsonl", "frames.jsonl", "gpu-ch
 fn pack(folder: &Path) -> std::io::Result<()> {
     let session = folder.file_name().unwrap_or_default().to_string_lossy();
     let files = FILES.iter().filter(|name| folder.join(name).is_file());
-    let output = Command::new("/usr/bin/zip")
-        .current_dir(folder)
-        .args(["-q", "-X", &format!("kitchen-sink-{session}.zip")])
-        .args(files)
-        .output()?;
+    let output =
+        Command::new("/usr/bin/zip").current_dir(folder).args(["-q", "-X", &format!("kitchen-sink-{session}.zip")]).args(files).output()?;
     if output.status.success() {
         return Ok(());
     }
@@ -121,8 +115,7 @@ struct Now {
     pack: bool,
 }
 
-static NOW: Mutex<Now> =
-    Mutex::new(Now { page: "", window: String::new(), marks: 0, marked: false, guided: false, pack: false });
+static NOW: Mutex<Now> = Mutex::new(Now { page: "", window: String::new(), marks: 0, marked: false, guided: false, pack: false });
 
 fn now() -> std::sync::MutexGuard<'static, Now> {
     NOW.lock().unwrap_or_else(|broken| broken.into_inner())
@@ -313,8 +306,7 @@ impl Summary {
         for (page, sum) in self.rest.iter().filter(|(_, sum)| sum.frames > 0) {
             let mut reasons: Vec<_> = sum.reasons.iter().collect();
             reasons.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
-            let reasons: Vec<String> =
-                reasons.iter().take(10).map(|(reason, count)| format!("{reason} ({count})")).collect();
+            let reasons: Vec<String> = reasons.iter().take(10).map(|(reason, count)| format!("{reason} ({count})")).collect();
             let _ = writeln!(out, "- {page}, {} frames: {}", sum.frames, reasons.join(", "));
         }
         out
@@ -362,14 +354,7 @@ fn record(folder: &Path, every: Duration, turns: u64) -> std::io::Result<()> {
         }
         let (page, window, mark, marks, guided, wanted) = {
             let mut now = now();
-            (
-                now.page,
-                now.window.clone(),
-                std::mem::take(&mut now.marked),
-                now.marks,
-                now.guided,
-                std::mem::take(&mut now.pack),
-            )
+            (now.page, now.window.clone(), std::mem::take(&mut now.marked), now.marks, now.guided, std::mem::take(&mut now.pack))
         };
         let shares: Shares = [
             share(last_gpu.app, gpu.app, seconds),
@@ -602,14 +587,10 @@ mod tests {
         std::fs::write(folder.join("frames.jsonl"), LOG).expect("writes");
         record(&folder, Duration::from_millis(50), 4).expect("records");
         let read = |name: &str| std::fs::read_to_string(folder.join(name)).expect(name);
-        let samples: Vec<Value> =
-            read("samples.jsonl").lines().map(|line| rune_json::parse_owned(line).expect("JSON")).collect();
+        let samples: Vec<Value> = read("samples.jsonl").lines().map(|line| rune_json::parse_owned(line).expect("JSON")).collect();
         let frames: Vec<_> = samples.iter().map(|sample| sample["frames"].as_u64()).collect();
         assert_eq!(frames, [Some(2), Some(0), Some(0), Some(0)]);
-        assert!(
-            samples.iter().all(|sample| !sample["cpu_app"].is_null() && sample.get("gpu_app").is_some()),
-            "{samples:?}"
-        );
+        assert!(samples.iter().all(|sample| !sample["cpu_app"].is_null() && sample.get("gpu_app").is_some()), "{samples:?}");
         assert_eq!(read("gpu-check.txt").matches("after ").count(), 3);
         assert!(read("summary.md").contains("At rest"));
         // Every Mac has this program; a Linux computer may not.
@@ -632,10 +613,8 @@ mod tests {
             std::fs::create_dir_all(logs.join(name)).expect("makes");
         }
         remove_old(&logs).expect("removes");
-        let mut left: Vec<_> = std::fs::read_dir(&logs)
-            .expect("reads")
-            .map(|entry| entry.expect("entry").file_name().into_string().expect("name"))
-            .collect();
+        let mut left: Vec<_> =
+            std::fs::read_dir(&logs).expect("reads").map(|entry| entry.expect("entry").file_name().into_string().expect("name")).collect();
         left.sort();
         assert_eq!(left.len(), SESSIONS + 1);
         assert!(left[0].starts_with("2026-12-03") && left[SESSIONS] == "my notes", "{left:?}");

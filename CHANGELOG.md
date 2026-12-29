@@ -6,11 +6,6 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Added
-
-- Kitchen sink: one example for each of Rune's 78 component families that shows all of its states at once, also hover,
-  pressed and focus, and a switch that draws every example in Rune's neutral look and in each appearance side by side.
-
 ## [0.1.0] - 2026-12-29
 
 The first release: the projectious.work brand v4.3.0 as a theme for Rune Kit, for

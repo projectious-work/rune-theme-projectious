@@ -5,9 +5,7 @@
 use std::fmt::Write as _;
 
 use rune::{Color, Cursor, El, col, icon, row, text};
-use rune_kit::diff::{
-    DiffLabel, DiffMode, DiffOptions, DiffState, DiffView, FileDiff, FileStatus, FoldRow, LineKind, Side, parse,
-};
+use rune_kit::diff::{DiffLabel, DiffMode, DiffOptions, DiffState, DiffView, FileDiff, FileStatus, FoldRow, LineKind, Side, parse};
 use rune_kit::syntax::{Syntax, SyntaxTheme};
 use rune_kit::{Kit, ScrollBarStyle, Switch};
 
@@ -99,13 +97,11 @@ pub(super) fn localized(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 
     let note = match s.diff_comment {
         Some(r) => format!("Commented: file {} {:?} {}..={}", r.file, r.start.side, r.start.line, r.end.line),
-        None => {
-            if new_only {
-                "Hover an added or unchanged line for + (removed lines filtered out)".into()
-            } else {
-                "Hover any line for + (both sides enabled)".into()
-            }
-        }
+        None => if new_only {
+            "Hover an added or unchanged line for + (removed lines filtered out)".into()
+        } else {
+            "Hover any line for + (both sides enabled)".into()
+        },
     };
 
     let controls = row()
@@ -151,7 +147,15 @@ pub(super) fn localized(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .gap(10.0)
         .child(controls)
         .child(text(note).font(k.ty.small).color(c.text_muted).key("diff-status"))
-        .child(col().w_full().grow(1.0).min_h(0.0).border(1.0, c.border_weak).clip_soft(0.0).child(view.build(s, k)))
+        .child(
+            col()
+                .w_full()
+                .grow(1.0)
+                .min_h(0.0)
+                .border(1.0, c.border_weak)
+                .clip_soft(0.0)
+                .child(view.build(s, k)),
+        )
 }
 
 fn custom_files(ignore_edge_ws: bool) -> Vec<FileDiff> {
@@ -280,8 +284,7 @@ pub(super) fn custom(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             Switch::new(split)
                 .label("Split")
                 .on_toggle(|s: &mut G| {
-                    let next =
-                        if s.diff_custom.mode() == DiffMode::Split { DiffMode::Unified } else { DiffMode::Split };
+                    let next = if s.diff_custom.mode() == DiffMode::Split { DiffMode::Unified } else { DiffMode::Split };
                     s.diff_custom.set_mode(next);
                 })
                 .build(k)
@@ -301,7 +304,15 @@ pub(super) fn custom(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .gap(10.0)
         .child(controls)
         .child(text(hint).font(k.ty.small).color(c.text_muted).key("diff-custom-status"))
-        .child(col().w_full().grow(1.0).min_h(0.0).border(1.0, c.border_weak).clip_soft(0.0).child(view.build(s, k)))
+        .child(
+            col()
+                .w_full()
+                .grow(1.0)
+                .min_h(0.0)
+                .border(1.0, c.border_weak)
+                .clip_soft(0.0)
+                .child(view.build(s, k)),
+        )
 }
 
 pub(crate) fn scroll_bars_diff() -> DiffState {
@@ -319,8 +330,7 @@ pub(crate) fn scroll_bars_diff() -> DiffState {
         }
     }
     let second_old = "pub fn summarize(items: &[u64]) -> u64 {\n    items.iter().copied().sum()\n}\n";
-    let second_new =
-        "pub fn summarize(items: &[u64]) -> u64 {\n    items.iter().copied().fold(0u64, u64::saturating_add)\n}\n";
+    let second_new = "pub fn summarize(items: &[u64]) -> u64 {\n    items.iter().copied().fold(0u64, u64::saturating_add)\n}\n";
     DiffState::new(vec![
         FileDiff::from_texts("src/pipeline/metrics.rs", &old, &new),
         FileDiff::from_texts("src/pipeline/summary.rs", second_old, second_new),
@@ -383,8 +393,7 @@ pub(super) fn scroll_bars(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             Switch::new(split)
                 .label("Split")
                 .on_toggle(|s: &mut G| {
-                    let next =
-                        if s.diff_scroll.mode() == DiffMode::Split { DiffMode::Unified } else { DiffMode::Split };
+                    let next = if s.diff_scroll.mode() == DiffMode::Split { DiffMode::Unified } else { DiffMode::Split };
                     s.diff_scroll.set_mode(next);
                 })
                 .build(k)
@@ -408,5 +417,13 @@ pub(super) fn scroll_bars(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .gap(10.0)
         .child(controls)
         .child(text(hint).font(k.ty.small).color(c.text_muted).key("diff-sb-status"))
-        .child(col().w_full().grow(1.0).min_h(0.0).border(1.0, c.border_weak).clip_soft(0.0).child(view.build(s, k)))
+        .child(
+            col()
+                .w_full()
+                .grow(1.0)
+                .min_h(0.0)
+                .border(1.0, c.border_weak)
+                .clip_soft(0.0)
+                .child(view.build(s, k)),
+        )
 }
