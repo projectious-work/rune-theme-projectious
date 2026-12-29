@@ -1,7 +1,7 @@
 slug = "brand-values"
 kind = "feature"
 version = 2
-status = "draft"
+status = "frozen"
 supersedes = "brand-values@v1"
 basis = ["rune-theme-architecture@v4"]
 roadmap = ["RM-7", "RM-13"]
