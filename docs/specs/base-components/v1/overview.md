@@ -36,7 +36,7 @@ In scope: panels for code and terminal output with their colours, the accent bad
 3. **Brighter orange with near-black text on accent badges.** On the darker orange no dark text reaches 4.5:1; the best
    is 4.46. White text reaches it, but Rune uses the same text colour on pale fills. The brand's tinted tags would need
    fields that Rune does not have.
-4. **Switches and checkboxes get the brighter orange too,** in the dark appearances, because Rune reads one field for all
+4. **Switches, checkboxes, radio buttons, sliders and drag lines get the brighter orange too,** in the dark appearances, because Rune reads one field for all
    of them. Their marks stay above 3:1.
 5. **Submit buttons keep the darker orange,** since their text is white.
 6. **Opacity 0.7 for dim terminal text.** Rune's 0.62 gives 4.40 on the light panel.
@@ -47,7 +47,7 @@ In scope: panels for code and terminal output with their colours, the accent bad
 
 | Risk | Level | Response |
 |---|---|---|
-| An application applies the colours without the panel theme, and dark-theme colours stand on a light surface | medium | The documentation shows both together; the function names point to each other |
+| An application applies the colours without the panel theme, and dark-theme colours stand on a light surface | medium | The documentation shows both together; the documentation of each function names the other |
 | A program writes black text into a dark terminal panel | low | Listed as a deviation; the brand defines these colours |
 | Rune changes how it reads a panel's surface | low | The tests build the panel, and the gallery shows it |
 

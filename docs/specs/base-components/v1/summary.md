@@ -13,7 +13,7 @@ list shows which of Rune's components are styled.
 | Light code panels | Follow the appearance | The brand's light version, if an application asks for it |
 | Accent badge in Navy Dark | Contrast 3.28 | Contrast 4.66; at least 4.5 is needed |
 | Accent badge in Deep Dark | Contrast 3.82 | Contrast 4.66 |
-| Switches and checkboxes that are on, in the dark appearances | Darker orange | The same brighter orange as the badge |
+| Switches, checkboxes, radio buttons and sliders, in the dark appearances | Darker orange | The same brighter orange as the badge |
 | Which components are styled | Not written down | A list of 78 groups: 54 with an example, 24 still open |
 
 ## What it looks like
@@ -29,7 +29,7 @@ list shows which of Rune's components are styled.
 | Point | What it means |
 |---|---|
 | Code is dark everywhere | As in the brand, a dark code panel also stands on a light page. An application can choose the light version. |
-| Brighter orange in the dark appearances | Badges, switches and checkboxes change together, because Rune has one value for them. Submit buttons stay as they are. |
+| Brighter orange in the dark appearances | Badges, switches, checkboxes, radio buttons, sliders and drag lines change together, because Rune has one value for them. Submit buttons stay as they are. |
 | New exception: swiped rows | If a list row has an orange action behind it, its white text has contrast 3.87 instead of 4.71 in the dark appearances. |
 | Accepted gaps | An application must apply the panel itself. Macros and invalid code have no colour of their own, and black terminal text is invisible on the dark panel. |
 
@@ -55,8 +55,8 @@ The brand also has a light version of these colours. An application can choose i
 not switch by itself when the appearance changes.
 
 On accent badges, the text was too close to the orange in the dark appearances. Now the brand's brighter orange
-stands behind near-black text. Rune uses the same orange for switches and checkboxes that are on, so they become brighter
-too. In Light nothing changes.
+stands behind near-black text. Rune uses the same orange for switches, checkboxes, radio buttons, sliders and drag lines, so
+they become brighter too. In Light nothing changes.
 
 The new list names every component of Rune, the values it reads from the theme, and an example in the gallery. Where no example
 exists yet, the list says so. The gallery that follows adds them.
