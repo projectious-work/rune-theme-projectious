@@ -59,13 +59,16 @@ groups:
       - id: RM-5
         title: Accessibility preferences
         summary: Users can adjust contrast, text size, text spacing, link underlines, motion and transparency.
-        status: in_progress
+        status: released
+        release: v0.3.0
+        devNote: docs/dev-notes/RM-5-accessibility-preferences.md
         specs: [accessibility-preferences@v1]
         dependencies: [RM-3]
       - id: RM-6
         title: Theme gallery
         summary: Every component state can be inspected in Rune's neutral theme and in each appearance and preference, using real rendering.
         status: in_progress
+        devNote: docs/dev-notes/RM-6-theme-gallery.md
         specs: [theme-gallery@v1]
         dependencies: [RM-3]
   - id: extended
@@ -90,7 +93,8 @@ groups:
       - id: RM-13
         title: Colour scales
         summary: An application reads the brand's three colour scales, with twelve steps each, for every appearance from this crate.
-        status: in_progress
+        status: released
+        release: v0.3.0
         devNote: docs/dev-notes/RM-13-colour-scales.md
         specs: [brand-values@v2]
         dependencies: [RM-7]

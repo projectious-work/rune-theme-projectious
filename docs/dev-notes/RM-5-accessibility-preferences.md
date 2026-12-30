@@ -57,4 +57,4 @@ comments of the tests, which are corrected.
 
 ### Follow-up
 
-RM-6 adds switches for the preferences to the gallery.
+None. RM-6 added switches for the preferences to the gallery (pull request 67).
