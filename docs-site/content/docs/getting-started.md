@@ -6,12 +6,11 @@ icon: player-play
 ---
 
 {{< callout type="warning" title="Not complete" >}}
-The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii
-and the focus ring. Accessibility preferences and colour scales are on `main`, but
-not in `v0.2.0`; their sections say so.
+The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii,
+the focus ring and accessibility preferences.
 The [token mapping](/docs/token-mapping.md) shows what is missing, and
 the [roadmap](/roadmap.md) shows what comes next. The latest
-version is `v0.2.0`.
+version is `v0.3.0`.
 {{< /callout >}}
 
 ## Add the crate
@@ -24,7 +23,7 @@ The theme works with exactly one Rune revision,
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.2.0" }
+rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.3.0" }
 ```
 
 You need the Rust version that Rune uses, 1.99.1. The file
@@ -73,11 +72,6 @@ use rune_theme_projectious::{Appearance, values::BrandValues};
 let values = BrandValues::of(Appearance::NavyDark);
 let gap = values.spacing[3]; // 16
 let first_series = values.charts.series[0];
-```
-
-The colour scales are not in `v0.2.0`:
-
-```rust
 let border = values.scales.midnight[6]; // step 7
 let heat_map = &values.scales.midnight[2..8]; // steps 3 to 8
 ```
@@ -223,9 +217,6 @@ cargo run --example consumer-minimal
 ```
 
 ## Offer accessibility preferences
-
-Not in `v0.2.0`: there, text does not follow the system's size, and high contrast
-only moves muted text and borders towards the text colour.
 
 Text size and contrast follow the system without any code. To follow the system's
 settings for motion and transparency too, and to let the user choose, show the
