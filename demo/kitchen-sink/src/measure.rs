@@ -1,5 +1,6 @@
-//! A measurement for a report. The Mac app records every two seconds what it drew, why, and what that cost, in
-//! `logs/` beside the app. Nothing leaves the computer.
+//! A measurement for a report, only when the person asks for it. "Measure" in the Mac app starts the app again; from
+//! then until it is closed it records every two seconds what it drew, why, and what that cost, in `logs/` beside the
+//! app. Nothing leaves the computer, and without "Measure" nothing is written.
 //!
 //! - `frames.jsonl`: Rune's own frame log, one line for each frame with its reasons
 //! - `samples.jsonl`: two seconds each, with the page, frames, input, GPU, CPU and memory
@@ -18,12 +19,15 @@ use std::time::{Duration, Instant};
 use rune::{El, Tx, col, row, text};
 use rune_json::Value;
 use rune_kit::*;
+use rune_theme_projectious::TextSize;
 
 use crate::{G, explorer};
 
 /// The folder of this session.
 const FOLDER: &str = "KITCHEN_SINK_LOG";
 const FRAMES: &str = "RUNE_FRAME_LOG";
+/// What the person had set before the restart.
+const LOOK: &str = "KITCHEN_SINK_LOOK";
 const EVERY: Duration = Duration::from_secs(2);
 /// Older sessions go when a new one starts.
 const SESSIONS: usize = 5;
@@ -45,32 +49,92 @@ fn logs_beside(program: &Path) -> Option<PathBuf> {
     Some(app.parent()?.join("logs"))
 }
 
-/// Starts the program again with the variables that switch Rune's frame log on: Rune reads them from the
-/// environment, and an app opened in the Finder has none. Does nothing outside an app bundle.
-pub fn prepare() {
-    if on() || std::env::args_os().len() > 1 {
-        return;
-    }
-    let Some(logs) = std::env::current_exe().ok().and_then(|program| logs_beside(&program)) else { return };
-    if let Err(error) = restart(&logs) {
-        eprintln!("no measurement: {error}");
-    }
+/// Where a measurement of this program goes. `None` outside an app bundle: there is no "Measure" then.
+fn logs() -> Option<&'static Path> {
+    static DIR: OnceLock<Option<PathBuf>> = OnceLock::new();
+    DIR.get_or_init(|| logs_beside(&std::env::current_exe().ok()?)).as_deref()
 }
 
+/// Makes the folder of a session and starts the program again in its place, with the variables that switch the
+/// recording on: Rune reads its own from the environment, once, before the first frame. Only returns if it fails.
 #[cfg(unix)]
-fn restart(logs: &Path) -> std::io::Result<()> {
+fn restart(logs: &Path, look: &str) -> std::io::Error {
     use std::os::unix::process::CommandExt as _;
-    let now = Command::new("/bin/date").arg("+%Y-%m-%d_%H-%M-%S").output()?;
-    let session = logs.join(String::from_utf8_lossy(&now.stdout).trim());
-    std::fs::create_dir_all(&session)?;
-    remove_old(logs)?;
-    // Only returns if it fails.
-    Err(Command::new(std::env::current_exe()?).env(FOLDER, &session).env(FRAMES, session.join("frames.jsonl")).exec())
+    let session = || {
+        let now = Command::new("/bin/date").arg("+%Y-%m-%d_%H-%M-%S").output()?;
+        let session = logs.join(String::from_utf8_lossy(&now.stdout).trim());
+        std::fs::create_dir_all(&session)?;
+        remove_old(logs)?;
+        Ok((std::env::current_exe()?, session))
+    };
+    match session() {
+        Ok((program, session)) => recording(&program, &session, look).exec(),
+        Err(error) => error,
+    }
 }
 
 #[cfg(not(unix))]
-fn restart(_: &Path) -> std::io::Result<()> {
-    Ok(())
+fn restart(_: &Path, _: &str) -> std::io::Error {
+    std::io::ErrorKind::Unsupported.into()
+}
+
+fn recording(program: &Path, session: &Path, look: &str) -> Command {
+    let mut command = Command::new(program);
+    command.env(FOLDER, session).env(FRAMES, session.join("frames.jsonl")).env(LOOK, look);
+    command
+}
+
+/// What the person has set, in words for [`resume`].
+fn look(s: &G) -> String {
+    let p = &s.preferences;
+    let mut words = vec![format!("zoom={}", s.zoom), format!("appearance={}", s.appearance.index())];
+    for (name, on) in [
+        ("neutral", s.neutral),
+        ("compare", s.compare),
+        ("loose", p.loose_text_spacing),
+        ("underlined", p.underlined_links),
+    ] {
+        words.extend(on.then(|| name.to_owned()));
+    }
+    for (name, on) in
+        [("contrast", p.high_contrast), ("motion", p.reduced_motion), ("transparency", p.reduced_transparency)]
+    {
+        words.extend(on.map(|on| format!("{name}={on}")));
+    }
+    let size = TextSize::all().iter().position(|size| Some(*size) == p.text_size);
+    words.extend(size.map(|size| format!("text={size}")));
+    words.join(" ")
+}
+
+/// Sets the look from before the restart and begins the guided run.
+fn resume(s: &mut G, look: &str) {
+    let p = &mut s.preferences;
+    for word in look.split_whitespace() {
+        let (name, value) = word.split_once('=').unwrap_or((word, ""));
+        match name {
+            "zoom" => s.zoom = value.parse().unwrap_or(s.zoom),
+            "appearance" => s.appearance = explorer::Appearance::from_index(value.parse().unwrap_or_default()),
+            "neutral" => s.neutral = true,
+            "compare" => s.compare = true,
+            "loose" => p.loose_text_spacing = true,
+            "underlined" => p.underlined_links = true,
+            "contrast" => p.high_contrast = value.parse().ok(),
+            "motion" => p.reduced_motion = value.parse().ok(),
+            "transparency" => p.reduced_transparency = value.parse().ok(),
+            "text" => p.text_size = value.parse().ok().and_then(|n: usize| TextSize::all().get(n)).copied(),
+            _ => {}
+        }
+    }
+    begin(s, 0.0);
+}
+
+/// Goes on where "Measure" has started the program again. At any other start it does nothing.
+pub fn prepare(s: &mut G) {
+    if on()
+        && let Ok(look) = std::env::var(LOOK)
+    {
+        resume(s, &look);
+    }
 }
 
 /// Whether `name` is one that [`restart`] gives, such as `2026-12-24_22-15-03`.
@@ -428,35 +492,49 @@ pub const PAGES: [&str; 10] = [
 ];
 const STAY: f64 = 12.0;
 
-/// The page that is open, and when the next one opens.
+/// The place of the next page, and when it opens.
 pub struct Run {
-    step: usize,
+    next: usize,
     due: f64,
 }
 
-fn stay(s: &mut G, step: usize, tx: &mut Tx) {
-    explorer::select_story(s, PAGES[step]);
-    let due = tx.clock() + STAY;
-    tx.wake_at(due);
-    s.run = Some(Run { step, due });
+fn begin(s: &mut G, now: f64) {
+    s.run = Some(Run { next: 0, due: now });
+    self::now().guided = true;
+}
+
+/// Starts or stops the guided run. The first one starts the program again, because it does not record yet.
+fn measure(s: &mut G, tx: &mut Tx) {
+    if on() {
+        toggle_run(s, tx);
+    } else if let Some(logs) = logs() {
+        let error = restart(logs, &look(s));
+        s.notes.tell("The measurement does not start", &error.to_string(), tx);
+    }
 }
 
 pub fn toggle_run(s: &mut G, tx: &mut Tx) {
     if s.run.take().is_some() {
+        now().guided = false;
         s.notes.tell("Measurement stopped", "What it recorded so far is kept.", tx);
     } else {
-        stay(s, 0, tx);
-        s.notes.tell("Measurement runs", "Please do not touch the mouse or keyboard for four minutes.", tx);
+        begin(s, tx.clock());
+        tick(s, tx.clock(), tx);
     }
-    now().guided = s.run.is_some();
 }
 
 /// Opens the next page when its time has come.
 pub fn tick(s: &mut G, time: f64, tx: &mut Tx) -> bool {
-    let Some(Run { step, .. }) = s.run.as_ref().filter(|run| run.due <= time + 1e-6) else { return false };
-    let next = step + 1;
-    if next < PAGES.len() {
-        stay(s, next, tx);
+    let Some(Run { next, .. }) = s.run.as_ref().filter(|run| run.due <= time + 1e-6) else { return false };
+    let next = *next;
+    if let Some(page) = PAGES.get(next) {
+        explorer::select_story(s, page);
+        let due = time.max(tx.clock()) + STAY;
+        tx.wake_at(due);
+        s.run = Some(Run { next: next + 1, due });
+        if next == 0 {
+            s.notes.tell("Measurement runs", "Please do not touch the mouse or keyboard for two minutes.", tx);
+        }
     } else {
         s.run = None;
         {
@@ -480,13 +558,21 @@ fn mark(s: &mut G, tx: &mut Tx) {
     s.notes.tell(&format!("Mark {number} is set"), "The log shows this moment.", tx);
 }
 
-/// The controls below the navigation, only while the app records.
+/// The controls below the navigation, only in the Mac app. Before a measurement there is "Measure" alone.
 pub fn controls(s: &G, k: &Kit) -> Option<El> {
-    let folder = folder()?;
     let small = |label: &str| Button::new(label).variant(ButtonVariant::Outline).control_size(ControlSize::Small);
+    let titled = |title: &str, buttons: El| {
+        let title = text(title.to_owned()).font(k.ty.text_small).color(k.c.text_muted).wrap();
+        col().w_full().gap(8.0).child(title).child(buttons)
+    };
+    let Some(folder) = folder() else {
+        logs()?;
+        let button = small("Measure").on_press(measure).build(k).key("measure-run");
+        return Some(titled("Restarts and records for a report", row().child(button)));
+    };
     let buttons = row()
         .gap(8.0)
-        .child(small(if s.run.is_some() { "Stop" } else { "Measure" }).on_press(toggle_run).build(k).key("measure-run"))
+        .child(small(if s.run.is_some() { "Stop" } else { "Measure" }).on_press(measure).build(k).key("measure-run"))
         .child(small("Mark").on_press(mark).build(k).key("measure-mark"))
         .child(
             small("Logs")
@@ -499,13 +585,7 @@ pub fn controls(s: &G, k: &Kit) -> Option<El> {
                 .build(k)
                 .key("measure-logs"),
         );
-    Some(
-        col()
-            .w_full()
-            .gap(8.0)
-            .child(text("Recording for the report").font(k.ty.text_small).color(k.c.text_muted))
-            .child(buttons),
-    )
+    Some(titled("Recording until you close the window", buttons))
 }
 
 #[cfg(test)]
@@ -623,6 +703,34 @@ mod tests {
             }
         }
         std::fs::remove_dir_all(&folder).expect("goes");
+    }
+
+    #[test]
+    fn a_restart_keeps_the_look_and_begins_the_run() {
+        let mut before = crate::init();
+        (before.compare, before.neutral, before.zoom) = (true, true, 1.3);
+        before.appearance = explorer::Appearance::DeepDark;
+        let p = &mut before.preferences;
+        (p.high_contrast, p.text_size) = (Some(false), Some(TextSize::Huge));
+        (p.loose_text_spacing, p.underlined_links) = (true, true);
+        (p.reduced_motion, p.reduced_transparency) = (Some(true), None);
+
+        let command = recording(Path::new("/a/program"), Path::new("/logs/one"), &look(&before));
+        let set = |name: &str| {
+            let (_, value) = command.get_envs().find(|(key, _)| *key == name).expect("a variable");
+            value.and_then(|value| value.to_str()).expect("text").to_owned()
+        };
+        assert_eq!((set(FOLDER), set(FRAMES)), ("/logs/one".into(), "/logs/one/frames.jsonl".into()));
+
+        let mut after = crate::init();
+        resume(&mut after, &set(LOOK));
+        assert_eq!((after.compare, after.neutral, after.zoom), (true, true, 1.3));
+        assert_eq!((after.appearance, after.preferences), (before.appearance, before.preferences));
+        assert!(after.run.is_some());
+
+        let mut plain = crate::init();
+        prepare(&mut plain);
+        assert!(plain.run.is_none(), "nothing begins without being asked for");
     }
 
     #[test]
