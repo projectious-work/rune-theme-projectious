@@ -11,6 +11,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Accessibility preferences (`accessibility-preferences@v1`): `Preferences` with high
   contrast, text size, looser text, underlined links, less motion and less
   transparency, `ThemeOptions::with_preferences`, and `WindowTheme` for a whole window.
+- Kitchen sink: controls for these preferences in the sidebar. They change every look
+  that is shown, and the frame has room for text at 200 %.
 
 ### Changed
 

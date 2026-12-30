@@ -6,12 +6,14 @@ article. `../../scripts/demo-macos.sh` builds and opens it.
 
 Each page begins with the examples "every state": one for each of the 78 component families, with all of its states
 beside each other and their names. Hover, pressed and focus stand still there, so you need no pointer to see them.
-The switches at the bottom left change how every example looks:
+The controls at the bottom left change how every example looks:
 
 - "All looks side by side" draws each example five times: in Rune's neutral look, light and dark, and in Light, Navy
   Dark and Deep Dark. Dialogs stand inside the panel of their look then.
-- "Rune without the theme" shows the neutral look alone, "More contrast" the higher contrast that the system can ask
-  for, and "Less motion" turns animations off.
+- "Rune without the theme" shows the neutral look alone.
+- The other six are the preferences of the theme: more contrast, text size, looser text, underlined links, less motion
+  and less transparency. "System" follows the system's setting. They change every look that is shown, and the gallery's
+  own frame; Rune's neutral look has no looser text and no darker backdrop.
 
 - A picture of one page, without a window: `kitchen-sink --snap out.png page=page-form light` (or `navy`, `deep`).  
   `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch. `compare`, `contrast` and

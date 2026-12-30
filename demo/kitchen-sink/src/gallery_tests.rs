@@ -3,9 +3,15 @@
 
 use super::*;
 use crate::families::FAMILIES;
-use crate::looks::{LOOKS, Settings};
+use crate::looks::LOOKS;
+use rune_theme_projectious::TextSize;
 
-const CONTRASTS: [Settings; 2] = [Settings { contrast: false }, Settings { contrast: true }];
+/// One preference set, the others as they are at the start.
+fn with(set: impl FnOnce(&mut Preferences)) -> Preferences {
+    let mut preferences = Preferences::new();
+    set(&mut preferences);
+    preferences
+}
 
 /// The names above the states of an example, in the order in which they stand.
 fn names(part: &El, found: &mut Vec<String>) {
@@ -17,13 +23,13 @@ fn names(part: &El, found: &mut Vec<String>) {
 }
 
 /// The example of a family in one look.
-fn example(family: &str, look: usize, settings: Settings) -> (El, Vec<El>) {
+fn example(family: &str, look: usize, preferences: Preferences) -> (El, Vec<El>) {
     let id = format!("states--{family}");
     let (id, setup) = stories::SCENES.iter().find(|(other, _)| *other == id).expect("an example");
     let mut s = init();
     setup(&mut s);
     let mut above = Vec::new();
-    let el = stories::render_one(&s, LOOKS[look].kit(settings), id, &mut above);
+    let el = stories::render_one(&s, LOOKS[look].kit(preferences), id, &mut above);
     (el, above)
 }
 
@@ -65,10 +71,10 @@ fn the_ledger_has_the_same_families() {
 #[test]
 fn every_example_names_its_states_in_every_look() {
     for (family, states) in FAMILIES {
-        for settings in CONTRASTS {
+        for preferences in [Preferences::new(), with(|p| p.high_contrast = Some(true))] {
             for (n, look) in LOOKS.iter().enumerate() {
                 let mut all = Vec::new();
-                names(&example(family, n, settings).0, &mut all);
+                names(&example(family, n, preferences).0, &mut all);
                 let mut found: Vec<&str> = Vec::new();
                 for name in &all {
                     if !found.contains(&name.as_str()) {
@@ -92,7 +98,8 @@ fn nothing_in_the_comparison_blocks_the_page() {
         let id = format!("states--{family}");
         let s = init();
         let mut above = Vec::new();
-        let looks = looks::side_by_side(CONTRASTS[0], &mut above, |k, layer| stories::render_one(&s, k, &id, layer));
+        let looks =
+            looks::side_by_side(Preferences::new(), &mut above, |k, layer| stories::render_one(&s, k, &id, layer));
         assert!(!blocks(&looks) && !above.iter().any(blocks), "{family}");
         assert_eq!(looks.children.len(), LOOKS.len() + 1, "{family}: one panel for each look and the filler");
     }
@@ -127,11 +134,130 @@ fn a_dialog_stands_in_the_panel_of_each_look() {
     }
 }
 
+/// The preferences that change a `Kit`. In the neutral looks only those count that Rune itself has.
 #[test]
-fn more_contrast_reaches_every_look() {
+fn each_preference_reaches_every_look_that_has_it() {
+    let changes = [
+        ("contrast", true, with(|p| p.high_contrast = Some(true))),
+        ("text size", true, with(|p| p.text_size = Some(TextSize::Double))),
+        ("text spacing", false, with(|p| p.loose_text_spacing = true)),
+        ("transparency", false, with(|p| p.reduced_transparency = Some(true))),
+    ];
     for look in &LOOKS {
-        let palette = |n: usize| format!("{:?}", look.kit(CONTRASTS[n]).c);
-        assert_ne!(palette(0), palette(1), "{}", look.name);
+        let usual = format!("{:?}", look.kit(Preferences::new()));
+        for (name, in_neutral, preferences) in changes {
+            let changed = usual != format!("{:?}", look.kit(preferences));
+            assert_eq!(changed, in_neutral || !look.id.starts_with("rune"), "{name} in {}", look.name);
+        }
+    }
+}
+
+/// A line that appears under the pointer only is an element of its own.
+fn lines_under_the_pointer(part: &El) -> usize {
+    usize::from(part.key.as_deref() == Some("underline"))
+        + part.children.iter().map(lines_under_the_pointer).sum::<usize>()
+}
+
+#[test]
+fn links_are_underlined_in_every_look() {
+    let id = "states--link";
+    for (preferences, always) in [
+        (Preferences::new(), false),
+        (with(|p| p.underlined_links = true), true),
+        (with(|p| p.high_contrast = Some(true)), true),
+    ] {
+        let mut s = init();
+        s.preferences = preferences;
+        for look in &LOOKS {
+            let example = stories::render_one(&s, look.kit(preferences), id, &mut Vec::new());
+            assert_eq!(lines_under_the_pointer(&example) == 0, always, "{} with {preferences:?}", look.name);
+        }
+    }
+}
+
+/// The panels for code have a `Kit` of their own.
+#[test]
+fn code_panels_have_the_preferences_of_the_view() {
+    let mut s = init();
+    s.preferences = with(|p| (p.loose_text_spacing, p.reduced_transparency) = (true, Some(true)));
+    let shown = with(|p| (p.high_contrast, p.text_size) = (Some(true), Some(TextSize::Huge)));
+    let preferences = looks::of_view(&s, LOOKS[3].kit(shown));
+    assert_eq!((preferences.high_contrast, preferences.text_size), (Some(true), Some(TextSize::Huge)));
+    assert_eq!((preferences.loose_text_spacing, preferences.reduced_transparency), (true, Some(true)));
+}
+
+/// Starts the gallery with its frame and these preferences.
+fn gallery(window: (f32, f32), preferences: Preferences) -> rune::Runtime<G> {
+    let mut rt = build_app().headless_runtime(window, rune::Env::new(false, 1.0));
+    rt.update(|s, _| {
+        s.explorer = true;
+        s.preferences = preferences;
+    });
+    draw(&mut rt);
+    rt
+}
+
+fn draw(rt: &mut rune::Runtime<G>) {
+    for _ in 0..4 {
+        rt.frame(0.1);
+    }
+}
+
+/// The place of a control. Rune gives the visible part of a choice from a list its own name.
+fn place(rt: &rune::Runtime<G>, key: &str) -> [f32; 4] {
+    let all = rt.elements();
+    let trigger = format!("{key}-trigger");
+    let found = all.iter().find(|e| e.key.as_deref().is_some_and(|other| other == key || other == trigger));
+    let found = found.unwrap_or_else(|| panic!("no {key}"));
+    assert!(!key.starts_with("explorer-") || !found.label.as_deref().unwrap_or(key).is_empty(), "{key} has no name");
+    found.rect
+}
+
+fn click(rt: &mut rune::Runtime<G>, [x, y, w, h]: [f32; 4]) {
+    let (x, y) = (x + w / 2.0, y + h / 2.0);
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+    draw(rt);
+}
+
+/// A person sets each preference with the pointer, and chooses "Off" where the system could ask for it.
+#[test]
+fn the_sidebar_sets_each_preference() {
+    let mut rt = gallery((1280.0, 1400.0), Preferences::new());
+    for (n, option) in [(0, "Off"), (1, "150 %"), (4, "Off"), (5, "On")] {
+        let trigger = place(&rt, explorer::PREFERENCES[n]);
+        click(&mut rt, trigger);
+        let all = rt.elements();
+        let option = all.iter().find(|e| e.role == "option" && e.label.as_deref() == Some(option));
+        let option = option.unwrap_or_else(|| panic!("no option of {}", explorer::PREFERENCES[n])).rect;
+        click(&mut rt, option);
+    }
+    for n in [2, 3] {
+        let switch = place(&rt, explorer::PREFERENCES[n]);
+        click(&mut rt, switch);
+    }
+    let set = with(|p| {
+        (p.high_contrast, p.text_size) = (Some(false), Some(TextSize::Huge));
+        (p.loose_text_spacing, p.underlined_links) = (true, true);
+        (p.reduced_motion, p.reduced_transparency) = (Some(false), Some(true));
+    });
+    rt.update(move |s, _| assert_eq!(s.preferences, set));
+}
+
+/// Nothing of the frame is cut off at the side, also at the largest text and in a narrow window.
+#[test]
+fn the_frame_has_room_for_every_text_size() {
+    for size in TextSize::all() {
+        for window in [(900.0, 700.0), (1280.0, 800.0)] {
+            let rt = gallery(window, with(|p| p.text_size = Some(*size)));
+            let start = |key| place(&rt, key)[0];
+            let end = |key| place(&rt, key)[0] + place(&rt, key)[2];
+            for key in explorer::PREFERENCES.into_iter().chain(["explorer-search"]) {
+                assert!(end(key) <= end("explorer-sidebar") + 0.5, "{key} is cut off at {size:?} in {window:?}");
+            }
+            assert!(end("explorer-left") <= start("explorer-controls") + 0.5, "{size:?} in {window:?}");
+            assert!(end("explorer-controls") <= window.0 + 0.5, "{size:?} in {window:?}");
+        }
     }
 }
 

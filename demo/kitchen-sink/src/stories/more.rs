@@ -9,7 +9,7 @@ use rune_theme_projectious::{Panel, PanelTone, ThemeOptions, ansi_palette, synta
 
 use super::helpers::{caption, flex};
 use super::notes::pressed;
-use crate::G;
+use crate::{G, looks};
 
 /// State of these stories.
 pub struct More {
@@ -355,8 +355,8 @@ pub(super) fn code(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         let log = AnsiLogView::new(&s.more.log).build(k);
         return page.child(group(k, "Code", code)).child(group(k, "Terminal output", log));
     }
-    let env = KitEnv::new(k.dark).increased_contrast(k.is_increased_contrast());
-    let kit = |panel, tone| ThemeOptions::new().panel_kit(panel, tone, &env);
+    let options = ThemeOptions::new().with_preferences(looks::of_view(s, k));
+    let kit = |panel, tone| options.panel_kit(panel, tone, &KitEnv::new(k.dark));
     let code = |tone| {
         CodeView::new(SOURCE)
             .language("rust")
