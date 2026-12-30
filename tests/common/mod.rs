@@ -37,7 +37,7 @@ pub fn toml(file: &str) -> Table {
 
 /// A file of `theme-foundation` with the changes that `base-components@v1` makes to it.
 pub fn feature(file: &str) -> Table {
-    let mut table = toml(&format!("docs/specs/theme-foundation/v8/{file}"));
+    let mut table = toml(&format!("docs/specs/theme-foundation/v9/{file}"));
     base_components::apply(file, &mut table, toml);
     table
 }

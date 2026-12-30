@@ -1,5 +1,5 @@
 //! Acceptance tests of the crate's public interface against `accessibility-preferences@v1`
-//! (PRE-002 to PRE-013, PRE-015, PRE-017 and PRE-018) and `theme-foundation@v8`:
+//! (PRE-002 to PRE-013, PRE-015, PRE-017 and PRE-018) and `theme-foundation@v9`:
 //! TFN-002, TFN-004 to TFN-020, TFN-029, TFN-032 and TFN-033, and the journeys F1 to F3 and F5.
 
 #![expect(
