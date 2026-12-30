@@ -34,3 +34,41 @@ out of bounds, which stops release builds too.
 **What we do not know.** Whether a wrong record can leave an old picture on the screen in a release build. None was seen.
 
 **At the next Rune update.** Remove the setting and run the demo's tests. Rune has not been told; that needs the owner's consent.
+
+## 2026-12-30 Conformance check on v0.3.0
+
+The gallery came with pull request 61, its switches for the preferences of RM-5 with pull request 67.
+
+**On the reference machine.** The owner measured commit `7a046bc` on a Mac (Apple silicon), in a window of 1183 x 783 points,
+with "All looks side by side" on. The gallery of v0.3.0 differs from that commit only in its lock file. The time is that of the
+first frame after the page changes:
+
+| Page | Time | Page | Time |
+|---|---|---|---|
+| Buttons | 36 ms | Tables | 110 ms |
+| Text fields | 39 ms | Diagrams | 400 ms |
+| Cards | 47 ms | Images | 128 ms |
+| Dashboard | 34 ms | Progress | 23 ms |
+| Charts | 30 ms | | |
+
+The limit is 500 ms. The page "Diagrams" is the nearest to it: with five looks it has 22,671 elements. The guided measurement
+opens nine pages and the start page; the others were not measured. At rest, only the page "Progress" draws frames (29 per
+second), as it should.
+
+**Conformance.** Checked by the agent that prepares the releases, which wrote neither the contract nor the code, with the 57
+tests of `demo/` on Linux.
+
+| Requirements | Evidence |
+|---|---|
+| `GAL-001`, `GAL-009` | tests `every_family_has_one_example_and_leads_its_page`, `the_ledger_has_the_same_families` |
+| `GAL-002`, `GAL-010` | test `every_example_names_its_states_in_every_look` |
+| `GAL-005`, `GAL-006` | tests `nothing_in_the_comparison_blocks_the_page`, `a_dialog_stands_in_the_panel_of_each_look` |
+| `GAL-007` | tests `the_sidebar_sets_each_preference`, `each_preference_reaches_every_look_that_has_it` |
+| `GAL-008` | test `each_argument_changes_the_picture` |
+| `GAL-003`, `GAL-004` | the author's review of the pictures; not repeated here |
+| `GAL-011` | search of the sources: no connection. **In v0.3.0 not met on the Mac:** the app starts to record with each start, without anyone asking for a measurement. Pull request 74 corrects it after v0.3.0; test `demo/kitchen-sink/tests/writes.rs` |
+
+### Follow-up
+
+RM-6 is released with the next version, which has the correction. Before that, someone presses "Measure" in the app on a Mac: the
+restart of an open window has been tried on Linux only.
