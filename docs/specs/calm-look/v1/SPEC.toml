@@ -1,0 +1,51 @@
+slug = "calm-look"
+kind = "feature"
+version = 1
+status = "draft"
+basis = ["rune-theme-architecture@v4"]
+roadmap = ["RM-14"]
+decisions = ["ADR-0001", "ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "No module is added or removed."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = true
+costs = false
+
+[[view]]
+kind = "screen"
+title = "Charts in Light and Navy Dark"
+file = "design/charts.png"
+caption = "Data is blue and olive in place of red and green, and the grid lines are quiet"
+alt = "A line chart and a bar chart in Light and Navy Dark from a trial build. Lines are blue and olive, bars are blue, and the grid lines are pale."
+before = "design/charts-before.png"
+before_alt = "The same charts before: bars and one line in the brand's red-orange, the other line green, and grid lines as dark as the edge of a field."
+
+[[view]]
+kind = "screen"
+title = "Selected rows"
+file = "design/selection.png"
+caption = "A selected row is grey-blue in place of reddish"
+alt = "A table in Light and Navy Dark and a file tree in Light from a trial build. The selected row is grey-blue."
+before = "design/selection-before.png"
+before_alt = "The same tables and tree before: the selected row is pink in Light and brownish in Navy Dark."
+
+[[view]]
+kind = "screen"
+title = "Submit button, switches and a select"
+file = "design/controls.png"
+caption = "Submit buttons and switches are flat, and the select in the form is as high as the field beside it"
+alt = "Submit buttons in five states, switches off and on, and a password field beside a select, in Light from a trial build. Buttons and tracks have one even colour. Field and select have the same height."
+before = "design/controls-before.png"
+before_alt = "The same controls before: buttons are paler at the top, the track of a switch changes from dark to pale, and the select is lower than the field."

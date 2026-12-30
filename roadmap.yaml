@@ -106,9 +106,15 @@ groups:
   - id: stable
     title: Stable release
     items:
+      - id: RM-14
+        title: Calmer look
+        summary: Selected rows and charts no longer look like error messages, and buttons and switches are as flat as the brand's.
+        status: planned
+        specs: [calm-look@v1, accessibility-preferences@v2, brand-values@v4]
+        dependencies: [RM-5, RM-11]
       - id: RM-8
         title: Stable release
         summary: Applications can depend on a stable release with an API stability policy, migration notes and a software bill of materials.
         status: in_progress
         specs: [stable-release@v1, brand-values@v3, theme-foundation@v9]
-        dependencies: [RM-5, RM-6, RM-11]
+        dependencies: [RM-5, RM-6, RM-11, RM-14]

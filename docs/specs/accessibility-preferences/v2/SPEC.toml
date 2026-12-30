@@ -1,0 +1,34 @@
+slug = "accessibility-preferences"
+kind = "feature"
+version = 2
+status = "draft"
+supersedes = "accessibility-preferences@v1"
+basis = ["rune-theme-architecture@v4"]
+roadmap = ["RM-14"]
+decisions = ["ADR-0001", "ADR-0002"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The architecture already describes this part."
+module = "The architecture already describes this part."
+network = "Nothing opens a connection."
+data = "The theme stores nothing; an application saves the settings itself if it wants to."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "Applications compile and work as before. Only the tint of selected rows changes, with high contrast."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "A selected row with high contrast"
+file = "design/selection-contrast.png"
+caption = "With high contrast too, a selected row is grey-blue in place of reddish"
+alt = "A table in Light and Navy Dark with high contrast, from a trial build. The selected row is grey-blue, and all text is black or white or nearly so."
+before = "design/selection-contrast-before.png"
+before_alt = "The same tables before: the selected row is pink in Light and brownish in Navy Dark."
