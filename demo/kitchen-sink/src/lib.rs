@@ -409,6 +409,8 @@ pub fn build_app() -> rune::App<G> {
             if s.explorer {
                 explorer::init_from_browser(s);
             }
+            #[cfg(not(target_arch = "wasm32"))]
+            measure::prepare(s);
         }),
         poll: Some(|s, now, tx| {
             if (s.explorer || s.story == "index" || s.story == "rune-image--decode") && !s.images.is_loaded() {

@@ -10,6 +10,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `compatibility.toml` says "tested on macOS and Linux". The checks have passed on both for each
   release; the file named Linux only.
+- The kitchen sink on the Mac records and writes files only after a press on "Measure", no longer at every start.
 
 ## [0.3.0] - 2026-12-30
 

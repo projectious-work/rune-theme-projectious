@@ -134,11 +134,13 @@ run "sign the app for this Mac" codesign --force --sign - "$app"
 say "app: $app"
 
 if [[ "$window" = kitchen-sink ]]; then
-  printf '\nThe kitchen sink opens and records what it draws and what that costs.\nPress "Measure" at the bottom left and leave mouse and keyboard alone for four minutes.\nLook around afterwards, then close the window to finish the report.\n'
-  # The app writes the logs of each start to a new folder beside itself.
+  printf '\nThe kitchen sink opens.\nFor a report on what it draws and what that costs, press "Measure" at the bottom left: the app starts again\nand records. Leave mouse and keyboard alone for two minutes, then close the window to finish the report.\n'
+  # The app writes the logs of each measurement to a new folder beside itself, and nothing without one.
+  newest() { find "$out/logs" -mindepth 1 -maxdepth 1 -type d -name '20*' 2>/dev/null | sort | tail -n 1; }
+  earlier=$(newest)
   run "kitchen sink" "$app/Contents/MacOS/kitchen-sink"
-  session=$(find "$out/logs" -mindepth 1 -maxdepth 1 -type d -name '20*' 2>/dev/null | sort | tail -n 1)
-  if [[ -n "$session" ]] && [[ -s "$session/summary.md" ]]; then
+  session=$(newest)
+  if [[ "$session" != "$earlier" ]] && [[ -s "$session/summary.md" ]]; then
     say "logs: $session"
     # One file for sending; the app may have made it before its last lines.
     zip="kitchen-sink-$(basename "$session").zip"
@@ -146,7 +148,7 @@ if [[ "$window" = kitchen-sink ]]; then
     if [[ -s "$session/$zip" ]]; then say "zip: $session/$zip"; fi
     tee -a "$report" <"$session/summary.md"
   else
-    say "logs: none, the measurement did not start"
+    say "logs: none, nothing was measured"
   fi
 elif [[ "$window" = measure ]]; then
   printf '\nThe window opens and measures by itself for a few seconds. Keep it in front.\nLook around afterwards, then close it to finish the report.\n'
