@@ -17,6 +17,7 @@ mod stories;
 use std::collections::{HashMap, HashSet};
 
 use rune::{AppSpec, Cx, El, TextEdit, col};
+use rune_theme_projectious::Preferences;
 
 pub struct G {
     pub story: &'static str,
@@ -85,7 +86,8 @@ pub struct G {
     pub neutral: bool,
     /// Every look side by side instead of the chosen one.
     pub compare: bool,
-    pub settings: looks::Settings,
+    /// What the person sets for every look; what is not set follows the system.
+    pub preferences: Preferences,
     /// State of the stories in `stories/more.rs`.
     pub more: stories::more::More,
     /// A copy as HTML or Markdown on its way to the clipboard.
@@ -101,8 +103,6 @@ pub struct G {
     pub run: Option<measure::Run>,
     /// Size of the whole view, as the zoom of a browser.
     pub zoom: f32,
-    /// `--reduced-motion`: the runtime's reduced-motion mode.
-    pub reduced: bool,
     /// Interactive explorer shell (enabled on wasm32 or with `--explorer`).
     pub explorer: bool,
     /// Live light/dark override for the explorer toolbar.
@@ -160,6 +160,14 @@ fn init() -> G {
 /// Whether the command line has this word.
 fn flag(name: &str) -> bool {
     rune::extra_args().iter().any(|a| a == name)
+}
+
+/// `contrast` and `--reduced-motion` on the command line.
+fn preferences_from_args() -> Preferences {
+    let mut preferences = Preferences::new();
+    preferences.high_contrast = flag("contrast").then_some(true);
+    preferences.reduced_motion = flag("--reduced-motion").then_some(true);
+    preferences
 }
 
 fn state() -> G {
@@ -231,7 +239,7 @@ fn state() -> G {
         images: stories::images::ImageDemo::default(),
         neutral: flag("neutral"),
         compare: flag("compare"),
-        settings: looks::Settings { contrast: flag("contrast") },
+        preferences: preferences_from_args(),
         more: Default::default(),
         copying: None,
         screens: Default::default(),
@@ -241,7 +249,6 @@ fn state() -> G {
         #[cfg(not(target_arch = "wasm32"))]
         run: None,
         zoom: explorer::ZOOM,
-        reduced: rune::extra_args().iter().any(|a| a == "--reduced-motion"),
         // Pictures of one story are without the shell. Rune keeps `--scene` out of `extra_args`.
         explorer: !std::env::args().any(|a| a == "--scene"),
         appearance: explorer::Appearance::from_args(),
@@ -334,14 +341,12 @@ pub(crate) fn checkbox_checked() -> HashSet<String> {
 fn view(s: &G, cx: &mut Cx<G>) -> El {
     #[cfg(not(target_arch = "wasm32"))]
     measure::page(s.story, cx.window_size());
-    if s.reduced {
-        cx.reduced_motion(true);
-    } else if s.explorer {
-        cx.reduced_motion(false);
+    if let Some(reduced) = s.preferences.reduced_motion {
+        cx.reduced_motion(reduced);
     }
     let dark = s.appearance.is_dark(cx.system_dark());
-    let contrast = cx.system_increased_contrast();
-    let k = looks::window(s, dark, contrast);
+    let preferences = looks::effective(s.preferences, cx);
+    let k = looks::window(s, dark, preferences);
     if s.story == "rune-tooltip--help-arrow" {
         cx.help_look(
             rune_kit::TooltipStyle::from_kit(k, rune_kit::TooltipAppearance::Compact)
@@ -352,7 +357,7 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
     }
     let mut overlays = Vec::new();
     let frame = if s.explorer {
-        let frame = explorer::view(s, cx, k, dark, looks::effective(s, contrast), &mut overlays);
+        let frame = explorer::view(s, cx, k, dark, preferences, &mut overlays);
         stories::field_menu::mount_live_field_menu(s, k, &mut overlays);
         stories::popup_menu::mount_live_popup_menu(s, k, &mut overlays);
         frame
@@ -469,7 +474,7 @@ mod tests {
                 s.appearance = appearance;
                 for (id, setup) in stories::SCENES {
                     setup(&mut s);
-                    let k = looks::window(&s, appearance.is_dark(false), false);
+                    let k = looks::window(&s, appearance.is_dark(false), Preferences::new());
                     let mut layer = Vec::new();
                     let _ = stories::render(&s, k, &mut layer);
                     assert_eq!(s.story, *id);

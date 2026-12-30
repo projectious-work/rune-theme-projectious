@@ -74,8 +74,9 @@ pub(in crate::stories) fn copy_button(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .done()
 }
 
-pub(in crate::stories) fn link(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let link = |variant| Link::new("Read the guide").variant(variant).on_press(nothing);
+pub(in crate::stories) fn link(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
+    let underline = s.preferences.link_underline(k);
+    let link = |variant| Link::new("Read the guide").variant(variant).underline(underline).on_press(nothing);
     let mut sheet = Sheet::new(k);
     for (name, variant) in
         [("Accent", LinkVariant::Accent), ("Neutral", LinkVariant::Neutral), ("Muted", LinkVariant::Muted)]

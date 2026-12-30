@@ -237,15 +237,15 @@ pub(super) const OPENED: &[(&str, &str)] = &[
     ("rune-tooltip--help-arrow", "help-arrow"),
 ];
 
-fn is_open(s: &G, key: &str) -> bool {
+pub(crate) fn is_open(s: &G, key: &str) -> bool {
     s.open.as_deref() == Some(key)
 }
 
-fn toggle(key: &'static str) -> impl Fn(&mut G) + Clone {
+pub(crate) fn toggle(key: &'static str) -> impl Fn(&mut G) + Clone {
     move |s: &mut G| s.toggle_open(key)
 }
 
-fn close(s: &mut G) {
+pub(crate) fn close(s: &mut G) {
     s.open = None;
 }
 

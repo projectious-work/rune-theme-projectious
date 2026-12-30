@@ -1,10 +1,11 @@
 //! A colour picker with the parts people know from office programs: a palette with theme, standard and
 //! recent colours, and a dialog with a honeycomb of colours and a page for exact values.
 
-use rune::{Color, Drag, El, Icon, Phase, TextEdit, TextStyle, Tx, col, el, icon, row, text};
+use rune::{Color, Drag, El, Icon, Phase, TextEdit, Tx, col, el, icon, row, text};
 use rune_kit::*;
 
 use super::helpers::caption;
+use super::screens::heading;
 use super::{close, is_open, toggle};
 use crate::G;
 
@@ -569,7 +570,7 @@ pub(super) fn colour_choice(s: &G, k: &Kit, layer: &mut Vec<El>) -> El {
         .child(
             text("Colour that follows the choice")
                 .key("colour-sample")
-                .font(TextStyle { size: 30.0, line_height: 38.0, weight: 700.0, ..k.ty.body })
+                .font(heading(k, 30.0, 700.0))
                 .color(used)
                 .wrap(),
         )

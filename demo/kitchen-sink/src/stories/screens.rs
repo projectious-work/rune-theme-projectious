@@ -62,7 +62,8 @@ impl Screens {
 
 /// The brand's heading family in any size.
 pub(crate) fn heading(k: &Kit, size: f32, weight: f32) -> TextStyle {
-    TextStyle { size, weight, line_height: (size * 1.3).round(), ..k.ty.ui_medium }
+    let scale = k.text_scale();
+    TextStyle { size: size * scale, weight, line_height: (size * 1.3).round() * scale, ..k.ty.ui_medium }
 }
 
 fn panel(k: &Kit) -> El {
@@ -557,7 +558,8 @@ Read more in the [brand guidelines](https://projectious.work).
 
 /// The brand's type for long texts.
 pub(super) fn article(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let body = TextStyle { size: 16.0, line_height: 27.0, ..k.ty.body };
+    let scale = k.text_scale();
+    let body = TextStyle { size: 16.0 * scale, line_height: 27.0 * scale, ..k.ty.body };
     let style = MarkdownStyle::from_kit(k)
         .body_font(body)
         .heading_font(1, heading(k, 38.0, 700.0))
@@ -568,10 +570,10 @@ pub(super) fn article(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .heading_margin(3, 28.0, 8.0)
         .paragraph_margin(0.0, 16.0)
         .list_margin(0.0, 16.0)
-        .list_item_line_height(29.0)
+        .list_item_line_height(29.0 * scale)
         .quote_margin(20.0, 24.0)
         .quote(k.c.bg_accent, 3.0, 20.0, k.c.text_muted)
-        .code_block_font(TextStyle { size: 14.0, line_height: 22.0, ..k.ty.mono })
+        .code_block_font(TextStyle { size: 14.0 * scale, line_height: 22.0 * scale, ..k.ty.mono })
         .code_block_padding(20.0, 16.0)
         .code_margin(8.0, 24.0)
         .table_full_width(true);

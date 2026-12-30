@@ -6,6 +6,8 @@
 
 mod shell;
 
+#[cfg(test)]
+pub use shell::PREFERENCES;
 pub use shell::view;
 
 use rune_theme_projectious::AppearanceChoice;
