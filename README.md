@@ -10,7 +10,7 @@
 **Pre-release: the theme works, but it is not complete.** It sets the brand's
 colours, fonts, icons, control heights, shadows, motion, corner radii and focus ring in
 three appearances, and an application can change the appearance while it runs.
-Accessibility preferences are still missing. The latest
+Accessibility preferences are new on `main` (not in v0.2.0). The latest
 version is `v0.2.0`. The [roadmap](roadmap.yaml) lists what comes next, and
 [Stability](docs-site/content/docs/stability.md) says what version 1.0.0 will promise.
 
@@ -47,7 +47,7 @@ Available now:
 - **Values for your own components:** the brand's spacing, text styles, breakpoints, motion and surfaces, and colours
   for charts, in the module `values`.
 - **Dark code and terminal panels** in every appearance, with a light version.
-- **Accessibility preferences:** high contrast, text size and spacing, underlined links, less motion and less
+- **Accessibility preferences** (not in v0.2.0): high contrast, text size and spacing, underlined links, less motion and less
   transparency. The strong focus ring is always on.
 - **Three appearances:** Light, Navy Dark (the default dark) and Deep Dark (opt-in).
 

@@ -130,6 +130,7 @@ fn bco_005_a_panel_follows_the_environment_like_the_rest_of_the_window() {
     }
 }
 
+/// The colour of a kind of source text in the catalog of Rune, by its name in the specification.
 fn kind(theme: &SyntaxTheme, name: &str) -> Color {
     let kind = match name {
         "Keyword" => Syntax::Keyword,

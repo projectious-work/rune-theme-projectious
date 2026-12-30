@@ -49,10 +49,24 @@ fn texts<'a>(family: &'a Table, key: &str) -> Vec<&'a str> {
         .collect()
 }
 
+/// The platform that this computer builds for, for example `aarch64-apple-darwin`.
+fn host() -> String {
+    let rustc = std::env::var_os("RUSTC").unwrap_or_else(|| "rustc".into());
+    let output = Command::new(rustc)
+        .arg("-vV")
+        .output()
+        .expect("start rustc");
+    let text = String::from_utf8(output.stdout).expect("rustc prints text");
+    let host = text.lines().find_map(|line| line.strip_prefix("host: "));
+    host.expect("rustc names its host").to_owned()
+}
+
 /// The folder of the crate that defines Rune's components, at the pinned revision.
 fn rune_source() -> PathBuf {
+    // Without the filter Cargo also wants the packages of other platforms, which a build does not download.
     let output = Command::new(env!("CARGO"))
         .args(["metadata", "--offline", "--locked", "--format-version=1"])
+        .args(["--filter-platform", &host()])
         .current_dir(repository())
         .output()
         .expect("start cargo");

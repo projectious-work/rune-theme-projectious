@@ -17,7 +17,7 @@ const FRAME: f64 = 1.0 / 60.0;
 struct App {
     theme: WindowTheme,
     edit: TextEdit,
-    /// Text height, backdrop opacity and reduced motion that the last run of the view read.
+    /// Text height, backdrop opacity and reduced transparency that the last run of the view read.
     read: Cell<(f32, f32, bool)>,
     own_motion: Option<bool>,
 }
@@ -116,7 +116,6 @@ fn controls_are_at_least_as_high_as_their_line_of_text() {
             let (line, ..) = runtime.state.read.get();
             for key in ["button", "field", "select", "segments"] {
                 let height = element(&runtime, key).rect[3];
-                eprintln!("{size:?} {loose} {key} {height} {line}");
                 assert!(
                     height >= line,
                     "{key} is {height} high, a line {line}: {size:?}, {loose}"
