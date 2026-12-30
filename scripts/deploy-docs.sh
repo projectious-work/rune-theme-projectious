@@ -19,7 +19,8 @@ case "${1:-}" in
     exit 0
     ;;
   *)
-    echo "usage: deploy-docs.sh [--dry-run]" >&2; exit 2
+    echo "usage: deploy-docs.sh [--dry-run]" >&2
+    exit 2
     ;;
 esac
 
@@ -60,7 +61,8 @@ case "${status}" in
     ;;
   2) git checkout --quiet --orphan "${branch}" ;;
   *)
-    echo "deploy-docs: cannot read ${remote}." >&2; exit 1
+    echo "deploy-docs: cannot read ${remote}." >&2
+    exit 1
     ;;
 esac
 
