@@ -92,4 +92,4 @@ code. What to keep in mind:
 - Orange buttons and disabled controls look the same with high contrast.
 
 The system's accent colour never replaces the brand's. The brand's strong focus ring
-is always on: 2 units wide, 2 units outside the control.
+is always on: 2 units wide, or 3 with high contrast, and 2 units outside the control.

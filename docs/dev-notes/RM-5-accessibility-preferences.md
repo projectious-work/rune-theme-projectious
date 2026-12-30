@@ -33,7 +33,10 @@ Rune cannot do.
 
 ### Conformance
 
-Checked by the author of the specification and the code.
+Checked by the author of the specification and the code. On commit ae9d461 a Claude agent that wrote
+neither of them checked the code against `accessibility-preferences@v1` and `component-spacing@v2`: it conforms. It compared
+all 31 entries of the supplement with the style sheet of brand v4.3.0, and found small mistakes in the documentation and in
+comments of the tests, which are corrected.
 
 | Requirements | Evidence |
 |---|---|
@@ -42,7 +45,7 @@ Checked by the author of the specification and the code.
 | `PRE-003` | `tests/acceptance/preferences.rs`, for panels `tests/panels.rs` |
 | `PRE-014`, `PRE-016`, `PRE-019`, `PRE-020` | `tests/preferences.rs` |
 | `PRE-017`, `PRE-018` | `tests/acceptance/preferences.rs`, `tests/preferences.rs` |
-| `PRE-021`, `PRE-022` | `xtask/tests/acceptance_workspace.rs`, unit tests of `xtask/src/brand_tokens/supplement.rs`; the lines were compared with the style sheet of brand v4.3.0 by hand |
+| `PRE-021`, `PRE-022` | `xtask/tests/acceptance_workspace.rs`, unit tests of `xtask/src/brand_tokens/supplement.rs` |
 | `PRE-023` | `tests/coverage.rs`, `tests/acceptance/coverage.rs` |
 | `PRE-024` | `docs-site/content/docs/` (appearances, getting-started, token-mapping), and the compiled examples of `Preferences` and `WindowTheme` |
 

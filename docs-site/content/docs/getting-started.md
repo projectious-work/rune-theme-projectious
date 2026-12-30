@@ -7,7 +7,8 @@ icon: player-play
 
 {{< callout type="warning" title="Not complete" >}}
 The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii
-and the focus ring. Accessibility preferences are still missing.
+and the focus ring. Accessibility preferences are on `main`, but
+not in `v0.2.0`.
 The [token mapping](/docs/token-mapping.md) shows what is missing, and
 the [roadmap](/roadmap.md) shows what comes next. The latest
 version is `v0.2.0`.
@@ -221,7 +222,8 @@ use rune::{Cx, El};
 use rune_theme_projectious::{Preferences, TextSize, ThemeOptions, WindowTheme};
 
 struct State {
-    theme: WindowTheme, // at the start: ThemeOptions::new().window_theme()
+    options: ThemeOptions, // the user's appearance and preferences
+    theme: WindowTheme,    // options.window_theme()
 }
 
 fn view(state: &State, cx: &mut Cx<State>) -> El {
@@ -229,9 +231,10 @@ fn view(state: &State, cx: &mut Cx<State>) -> El {
 }
 
 fn enlarge(state: &mut State) {
-    let mut preferences = state.theme.preferences();
+    let mut preferences = state.options.preferences();
     preferences.text_size = Some(TextSize::Huge); // None follows the system
-    state.theme = ThemeOptions::new().with_preferences(preferences).window_theme();
+    state.options = state.options.with_preferences(preferences);
+    state.theme = state.options.window_theme();
 }
 ```
 
