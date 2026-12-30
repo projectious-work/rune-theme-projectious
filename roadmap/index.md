@@ -4,7 +4,7 @@
 
 
 The theme works and is not complete. The latest version
-is `v0.2.0`.
+is `v0.3.0`.
 
 {{% roadmap %}}
 

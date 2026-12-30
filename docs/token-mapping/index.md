@@ -71,8 +71,7 @@ as plain numbers and colours, for one appearance:
 | Durations and curves | `motion` |
 | Surfaces and light edges of the levels page, card, floating and dialog | `levels` |
 
-`scales`, which is not in `v0.2.0`, has the brand's three colour scales `midnight`,
-`orange` and `slate`. Each
+`scales` has the brand's three colour scales `midnight`, `orange` and `slate`. Each
 has twelve steps, and a step has the same purpose in every scale and appearance:
 
 | Steps | Index | Purpose |
@@ -130,8 +129,8 @@ or does not reach a contrast minimum. It states the appearances, the reason and
 the effect on users, and for contrast the measured ratios. Tests compare the
 list with the `Kit`, so it cannot become outdated.
 
-The list describes the `Kit` without accessibility preferences. A preference, which
-`v0.2.0` does not have, changes these values:
+The list describes the `Kit` without accessibility preferences. A preference
+changes these values:
 
 | Preference | Values | Origin |
 |---|---|---|
