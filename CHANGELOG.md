@@ -11,6 +11,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Accessibility preferences (`accessibility-preferences@v1`): `Preferences` with high
   contrast, text size, looser text, underlined links, less motion and less
   transparency, `ThemeOptions::with_preferences`, and `WindowTheme` for a whole window.
+- The brand's three colour scales with twelve steps each, in `values::BrandValues::scales`.
 
 ### Changed
 

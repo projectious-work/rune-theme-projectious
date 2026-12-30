@@ -37,6 +37,8 @@ pub struct BrandValues {
     pub levels: Levels,
     /// The colours of data in charts.
     pub charts: ChartColours,
+    /// The colour scales with their twelve steps.
+    pub scales: Scales,
 }
 
 /// The brand's text styles. Its family for headings is Plus Jakarta Sans, for running text Source
@@ -148,6 +150,34 @@ pub struct ChartColours {
     pub loss: Color,
 }
 
+/// The brand's three colour scales. Each has twelve steps from the background to the text of an
+/// appearance, and a step has the same purpose in every scale and appearance.
+///
+/// The brand counts the steps from 1, so step 9 is `midnight[8]`:
+///
+/// | Steps | Index | Purpose |
+/// |---|---|---|
+/// | 1 and 2 | `[0]`, `[1]` | Backgrounds of the page and of sections |
+/// | 3 to 5 | `[2]` to `[4]` | Fill of an element, also on hover and when active |
+/// | 6 to 8 | `[5]` to `[7]` | Borders: subtle, default and strong |
+/// | 9 and 10 | `[8]`, `[9]` | Solid fill, also on hover |
+/// | 11 and 12 | `[10]`, `[11]` | Quiet and strong text |
+///
+/// Only the steps 11 and 12 are for text. They have a contrast of at least 4.5:1 on the levels `page`
+/// and `card` of [`Levels`]; on `floating` and `dialog`, step 11 can have less.
+///
+/// For ordered data such as a heat map, use the steps 3 to 8 of one scale, `midnight[2..8]`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[non_exhaustive]
+pub struct Scales {
+    /// The primary colour: structure and text.
+    pub midnight: [Color; 12],
+    /// The accent: the main action and the active state.
+    pub orange: [Color; 12],
+    /// The secondary colour: supporting text, borders and neutral surfaces.
+    pub slate: [Color; 12],
+}
+
 impl BrandValues {
     /// The values for `appearance`.
     pub fn of(appearance: Appearance) -> Self {
@@ -173,6 +203,11 @@ impl BrandValues {
                 series: brand::CHART_SERIES.map(colour),
                 gain: colour(brand::CHART_GAIN),
                 loss: colour(brand::CHART_LOSS),
+            },
+            scales: Scales {
+                midnight: brand::MIDNIGHT.map(colour),
+                orange: brand::ORANGE.map(colour),
+                slate: brand::SLATE.map(colour),
             },
         }
     }
