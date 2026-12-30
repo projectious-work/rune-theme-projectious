@@ -24,11 +24,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Selected rows of tables and trees, selected text and search matches are grey-blue. They were reddish and looked like an
+- Selected rows of tables and trees, selected text and matches in trees are grey-blue. They were reddish and looked like an
   error. `c.text_accent`, from which Rune takes this tint, has the colour of links in place of the accent, also with
   high contrast.
 - Submit buttons, switches and radio buttons are flat, like the brand's. They had a gradient, which left the text of a
-  submit button only about 3.5:1 at its top; it now has at least 4.5:1 everywhere.
+  submit button only about 3.5:1 at its top; at rest it now has at least 4.5:1
+  over its whole height.
 - Kitchen sink: charts have the palette of the theme, and selects in forms are as high as text fields.
 - `docs/token-coverage.toml` lists 26 known deviations, before 22. New are charts without `chart_kit`, the gradient of
   contrast buttons, the height of selects, and secondary text on a selected row.

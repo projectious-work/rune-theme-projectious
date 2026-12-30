@@ -13,7 +13,7 @@ have the colour of links instead of the accent, submit buttons, switches and rad
 
 ### Decisions
 
-- **`c.text_accent` is the colour of links.** Rune tints selected rows, selected text and search matches with this one field and
+- **`c.text_accent` is the colour of links.** Rune tints selected rows, selected text and matches in trees with this one field and
   has no other. The brand's accent for text moved to `BrandValues::accent_text`, so that nobody loses it.
 - **A function for charts instead of other `Kit` values.** Rune draws series in `c.icon_accent` and the four status colours, and
   grid lines in `c.border_weak`, which is also the edge of text fields. Changing them for every view would break messages and
@@ -26,6 +26,10 @@ have the colour of links instead of the accent, submit buttons, switches and rad
 - **The flat looks are set after contrast and panel colours,** because Rune's `SwitchLook` holds colours of the palette.
 
 ### Conformance
+
+On commit 2a6fe43 a Claude agent that wrote neither the specifications nor the code checked the code against them: it conforms. It
+computed the contrast ratios itself, and each of ten faults that it put into a copy failed a test. It found two inexact sentences in
+the changelog and this note, which are corrected.
 
 | Requirements | Evidence |
 |---|---|
@@ -44,5 +48,8 @@ have the colour of links instead of the accent, submit buttons, switches and rad
 - **Security, migration, operation:** none.
 
 ### Follow-up
+
+Rune lays white over a submit button on hover and press. In Light its text then has about 4.0:1 and 3.5:1, as in all earlier
+versions; the list of deviations does not have this yet.
 
 At each Rune update, check whether Rune got colours for charts or a setting for the height of selects.
