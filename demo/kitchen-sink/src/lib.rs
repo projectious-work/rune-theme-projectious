@@ -111,6 +111,8 @@ pub struct G {
     pub search: TextEdit,
     /// Whether the explorer sidebar is open.
     pub sidebar_open: bool,
+    /// Whether the sidebar shows the accessibility preferences below the two switches.
+    pub preferences_open: bool,
     /// Live tuning knobs (`⌘⇧K`).
     pub knobs: rune_knobs::Knobs,
 }
@@ -254,6 +256,7 @@ fn state() -> G {
         appearance: explorer::Appearance::from_args(),
         search: TextEdit::new(""),
         sidebar_open: true,
+        preferences_open: false,
         knobs: rune_knobs::Knobs::default(),
     }
 }

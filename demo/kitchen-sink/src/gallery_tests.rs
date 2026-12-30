@@ -192,6 +192,7 @@ fn gallery(window: (f32, f32), preferences: Preferences) -> rune::Runtime<G> {
     rt.update(|s, _| {
         s.explorer = true;
         s.preferences = preferences;
+        s.preferences_open = true;
     });
     draw(&mut rt);
     rt
@@ -242,6 +243,39 @@ fn the_sidebar_sets_each_preference() {
         (p.reduced_motion, p.reduced_transparency) = (Some(false), Some(true));
     });
     rt.update(move |s, _| assert_eq!(s.preferences, set));
+}
+
+/// The preferences need a press to be seen, and leave the room to the pages before.
+#[test]
+fn the_preferences_open_and_close() {
+    let mut rt = gallery((1280.0, 860.0), with(|p| (p.loose_text_spacing, p.high_contrast) = (true, Some(false))));
+    let shown = |rt: &rune::Runtime<G>| rt.elements().iter().any(|e| e.key.as_deref() == Some("explorer-links"));
+    let pages = |rt: &rune::Runtime<G>| place(rt, "explorer-list-scroll")[3];
+    let few = pages(&rt);
+    assert!(shown(&rt));
+    rt.update(|s, _| s.preferences_open = false);
+    (0..10).for_each(|_| draw(&mut rt));
+    assert!(!shown(&rt) && pages(&rt) > few * 1.3, "{few} and then {}", pages(&rt));
+    let all = rt.elements();
+    let header = all.iter().find(|e| e.label.as_deref() == Some("Accessibility, 2 set")).expect("the header");
+    click(&mut rt, header.rect);
+    assert!(rt.state.preferences_open);
+}
+
+/// Four figures stand in one line or in two pairs.
+#[test]
+fn the_figures_of_the_dashboard_stand_in_pairs() {
+    for (width, lines) in [(1700.0, 1), (1280.0, 1), (1000.0, 2), (700.0, 2)] {
+        let mut rt = gallery((width, 1200.0), Preferences::new());
+        rt.update(|s, _| explorer::select_story(s, "page-dashboard"));
+        draw(&mut rt);
+        let all = rt.elements();
+        let top = |name: &str| all.iter().find(|e| e.text.as_deref() == Some(name)).expect("a figure").rect[1];
+        let mut tops = ["Open projects", "Finished tasks", "Hours booked", "Late"].map(top).map(f32::round).to_vec();
+        assert!(tops[0] == tops[1] && tops[2] == tops[3], "{width}: {tops:?}");
+        tops.dedup();
+        assert_eq!(tops.len(), lines, "{width}");
+    }
 }
 
 /// Nothing of the frame is cut off at the side, also at the largest text and in a narrow window.
