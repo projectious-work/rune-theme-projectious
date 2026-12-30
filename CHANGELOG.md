@@ -21,8 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   with fixed sizes, or set `text_size` to `TextSize::Normal`.
 - When the system asks for more contrast, the theme shows the brand's high-contrast
   colours instead of Rune's weaker rule.
+- Company standards v5.4.0, with stricter checks for new code: no deeply nested blocks, no
+  avoided libraries, and a reason for each suppressed warning.
 
-## [0.2.0] - 2026-12-29
+## [0.2.0] - 2026-12-30
 
 Code and terminal output look like the brand, accent badges are readable in the dark
 appearances, and an application learns about missing fonts. The theme is not complete, and

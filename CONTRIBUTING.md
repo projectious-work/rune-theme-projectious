@@ -123,6 +123,8 @@ the lookup in the pull request.
    additional approval (`GIT-076`).
 5. For a new specification version, add the page for its approval to the request:
    `python3 .standards/standards.py spec-page <slug>@v<N> > review.html`.
+6. For a release, add the title and the description of the GitHub release to the request,
+   with the sections of `DOC-061`. The approval covers this text (`GIT-036`).
 
 The owner approves every merge, and pull requests are squash-merged.
 Contributions are licensed under the [MIT License](LICENSE) and follow the
