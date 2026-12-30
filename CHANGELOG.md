@@ -6,6 +6,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The kitchen sink on the Mac records and writes files only after a press on "Measure", no longer at every start.
+
 ## [0.3.0] - 2026-12-30
 
 Users can set contrast, text size, text spacing, link underlines, motion and transparency, and
