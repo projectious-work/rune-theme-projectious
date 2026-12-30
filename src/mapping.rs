@@ -15,6 +15,7 @@ use crate::appearance::Appearance;
 use crate::brand::{self, Drops, Shades};
 use crate::code::{self, Panel, PanelTone};
 use crate::icons;
+use crate::preferences::TextSize;
 
 /// The brand's family for headings, titles and button labels; `crate::FONTS` has its file.
 const HEADING_FAMILY: &str = "Plus Jakarta Sans";
@@ -52,18 +53,16 @@ pub(crate) fn kit(appearance: Appearance) -> Kit {
     type_scale(&mut kit);
     motion(&mut kit);
     controls(&mut kit);
-    focus_ring(&mut kit);
+    focus_ring(&mut kit, brand::FOCUS_RING_WIDTH);
     distances(&mut kit);
     elevation(&mut kit, appearance);
     glyphs(&mut kit);
     kit
 }
 
-/// The `Kit` of a code or terminal panel: that of Deep Dark or Light with the panel's own surface and
-/// text. Like [`kit`], call it inside `rune::theme::with_blend`.
-pub(crate) fn panel_kit(panel: Panel, tone: PanelTone) -> Kit {
+/// Gives the `Kit` of [`panel_appearance`] the surface and text of a code or terminal panel.
+pub(crate) fn panel_colours(kit: &mut Kit, panel: Panel, tone: PanelTone) {
     let [surface, text] = code::surface_and_text(panel, tone);
-    let mut kit = kit(panel_appearance(tone));
     let c = &mut kit.c;
     // Rune draws a code or log view on `bg_base`, and code blocks and line numbers on `layer_01`.
     c.page = surface;
@@ -73,8 +72,7 @@ pub(crate) fn panel_kit(panel: Panel, tone: PanelTone) -> Kit {
     c.text_base = text;
     c.text_strong = text;
     // Some groups of measures hold colours of the palette.
-    distances(&mut kit);
-    kit
+    distances(kit);
 }
 
 /// The appearance whose values a panel takes, whatever the application shows around it.
@@ -285,9 +283,105 @@ fn controls(kit: &mut Kit) {
     });
 }
 
+/// The brand's colours for high contrast. Call it on the result of [`Kit::increased_contrast`], which
+/// tells Rune's components to use their own stronger variants.
+pub(crate) fn high_contrast(kit: &mut Kit, appearance: Appearance) {
+    let colour = |shades| shade(appearance, shades);
+    let c = &mut kit.c;
+
+    let text = colour(brand::CONTRAST_TEXT);
+    c.text_base = text;
+    c.text_strong = text;
+    c.icon_base = text;
+    c.std_text = text;
+    c.std_icon_strong = text;
+    c.bg_contrast = text;
+    c.bg_inverse = text;
+    c.surface_float = text;
+
+    let secondary = colour(brand::CONTRAST_TEXT_SECONDARY);
+    c.text_muted = secondary;
+    c.text_weak = secondary;
+    c.text_faint = secondary;
+    c.icon_muted = secondary;
+    c.icon_faint = secondary;
+    c.icon_weaker = secondary;
+    c.std_icon = secondary;
+
+    // `border_disabled` stays quiet, so that a disabled control still differs from others.
+    let edge = colour(brand::CONTRAST_EDGE);
+    c.border_base = edge;
+    c.std_border = edge;
+    c.border_muted = edge;
+    c.border_weak = edge;
+    c.border_strong = edge;
+    c.border_hover = edge;
+
+    c.border_focus = colour(brand::CONTRAST_FOCUS);
+    c.border_active = colour(brand::CONTRAST_ACCENT);
+    c.icon_accent = colour(brand::CONTRAST_ACCENT);
+    c.text_accent = colour(brand::CONTRAST_ACCENT_TEXT);
+    kit.roles.link = Some(colour(brand::CONTRAST_LINK));
+
+    for (state, on_tint) in [
+        (&mut c.success, brand::CONTRAST_SUCCESS),
+        (&mut c.warning, brand::CONTRAST_WARNING),
+        (&mut c.danger, brand::CONTRAST_DANGER),
+        (&mut c.info, brand::CONTRAST_INFO),
+    ] {
+        state.fg = colour(on_tint);
+        state.icon = colour(on_tint);
+        // A message on a pale tint is recognised by its edge.
+        state.border = colour(on_tint);
+    }
+
+    controls(kit);
+    focus_ring(kit, brand::CONTRAST_FOCUS_WIDTH);
+    distances(kit);
+    elevation(kit, appearance);
+}
+
+/// The brand's loose text spacing, which are the minimums of *WCAG 2.2*, 1.4.12, for lines and letters.
+///
+/// Call it after [`high_contrast`], which sets the groups of measures again.
+pub(crate) fn loose_text(kit: &mut Kit) {
+    let loosen = |style: &mut TextStyle| {
+        let line_height = style.size * brand::LOOSE_LINE_HEIGHT;
+        style.line_height = style.line_height.max(line_height);
+        style.tracking = style.size * brand::LOOSE_LETTERS;
+    };
+    let ty = &mut kit.ty;
+    for style in [
+        &mut ty.ui,
+        &mut ty.ui_medium,
+        &mut ty.ui_compact,
+        &mut ty.small,
+        &mut ty.small_medium,
+        &mut ty.body,
+        &mut ty.body_medium,
+        &mut ty.text_small,
+        &mut ty.text_small_medium,
+        &mut ty.text_xsmall,
+        &mut ty.text_xsmall_medium,
+        &mut ty.mono,
+    ] {
+        loosen(style);
+    }
+    // Some groups of measures hold a text style; Rune gives text areas a line height of their own.
+    distances(kit);
+    if let Some(text_area) = &mut kit.metrics.text_area {
+        loosen(&mut text_area.style);
+    }
+}
+
+/// The brand's backdrop behind dialogs and drawers for reduced transparency.
+pub(crate) fn opaque_scrim(kit: &mut Kit) {
+    kit.c.scrim = Color::srgb(brand::OPAQUE_SCRIM).alpha(brand::OPAQUE_SCRIM_OPACITY);
+}
+
 /// The brand's shadows. Rune draws the edge of cards, popups, buttons and fields as part of their
 /// shadow, so each list has an edge from the palette of `kit`: call this again when it changes.
-pub(crate) fn elevation(kit: &mut Kit, appearance: Appearance) {
+fn elevation(kit: &mut Kit, appearance: Appearance) {
     let black = kit.c.black;
     let drop = |drops: Drops| {
         let [y, blur, alpha] = match appearance {
@@ -328,15 +422,15 @@ pub(crate) fn elevation(kit: &mut Kit, appearance: Appearance) {
 }
 
 /// The brand's strong focus ring. The field takes the radii of `kit`, so assign those first.
-fn focus_ring(kit: &mut Kit) {
+fn focus_ring(kit: &mut Kit, width: f32) {
     kit.metrics.focus_ring = Some(FocusRingMetrics {
-        width: brand::FOCUS_RING_WIDTH,
+        width,
         offset: brand::FOCUS_RING_OFFSET,
     });
     kit.metrics.field = Some(FieldMetrics {
         height: CONTROL_HEIGHTS.regular,
         large_height: CONTROL_HEIGHTS.large,
-        focus_width: brand::FOCUS_RING_WIDTH,
+        focus_width: width,
         focus_offset: brand::FOCUS_RING_OFFSET,
         ..FieldMetrics::kit(kit)
     });
@@ -344,7 +438,7 @@ fn focus_ring(kit: &mut Kit) {
 
 /// The brand's spacing steps for each padding and gap that Rune lets a theme set. The rest of each
 /// group follows the palette, type and radii of `kit`: call this again when they change.
-pub(crate) fn distances(kit: &mut Kit) {
+fn distances(kit: &mut Kit) {
     let [tight, small, control, regular, ..] = brand::SPACING;
     let field = kit.metrics.field.unwrap_or_else(|| FieldMetrics::kit(kit));
     kit.metrics.field = Some(FieldMetrics {
@@ -416,4 +510,18 @@ fn glyphs(kit: &mut Kit) {
     glyph.eye_off = &icons::EYE_OFF;
     glyph.circle_x = &icons::CIRCLE_X;
     glyph.dash = &icons::MINUS;
+}
+
+/// The factors stand here, because `preferences` has no access to brand values.
+impl TextSize {
+    /// The factor for the size of text: 1 for [`Self::Normal`], 2 for [`Self::Double`].
+    pub const fn scale(self) -> f32 {
+        match self {
+            Self::Normal => 1.0,
+            Self::Large => brand::TEXT_SIZE_LARGE,
+            Self::Larger => brand::TEXT_SIZE_LARGER,
+            Self::Huge => brand::TEXT_SIZE_HUGE,
+            Self::Double => brand::TEXT_SIZE_DOUBLE,
+        }
+    }
 }

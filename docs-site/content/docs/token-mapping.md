@@ -121,7 +121,7 @@ rule = "Kit::from_palette_focus"
 
 - `origin = "brand"`: `token` is the path of the value in the brand's
   [`brand.yaml`](https://github.com/projectious-work/brand/blob/v4.3.0/src/data/brand.yaml).
-  `supplement:` marks a value that the brand states only in its documentation, and
+  `supplement:` marks a value that the brand states only in its documentation or style sheet, and
   `tabler:` an icon.
 - `origin = "derived"`: `rule` says how the value is made. It is a proposal
   until the brand owner approves it.
@@ -130,6 +130,16 @@ Each `[[deviation]]` entry is a place where the result does not follow the brand
 or does not reach a contrast minimum. It states the appearances, the reason and
 the effect on users, and for contrast the measured ratios. Tests compare the
 list with the `Kit`, so it cannot become outdated.
+
+The list describes the `Kit` without accessibility preferences. A preference
+changes these values:
+
+| Preference | Values | Origin |
+|---|---|---|
+| High contrast | Text, icons, edges, links and messages; width of the focus ring | The brand's style sheet: `supplement:contrast.*` |
+| Text size | `ty.*` and the measures that hold text | Rune's `with_text_scale`, with the brand's steps `supplement:text-size.*` |
+| Looser text | `ty.*`, `metrics.text_area`, `metrics.keybind` | `supplement:text-spacing.*`, times the size of the text |
+| Less transparency | `c.scrim` | `supplement:transparency.*` |
 
 ## The component list
 

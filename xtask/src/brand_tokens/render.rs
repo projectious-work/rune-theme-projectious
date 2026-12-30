@@ -3,7 +3,7 @@
 use super::charts::{Chart, Charts, SERIES};
 use super::panels::Tones;
 use super::source::Source;
-use super::supplement::{NAMES, Supplement};
+use super::supplement::{ENTRIES, Supplement, Supplied};
 use super::tokens::{List, Measure, Measured, Scale, Unit};
 
 /// The checked value of one token.
@@ -84,8 +84,8 @@ pub(crate) struct Tones {{
     for (measure, numbers) in measures {
         text.push_str(&numbers_of(measure, numbers));
     }
-    for ((entry, name), value) in NAMES.iter().zip(supplement) {
-        text.push_str(&number(name, &format!("supplement: {entry}"), *value));
+    for ((entry, name), value) in ENTRIES.iter().zip(supplement) {
+        text.push_str(&supplied(name, entry.name(), value));
     }
     let tokens = public.tokens.iter().map(|(n, v)| constant(n, v));
     let lists = public.lists.iter().map(|(list, n)| list_of(list, n));
@@ -98,6 +98,26 @@ pub(crate) struct Tones {{
     text.extend(chart_constants(&public.charts));
     text.extend(public.panels.iter().map(tones_of));
     text
+}
+
+fn supplied(name: &str, entry: &str, value: &Supplied) -> String {
+    let source = format!("supplement: {entry}");
+    match value {
+        Supplied::Number(value) => number(name, &source, *value),
+        Supplied::Colour(colour) => {
+            format!("\n/// `{source}`\npub(crate) const {name}: u32 = 0x{colour};\n")
+        }
+        Supplied::Shades { light, dark } => format!(
+            "
+/// `{source}`
+pub(crate) const {name}: Shades = Shades {{
+    light: 0x{light},
+    navy: 0x{dark},
+    deep: 0x{dark},
+}};
+"
+        ),
+    }
 }
 
 fn chart_constants(charts: &Charts) -> [String; 3] {

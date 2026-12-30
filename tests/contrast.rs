@@ -89,41 +89,11 @@ fn the_focus_ring_is_two_units_wide_and_two_units_outside() {
 }
 
 #[test]
-fn increased_contrast_is_runes_own_rule_on_the_same_kit() {
-    for &choice in AppearanceChoice::all() {
-        let options = ThemeOptions::new().with_appearance(choice);
-        for env in environments(true) {
-            let plain = options.kit(&env);
-            let increased = options.kit(&env.increased_contrast(true));
-            assert!(!plain.is_increased_contrast());
-            // The edges in the shadow lists follow the stronger palette (TFN-032).
-            assert_eq!(
-                increased.elevation.button_neutral[0].color,
-                increased.c.border_weak
-            );
-            assert_eq!(increased.elevation.raised[0].color, increased.c.border_base);
-            // Debug shows every other field.
-            let mut expected = plain.increased_contrast();
-            expected.elevation = increased.elevation.clone();
-            // The unused border colour of a shortcut follows the stronger palette too (SPA-002).
-            let keybind = increased.metrics.keybind;
-            assert_eq!(
-                keybind.map(|k| k.border_color),
-                Some(increased.c.border_base)
-            );
-            expected.metrics.keybind = keybind;
-            assert_eq!(format!("{increased:?}"), format!("{expected:?}"));
-            assert_ne!(increased.c.text_muted, plain.c.text_muted);
-        }
-    }
-}
-
-#[test]
-fn the_systems_accent_colour_and_text_size_change_nothing() {
+fn the_systems_accent_colour_changes_nothing() {
     for &choice in AppearanceChoice::all() {
         let options = ThemeOptions::new().with_appearance(choice);
         let env = KitEnv::new(true);
-        let other = env.accent(Color::WHITE).text_scale(2.0);
+        let other = env.accent(Color::WHITE);
         assert_eq!(
             format!("{:?}", options.kit(&other)),
             format!("{:?}", options.kit(&env))

@@ -62,15 +62,34 @@ colours. Scroll positions and the keyboard focus stay,
 if the elements have a key. See
 [Getting started](/docs/getting-started.md#offer-the-choice) for the code.
 
-## Contrast, accent and text size
+## Accessibility preferences
 
-- When the system asks for increased contrast, the theme applies Rune's rule for
-  it: muted text and borders move towards the text colour.
-- The system's accent colour does not replace the brand's.
-- The theme does not follow the system's text size yet. An application can call
-  `KitTheme::with_text_scale`.
-- The brand's strong focus ring is always on: 2 units wide, 2 units outside the
-  control.
+An application can offer six settings in one value, `Preferences`. Where a setting
+can follow the system, that is the default, and a person's own choice wins.
 
-Preferences for contrast, text size, text spacing, underlined links, motion and
-transparency are planned (RM-5 in the [roadmap](/roadmap.md)).
+| Setting | Field | Without a choice | Effect |
+|---|---|---|---|
+| High contrast | `high_contrast` | Follows the system | Black or white text and edges, stronger message colours, and a focus ring 3 units wide |
+| Text size | `text_size` | The step nearest to the system's size | 100, 112.5, 125, 150 or 200 %; controls grow with their text |
+| Looser text | `loose_text_spacing` | Off | More space between letters and lines |
+| Underlined links | `underlined_links` | Off, but on with high contrast | A line under each link that uses `Preferences::link_underline` |
+| Less motion | `reduced_motion` | Follows the system | Controls and panels jump to their place |
+| Less transparency | `reduced_transparency` | Follows the system | An almost opaque backdrop behind dialogs |
+
+[Getting started](/docs/getting-started.md#offer-accessibility-preferences) has the
+code. What to keep in mind:
+
+- **Leave room for text.** At 200 % a layout with fixed sizes cuts text off. Text
+  follows the system without any code, so check this in every application.
+- Switches, checkboxes, radio buttons and paddings do not grow with the text. Use
+  Rune's labels, which can be pressed too.
+- Rune has no setting for the underline of all links. Pass the result of
+  `link_underline` to each `Link`. Links in Markdown always have a pale line.
+- Looser text has no extra space between words. Tabs, some dialog titles, selects,
+  hints and Markdown text loosen only in part.
+- With less motion, colours still fade for a short moment. Spinners hold still,
+  unless the application marks them as essential.
+- Orange buttons and disabled controls look the same with high contrast.
+
+The system's accent colour never replaces the brand's. The brand's strong focus ring
+is always on: 2 units wide, or 3 with high contrast, and 2 units outside the control.

@@ -32,11 +32,11 @@ pub fn colour(kit: &Kit, path: &str) -> Color {
         bg_contrast bg_icon_button_contrast bg_accent submit_fg submit_icon
         surface_weak bg_button_neutral bg_inverse surface_float border_muted border_disabled
         border_active text_inverse text_invert_strong icon_contrast icon_inverse std_icon_invert
-        border_strong border_hover layer_02 layer_03 layer_04 surface_base surface_disabled
+        border_strong border_hover scrim layer_02 layer_03 layer_04 surface_base surface_disabled
         surface_raised_hover knob knob_on
     ], [
-        success.bg success.fg success.icon warning.bg warning.fg warning.icon
-        danger.bg danger.fg danger.icon info.bg info.fg info.icon
+        success.bg success.fg success.icon success.border warning.bg warning.fg warning.icon warning.border
+        danger.bg danger.fg danger.icon danger.border info.bg info.fg info.icon info.border
     ])
 }
 

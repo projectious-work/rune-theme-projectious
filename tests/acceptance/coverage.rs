@@ -31,8 +31,12 @@ fn coverage() -> Table {
     coverage
 }
 
+fn preferences() -> Table {
+    spec::table("docs/specs/accessibility-preferences/v1/interfaces.toml")
+}
+
 fn spacing() -> Table {
-    spec::table("docs/specs/component-spacing/v1/interfaces.toml")
+    spec::table("docs/specs/component-spacing/v2/interfaces.toml")
 }
 
 /// The rule text of the origin with this `match` in `[[coverage.origins]]`.
@@ -80,7 +84,7 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
             .into()
         });
     }
-    // Added by component-spacing@v1 (TFN-034, SPA-005).
+    // Added by component-spacing@v2 (TFN-034, SPA-005).
     let spacing = spacing();
     let mut distances = list(&spacing["distance"]).iter();
     if distances.any(|field| text(&field["group"]) == path) {
@@ -92,12 +96,18 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
             ("rule", spacing["coverage"][rule].clone()),
         ]);
     }
+    // Changed by accessibility-preferences@v1 (TFN-034, PRE-023).
+    let preferences = preferences();
+    let mut changed = list(&preferences["coverage"]).iter();
+    if let Some(entry) = changed.find(|entry| text(&entry["path"]) == path) {
+        let entry = ["path", "origin", "rule"].map(|key| (key, entry[key].clone()));
+        return table(&entry);
+    }
     match path {
         "metrics.focus_ring" => brand("focusRing".into()),
         "metrics.hour_cycle" | "metrics.touch_controls" => {
             derived("metrics.hour_cycle, metrics.touch_controls")
         }
-        "metrics.increased_contrast" => derived("metrics.increased_contrast"),
         "metrics.button" | "metrics.icon_button" => derived("metrics.button, metrics.icon_button"),
         "metrics.checkbox" => derived("metrics.checkbox"),
         "ring" => derived("ring"),
@@ -279,7 +289,9 @@ fn expected_deviations() -> BTreeMap<(String, String), (String, BTreeSet<String>
         let key = (target(deviation), String::new());
         expected.insert(key, (reason, appearances(deviation)));
     }
-    for deviation in list(&spacing()["deviation"]) {
+    let (spacing, preferences) = (spacing(), preferences());
+    let added = [&spacing, &preferences].map(|table| list(&table["deviation"]));
+    for deviation in added.into_iter().flatten() {
         let reason = text(&deviation["reason"]).to_owned();
         let key = (target(deviation), String::new());
         expected.insert(key, (reason, appearances(deviation)));

@@ -412,6 +412,7 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
     assert_icons(&pages.join("icons"));
     assert_values(&pages.join("values"));
     assert_unregistered_fonts(&page("struct.UnregisteredFonts.html"));
+    assert_preferences(&pages);
     for name in [
         "Appearance",
         "AppearanceChoice",
@@ -453,8 +454,8 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
 }
 
 /// The items of this contract and those that `icons@v1`, `brand-values@v2`, `font-registration@v1` and
-/// `base-components@v1` add (TFN-034). This build is without the feature `terminal`, so it has no
-/// `ansi_palette`.
+/// `accessibility-preferences@v1` and `base-components@v1` add (TFN-034). This build is without the
+/// feature `terminal`, so it has no `ansi_palette`.
 fn assert_no_other_items(pages: &Path, index: &str) {
     let (items, modules) = items(pages);
     assert_eq!(
@@ -472,6 +473,10 @@ fn assert_no_other_items(pages: &Path, index: &str) {
         "enum.PanelTone",
         "fn.register_fonts",
         "fn.syntax_theme",
+        // accessibility-preferences@v1
+        "enum.TextSize",
+        "struct.Preferences",
+        "struct.WindowTheme",
         "struct.ThemeOptions",
         "struct.UnregisteredFonts",
     ];
@@ -550,6 +555,52 @@ fn assert_unregistered_fonts(page: &str) {
     assert_eq!(traits, expected.into_iter().collect());
 }
 
+fn preferences() -> toml::Table {
+    spec::table("docs/specs/accessibility-preferences/v1/interfaces.toml")
+}
+
+/// The types of `accessibility-preferences@v1` have exactly its fields, variants, functions and traits.
+fn assert_preferences(pages: &Path) {
+    let spec = preferences();
+    let items = list(&spec["item"]);
+    let types = items.iter().filter(|item| item.get("traits").is_some());
+    for item in types {
+        let (name, kind) = (text(&item["path"]), text(&item["kind"]));
+        let file = format!("{}.{name}.html", &kind[..kind.find(',').expect("a kind")]);
+        let page = fs::read_to_string(pages.join(file)).expect("a page");
+        assert_eq!(
+            page.contains("#[non_exhaustive]"),
+            kind.contains("non_exhaustive")
+        );
+
+        let members = |key| item.get(key).map(spec::texts).unwrap_or_default();
+        let fields = members("fields");
+        let fields = fields.iter().filter_map(|field| field.split(':').next());
+        assert_eq!(ids(&page, "structfield."), fields.collect::<Vec<_>>());
+        assert_eq!(ids(&page, "variant."), members("variants"), "{name}");
+
+        let own = section(&page, "implementations", "trait-implementations");
+        let functions: BTreeSet<String> = ids(own, "method.").into_iter().collect();
+        let expected = items.iter().filter_map(|item| {
+            let function = text(&item["path"]).strip_prefix(&format!("{name}::"))?;
+            Some(function.to_owned())
+        });
+        assert_eq!(functions, expected.collect(), "functions of {name}");
+        let traits = section(&page, "trait-implementations", "synthetic-implementations");
+        let traits: BTreeSet<String> = ids(traits, "impl-")
+            .iter()
+            .filter_map(|id| id.strip_suffix(&format!("-for-{name}")))
+            .filter(|name| *name != "StructuralPartialEq")
+            .map(str::to_owned)
+            .collect();
+        assert_eq!(
+            traits,
+            members("traits").into_iter().collect(),
+            "traits of {name}"
+        );
+    }
+}
+
 /// Compares variants, functions and traits of a type with the contract.
 fn assert_type(name: &str, page: &str) {
     let interfaces = interfaces();
@@ -583,8 +634,10 @@ fn assert_type(name: &str, page: &str) {
 
     let own = section(page, "implementations", "trait-implementations");
     let functions: BTreeSet<String> = ids(own, "method.").into_iter().collect();
+    let preferences = preferences();
     let expected: BTreeSet<String> = items
         .iter()
+        .chain(list(&preferences["item"]))
         .filter_map(|item| text(&item["path"]).strip_prefix(&format!("{name}::")))
         .map(str::to_owned)
         .collect();

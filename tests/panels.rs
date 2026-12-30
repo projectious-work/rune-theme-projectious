@@ -9,7 +9,9 @@ use common::{base_components::path, colour, contrast, list, string, strings, tom
 use rune::Color;
 use rune_kit::syntax::{Syntax, SyntaxTheme};
 use rune_kit::{Kit, KitEnv};
-use rune_theme_projectious::{AppearanceChoice, Panel, PanelTone, ThemeOptions, syntax_theme};
+use rune_theme_projectious::{
+    AppearanceChoice, Panel, PanelTone, Preferences, TextSize, ThemeOptions, syntax_theme,
+};
 use toml::{Table, Value};
 
 /// Each tone with its name in the specification and the choice whose values the panel takes.
@@ -46,10 +48,9 @@ fn bco_003_a_panel_has_its_surface_and_text_and_nothing_else_of_its_own() {
     for (tone_name, tone, choice) in TONES {
         for (panel_name, panel) in PANELS {
             let own = spec[panel_name].as_table().unwrap();
-            for srgb in [true, false] {
-                let env = KitEnv::new(false).srgb_blend(srgb);
-                let mut kit = ThemeOptions::new().panel_kit(panel, tone, &env);
-                let usual = kit_of(choice, &env);
+            for (options, env) in settings() {
+                let mut kit = options.panel_kit(panel, tone, &env);
+                let usual = options.with_appearance(choice).kit(&env);
                 for (fields, member) in [("surface_fields", "surface"), ("text_fields", "text")] {
                     let expected = &constant(string(own, member), tone_name)[0];
                     for field in strings(spec, fields) {
@@ -68,6 +69,26 @@ fn bco_003_a_panel_has_its_surface_and_text_and_nothing_else_of_its_own() {
             }
         }
     }
+}
+
+/// Options and environments that change a `Kit`, also those of `accessibility-preferences@v1` (PRE-003).
+fn settings() -> Vec<(ThemeOptions, KitEnv)> {
+    let env = KitEnv::new(false);
+    let mut contrast = Preferences::new();
+    contrast.high_contrast = Some(true);
+    let mut every = contrast;
+    every.text_size = Some(TextSize::Double);
+    every.loose_text_spacing = true;
+    every.reduced_transparency = Some(true);
+    let options = ThemeOptions::new();
+    vec![
+        (options, env),
+        (options, env.srgb_blend(false)),
+        (options, env.increased_contrast(true)),
+        (options, env.text_scale(2.0)),
+        (options.with_preferences(contrast), env),
+        (options.with_preferences(every), env),
+    ]
 }
 
 #[test]
@@ -95,15 +116,16 @@ fn bco_005_a_panel_follows_the_environment_like_the_rest_of_the_window() {
         for (_, panel) in PANELS {
             let options = ThemeOptions::new();
             let env = KitEnv::new(false);
-            let plain = options.panel_kit(panel, tone, &env);
-            let increased = options.panel_kit(panel, tone, &env.increased_contrast(true));
+            let kit = |env: &KitEnv| options.panel_kit(panel, tone, env);
+            let plain = kit(&env);
+            let increased = kit(&env.increased_contrast(true));
             assert!(increased.is_increased_contrast());
-            let expected = plain.increased_contrast();
-            assert_eq!(format!("{:?}", increased.c), format!("{:?}", expected.c));
             assert_ne!(increased.c.text_muted, plain.c.text_muted);
 
-            let other = options.panel_kit(panel, tone, &env.accent(Color::WHITE).text_scale(2.0));
+            let other = kit(&env.accent(Color::WHITE));
             assert_eq!(format!("{other:?}"), format!("{plain:?}"));
+            let larger = kit(&env.text_scale(2.0));
+            assert_eq!(larger.text_scale(), 2.0);
         }
     }
 }
