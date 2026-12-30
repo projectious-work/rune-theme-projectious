@@ -8,7 +8,8 @@ icon: palette
 {{< callout type="info" title="Two kinds of values" >}}
 The brand gives the values in the first table. The theme also turns off `ring`, because
 each shadow list has its own edge, and fills a checked box (`metrics.checkbox`)
-with the accent. Every other field keeps the value that Rune derives from the
+with the accent. Submit buttons (`c.submit_highlight`), switches (`metrics.switch_look`)
+and radio buttons (`metrics.radio_look`) are flat, without Rune's gradients. Every other field keeps the value that Rune derives from the
 page, text and accent colours.
 {{< /callout >}}
 
@@ -27,8 +28,7 @@ page, text and accent colours.
 | Accent | `c.icon_accent`, `c.border_active`; in the dark appearances also `c.bg_accent` |
 | Accent-solid | `c.bg_icon_button_contrast` for submit buttons; in Light also `c.bg_accent` |
 | White, on accent fills | `c.submit_fg`, `c.submit_icon`, `c.knob`, `c.knob_on` |
-| Accent text | `c.text_accent` |
-| Link text | `roles.link` |
+| Link text | `roles.link`, `c.text_accent`; Rune tints selected rows and text with the second |
 | Surface (Light) or page (dark appearances), as text on contrast fills | `c.text_inverse`, `c.text_invert_strong`, `c.icon_contrast`, `c.icon_inverse`, `c.std_icon_invert` |
 | Surface (Light) or the page of Deep Dark (both dark appearances), as text on the accent | `c.text_contrast` |
 | Success, warning, danger, info | `bg`, `fg` and `icon` of `c.success`, `c.warning`, `c.danger`, `c.info` |
@@ -72,6 +72,7 @@ as plain numbers and colours, for one appearance:
 | Breakpoints 640, 768, 1024 and 1280 | `breakpoints` |
 | Durations and curves | `motion` |
 | Surfaces and light edges of the levels page, card, floating and dialog | `levels` |
+| Accent text, for text on the page and on cards | `accent_text` |
 
 `scales` has the brand's three colour scales `midnight`, `orange` and `slate`. Each
 has twelve steps, and a step has the same purpose in every scale and appearance:
@@ -99,7 +100,8 @@ the owner chose these five for applications. They are in `brand/charts.toml`.
 
 Every colour reaches 3:1 against page and surface. Text needs 4.5:1, so do not
 set text in them.
-[Getting started](/docs/getting-started.md) shows how to read the values.
+[Getting started](/docs/getting-started.md) shows how to read the values, and how
+`ThemeOptions::chart_kit` gives them to Rune's own charts.
 
 ## Read the coverage list
 
@@ -185,7 +187,15 @@ tables, calendars and standard badges keep Rune's own distances, because Rune ha
 no setting for them.
 
 **Chart colours.** The brand allows three series in its own colours; `values.charts`
-has five others.
+has five others. Rune's own charts have them only where the application passes the `Kit`
+of `ThemeOptions::chart_kit`. Otherwise data looks like errors and successes.
+
+**Contrast buttons and selects.** Rune brightens the top of a contrast button and gives a
+select in a form a height of 28. An application can change both, as
+[Getting started](/docs/getting-started.md) shows.
+
+**Secondary text on a selected row.** It reaches 3.9:1 to 4.3:1 in Light and on cards in
+Navy Dark; text needs 4.5:1. High contrast brings it above 6:1.
 
 ## Rules
 

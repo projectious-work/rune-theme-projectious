@@ -7,8 +7,8 @@ use rune::{Anim, Color, Curve, Easing, Family, Shadow, Spring, TextStyle};
 use rune_kit::{
     AccordionMetrics, BadgeMetrics, ButtonMetrics, BySize, CalloutMetrics, CheckboxColors,
     CheckboxMetrics, DialogMetrics, FieldMetrics, FocusRingMetrics, IconButtonMetrics,
-    KeybindMetrics, Kit, MenuMetrics, Motion, PaletteFocus, PaletteSeed, SegmentedMetrics,
-    StateColors, TextAreaMetrics,
+    KeybindMetrics, Kit, MenuMetrics, Motion, PaletteFocus, PaletteSeed, RadioLook,
+    SegmentedMetrics, StateColors, SwitchLook, TextAreaMetrics,
 };
 
 use crate::appearance::Appearance;
@@ -184,7 +184,11 @@ fn borders_and_accent(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
     c.bg_accent = colour(brand::ACCENT_FILL);
     c.bg_icon_button_contrast = colour(brand::ACCENT_SOLID);
     c.icon_accent = colour(brand::ACCENT);
-    c.text_accent = colour(brand::ACCENT_TEXT);
+    // Rune tints selected rows and text with `text_accent`. In the brand's accent they looked like an
+    // error, so it has the colour of links, which Rune also takes from it by default.
+    c.text_accent = colour(brand::LINK);
+    // The brand's controls are flat; Rune would brighten the top of a submit button.
+    c.submit_highlight = c.submit_highlight.alpha(0.0);
     kit.roles.link = Some(colour(brand::LINK));
 }
 
@@ -283,6 +287,30 @@ fn controls(kit: &mut Kit) {
     });
 }
 
+/// Switches and radio buttons without light from above, like the brand's controls. The looks hold
+/// colours of the palette, so call this after the last change of a colour.
+pub(crate) fn flat_looks(kit: &mut Kit) {
+    kit.metrics.switch_look = Some(SwitchLook::flat(kit));
+    kit.metrics.radio_look = Some(RadioLook::flat(kit));
+}
+
+/// Gives a finished `Kit` the colours of data for Rune's charts, and quiet grid lines.
+///
+/// Rune draws series in `icon_accent` and the four status colours, and grid lines in the colour of
+/// control edges.
+pub(crate) fn chart_colours(kit: &mut Kit, appearance: Appearance) {
+    let series = brand::CHART_SERIES.map(|shades| shade(appearance, shades));
+    let c = &mut kit.c;
+    [
+        c.icon_accent,
+        c.success.icon,
+        c.warning.icon,
+        c.danger.icon,
+        c.info.icon,
+    ] = series;
+    c.border_weak = c.border_base;
+}
+
 /// The brand's colours for high contrast. Call it on the result of [`Kit::increased_contrast`], which
 /// tells Rune's components to use their own stronger variants.
 pub(crate) fn high_contrast(kit: &mut Kit, appearance: Appearance) {
@@ -320,7 +348,7 @@ pub(crate) fn high_contrast(kit: &mut Kit, appearance: Appearance) {
     c.border_focus = colour(brand::CONTRAST_FOCUS);
     c.border_active = colour(brand::CONTRAST_ACCENT);
     c.icon_accent = colour(brand::CONTRAST_ACCENT);
-    c.text_accent = colour(brand::CONTRAST_ACCENT_TEXT);
+    c.text_accent = colour(brand::CONTRAST_LINK);
     kit.roles.link = Some(colour(brand::CONTRAST_LINK));
 
     for (state, on_tint) in [

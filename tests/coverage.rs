@@ -183,9 +183,14 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
         return entry;
     }
     set("origin", "derived".into());
-    let preferences = common::toml("docs/specs/accessibility-preferences/v1/interfaces.toml");
-    let changed = list(&preferences, "coverage").into_iter();
-    if let Some(changed) = { changed }.find(|entry| string(entry, "path") == path) {
+    let preferences = common::toml("docs/specs/accessibility-preferences/v2/interfaces.toml");
+    let calm = common::toml(&common::calm_look::path("interfaces.toml"));
+    let changed = [&preferences, &calm].map(|table| list(table, "coverage"));
+    if let Some(changed) = changed
+        .into_iter()
+        .flatten()
+        .find(|entry| string(entry, "path") == path)
+    {
         set("rule", changed["rule"].clone());
         return entry;
     }
@@ -244,7 +249,7 @@ fn expected_deviations() -> Vec<Table> {
 
     let (spacing, preferences) = (
         spacing(),
-        common::toml("docs/specs/accessibility-preferences/v1/interfaces.toml"),
+        common::toml("docs/specs/accessibility-preferences/v2/interfaces.toml"),
     );
     let added = [&spacing, &preferences].map(|table| list(table, "deviation"));
     for deviation in added.into_iter().flatten() {

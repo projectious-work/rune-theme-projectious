@@ -197,7 +197,7 @@ fn tfn_021_snapshot_files_are_the_files_of_the_brand_release() {
 #[test]
 fn tfn_021_supplement_has_exactly_the_specified_content() {
     let mut values = interfaces()["supplement"]["value"].clone();
-    let added = table("docs/specs/accessibility-preferences/v1/fixtures/preferences.toml");
+    let added = table("docs/specs/accessibility-preferences/v2/fixtures/preferences.toml");
     let all = values.as_array_mut().expect("a list");
     all.extend(added["value"].as_array().expect("a list").iter().cloned());
     let mut expected = Table::new();

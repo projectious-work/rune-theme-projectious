@@ -453,8 +453,8 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
     (items, modules)
 }
 
-/// The items of this contract and those that `icons@v1`, `brand-values@v3`, `font-registration@v1` and
-/// `accessibility-preferences@v1` and `base-components@v1` add (TFN-034). This build is without the
+/// The items of this contract and those that `icons@v1`, `brand-values@v4`, `font-registration@v1` and
+/// `accessibility-preferences@v2` and `base-components@v1` add (TFN-034). This build is without the
 /// feature `terminal`, so it has no `ansi_palette`.
 fn assert_no_other_items(pages: &Path, index: &str) {
     let (items, modules) = items(pages);
@@ -473,7 +473,7 @@ fn assert_no_other_items(pages: &Path, index: &str) {
         "enum.PanelTone",
         "fn.register_fonts",
         "fn.syntax_theme",
-        // accessibility-preferences@v1
+        // accessibility-preferences@v2
         "enum.TextSize",
         "struct.Preferences",
         "struct.WindowTheme",
@@ -500,9 +500,9 @@ fn assert_icons(pages: &Path) {
     assert_eq!(items(pages), (expected, BTreeSet::new()));
 }
 
-/// The module `values` has exactly the types and fields of `brand-values@v3`.
+/// The module `values` has exactly the types and fields of `brand-values@v4`.
 fn assert_values(pages: &Path) {
-    let spec = spec::table("docs/specs/brand-values/v3/interfaces.toml");
+    let spec = spec::table("docs/specs/brand-values/v4/interfaces.toml");
     let types: Vec<(&str, Vec<String>)> = list(&spec["item"])
         .iter()
         .filter_map(|item| {
@@ -556,10 +556,10 @@ fn assert_unregistered_fonts(page: &str) {
 }
 
 fn preferences() -> toml::Table {
-    spec::table("docs/specs/accessibility-preferences/v1/interfaces.toml")
+    spec::table("docs/specs/accessibility-preferences/v2/interfaces.toml")
 }
 
-/// The types of `accessibility-preferences@v1` have exactly its fields, variants, functions and traits.
+/// The types of `accessibility-preferences@v2` have exactly its fields, variants, functions and traits.
 fn assert_preferences(pages: &Path) {
     let spec = preferences();
     let items = list(&spec["item"]);

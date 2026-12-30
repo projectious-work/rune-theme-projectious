@@ -1,4 +1,4 @@
-//! The `Kit` under each preference, against the contract of `accessibility-preferences@v1`.
+//! The `Kit` under each preference, against the contract of `accessibility-preferences@v2`.
 
 use std::collections::BTreeMap;
 
@@ -17,7 +17,7 @@ const CHOICES: [AppearanceChoice; 3] = [
 ];
 
 fn contrast_fixture() -> Table {
-    spec::table("docs/specs/accessibility-preferences/v1/fixtures/contrast.toml")
+    spec::table("docs/specs/accessibility-preferences/v2/fixtures/contrast.toml")
 }
 
 fn options(choice: AppearanceChoice, change: impl FnOnce(&mut Preferences)) -> ThemeOptions {

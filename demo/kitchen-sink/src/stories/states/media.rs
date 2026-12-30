@@ -200,14 +200,15 @@ pub(in crate::stories) fn chart(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
             .series("Memory", [40.0, 42.0, 45.0, 44.0, 50.0])
             .height(160.0)
     };
+    let charts = crate::looks::chart(k);
     Sheet::new(k)
         .part("Bars")
-        .wide("Upright", 300.0, bars("bars").build(k))
-        .wide("Sideways", 300.0, bars("bars-across").horizontal().build(k))
-        .wide("Hover", 300.0, bars("bars-hover").hovered(Some(1)).build(k))
+        .wide("Upright", 300.0, bars("bars").build(&charts))
+        .wide("Sideways", 300.0, bars("bars-across").horizontal().build(&charts))
+        .wide("Hover", 300.0, bars("bars-hover").hovered(Some(1)).build(&charts))
         .part("Lines")
-        .wide("Default", 300.0, lines("lines").build(k))
-        .wide("Hover", 300.0, lines("lines-hover").hovered(Some(2)).build(k))
+        .wide("Default", 300.0, lines("lines").build(&charts))
+        .wide("Hover", 300.0, lines("lines-hover").hovered(Some(2)).build(&charts))
         .done()
 }
 

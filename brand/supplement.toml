@@ -20,7 +20,7 @@ value = 48
 path = "src/content/docs/interface/components.md"
 line = 27
 
-# Values of the accessibility preferences (accessibility-preferences@v1), which stand only in the style sheet.
+# Values of the accessibility preferences (accessibility-preferences@v2), which stand only in the style sheet.
 
 # High contrast: a colour for the light appearance and one for both dark ones.
 [[value]]
@@ -71,19 +71,6 @@ name = "contrast.link.dark"
 value = "#c5daf0"
 path = "input/projectious.work Design System/colors_and_type.css"
 line = 703
-
-# --orange-11.
-[[value]]
-name = "contrast.accent-text.light"
-value = "#a02f16"
-path = "input/projectious.work Design System/colors_and_type.css"
-line = 693
-
-[[value]]
-name = "contrast.accent-text.dark"
-value = "#ffb49c"
-path = "input/projectious.work Design System/colors_and_type.css"
-line = 704
 
 # --orange-11 in Light, --orange-9 in the dark appearances.
 [[value]]

@@ -25,7 +25,7 @@ fn cases() -> Vec<(ThemeOptions, bool, usize)> {
 }
 
 /// Environments that differ in everything but `dark`, `increased_contrast` and `text_scale`, which
-/// `accessibility-preferences@v1` handles.
+/// `accessibility-preferences@v2` handles.
 fn environments(dark: bool) -> Vec<KitEnv> {
     let plain = KitEnv::new(dark);
     let green = Color::srgb_u8(0, 200, 0);
@@ -127,6 +127,8 @@ fn tfn_011_every_other_value_is_runes_own_derivation() {
             || ["elevation.", "motion.", "ty.", "glyph."] // glyph: ICO-010
                 .iter()
                 .any(|group| path.starts_with(group))
+            // CLK-004 to CLK-006.
+            || ["c.submit_highlight", "metrics.switch_look", "metrics.radio_look"].contains(&path)
             || distances.iter().any(|field| text(&field["group"]) == path)
             || [
                 "ring",

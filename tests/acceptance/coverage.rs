@@ -32,7 +32,7 @@ fn coverage() -> Table {
 }
 
 fn preferences() -> Table {
-    spec::table("docs/specs/accessibility-preferences/v1/interfaces.toml")
+    spec::table("docs/specs/accessibility-preferences/v2/interfaces.toml")
 }
 
 fn spacing() -> Table {
@@ -96,9 +96,12 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
             ("rule", spacing["coverage"][rule].clone()),
         ]);
     }
-    // Changed by accessibility-preferences@v1 (TFN-034, PRE-023).
+    // Changed by accessibility-preferences@v2 (TFN-034, PRE-023).
+    // And by calm-look@v1 (CLK-011).
+    let calm = spec::table(&spec::calm_look::path("interfaces.toml"));
     let preferences = preferences();
-    let mut changed = list(&preferences["coverage"]).iter();
+    let changed = [&preferences, &calm].map(|table| list(&table["coverage"]));
+    let mut changed = changed.into_iter().flatten();
     if let Some(entry) = changed.find(|entry| text(&entry["path"]) == path) {
         let entry = ["path", "origin", "rule"].map(|key| (key, entry[key].clone()));
         return table(&entry);

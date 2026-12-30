@@ -9,7 +9,7 @@ use super::helpers::flex;
 use super::{close, is_open, toggle};
 use rune_theme_projectious::icons as t;
 
-use crate::G;
+use crate::{G, looks};
 
 /// State of the screens.
 pub struct Screens {
@@ -97,6 +97,8 @@ fn choice(s: &G, k: &Kit, layer: &mut Vec<El>, key: &'static str, label: &str, o
         .label(label)
         .placeholder("Please choose")
         .appearance(SelectAppearance::Field)
+        // As high as the text fields beside it; Rune's own height is 28.
+        .control_size(ControlSize::Regular)
         .fill()
         .current(current.as_deref())
         .open(is_open(s, key))
@@ -437,6 +439,7 @@ pub(super) fn dashboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             figure(&t::ALERT_TRIANGLE, "Late", "1", "Data migration", false),
         ));
 
+    let charts = looks::chart(k);
     let load = LineChart::new("dash-load")
         .label("Finished tasks per week")
         .labels(["W 46", "W 47", "W 48", "W 49", "W 50", "W 51"])
@@ -445,7 +448,7 @@ pub(super) fn dashboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .format(|value| format!("{value:.0}"))
         .hovered(s.screens.hovered)
         .on_hover(|s: &mut G, i| s.screens.hovered = i)
-        .build(k);
+        .build(&charts);
     let teams = BarChart::new("dash-teams")
         .label("Hours by team")
         .bar("Development", 540.0)
@@ -453,7 +456,7 @@ pub(super) fn dashboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .bar("Research", 204.0)
         .bar("Management", 150.0)
         .horizontal()
-        .build(k);
+        .build(&charts);
     let half = |child: El| child.w(0.0).grow(1.0).min_w(320.0);
     let charts = row()
         .w_full()

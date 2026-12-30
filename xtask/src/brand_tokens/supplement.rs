@@ -28,8 +28,8 @@ pub(crate) enum Supplied {
 }
 
 /// The entries the supplement must have, in the order in which they are checked, each with its constant in
-/// `brand.rs`: those of `theme-foundation@v9`, then those of `accessibility-preferences@v1`.
-pub(crate) const ENTRIES: [(Entry, &str); 23] = [
+/// `brand.rs`: those of `theme-foundation@v9`, then those of `accessibility-preferences@v2`.
+pub(crate) const ENTRIES: [(Entry, &str); 22] = [
     (
         Entry::Number("control-height.regular"),
         "CONTROL_HEIGHT_REGULAR",
@@ -49,10 +49,6 @@ pub(crate) const ENTRIES: [(Entry, &str); 23] = [
     ),
     (Entry::Shades("contrast.edge"), "CONTRAST_EDGE"),
     (Entry::Shades("contrast.link"), "CONTRAST_LINK"),
-    (
-        Entry::Shades("contrast.accent-text"),
-        "CONTRAST_ACCENT_TEXT",
-    ),
     (Entry::Shades("contrast.accent"), "CONTRAST_ACCENT"),
     (Entry::Shades("contrast.success"), "CONTRAST_SUCCESS"),
     (Entry::Shades("contrast.warning"), "CONTRAST_WARNING"),
@@ -214,8 +210,8 @@ mod tests {
             dark: "e2e9f2".to_owned(),
         };
         assert_eq!(values[4], secondary);
-        assert_eq!(values[14], Supplied::Colour("142438".to_owned()));
-        assert_eq!(values[15], Supplied::Number(0.94));
+        assert_eq!(values[13], Supplied::Colour("142438".to_owned()));
+        assert_eq!(values[14], Supplied::Number(0.94));
     }
 
     #[test]
