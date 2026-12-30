@@ -3,7 +3,8 @@
 > Planned work, in order. Nothing here is a delivery date.
 
 
-Only the project documents and this site exist today.
+The theme works and is not complete. The latest version
+is `v0.2.0`.
 
 {{% roadmap %}}
 
