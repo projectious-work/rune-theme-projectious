@@ -18,7 +18,7 @@ The dev container is described by `aibox.toml` and managed with
 [aibox](https://github.com/projectious-work/aibox). After changing that file,
 run `aibox apply` on the host.
 
-To work on the documentation without the container, install Hugo Extended
+To work on the documentation without the container, install Hugo
 0.158 or newer, Go 1.22 or newer, and Node.js 20 or newer with npm.
 
 ```sh

@@ -1,6 +1,6 @@
 # Documentation site
 
-Built with Hugo Extended and the
+Built with Hugo and the
 [projectious.work Hugo theme](https://github.com/projectious-work/brand-theme-hugo-vanilla),
 pinned in `go.mod`. Node packages supply Tailwind, the icons and Mermaid, and
 are pinned in `package-lock.json`.

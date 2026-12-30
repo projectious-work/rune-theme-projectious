@@ -64,6 +64,9 @@ if the elements have a key. See
 
 ## Accessibility preferences
 
+Not in `v0.2.0`: there, text does not follow the system's size, and high contrast
+only moves muted text and borders towards the text colour.
+
 An application can offer six settings in one value, `Preferences`. Where a setting
 can follow the system, that is the default, and a person's own choice wins.
 
