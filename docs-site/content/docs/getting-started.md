@@ -10,7 +10,7 @@ The theme sets colours, fonts, icons, control heights, shadows, motion, corner r
 and the focus ring. Accessibility preferences are still missing.
 The [token mapping](/docs/token-mapping.md) shows what is missing, and
 the [roadmap](/roadmap.md) shows what comes next. The latest
-version is `v0.1.0`.
+version is `v0.2.0`.
 {{< /callout >}}
 
 ## Add the crate
@@ -23,7 +23,7 @@ The theme works with exactly one Rune revision,
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.1.0" }
+rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.2.0" }
 ```
 
 You need the Rust version that Rune uses, 1.99.1. The file
@@ -111,9 +111,8 @@ application still works and shows its text in another font; you decide whether
 it logs the error, shows it or stops. Calling `register_fonts` again changes
 nothing.
 
-`register_fonts` comes with the version after `v0.1.0`. In `v0.1.0`, set
-`fonts: FONTS` beside `families` instead. That still works later, but does not
-report a missing font.
+Setting `fonts: FONTS` beside `families` instead, as in `v0.1.0`, still works, but
+does not report a missing font.
 
 ## Use the icons
 
@@ -133,10 +132,6 @@ finds one by its name. Icons are part of the program: they need no registration
 and cannot be missing.
 
 ## Show code and terminal output
-
-{{< callout type="info" title="Not in v0.1.0" >}}
-This part comes with version 0.2.0.
-{{< /callout >}}
 
 The brand shows code on a dark panel, also in Light. Keep a second theme for the
 panel, wrap the panel in it, and give Rune's view the brand's colours:
