@@ -1,4 +1,4 @@
-//! Reads the contract of `theme-foundation@v8`.
+//! Reads the contract of `theme-foundation@v9`.
 
 #[path = "../common/base_components.rs"]
 pub mod base_components;
@@ -22,7 +22,7 @@ pub fn table(path: &str) -> Table {
 
 /// A file of `theme-foundation` with the changes that `base-components@v1` makes to it (TFN-034).
 pub fn foundation(file: &str) -> Table {
-    let mut contract = table(&format!("docs/specs/theme-foundation/v8/{file}"));
+    let mut contract = table(&format!("docs/specs/theme-foundation/v9/{file}"));
     base_components::apply(file, &mut contract, table);
     contract
 }

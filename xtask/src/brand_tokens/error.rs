@@ -1,4 +1,4 @@
-//! The causes for which the generator stops, with the messages of `theme-foundation@v8`
+//! The causes for which the generator stops, with the messages of `theme-foundation@v9`
 //! and `chart-colours@v2`.
 
 /// Largest input file that the generator parses, in bytes.

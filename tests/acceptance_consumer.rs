@@ -1,4 +1,4 @@
-//! Acceptance tests of the crate as other projects see it (`theme-foundation@v8`): a consumer
+//! Acceptance tests of the crate as other projects see it (`theme-foundation@v9`): a consumer
 //! application (TFN-002, TFN-003, journey F1), the examples (TFN-026, TFN-030, journey F6) and
 //! facts that the documentation must state (TFN-027).
 //!
@@ -397,7 +397,7 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
         .arg(&output)
         .env("CARGO_MANIFEST_DIR", repository())
         .env("CARGO_PKG_NAME", "rune-theme-projectious")
-        .env("CARGO_PKG_VERSION", "0.3.0");
+        .env("CARGO_PKG_VERSION", "1.0.0");
     for (name, target) in [("rune", "rune"), ("rune_kit", "rune_kit")] {
         rustdoc.arg(format!("--extern={name}={}", library(&messages, target)));
     }

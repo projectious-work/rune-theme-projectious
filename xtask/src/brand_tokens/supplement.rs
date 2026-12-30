@@ -28,7 +28,7 @@ pub(crate) enum Supplied {
 }
 
 /// The entries the supplement must have, in the order in which they are checked, each with its constant in
-/// `brand.rs`: those of `theme-foundation@v8`, then those of `accessibility-preferences@v1`.
+/// `brand.rs`: those of `theme-foundation@v9`, then those of `accessibility-preferences@v1`.
 pub(crate) const ENTRIES: [(Entry, &str); 23] = [
     (
         Entry::Number("control-height.regular"),
