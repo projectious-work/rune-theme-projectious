@@ -7,7 +7,8 @@ icon: player-play
 
 {{< callout type="warning" title="Not complete" >}}
 The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii
-and the focus ring. Accessibility preferences are still missing.
+and the focus ring. Accessibility preferences are on `main`, but
+not in `v0.2.0`.
 The [token mapping](/docs/token-mapping.md) shows what is missing, and
 the [roadmap](/roadmap.md) shows what comes next. The latest
 version is `v0.2.0`.
@@ -209,6 +210,44 @@ is a complete small application. Run it in a clone of the repository:
 ```sh
 cargo run --example consumer-minimal
 ```
+
+## Offer accessibility preferences
+
+Text size and contrast follow the system without any code. To follow the system's
+settings for motion and transparency too, and to let the user choose, show the
+window in a `WindowTheme` instead of a `KitTheme`:
+
+```rust
+use rune::{Cx, El};
+use rune_theme_projectious::{Preferences, TextSize, ThemeOptions, WindowTheme};
+
+struct State {
+    options: ThemeOptions, // the user's appearance and preferences
+    theme: WindowTheme,    // options.window_theme()
+}
+
+fn view(state: &State, cx: &mut Cx<State>) -> El {
+    state.theme.show(cx, |cx| page(state, cx))
+}
+
+fn enlarge(state: &mut State) {
+    let mut preferences = state.options.preferences();
+    preferences.text_size = Some(TextSize::Huge); // None follows the system
+    state.options = state.options.with_preferences(preferences);
+    state.theme = state.options.window_theme();
+}
+```
+
+Pass on the setting for links yourself, because Rune's `Kit` has no place for it:
+
+```rust
+let underline = state.theme.preferences().link_underline(&kit);
+Link::new("Read more").underline(underline)
+```
+
+The theme does not save the preferences. They can say something about a person's
+health, so keep them on the device and out of logs. What each setting does, and
+its limits: [Appearances](/docs/appearances.md#accessibility-preferences).
 
 ## If it does not compile
 

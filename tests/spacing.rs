@@ -1,4 +1,4 @@
-//! The brand's distances in Rune's components (`component-spacing@v1`): the values in the `Kit`, what the
+//! The brand's distances in Rune's components (`component-spacing@v2`): the values in the `Kit`, what the
 //! components draw with them, and how the mapping gets them.
 
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
@@ -27,7 +27,7 @@ const DISTANCES: [&str; 6] = ["padding", "gap", "inset", "separator", "margin", 
 type Fields = BTreeMap<String, String>;
 
 fn interfaces() -> Table {
-    toml("docs/specs/component-spacing/v1/interfaces.toml")
+    toml("docs/specs/component-spacing/v2/interfaces.toml")
 }
 
 /// The fields of a group with their values as `Debug` text.

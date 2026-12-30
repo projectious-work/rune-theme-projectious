@@ -54,6 +54,7 @@ mod code;
 mod fonts;
 pub mod icons;
 mod mapping;
+mod preferences;
 mod theme;
 pub mod values;
 
@@ -63,7 +64,8 @@ pub use brand::BRAND_RELEASE;
 pub use code::ansi_palette;
 pub use code::{Panel, PanelTone, syntax_theme};
 pub use fonts::{FAMILIES, FONTS, UnregisteredFonts, register_fonts};
-pub use theme::ThemeOptions;
+pub use preferences::{Preferences, TextSize};
+pub use theme::{ThemeOptions, WindowTheme};
 
 /// The release of Tabler Icons that [`icons`] comes from.
 pub const TABLER_RELEASE: &str = icons::RELEASE;

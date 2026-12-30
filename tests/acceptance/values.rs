@@ -24,7 +24,8 @@ fn cases() -> Vec<(ThemeOptions, bool, usize)> {
     cases
 }
 
-/// Environments that differ in everything but `dark` and `increased_contrast`.
+/// Environments that differ in everything but `dark`, `increased_contrast` and `text_scale`, which
+/// `accessibility-preferences@v1` handles.
 fn environments(dark: bool) -> Vec<KitEnv> {
     let plain = KitEnv::new(dark);
     let green = Color::srgb_u8(0, 200, 0);
@@ -33,7 +34,6 @@ fn environments(dark: bool) -> Vec<KitEnv> {
         for env in [
             plain,
             plain.accent(green),
-            plain.text_scale(2.0),
             plain.touch_controls(true).hour_cycle(HourCycle::H12),
         ] {
             environments.push(env.srgb_blend(srgb_blend));
@@ -120,7 +120,7 @@ fn tfn_010_kit_theme_builds_the_same_values_as_kit() {
 #[test]
 fn tfn_011_every_other_value_is_runes_own_derivation() {
     let brand = brand_values();
-    let distances = spec::table("docs/specs/component-spacing/v1/interfaces.toml"); // SPA-001
+    let distances = spec::table("docs/specs/component-spacing/v2/interfaces.toml"); // SPA-001
     let distances = list(&distances["distance"]);
     let is_assigned = |path: &str| {
         brand.iter().any(|value| value.path == path)
@@ -172,31 +172,7 @@ fn tfn_011_every_other_value_is_runes_own_derivation() {
 }
 
 #[test]
-fn tfn_012_f3_2_increased_contrast_is_runes_own_result() {
-    for (options, dark, _) in cases() {
-        let theme = options.kit_theme();
-        for env in environments(dark) {
-            let context = format!("{options:?}, {env:?}");
-            let increased = env.increased_contrast(true);
-
-            let normal = options.kit(&env);
-            let expected = normal.increased_contrast();
-            let actual = options.kit(&increased);
-            assert_eq!(palette(&actual), palette(&expected), "{context}");
-            assert!(actual.is_increased_contrast(), "{context}");
-            assert_ne!(palette(&actual), palette(&normal), "{context}");
-
-            let expected = theme.kit(&env).increased_contrast();
-            let actual = theme.kit(&increased);
-            assert_eq!(palette(&actual), palette(&expected), "{context}");
-            assert!(actual.is_increased_contrast(), "{context}");
-            assert!(!theme.kit(&env).is_increased_contrast(), "{context}");
-        }
-    }
-}
-
-#[test]
-fn tfn_013_f3_3_the_system_accent_and_text_size_change_nothing() {
+fn tfn_013_f3_3_the_system_accent_changes_nothing() {
     for (options, dark, _) in cases() {
         for increased in [false, true] {
             let env = KitEnv::new(dark).increased_contrast(increased);
@@ -205,8 +181,7 @@ fn tfn_013_f3_3_the_system_accent_and_text_size_change_nothing() {
             let expected_theme = fields(&theme.kit(&env));
             for other in [
                 env.accent(Color::srgb_u8(0, 200, 0)),
-                env.accent(Color::srgb_u8(200, 0, 200)).text_scale(1.5),
-                env.text_scale(3.0),
+                env.accent(Color::srgb_u8(200, 0, 200)),
             ] {
                 assert_eq!(
                     fields(&options.kit(&other)),

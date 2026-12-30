@@ -1,12 +1,15 @@
-//! Public entry points: the options value, the `KitTheme` and the resolved `Kit`.
+//! Public entry points: the options value, the `KitTheme`, the theme of a window and the resolved
+//! `Kit`.
 
-use rune_kit::{Kit, KitEnv, KitTheme};
+use rune::Cx;
+use rune_kit::{Kit, KitCx as _, KitEnv, KitTheme};
 
 use crate::appearance::{Appearance, AppearanceChoice};
 use crate::code::{Panel, PanelTone};
 use crate::mapping;
+use crate::preferences::{Preferences, TextSize};
 
-/// What the theme is built from: the appearance choice.
+/// What the theme is built from: the appearance choice and the user's preferences.
 ///
 /// ```
 /// use rune_kit::KitEnv;
@@ -19,6 +22,7 @@ use crate::mapping;
 #[non_exhaustive]
 pub struct ThemeOptions {
     appearance: AppearanceChoice,
+    preferences: Preferences,
 }
 
 impl ThemeOptions {
@@ -26,13 +30,26 @@ impl ThemeOptions {
     pub const fn new() -> ThemeOptions {
         Self {
             appearance: AppearanceChoice::System,
+            preferences: Preferences::new(),
         }
     }
 
     /// The same options with another appearance choice.
     #[must_use]
     pub const fn with_appearance(self, choice: AppearanceChoice) -> ThemeOptions {
-        Self { appearance: choice }
+        Self {
+            appearance: choice,
+            ..self
+        }
+    }
+
+    /// The same options with other preferences.
+    #[must_use]
+    pub const fn with_preferences(self, preferences: Preferences) -> ThemeOptions {
+        Self {
+            preferences,
+            ..self
+        }
     }
 
     /// The appearance choice.
@@ -40,19 +57,25 @@ impl ThemeOptions {
         self.appearance
     }
 
-    /// The values for one environment, for code that does not run inside a view.
-    ///
-    /// Contrast follows `env`. The system's accent colour and text size do not change the result;
-    /// for another text size, call [`KitTheme::with_text_scale`] on [`Self::kit_theme`].
-    pub fn kit(&self, env: &KitEnv) -> Kit {
-        let appearance = self.appearance.resolve(env.dark);
-        finished(env, appearance, || mapping::kit(appearance))
+    /// The user's preferences.
+    pub const fn preferences(&self) -> Preferences {
+        self.preferences
     }
 
-    /// The theme to apply to a window or a part of it with [`KitCx::with_kit`](rune_kit::KitCx).
+    /// The values for one environment, for code that does not run inside a view.
     ///
-    /// Keep it in the application's state and replace it when the choice changes. Each call returns
-    /// a new theme, and Rune builds a view again when its theme is replaced.
+    /// Contrast and text size follow `env` where the user has set no preference. `env` does not say
+    /// whether the system asks for less transparency, so without a preference the result has the
+    /// usual backdrop. The system's accent colour does not change the result.
+    pub fn kit(&self, env: &KitEnv) -> Kit {
+        self.finished(self.appearance.resolve(env.dark), None, env)
+    }
+
+    /// The theme to apply to a part of a window with [`KitCx::with_kit`](rune_kit::KitCx).
+    ///
+    /// Keep it in the application's state and replace it when the choice or a preference changes.
+    /// Each call returns a new theme, and Rune builds a view again when its theme is replaced. For a
+    /// whole window use [`Self::window_theme`], which also handles motion and transparency.
     pub fn kit_theme(&self) -> KitTheme {
         let options = *self;
         KitTheme::new(move |env| options.kit(env))
@@ -62,9 +85,7 @@ impl ThemeOptions {
     ///
     /// A panel does not follow the appearance: it is dark unless `tone` is [`PanelTone::Light`].
     pub fn panel_kit(&self, panel: Panel, tone: PanelTone, env: &KitEnv) -> Kit {
-        finished(env, mapping::panel_appearance(tone), || {
-            mapping::panel_kit(panel, tone)
-        })
+        self.finished(mapping::panel_appearance(tone), Some((panel, tone)), env)
     }
 
     /// The theme to apply around a code or terminal panel with
@@ -98,20 +119,108 @@ impl ThemeOptions {
         let options = *self;
         KitTheme::new(move |env| options.panel_kit(panel, tone, env))
     }
+
+    /// The `Kit` of an appearance or panel with the preferences and the settings of `env`. Every `Kit`
+    /// of this crate passes here.
+    fn finished(
+        &self,
+        appearance: Appearance,
+        panel: Option<(Panel, PanelTone)>,
+        env: &KitEnv,
+    ) -> Kit {
+        let Preferences {
+            high_contrast,
+            text_size,
+            loose_text_spacing,
+            reduced_transparency,
+            ..
+        } = self.preferences;
+        rune::theme::with_blend(env.srgb_blend, || {
+            let mut kit = mapping::kit(appearance)
+                .with_hour_cycle(env.hour_cycle)
+                .with_touch_controls(env.touch_controls);
+            if high_contrast.unwrap_or(env.increased_contrast) {
+                kit = kit.increased_contrast();
+                mapping::high_contrast(&mut kit, appearance);
+            }
+            // After the contrast, because a panel keeps its own surface and text.
+            if let Some((panel, tone)) = panel {
+                mapping::panel_colours(&mut kit, panel, tone);
+            }
+            if loose_text_spacing {
+                mapping::loose_text(&mut kit);
+            }
+            if reduced_transparency == Some(true) {
+                mapping::opaque_scrim(&mut kit);
+            }
+            // Last, because Rune scales the measures that are set at this moment.
+            let size = text_size.unwrap_or_else(|| TextSize::nearest(env.text_scale));
+            kit.with_text_scale(size.scale())
+        })
+    }
+
+    /// The theme to show a whole window in, with every preference.
+    ///
+    /// Keep it in the application's state and replace it when the choice or a preference changes.
+    pub fn window_theme(&self) -> WindowTheme {
+        let with_transparency = |reduced| {
+            let preferences = Preferences {
+                reduced_transparency: Some(reduced),
+                ..self.preferences
+            };
+            self.with_preferences(preferences).kit_theme()
+        };
+        WindowTheme {
+            preferences: self.preferences,
+            usual: with_transparency(false),
+            opaque: with_transparency(true),
+        }
+    }
 }
 
-/// The `Kit` that `build` makes, with the settings of `env`. Every `Kit` of this crate passes here.
-fn finished(env: &KitEnv, appearance: Appearance, build: impl FnOnce() -> Kit) -> Kit {
-    let kit = rune::theme::with_blend(env.srgb_blend, build)
-        .with_hour_cycle(env.hour_cycle)
-        .with_touch_controls(env.touch_controls);
-    if env.increased_contrast {
-        let mut kit = kit.increased_contrast();
-        mapping::distances(&mut kit);
-        mapping::elevation(&mut kit, appearance);
-        kit
-    } else {
-        kit
+/// The theme of a window, which also follows what a `Kit` cannot: motion and transparency.
+///
+/// ```
+/// use rune::{Cx, El, col, text};
+/// use rune_kit::KitCx;
+/// use rune_theme_projectious::WindowTheme;
+///
+/// struct State {
+///     theme: WindowTheme,
+/// }
+///
+/// fn view(state: &State, cx: &mut Cx<State>) -> El {
+///     state.theme.show(cx, |cx| {
+///         let kit = cx.kit();
+///         col().fill(kit.c.page).child(text("Hello").color(kit.c.text_base))
+///     })
+/// }
+/// ```
+#[derive(Clone, Debug)]
+pub struct WindowTheme {
+    preferences: Preferences,
+    usual: KitTheme,
+    opaque: KitTheme,
+}
+
+impl WindowTheme {
+    /// Builds a view in this theme.
+    ///
+    /// If the user has set a preference for motion, it holds for the whole window in place of the
+    /// system's setting. Otherwise Rune follows the system, or what the application has told it.
+    pub fn show<S, R>(&self, cx: &mut Cx<S>, build: impl FnOnce(&mut Cx<S>) -> R) -> R {
+        if let Some(reduced) = self.preferences.reduced_motion {
+            cx.reduced_motion(reduced);
+        }
+        let opaque = self.preferences.reduced_transparency;
+        let opaque = opaque.unwrap_or_else(|| cx.system_reduced_transparency());
+        let theme = if opaque { &self.opaque } else { &self.usual };
+        cx.with_kit(theme, build)
+    }
+
+    /// The preferences that the theme was built with.
+    pub const fn preferences(&self) -> Preferences {
+        self.preferences
     }
 }
 

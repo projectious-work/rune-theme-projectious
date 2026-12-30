@@ -140,10 +140,10 @@ fn icon(path: &str) -> Option<String> {
 }
 
 fn spacing() -> Table {
-    common::toml("docs/specs/component-spacing/v1/interfaces.toml")
+    common::toml("docs/specs/component-spacing/v2/interfaces.toml")
 }
 
-/// The rule that `component-spacing@v1` gives the group at `path`, if it has distances (SPA-005).
+/// The rule that `component-spacing@v2` gives the group at `path`, if it has distances (SPA-005).
 fn spacing_rule(path: &str) -> Option<String> {
     let spacing = spacing();
     let mut groups = list(&spacing, "distance").into_iter();
@@ -183,13 +183,18 @@ fn expected_origin(path: &str, brand: &[&Table]) -> Table {
         return entry;
     }
     set("origin", "derived".into());
+    let preferences = common::toml("docs/specs/accessibility-preferences/v1/interfaces.toml");
+    let changed = list(&preferences, "coverage").into_iter();
+    if let Some(changed) = { changed }.find(|entry| string(entry, "path") == path) {
+        set("rule", changed["rule"].clone());
+        return entry;
+    }
     if let Some(rule) = spacing_rule(path) {
         set("rule", rule.into());
         return entry;
     }
     let rule = match path {
         "metrics.hour_cycle" | "metrics.touch_controls" => "KitEnv",
-        "metrics.increased_contrast" => "Kit::increased_contrast while KitEnv asks for it",
         "metrics.button" | "metrics.icon_button" => {
             "the brand's control heights, with two smaller steps"
         }
@@ -237,7 +242,12 @@ fn expected_deviations() -> Vec<Table> {
         deviation.entry("appearances").or_insert_with(all);
     }
 
-    for deviation in list(&spacing(), "deviation") {
+    let (spacing, preferences) = (
+        spacing(),
+        common::toml("docs/specs/accessibility-preferences/v1/interfaces.toml"),
+    );
+    let added = [&spacing, &preferences].map(|table| list(table, "deviation"));
+    for deviation in added.into_iter().flatten() {
         let mut deviation = without_effect(deviation);
         deviation.remove("requirements");
         deviations.push(deviation);
