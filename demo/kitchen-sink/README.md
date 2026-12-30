@@ -19,9 +19,10 @@ The controls at the bottom left change how every example looks:
   `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch. `compare`, `contrast` and
   `neutral` turn the switches on. Formulas are set in the background: add `--at 30 --settle` for them.
 - A picture of one example, without header and navigation: `kitchen-sink --scene ui-button--all-states --snap out.png`.
-- The Mac app records what it draws, why, and the GPU, CPU and memory that takes. "Measure" at the bottom left opens
-  ten pages by itself, "Mark" notes a moment, and "Logs" shows the folder. It is `demo/target/macos/logs/`, with one
-  folder for each start and at most five of them. A ZIP file in it holds the other files, for sending.
+- "Measure" at the bottom left of the Mac app starts the app again and opens ten pages by itself, in the look that you
+  have set. Until you close it, the app records what it draws, why, and the GPU, CPU and memory that takes. "Mark" notes
+  a moment, and "Logs" shows the folder. Without "Measure" the app writes nothing. The folder is
+  `demo/target/macos/logs/`, with one folder for each measurement and at most five of them. A ZIP file in it holds the other files, for sending.
   `src/measure.rs` describes the files. Nothing leaves the computer.
 - The browser version cannot be built at the moment: Rune `6e57ad7` does not compile for it.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
@@ -46,7 +47,7 @@ The controls at the bottom left change how every example looks:
 - `pages.rs`: new; which page an example belongs to
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
 - `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page
-- `measure.rs`: new; the measurement, off outside the Mac app
+- `measure.rs`: new; the measurement, on request and in the Mac app only
 - `stories/colours.rs`: new; the colour choice with a palette and a dialog
 - `stories/cards.rs`: new; cards built from Rune's parts, in place of its plain `Card`
 - `stories/notes.rs`: new; the toasts, which also show that a button was pressed
