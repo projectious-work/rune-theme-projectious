@@ -1,0 +1,9 @@
+# The field of the Kit that gets another brand value (CLK-001). The value is that of roles.link in theme-foundation@v9.
+
+[[brand]]
+fields = ["c.text_accent"]
+constant = "LINK"
+light = { source = "surfaces[token=--color-text-link].light", export = "surface.textLink.light", value = "#3a5a82" }
+navy = { source = "surfaces[token=--color-text-link].navy", export = "surface.textLink.navy", value = "#93bfe4" }
+deep = { source = "surfaces[token=--color-text-link].deep", export = "surface.textLink.deep", value = "#93bfe4" }
+replaces = "c.text_accent, --color-text-accent"

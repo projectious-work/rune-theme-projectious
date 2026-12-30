@@ -1,0 +1,108 @@
+# Everything calm-look@v1 makes observable.
+catalog_version = 1
+
+# Public item of rune_theme_projectious, added to those of theme-foundation.
+[[item]]
+path = "ThemeOptions::chart_kit"
+signature = "pub fn chart_kit(&self, kit: &rune_kit::Kit) -> rune_kit::Kit"
+errors = "none; never panics"
+requirements = ["CLK-008", "CLK-009", "CLK-010"]
+
+# What this feature changes in theme-foundation@v9 (TFN-034).
+[[replaces]]
+target = "TFN-014, for c.text_accent in fixtures/brand-values.toml: --color-text-accent"
+by = ["CLK-001"]
+condition = "without increased contrast"
+
+[[replaces]]
+target = "TFN-019, the pairs of c.text_accent on c.page and on c.layer_01 in fixtures/contrast.toml"
+by = ["CLK-002"]
+condition = "without increased contrast"
+
+[[replaces]]
+target = "[[coverage.origins]] of every other path, for the values of c.submit_highlight, metrics.switch_look and metrics.radio_look"
+by = ["CLK-004", "CLK-005", "CLK-006"]
+condition = "always"
+
+# Fields of the Kit that Rune's charts read, and what chart_kit puts there.
+[chart]
+series = ["c.icon_accent", "c.success.icon", "c.warning.icon", "c.danger.icon", "c.info.icon"]
+grid = { field = "c.border_weak", from = "c.border_base of the given Kit" }
+requirements = ["CLK-008"]
+
+[fixtures]
+files = ["fixtures/brand-values.toml", "fixtures/contrast.toml"]
+requirements = ["CLK-001", "CLK-002", "CLK-003"]
+
+# Entries of docs/token-coverage.toml, sorted with the others.
+[[coverage]]
+path = "c.text_accent"
+origin = "brand"
+token = "the sources in fixtures/brand-values.toml for light, navy and deep"
+requirements = ["CLK-011"]
+
+[[coverage]]
+path = "c.submit_highlight"
+origin = "derived"
+rule = "transparent, because the brand's buttons are flat"
+requirements = ["CLK-011"]
+
+[[coverage]]
+path = "metrics.radio_look"
+origin = "derived"
+rule = "RadioLook::kit without light from above, because the brand's controls are flat"
+requirements = ["CLK-011"]
+
+[[coverage]]
+path = "metrics.switch_look"
+origin = "derived"
+rule = "SwitchLook::flat, because the brand's controls are flat"
+requirements = ["CLK-011"]
+
+[[deviation]]
+target = "charts without chart_kit"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's Kit has no colours for charts and draws series in the accent and status colours and grid lines in the colour of control edges"
+effect = "In an application that builds a chart without ThemeOptions::chart_kit, data looks like errors and successes, and grid lines are as strong as the edge of a field."
+requirements = ["CLK-011"]
+
+[[deviation]]
+target = "gradient of contrast buttons"
+appearances = ["light", "navy", "deep"]
+reason = "Rune brightens the top of a contrast button by a fixed amount of white"
+effect = "Contrast buttons are paler at the top than the brand's flat buttons. Their text stays readable. An application can remove the gradient with skin_with."
+requirements = ["CLK-011"]
+
+[[deviation]]
+target = "height of selects"
+appearances = ["light", "navy", "deep"]
+reason = "Rune gives a select in the form of a field a fixed height of 28 instead of the height of text fields"
+effect = "A select is 4 lower than a text field beside it, unless the application sets control_size to Regular."
+requirements = ["CLK-011"]
+
+[[deviation]]
+target = "secondary text on a selected row"
+appearances = ["light", "navy"]
+reason = "Rune tints the row by a fixed amount, which takes the brand's secondary text below 4.5:1"
+effect = "Secondary text in a selected row has 3.9:1 to 4.3:1 in Light and on cards in Navy Dark. It was 4.0:1 to 4.5:1 with the reddish tint. High contrast brings it above 6:1."
+requirements = ["CLK-011"]
+
+[documentation]
+pages = ["docs-site/content/docs/getting-started.md", "docs-site/content/docs/token-mapping.md"]
+requirements = ["CLK-012"]
+
+# Examples of demo/kitchen-sink that draw a chart, and pages with selects in a form.
+[gallery]
+charts = ["the pages Dashboard and Charts, and the example states--chart"]
+selects = ["the pages Form and Settings"]
+requirements = ["CLK-013"]
+
+[[fixture]]
+path = "fixtures/brand-values.toml"
+content = "the Kit field with another brand value"
+requirements = ["CLK-001"]
+
+[[fixture]]
+path = "fixtures/contrast.toml"
+content = "contrast pairs with minimum and ratios, and text on selected rows"
+requirements = ["CLK-002", "CLK-003"]

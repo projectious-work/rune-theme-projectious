@@ -1,0 +1,357 @@
+# High contrast: the fields of a Kit that change (PRE-005) and the contrast of their pairs (PRE-009). from names two entries
+# of preferences.toml, <from>.light and <from>.dark; dark is the value in Navy Dark and Deep Dark.
+
+[[colour]]
+from = "contrast.text"
+light = "#000000"
+dark = "#ffffff"
+fields = ["c.text_base", "c.text_strong", "c.icon_base", "c.std_text", "c.std_icon_strong", "c.bg_contrast", "c.bg_inverse", "c.surface_float"]
+
+[[colour]]
+from = "contrast.text-secondary"
+light = "#1e2b38"
+dark = "#e2e9f2"
+fields = ["c.text_muted", "c.text_weak", "c.text_faint", "c.icon_muted", "c.icon_faint", "c.icon_weaker", "c.std_icon"]
+
+[[colour]]
+from = "contrast.edge"
+light = "#000000"
+dark = "#ffffff"
+fields = ["c.border_base", "c.std_border", "c.border_muted", "c.border_weak", "c.border_strong", "c.border_hover"]
+
+[[colour]]
+from = "contrast.focus"
+light = "#1d3352"
+dark = "#ffffff"
+fields = ["c.border_focus"]
+
+[[colour]]
+from = "contrast.accent"
+light = "#a02f16"
+dark = "#ff8161"
+fields = ["c.border_active", "c.icon_accent"]
+
+[[colour]]
+from = "contrast.link"
+light = "#10203a"
+dark = "#c5daf0"
+fields = ["c.text_accent", "roles.link"]
+
+[[colour]]
+from = "contrast.success"
+light = "#0f4d3a"
+dark = "#a8e6c4"
+fields = ["c.success.fg", "c.success.icon", "c.success.border"]
+
+[[colour]]
+from = "contrast.warning"
+light = "#4a3400"
+dark = "#ffdf94"
+fields = ["c.warning.fg", "c.warning.icon", "c.warning.border"]
+
+[[colour]]
+from = "contrast.danger"
+light = "#7a1610"
+dark = "#ffc0b8"
+fields = ["c.danger.fg", "c.danger.icon", "c.danger.border"]
+
+[[colour]]
+from = "contrast.info"
+light = "#10203a"
+dark = "#c5daf0"
+fields = ["c.info.fg", "c.info.icon", "c.info.border"]
+
+# Ratios are those of WCAG 2.2, rounded down to two decimals. Backgrounds keep their usual colours.
+
+[[pair]]
+foreground = "c.text_base"
+background = "c.page"
+minimum = 7.0
+ratio = { light = 19.93, navy = 15.50, deep = 18.07 }
+
+[[pair]]
+foreground = "c.text_base"
+background = "c.layer_01"
+minimum = 7.0
+ratio = { light = 21.00, navy = 14.39, deep = 16.82 }
+
+[[pair]]
+foreground = "c.text_base"
+background = "c.layer_02"
+minimum = 7.0
+ratio = { light = 18.88, navy = 12.51, deep = 14.39 }
+
+[[pair]]
+foreground = "c.text_base"
+background = "c.layer_03"
+minimum = 7.0
+ratio = { light = 17.17, navy = 12.51, deep = 12.51 }
+
+[[pair]]
+foreground = "c.text_muted"
+background = "c.page"
+minimum = 7.0
+ratio = { light = 13.67, navy = 12.68, deep = 14.77 }
+
+[[pair]]
+foreground = "c.text_muted"
+background = "c.layer_01"
+minimum = 7.0
+ratio = { light = 14.40, navy = 11.76, deep = 13.75 }
+
+[[pair]]
+foreground = "c.text_muted"
+background = "c.layer_02"
+minimum = 7.0
+ratio = { light = 12.95, navy = 10.23, deep = 11.76 }
+
+[[pair]]
+foreground = "c.text_muted"
+background = "c.layer_03"
+minimum = 7.0
+ratio = { light = 11.77, navy = 10.23, deep = 10.23 }
+
+[[pair]]
+foreground = "c.text_faint"
+background = "c.page"
+minimum = 7.0
+ratio = { light = 13.67, navy = 12.68, deep = 14.77 }
+
+[[pair]]
+foreground = "c.text_faint"
+background = "c.layer_01"
+minimum = 7.0
+ratio = { light = 14.40, navy = 11.76, deep = 13.75 }
+
+[[pair]]
+foreground = "c.text_faint"
+background = "c.layer_02"
+minimum = 7.0
+ratio = { light = 12.95, navy = 10.23, deep = 11.76 }
+
+[[pair]]
+foreground = "c.text_faint"
+background = "c.layer_03"
+minimum = 7.0
+ratio = { light = 11.77, navy = 10.23, deep = 10.23 }
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.page"
+minimum = 7.0
+ratio = { light = 15.45, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.layer_01"
+minimum = 7.0
+ratio = { light = 16.28, navy = 10.04, deep = 11.74 }
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.layer_02"
+minimum = 7.0
+ratio = { light = 14.63, navy = 8.73, deep = 10.04 }
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.layer_03"
+minimum = 7.0
+ratio = { light = 13.31, navy = 8.73, deep = 8.73 }
+
+[[pair]]
+foreground = "roles.link"
+background = "c.page"
+minimum = 7.0
+ratio = { light = 15.45, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "roles.link"
+background = "c.layer_01"
+minimum = 7.0
+ratio = { light = 16.28, navy = 10.04, deep = 11.74 }
+
+[[pair]]
+foreground = "roles.link"
+background = "c.layer_02"
+minimum = 7.0
+ratio = { light = 14.63, navy = 8.73, deep = 10.04 }
+
+[[pair]]
+foreground = "roles.link"
+background = "c.layer_03"
+minimum = 7.0
+ratio = { light = 13.31, navy = 8.73, deep = 8.73 }
+
+[[pair]]
+foreground = "c.border_base"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 19.93, navy = 15.50, deep = 18.07 }
+
+[[pair]]
+foreground = "c.border_base"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 21.00, navy = 14.39, deep = 16.82 }
+
+[[pair]]
+foreground = "c.border_muted"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 19.93, navy = 15.50, deep = 18.07 }
+
+[[pair]]
+foreground = "c.border_muted"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 21.00, navy = 14.39, deep = 16.82 }
+
+[[pair]]
+foreground = "c.border_weak"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 19.93, navy = 15.50, deep = 18.07 }
+
+[[pair]]
+foreground = "c.border_weak"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 21.00, navy = 14.39, deep = 16.82 }
+
+[[pair]]
+foreground = "c.std_border"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 19.93, navy = 15.50, deep = 18.07 }
+
+[[pair]]
+foreground = "c.std_border"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 21.00, navy = 14.39, deep = 16.82 }
+
+[[pair]]
+foreground = "c.border_focus"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 12.09, navy = 15.50, deep = 18.07 }
+
+[[pair]]
+foreground = "c.border_focus"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 12.74, navy = 14.39, deep = 16.82 }
+
+[[pair]]
+foreground = "c.icon_accent"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 6.84, navy = 6.32, deep = 7.37 }
+
+[[pair]]
+foreground = "c.icon_accent"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 7.20, navy = 5.87, deep = 6.86 }
+
+[[pair]]
+foreground = "c.border_active"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 6.84, navy = 6.32, deep = 7.37 }
+
+[[pair]]
+foreground = "c.border_active"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 7.20, navy = 5.87, deep = 6.86 }
+
+[[pair]]
+foreground = "c.success.fg"
+background = "c.success.bg"
+minimum = 7.0
+ratio = { light = 7.77, navy = 9.91, deep = 9.91 }
+
+[[pair]]
+foreground = "c.success.border"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 9.30, navy = 10.91, deep = 12.71 }
+
+[[pair]]
+foreground = "c.success.border"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 9.79, navy = 10.13, deep = 11.84 }
+
+[[pair]]
+foreground = "c.warning.fg"
+background = "c.warning.bg"
+minimum = 7.0
+ratio = { light = 10.60, navy = 11.07, deep = 11.07 }
+
+[[pair]]
+foreground = "c.warning.border"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 11.18, navy = 11.98, deep = 13.97 }
+
+[[pair]]
+foreground = "c.warning.border"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 11.78, navy = 11.12, deep = 13.00 }
+
+[[pair]]
+foreground = "c.danger.fg"
+background = "c.danger.bg"
+minimum = 7.0
+ratio = { light = 9.15, navy = 9.91, deep = 9.91 }
+
+[[pair]]
+foreground = "c.danger.border"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 10.22, navy = 9.95, deep = 11.60 }
+
+[[pair]]
+foreground = "c.danger.border"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 10.77, navy = 9.24, deep = 10.80 }
+
+[[pair]]
+foreground = "c.info.fg"
+background = "c.info.bg"
+minimum = 7.0
+ratio = { light = 12.46, navy = 10.04, deep = 10.04 }
+
+[[pair]]
+foreground = "c.info.border"
+background = "c.page"
+minimum = 3.0
+ratio = { light = 15.45, navy = 10.82, deep = 12.61 }
+
+[[pair]]
+foreground = "c.info.border"
+background = "c.layer_01"
+minimum = 3.0
+ratio = { light = 16.28, navy = 10.04, deep = 11.74 }
+
+# Text on fills that take the colour of the main text. It keeps its usual colour, which another specification may change.
+
+[[pair]]
+foreground = "c.text_contrast"
+background = "c.bg_contrast"
+minimum = 7.0
+
+[[pair]]
+foreground = "c.text_inverse"
+background = "c.bg_inverse"
+minimum = 7.0
+
+[[pair]]
+foreground = "c.text_invert_strong"
+background = "c.surface_float"
+minimum = 7.0

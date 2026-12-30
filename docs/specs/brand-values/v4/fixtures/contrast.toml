@@ -1,0 +1,20 @@
+# Contrast of text on the levels of depth, measured against the surface of each level in Light, Navy Dark and Deep Dark.
+# [[pair]] (BVA-007): each text is a field of the theme's Kit.
+
+[[pair]]
+fields = ["c.text_base", "c.text_muted"]
+on = ["values.levels.page", "values.levels.card", "values.levels.floating", "values.levels.dialog"]
+minimum = 4.5
+
+# [[scale]] (BVA-013): each text is a step of a field of values.scales, counted from 1 as the brand does.
+[[scale]]
+fields = ["values.scales.midnight", "values.scales.orange", "values.scales.slate"]
+steps = [11, 12]
+on = ["values.levels.page", "values.levels.card"]
+minimum = 4.5
+
+# [[accent]] (BVA-015).
+[[accent]]
+field = "values.accent_text"
+on = ["values.levels.page", "values.levels.card"]
+minimum = 4.5
