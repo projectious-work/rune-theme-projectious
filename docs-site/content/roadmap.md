@@ -3,8 +3,8 @@ title: Roadmap
 description: Planned work, in order. Nothing here is a delivery date.
 ---
 
-The theme works and is not complete. The latest version
-is `v0.3.0`.
+The latest version is `v0.3.0`; `v1.0.0-rc.1` is for testing. Until version 1.0.0
+the theme does not count as complete.
 
 {{% roadmap %}}
 
