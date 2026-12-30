@@ -11,9 +11,9 @@ The controls at the bottom left change how every example looks:
 - "All looks side by side" draws each example five times: in Rune's neutral look, light and dark, and in Light, Navy
   Dark and Deep Dark. Dialogs stand inside the panel of their look then.
 - "Rune without the theme" shows the neutral look alone.
-- The other six are the preferences of the theme: more contrast, text size, looser text, underlined links, less motion
-  and less transparency. "System" follows the system's setting. They change every look that is shown, and the gallery's
-  own frame; Rune's neutral look has no looser text and no darker backdrop.
+- "Accessibility" opens the six preferences of the theme: more contrast, text size, looser text, underlined links, less
+  motion and less transparency. "System" follows the system's setting. They change every look that is shown, and the
+  gallery's own frame; Rune's neutral look has no looser text and no darker backdrop.
 
 - A picture of one page, without a window: `kitchen-sink --snap out.png page=page-form light` (or `navy`, `deep`).  
   `open=motion-dialog` opens a dialog or menu in it, `on=colour-standard` sets a switch. `compare`, `contrast` and

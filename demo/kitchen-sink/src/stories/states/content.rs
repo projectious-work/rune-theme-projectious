@@ -66,6 +66,10 @@ pub(in crate::stories) fn card(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .wide("With an accent", 300.0, card().accent(k.c.bg_accent).build(k))
         .wide("With an action", 300.0, card().action(Button::new("Publish").build(k)).build(k))
         .done()
+        .child(body_text(
+            k,
+            "The line at the side is a fixed part of Rune's component. The other cards on this page do without it.",
+        ))
 }
 
 pub(in crate::stories) fn accordion(_: &G, k: &Kit, _: &mut Vec<El>) -> El {

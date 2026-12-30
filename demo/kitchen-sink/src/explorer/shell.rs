@@ -1,7 +1,7 @@
 use rune::{Color, Cx, El, ScrollSpec, TextEdit, TextStyle, Tx, col, el, icon, row, text};
 use rune_kit::{
-    Badge, BadgeVariant, Button, ButtonVariant, ControlSize, IconButton, IconButtonVariant, Kit, Link, ScrollBar,
-    SegmentedControl, Select, SelectAppearance, Switch, TextInput,
+    Badge, BadgeVariant, Button, ButtonVariant, Collapsible, ControlSize, IconButton, IconButtonVariant, Kit, Link,
+    ScrollBar, SegmentedControl, Select, SelectAppearance, Switch, TextInput,
 };
 
 use super::{Appearance, BAR, ZOOM, found, select_story, step_zoom, sync_color_scheme};
@@ -346,6 +346,44 @@ fn sidebar(s: &G, k: &'static Kit, wide: f32, options_height: f32, overlays: &mu
     let size = select(s, k, overlays, PREFERENCES[1], "Text size", &sizes, at, |s, i, _| {
         s.preferences.text_size = i.checked_sub(1).and_then(|i| TextSize::all().get(i)).copied();
     });
+    // Closed, it leaves the room to the pages. It says how many preferences do not follow the system.
+    let set = [
+        p.high_contrast.is_some(),
+        p.text_size.is_some(),
+        p.loose_text_spacing,
+        p.underlined_links,
+        p.reduced_motion.is_some(),
+        p.reduced_transparency.is_some(),
+    ];
+    let set = set.into_iter().filter(|set| *set).count();
+    let mut preferences = Collapsible::new("Accessibility", s.preferences_open)
+        .key("explorer-preferences")
+        .ghost()
+        .grow_header()
+        .arrow_end()
+        .arrow_always()
+        .on_toggle(|s: &mut G| s.preferences_open = !s.preferences_open);
+    if set > 0 {
+        preferences = preferences
+            .a11y_label(format!("Accessibility, {set} set"))
+            .trailing(Badge::new(format!("{set} set")).variant(BadgeVariant::Subtle).build(k));
+    }
+    let preferences = preferences.child(
+        col()
+            .w_full()
+            .pt(10.0)
+            .gap(10.0)
+            .child(contrast)
+            .child(option(k, "Text size", size))
+            .child(switch(PREFERENCES[2], "Looser text", p.loose_text_spacing, |s| {
+                s.preferences.loose_text_spacing = !s.preferences.loose_text_spacing;
+            }))
+            .child(switch(PREFERENCES[3], "Underlined links", p.underlined_links, |s| {
+                s.preferences.underlined_links = !s.preferences.underlined_links;
+            }))
+            .child(motion)
+            .child(transparency),
+    );
     let options = col()
         .key("explorer-options")
         .role("group")
@@ -355,16 +393,7 @@ fn sidebar(s: &G, k: &'static Kit, wide: f32, options_height: f32, overlays: &mu
         .gap(10.0)
         .child(switch("explorer-neutral", "Rune without the theme", s.neutral, |s| s.neutral = !s.neutral))
         .child(switch("explorer-compare", "All looks side by side", s.compare, |s| s.compare = !s.compare))
-        .child(contrast)
-        .child(option(k, "Text size", size))
-        .child(switch(PREFERENCES[2], "Looser text", p.loose_text_spacing, |s| {
-            s.preferences.loose_text_spacing = !s.preferences.loose_text_spacing;
-        }))
-        .child(switch(PREFERENCES[3], "Underlined links", p.underlined_links, |s| {
-            s.preferences.underlined_links = !s.preferences.underlined_links;
-        }))
-        .child(motion)
-        .child(transparency);
+        .child(preferences.build(k).w_full());
     #[cfg(not(target_arch = "wasm32"))]
     let options = options.children(crate::measure::controls(s, k));
 
@@ -398,6 +427,15 @@ fn sidebar(s: &G, k: &'static Kit, wide: f32, options_height: f32, overlays: &mu
                 .child(options)
                 .scroll_bar(k),
         )
+}
+
+/// The sentence with its last two words tied together, so that no line has the last word alone. Only for the
+/// start page: a copy of the text has the special space too.
+fn together(sentence: &str) -> String {
+    match sentence.rsplit_once(' ') {
+        Some((start, last)) => format!("{start}\u{a0}{last}"),
+        None => sentence.to_owned(),
+    }
 }
 
 /// Title and one sentence of a page. A drag selects across both.
@@ -434,8 +472,8 @@ fn framed(s: &G, k: &'static Kit, preferences: Preferences, id: &'static str, ov
             .w_full()
             .padding(if s.compare { 20.0 } else { 28.0 })
             .radius(k.radius.xl)
+            // Without an edge: tables, code and other parts have one of their own.
             .fill(k.c.layer_01)
-            .border(1.0, k.c.border_muted)
             .child(stories::render_one(s, k, id, overlays))
     };
     if s.compare { looks::side_by_side(preferences, overlays, frame) } else { frame(k, overlays) }
@@ -566,12 +604,12 @@ fn start(k: &'static Kit) -> El {
             })
             .child(head)
             .child(text(page.title).font(heading(k, 17.0, 600.0)).color(k.c.text_strong))
-            .child(text(page.lead).font(k.ty.text_small).color(k.c.text_muted).wrap())
+            .child(text(together(page.lead)).font(k.ty.text_small).color(k.c.text_muted).wrap())
     };
     let mut body = col().key("start").w_full().gap(40.0).child(title(
         k,
         "Rune in the look of projectious.work",
-        "Every standard component of Rune Kit with this theme, first together on whole screens, then one by one.",
+        &together("Every standard component of Rune Kit with this theme, on whole screens and one by one."),
     ));
     for group in &GROUPS {
         // Empty tiles keep the last row as wide as the others.

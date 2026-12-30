@@ -406,7 +406,7 @@ pub(super) fn dashboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         panel(k)
             .w(0.0)
             .grow(1.0)
-            .min_w(190.0)
+            .min_w(172.0 * k.text_scale())
             .padding(20.0)
             .gap(8.0)
             .child(
@@ -420,14 +420,22 @@ pub(super) fn dashboard(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
             .child(text(value.to_owned()).font(heading(k, 30.0, 700.0)).color(k.c.text_strong))
             .child(row().child(Badge::new(change.to_owned()).colors(tone.bg, tone.fg, None).build(k)))
     };
+    // Two pairs: four beside each other, or two and two, but never three and one.
+    let two = |left: El, right: El| {
+        row().w(0.0).grow(1.0).min_w(360.0).gap(16.0).flex_wrap().items_stretch().child(left).child(right)
+    };
     let figures = row()
         .w_full()
         .gap(16.0)
         .flex_wrap()
-        .child(figure(&t::BRIEFCASE, "Open projects", "12", "2 more than in November", true))
-        .child(figure(&t::CIRCLE_CHECK, "Finished tasks", "348", "18% more", true))
-        .child(figure(&t::CLOCK, "Hours booked", "1,204", "4% more", true))
-        .child(figure(&t::ALERT_TRIANGLE, "Late", "1", "Data migration", false));
+        .child(two(
+            figure(&t::BRIEFCASE, "Open projects", "12", "2 more", true),
+            figure(&t::CIRCLE_CHECK, "Finished tasks", "348", "18% more", true),
+        ))
+        .child(two(
+            figure(&t::CLOCK, "Hours booked", "1,204", "4% more", true),
+            figure(&t::ALERT_TRIANGLE, "Late", "1", "Data migration", false),
+        ));
 
     let load = LineChart::new("dash-load")
         .label("Finished tasks per week")
