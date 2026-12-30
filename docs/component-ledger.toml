@@ -41,10 +41,10 @@ evidence = ["rune-callout--variants"]
 [[family]]
 family = "canvas"
 components = ["Canvas"]
-state = "pending"
+state = "native"
 kit_paths = []
-evidence = []
-gap = "Only moves and scales its content; no example shows it yet."
+evidence = ["states--canvas"]
+gap = "Only moves and scales its content."
 
 [[family]]
 family = "card"
@@ -71,10 +71,9 @@ evidence = ["ui-checkbox--states"]
 [[family]]
 family = "code-editor"
 components = ["CodeEditor", "LineNumberGutter"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_focus", "c.border_muted", "c.danger.fg", "c.danger.icon", "c.hover", "c.icon_muted", "c.icon_weaker", "c.info.icon", "c.layer_01", "c.page", "c.success.icon", "c.text_accent", "c.text_base", "c.text_faint", "c.warning.icon", "elevation.input", "glyph.triangle_down", "glyph.triangle_right", "metrics.field", "metrics.increased_contrast", "metrics.touch_controls", "radius.xs", "ty.mono"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--code-editor"]
 
 [[family]]
 family = "code-view"
@@ -151,26 +150,23 @@ evidence = ["components-list--divider"]
 [[family]]
 family = "dock"
 components = ["Dock", "DockDropPreview"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_accent", "c.border_focus", "radius.md"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--dock"]
 
 [[family]]
 family = "drawer"
 components = ["Drawer"]
-state = "pending"
+state = "native"
 kit_paths = ["c.border_base", "c.layer_01", "c.scrim", "c.text_base", "elevation.overlay", "glyph.close", "metrics.divider_thickness", "metrics.text_scale", "motion.disclosure", "ty.ui_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--drawer"]
 
 [[family]]
 family = "editable-grid"
 components = ["EditableGrid"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_focus", "c.border_weak", "c.danger.fg", "c.layer_01", "c.text_accent", "c.text_base", "c.text_muted", "metrics.text_scale", "radius.md", "ty.mono", "ty.text_small", "ty.text_small_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--editable-grid"]
 
 [[family]]
 family = "field"
@@ -203,10 +199,9 @@ evidence = ["ui-icon-button--all-states"]
 [[family]]
 family = "image-zoom"
 components = ["Preview", "PreviewFrame", "Stage"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_base", "c.layer_01", "elevation.floating", "elevation.raised", "glyph.close", "glyph.dash", "metrics.icon_button", "metrics.image_zoom", "metrics.text_scale", "metrics.touch_controls", "radius.md", "ty.ui"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--image-zoom"]
 
 [[family]]
 family = "keybind"
@@ -218,10 +213,9 @@ evidence = ["ui-keybind--variants"]
 [[family]]
 family = "link"
 components = ["Link"]
-state = "pending"
+state = "native"
 kit_paths = ["c.border_focus", "c.danger.fg", "c.danger.icon", "c.icon_accent", "c.icon_base", "c.icon_muted", "c.text_base", "c.text_muted", "metrics.focus_ring", "motion.hover", "motion.press", "radius.xs", "roles.link", "ty.body", "ty.body_medium", "ty.small", "ty.ui"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--link"]
 
 [[family]]
 family = "list"
@@ -263,26 +257,25 @@ gap = "Code blocks are dark only if the application gives its `MarkdownStyle` th
 [[family]]
 family = "master-detail"
 components = ["MasterDetail"]
-state = "pending"
+state = "native"
 kit_paths = []
-evidence = []
-gap = "Only places its two sides; no example shows it yet."
+evidence = ["states--master-detail"]
+gap = "Only places its two sides."
 
 [[family]]
 family = "math"
 components = []
-state = "pending"
+state = "native"
 kit_paths = []
-evidence = []
-gap = "Takes its colour from `MarkdownStyle`; no example shows it yet."
+evidence = ["states--math"]
+gap = "Takes its colour from `MarkdownStyle`."
 
 [[family]]
 family = "media-viewer"
 components = ["MediaViewer"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_deep", "c.border_base", "c.border_strong", "c.danger.icon", "c.layer_01", "c.layer_02", "c.text_strong", "radius.sm", "ty.small_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--media-viewer"]
 
 [[family]]
 family = "menu"
@@ -302,26 +295,23 @@ gap = "Takes its colours from `MarkdownStyle`, which Rune fills from the theme."
 [[family]]
 family = "navigation-stack"
 components = ["NavigationStack"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.black", "c.border_muted", "c.page", "c.text_base", "elevation.floating", "metrics.divider_thickness", "metrics.text_scale", "metrics.touch_controls", "motion.disclosure", "ty.ui_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--navigation-stack"]
 
 [[family]]
 family = "node-graph"
 components = ["NodeGraph"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_base", "c.border_focus", "c.border_muted", "c.border_strong", "c.danger.icon", "c.icon_accent", "c.icon_muted", "c.info.icon", "c.layer_01", "c.layer_02", "c.layer_03", "c.success.icon", "c.text_base", "c.text_faint", "c.text_muted", "c.warning.icon", "elevation.floating", "elevation.raised", "radius.lg", "radius.md", "radius.sm", "ty.small", "ty.ui_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--node-graph"]
 
 [[family]]
 family = "note"
 components = ["Note"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_deep", "c.border_weak", "c.danger.fg", "c.info.fg", "c.layer_02", "c.success.fg", "c.text_base", "c.text_muted", "c.warning.fg", "metrics.text_scale", "ty.ui"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--note"]
 
 [[family]]
 family = "number-field"
@@ -361,10 +351,9 @@ evidence = ["components-progress--basic"]
 [[family]]
 family = "progress-circle"
 components = ["ProgressCircle"]
-state = "pending"
+state = "native"
 kit_paths = ["c.border_active", "c.border_weak", "c.icon_muted", "c.std_text", "c.surface_base", "c.text_weak", "metrics.progress", "metrics.text_scale", "radius.sm", "ty.text_small"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--progress-circle"]
 
 [[family]]
 family = "radio"
@@ -397,10 +386,9 @@ evidence = ["rune-scroll-bar--basic"]
 [[family]]
 family = "scroll-overflow"
 components = ["ScrollOverflow"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_strong", "c.icon_base", "c.text_strong", "glyph.chevron_down", "metrics.increased_contrast", "metrics.text_scale"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--scroll-overflow"]
 
 [[family]]
 family = "segmented-control"
@@ -419,18 +407,16 @@ evidence = ["rune-select--states"]
 [[family]]
 family = "sheet"
 components = ["Sheet"]
-state = "pending"
+state = "native"
 kit_paths = ["c.border_base", "c.border_strong", "c.layer_01", "c.scrim", "c.std_text", "c.text_base", "c.text_muted", "c.text_strong", "elevation.overlay", "glyph.close", "metrics.dialog", "metrics.divider_thickness", "metrics.text_scale", "motion.disclosure", "motion.overlay", "radius.xl", "ty.body_medium", "ty.text_small", "ty.ui", "ty.ui_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--sheet"]
 
 [[family]]
 family = "shortcut-recorder"
 components = ["ShortcutRecorder"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_base", "c.border_focus", "c.danger.border", "c.danger.fg", "c.page", "c.text_faint", "metrics.focus_ring", "metrics.increased_contrast", "metrics.text_scale", "radius.md", "ty.small_medium", "ty.ui_compact"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--shortcut-recorder"]
 
 [[family]]
 family = "sidebar"
@@ -456,10 +442,9 @@ evidence = ["rune-slider--states"]
 [[family]]
 family = "sortable-list"
 components = ["SortableList"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_accent", "c.bg_base", "c.border_focus", "c.border_muted", "c.layer_02", "c.text_contrast", "c.text_muted", "elevation.raised", "metrics.text_scale", "motion.control", "radius.sm", "radius.xs", "ty.small", "ty.small_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--sortable-list"]
 
 [[family]]
 family = "spinner"
@@ -471,10 +456,9 @@ evidence = ["components-spinner--basic"]
 [[family]]
 family = "split-pane"
 components = ["SplitPane"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_focus", "c.border_muted", "elevation.floating", "metrics.focus_ring", "motion.hover"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--split-pane"]
 
 [[family]]
 family = "split-view"
@@ -486,10 +470,9 @@ evidence = ["rune-split-view--flat-main"]
 [[family]]
 family = "swipe-row"
 components = ["SwipeRow"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_accent", "c.bg_base", "c.bg_button_neutral", "c.danger.bg", "c.danger.fg", "c.info.bg", "c.info.fg", "c.submit_fg", "c.success.bg", "c.success.fg", "c.text_base", "c.warning.bg", "c.warning.fg", "metrics.text_scale", "motion.control", "ty.small_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--swipe-row"]
 
 [[family]]
 family = "switch"
@@ -536,10 +519,9 @@ evidence = ["rune-date-picker--basic"]
 [[family]]
 family = "timeline"
 components = ["Timeline"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.bg_deep", "c.border_base", "c.border_focus", "c.border_muted", "c.border_strong", "c.danger.icon", "c.icon_accent", "c.info.icon", "c.layer_01", "c.layer_03", "c.success.icon", "c.text_accent", "c.text_base", "c.text_faint", "c.text_muted", "c.warning.icon", "ty.mono", "ty.small", "ty.small_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--timeline"]
 
 [[family]]
 family = "toast"
@@ -551,10 +533,9 @@ evidence = ["ui-toast--all-examples"]
 [[family]]
 family = "toolbar"
 components = ["Toolbar"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.text_base", "metrics.text_scale", "ty.ui_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--toolbar"]
 
 [[family]]
 family = "tooltip"
@@ -573,15 +554,13 @@ evidence = ["rune-tree--files", "rune-tree--checkboxes"]
 [[family]]
 family = "wheel-picker"
 components = ["DateWheel", "TimeWheel", "WheelPicker"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_base", "c.border_focus", "c.border_muted", "c.border_strong", "c.layer_02", "c.text_accent", "c.text_base", "c.text_faint", "c.text_muted", "metrics.focus_ring", "metrics.hour_cycle", "metrics.increased_contrast", "metrics.text_scale", "radius.md", "ty.body", "ty.body_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--wheel-picker"]
 
 [[family]]
 family = "window-titlebar"
 components = ["WindowTitlebar"]
-state = "pending"
+state = "native"
 kit_paths = ["c.bg_deep", "c.text_base", "ty.ui_medium"]
-evidence = []
-gap = "Reads the theme's values; no example shows it yet."
+evidence = ["states--window-titlebar"]
