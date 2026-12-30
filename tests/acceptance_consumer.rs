@@ -453,7 +453,7 @@ fn items(pages: &Path) -> (BTreeSet<String>, BTreeSet<String>) {
     (items, modules)
 }
 
-/// The items of this contract and those that `icons@v1`, `brand-values@v1`, `font-registration@v1` and
+/// The items of this contract and those that `icons@v1`, `brand-values@v2`, `font-registration@v1` and
 /// `accessibility-preferences@v1` and `base-components@v1` add (TFN-034). This build is without the
 /// feature `terminal`, so it has no `ansi_palette`.
 fn assert_no_other_items(pages: &Path, index: &str) {
@@ -500,9 +500,9 @@ fn assert_icons(pages: &Path) {
     assert_eq!(items(pages), (expected, BTreeSet::new()));
 }
 
-/// The module `values` has exactly the types and fields of `brand-values@v1`.
+/// The module `values` has exactly the types and fields of `brand-values@v2`.
 fn assert_values(pages: &Path) {
-    let spec = spec::table("docs/specs/brand-values/v1/interfaces.toml");
+    let spec = spec::table("docs/specs/brand-values/v2/interfaces.toml");
     let types: Vec<(&str, Vec<String>)> = list(&spec["item"])
         .iter()
         .filter_map(|item| {
