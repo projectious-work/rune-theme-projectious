@@ -6,6 +6,24 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
+Code and terminal output look like the brand, accent badges are readable in the dark
+appearances, and an application learns about missing fonts. The theme is not complete, and
+its interface can still change before version 1.0.
+
+- **Use:** depend on the tag `v0.2.0` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1, as before.
+- **From v0.1.0:** change the tag; nothing else has to change. Accents of badges, switches,
+  checkboxes, radio buttons and sliders become brighter in the dark appearances. For dark code
+  panels, follow "Show code and terminal output" in *Getting started*.
+- **Not included yet:** accessibility preferences. `docs/token-coverage.toml` lists 18 known
+  deviations; new are white text on the accent behind a swiped row, black text in a dark
+  terminal, and kinds of source text that Rune does not know.
+- **Tested:** all checks on macOS (Apple silicon) and Linux x86_64. Windows is not supported.
+- **Cost of an appearance change:** median 0.55 ms, at most 1.08 ms, without a window, on a
+  cloud machine with 4 cores.
+
 ### Added
 
 - Dark panels for code and terminal output, in every appearance: apply
@@ -177,7 +195,8 @@ preferences are still missing.
   promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
-[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.1.0...main
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.2.0...main
+[0.2.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.2.0
 [0.1.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0
 [0.1.0-rc.2]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.2
 [0.1.0-rc.1]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.1
