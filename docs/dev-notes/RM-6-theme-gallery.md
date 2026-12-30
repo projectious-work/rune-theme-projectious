@@ -66,8 +66,9 @@ tests of `demo/` on Linux.
 | `GAL-007` | tests `the_sidebar_sets_each_preference`, `each_preference_reaches_every_look_that_has_it` |
 | `GAL-008` | test `each_argument_changes_the_picture` |
 | `GAL-003`, `GAL-004` | the author's review of the pictures; not repeated here |
-| `GAL-011` | **not met on the Mac:** the search of the sources found no connection, but the app starts to record with each start (`measure::prepare`), without anyone asking for a measurement |
+| `GAL-011` | search of the sources: no connection. **In v0.3.0 not met on the Mac:** the app starts to record with each start, without anyone asking for a measurement. Pull request 74 corrects it after v0.3.0; test `demo/kitchen-sink/tests/writes.rs` |
 
 ### Follow-up
 
-The Mac app writes a measurement only after someone has asked for it (`GAL-011`). RM-6 stays open until then.
+RM-6 is released with the next version, which has the correction. Before that, someone presses "Measure" in the app on a Mac: the
+restart of an open window has been tried on Linux only.
