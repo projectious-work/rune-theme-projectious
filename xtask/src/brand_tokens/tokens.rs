@@ -1168,7 +1168,7 @@ mod tests {
     #[test]
     fn the_public_values_are_those_of_its_fixture_in_its_order() {
         const PUBLIC: &str =
-            include_str!("../../../docs/specs/brand-values/v2/fixtures/brand-values.toml");
+            include_str!("../../../docs/specs/brand-values/v3/fixtures/brand-values.toml");
         let fixture: toml::Table = PUBLIC.parse().unwrap();
         let place = |place: &toml::Value| {
             let text = |key: &str| place[key].as_str().unwrap().to_owned();

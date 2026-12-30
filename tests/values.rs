@@ -1,4 +1,4 @@
-//! The public brand values (`brand-values@v2`) against the brand's token export, and their entries in the
+//! The public brand values (`brand-values@v3`) against the brand's token export, and their entries in the
 //! coverage list together with those of `chart-colours@v3`.
 
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
@@ -13,7 +13,7 @@ use serde_json::Value as Json;
 use toml::{Table, Value};
 
 fn spec(file: &str) -> Table {
-    toml(&format!("docs/specs/brand-values/v2/{file}"))
+    toml(&format!("docs/specs/brand-values/v3/{file}"))
 }
 
 fn values() -> [(&'static str, BrandValues); 3] {

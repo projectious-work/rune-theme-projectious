@@ -18,7 +18,7 @@ The dev container is described by `aibox.toml` and managed with
 [aibox](https://github.com/projectious-work/aibox). After changing that file,
 run `aibox apply` on the host.
 
-To work on the documentation without the container, install Hugo Extended
+To work on the documentation without the container, install Hugo
 0.158 or newer, Go 1.22 or newer, and Node.js 20 or newer with npm.
 
 ```sh
@@ -123,6 +123,8 @@ the lookup in the pull request.
    additional approval (`GIT-076`).
 5. For a new specification version, add the page for its approval to the request:
    `python3 .standards/standards.py spec-page <slug>@v<N> > review.html`.
+6. For a release, add the title and the description of the GitHub release to the request,
+   with the sections of `DOC-061`. The approval covers this text (`GIT-036`).
 
 The owner approves every merge, and pull requests are squash-merged.
 Contributions are licensed under the [MIT License](LICENSE) and follow the

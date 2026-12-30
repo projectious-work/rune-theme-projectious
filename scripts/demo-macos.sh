@@ -63,7 +63,7 @@ run() {
   printf '\n>>> %s\n' "$name"
   "$@" 2>&1 | tee "$log"
   local status=${PIPESTATUS[0]}
-  if [ "$status" -ne 0 ]; then
+  if [[ "$status" -ne 0 ]]; then
     say "$name: exit status $status after $((SECONDS - start)) s"
     fail "$name"
   fi
@@ -76,7 +76,7 @@ say "macOS: $(sw_vers -productVersion 2>/dev/null || echo "not macOS, $(uname -s
 say "machine: $(sysctl -n machdep.cpu.brand_string 2>/dev/null || echo unknown), $(sysctl -n hw.ncpu 2>/dev/null || echo "?") cores, $(($(sysctl -n hw.memsize 2>/dev/null || echo 0) / 1073741824)) GB"
 
 : >"$log"
-if [ "$(uname -s)" != Darwin ]; then
+if [[ "$(uname -s)" != Darwin ]]; then
   echo "error: this script is for macOS" >"$log"
   fail "check the system"
 fi
@@ -86,13 +86,13 @@ if ! xcode-select -p >"$log" 2>&1; then
 fi
 
 # Use rustup if it is there. Otherwise install Rust inside the output folder only.
-if ! command -v rustup >/dev/null 2>&1 && [ -x "$HOME/.cargo/bin/rustup" ]; then
+if ! command -v rustup >/dev/null 2>&1 && [[ -x "$HOME/.cargo/bin/rustup" ]]; then
   PATH="$HOME/.cargo/bin:$PATH"
 fi
 if ! command -v rustup >/dev/null 2>&1; then
   export RUSTUP_HOME="$out/rustup" CARGO_HOME="$out/cargo"
   PATH="$CARGO_HOME/bin:$PATH"
-  if [ ! -x "$CARGO_HOME/bin/rustup" ]; then
+  if [[ ! -x "$CARGO_HOME/bin/rustup" ]]; then
     run "download the Rust installer" curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs -o "$out/rustup-init.sh"
     run "install Rust in demo/target/macos" sh "$out/rustup-init.sh" -y --no-modify-path --profile minimal --default-toolchain none
   fi
@@ -133,22 +133,22 @@ PLIST
 run "sign the app for this Mac" codesign --force --sign - "$app"
 say "app: $app"
 
-if [ "$window" = kitchen-sink ]; then
+if [[ "$window" = kitchen-sink ]]; then
   printf '\nThe kitchen sink opens and records what it draws and what that costs.\nPress "Measure" at the bottom left and leave mouse and keyboard alone for four minutes.\nLook around afterwards, then close the window to finish the report.\n'
   # The app writes the logs of each start to a new folder beside itself.
   run "kitchen sink" "$app/Contents/MacOS/kitchen-sink"
   session=$(find "$out/logs" -mindepth 1 -maxdepth 1 -type d -name '20*' 2>/dev/null | sort | tail -n 1)
-  if [ -n "$session" ] && [ -s "$session/summary.md" ]; then
+  if [[ -n "$session" ]] && [[ -s "$session/summary.md" ]]; then
     say "logs: $session"
     # One file for sending; the app may have made it before its last lines.
     zip="kitchen-sink-$(basename "$session").zip"
     (cd "$session" && /usr/bin/zip -q -X "$zip" summary.md samples.jsonl frames.jsonl gpu-check.txt)
-    if [ -s "$session/$zip" ]; then say "zip: $session/$zip"; fi
+    if [[ -s "$session/$zip" ]]; then say "zip: $session/$zip"; fi
     tee -a "$report" <"$session/summary.md"
   else
     say "logs: none, the measurement did not start"
   fi
-elif [ "$window" = measure ]; then
+elif [[ "$window" = measure ]]; then
   printf '\nThe window opens and measures by itself for a few seconds. Keep it in front.\nLook around afterwards, then close it to finish the report.\n'
   run "window" env THEME_DEMO_AUTORUN=1 "$CARGO_TARGET_DIR/release/theme-demo"
   if ! grep -q 'BEGIN THEME DEMO REPORT' "$log"; then

@@ -40,7 +40,8 @@ groups:
       - id: RM-4
         title: Brand fonts and icons
         summary: Applications get the brand fonts and Tabler icons offline, with their license notices.
-        status: in_progress
+        status: released
+        release: v0.2.0
         devNote: docs/dev-notes/RM-4-fonts-and-icons.md
         specs: [icons@v1, font-registration@v1]
         dependencies: [RM-1]
@@ -50,7 +51,9 @@ groups:
       - id: RM-3
         title: Complete base theme in three appearances
         summary: Every Rune Kit component family is styled or listed with its gap, including dark code and terminal panels and readable field edges and accent badges.
-        status: in_progress
+        status: released
+        release: v0.2.0
+        devNote: docs/dev-notes/RM-3-base-components.md
         specs: [base-components@v1]
         dependencies: [RM-10, RM-4]
       - id: RM-5
@@ -103,5 +106,5 @@ groups:
         title: Stable release
         summary: Applications can depend on a stable release with an API stability policy, migration notes and a software bill of materials.
         status: in_progress
-        specs: [stable-release@v1]
+        specs: [stable-release@v1, brand-values@v3]
         dependencies: [RM-5, RM-6, RM-11]

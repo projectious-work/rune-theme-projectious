@@ -6,6 +6,43 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
+Users can set contrast, text size, text spacing, link underlines, motion and transparency, and
+applications can read the brand's colour scales. All parts planned for version 1.0 are now there.
+The interface can still change before it.
+
+- **Use:** depend on the tag `v0.3.0` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1, as before.
+- **From v0.2.0:** change the tag. Replace `ChartColours` with `ChartColors` if your code names
+  the type, and check your layouts with 200 % text, because text now follows the system's size.
+- **Known deviations:** `docs/token-coverage.toml` lists 22. New are limits of Rune with looser
+  text, less motion, large text and underlined links.
+- **Tested:** all checks on macOS (Apple silicon) and Linux x86_64. Windows is not supported.
+- **Cost of an appearance change:** median 0.54 ms, at most 0.82 ms, without a window, on a
+  cloud machine with 4 cores.
+
+### Migration
+
+- **Your code names the type `values::ChartColours`:** replace the name. Fields and values are
+  the same.
+
+  ```rust
+  use rune_theme_projectious::values::ChartColours; // v0.2.0
+  use rune_theme_projectious::values::ChartColors; // v0.3.0
+  ```
+
+- **Your layouts have fixed sizes:** text now follows the system's text size, up to 200 %. Make
+  room for it. To keep one size for now, choose it:
+
+  ```rust
+  let theme = ThemeOptions::new().kit_theme(); // v0.2.0
+
+  let mut preferences = Preferences::new(); // v0.3.0
+  preferences.text_size = Some(TextSize::Normal);
+  let theme = ThemeOptions::new().with_preferences(preferences).kit_theme();
+  ```
+
 ### Added
 
 - Accessibility preferences (`accessibility-preferences@v1`): `Preferences` with high
@@ -21,8 +58,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   with fixed sizes, or set `text_size` to `TextSize::Normal`.
 - When the system asks for more contrast, the theme shows the brand's high-contrast
   colours instead of Rune's weaker rule.
+- **Breaking:** the type `values::ChartColours` is now `values::ChartColors`, as Rust and Rune
+  spell it. Replace the name; fields and values stay (`brand-values@v3`).
+- Company standards v5.4.0, with stricter checks for new code: no deeply nested blocks, no
+  avoided libraries, and a reason for each suppressed warning.
 
-## [0.2.0] - 2026-12-29
+## [0.2.0] - 2026-12-30
 
 Code and terminal output look like the brand, accent badges are readable in the dark
 appearances, and an application learns about missing fonts. The theme is not complete, and
@@ -210,7 +251,8 @@ preferences are still missing.
   promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
-[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.2.0...main
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.3.0...main
+[0.3.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.3.0
 [0.2.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.2.0
 [0.1.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0
 [0.1.0-rc.2]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0-rc.2

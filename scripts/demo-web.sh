@@ -16,7 +16,7 @@ case "${1:-}" in
   "") ;;
   --serve)
     port=${2:-8000}
-    if [ ! -f "$web/index.html" ]; then
+    if [[ ! -f "$web/index.html" ]]; then
       echo "error: $web is not built; run scripts/demo-web.sh in the dev container first" >&2
       exit 1
     fi
@@ -51,7 +51,7 @@ import tomllib
 packages = tomllib.load(open("Cargo.lock", "rb"))["package"]
 print(next(p["version"] for p in packages if p["name"] == "wasm-bindgen"))')
 tools="$target/tools"
-if [ "$("$tools/bin/wasm-bindgen" --version 2>/dev/null || true)" != "wasm-bindgen $version" ]; then
+if [[ "$("$tools/bin/wasm-bindgen" --version 2>/dev/null || true)" != "wasm-bindgen $version" ]]; then
   cargo install wasm-bindgen-cli --version "$version" --locked --root "$tools" --target-dir "$target/tools-build"
 fi
 export PATH="$tools/bin:$PATH"

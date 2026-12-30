@@ -1,0 +1,4 @@
+# Optional checks that the company standards recommend (LNG-SH-017).
+enable=deprecate-which
+enable=quote-safe-variables
+enable=require-double-brackets
