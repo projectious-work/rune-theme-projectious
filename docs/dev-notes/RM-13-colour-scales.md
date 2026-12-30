@@ -26,4 +26,15 @@ them from the pinned brand release like every other value. No `Kit` field change
 
 ### Follow-up
 
-The independent conformance check follows before the release.
+None.
+
+## 2026-12-30 Independent conformance check
+
+Done on 027c534 by the agent that prepares the releases, which wrote neither the contract nor the code. `BVA-012` to `BVA-014` are
+met.
+
+- **`BVA-012`:** a script of its own compared the 108 constants in `src/brand.rs` with `brand.yaml` of the brand's tag v4.3.0: all
+  equal, including Midnight's ramp for Navy Dark.
+- **`BVA-013`:** its own calculation gives at least 4.87:1 for the steps 11 and 12 on the page and on cards. Step 11 falls below
+  4.5:1 on dialogs, at lowest 3.71:1, and for Slate on the floating level of Navy Dark (4.44:1), as the documentation warns.
+- **`BVA-014`:** the documentation of `Scales` and the page "Token mapping" name all purposes and limits.
