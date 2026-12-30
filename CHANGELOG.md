@@ -6,6 +6,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The brand's three colour scales with twelve steps each, in `values::BrandValues::scales`.
+
 ## [0.2.0] - 2026-12-29
 
 Code and terminal output look like the brand, accent badges are readable in the dark
@@ -40,7 +44,6 @@ its interface can still change before version 1.0.
   feature `woff2`. Use it in place of `AppSpec::fonts`; `FONTS` keeps working there.
 - Kitchen sink: one example for each of Rune's 78 component families that shows all of its states at once, also hover,
   pressed and focus, and a switch that draws every example in Rune's neutral look and in each appearance side by side.
-- The brand's three colour scales with twelve steps each, in `values::BrandValues::scales`.
 
 ### Changed
 
