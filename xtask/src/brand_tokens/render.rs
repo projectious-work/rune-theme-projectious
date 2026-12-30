@@ -4,7 +4,7 @@ use super::charts::{Chart, Charts, SERIES};
 use super::panels::Tones;
 use super::source::Source;
 use super::supplement::{ENTRIES, Supplement, Supplied};
-use super::tokens::{List, Measure, Measured, Unit};
+use super::tokens::{List, Measure, Measured, Scale, Unit};
 
 /// The checked value of one token.
 #[derive(Clone, Debug)]
@@ -21,6 +21,7 @@ pub(crate) struct Public {
     pub(crate) tokens: Vec<(&'static str, Value)>,
     pub(crate) lists: Vec<(&'static List, Vec<f64>)>,
     pub(crate) measures: Vec<Measured>,
+    pub(crate) scales: Vec<(&'static Scale, [Vec<String>; 3])>,
     pub(crate) charts: Charts,
     pub(crate) panels: Vec<Toned>,
 }
@@ -89,7 +90,11 @@ pub(crate) struct Tones {{
     let tokens = public.tokens.iter().map(|(n, v)| constant(n, v));
     let lists = public.lists.iter().map(|(list, n)| list_of(list, n));
     let measures = public.measures.iter().map(|(m, n)| numbers_of(m, n));
-    text.extend(tokens.chain(lists).chain(measures));
+    let scales = public
+        .scales
+        .iter()
+        .map(|(scale, steps)| scale_of(scale, steps));
+    text.extend(tokens.chain(lists).chain(measures).chain(scales));
     text.extend(chart_constants(&public.charts));
     text.extend(public.panels.iter().map(tones_of));
     text
@@ -147,6 +152,34 @@ fn chart_constants(charts: &Charts) -> [String; 3] {
         constant("GAIN", "Shades", &gain),
         constant("LOSS", "Shades", &loss),
     ]
+}
+
+/// A scale as one `Shades` for each step, with the ramps that the steps come from.
+fn scale_of(scale: &Scale, [light, navy, deep]: &[Vec<String>; 3]) -> String {
+    let mut ramps: Vec<&str> = scale
+        .places
+        .iter()
+        .filter_map(|steps| Some(steps.first()?.source.rsplit_once('.')?.0))
+        .collect();
+    ramps.dedup();
+    let doc: String = ramps.iter().map(|ramp| format!("/// `{ramp}`\n")).collect();
+    let steps: String = light
+        .iter()
+        .zip(navy)
+        .zip(deep)
+        .map(|((light, navy), deep)| {
+            format!(
+                "    Shades {{
+        light: 0x{light},
+        navy: 0x{navy},
+        deep: 0x{deep},
+    }},
+"
+            )
+        })
+        .collect();
+    let (name, count) = (scale.name, light.len());
+    format!("\n{doc}pub(crate) const {name}: [Shades; {count}] = [\n{steps}];\n")
 }
 
 fn tones_of((tones, [dark, light]): &Toned) -> String {

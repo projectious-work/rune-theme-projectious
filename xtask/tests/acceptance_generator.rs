@@ -612,7 +612,8 @@ fn tfn_025_a_new_brand_value_in_both_files_reaches_brand_rs() {
     for kind in ["colour", "radius"] {
         let token = all
             .iter()
-            .rfind(|token| token.kind == kind)
+            // The scales of brand-values read the same export from a second source (BVA-012).
+            .rfind(|token| token.kind == kind && !token.source.starts_with("scales."))
             .expect("a token of each kind");
         let workspace = Workspace::new();
         let before = code_lines(&workspace.read(OUTPUT));
