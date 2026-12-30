@@ -6,6 +6,54 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0-rc.1] - 2026-12-30
+
+Release candidate for testing what is to become the first stable version. The library has the same
+functions and values as v0.3.0. From version 1.0.0 on, code that uses the theme as documented compiles
+with every later 1.x version; the page "Stability" of the documentation has the details.
+
+- **Use:** depend on the tag `v1.0.0-rc.1` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1, as before. The crate's own version
+  is `1.0.0`.
+- **Known deviations:** `docs/token-coverage.toml` lists the same 22 as for v0.3.0.
+- **Tested:** all checks on Linux x86_64 and macOS (Apple silicon). Windows is not supported.
+- **Cost of an appearance change:** median 0.53 ms, at most 0.88 ms, without a window, on a
+  cloud machine with 4 cores.
+
+### Migration
+
+- **You use v0.3.0:** change the tag. Nothing else has to change.
+
+  ```toml
+  rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.3.0" } # before
+  rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0-rc.1" } # after
+  ```
+
+- **You use v0.2.0 or v0.1.0 and your code names the type `values::ChartColours`:** change the tag and
+  replace the name. Fields and values are the same.
+
+  ```rust
+  use rune_theme_projectious::values::ChartColours; // before
+  use rune_theme_projectious::values::ChartColors; // after
+  ```
+
+- **You use v0.2.0 or v0.1.0 and your layouts have fixed sizes:** text now follows the system's text
+  size, up to 200 %. Make room for it, or keep one size:
+
+  ```rust
+  use rune_theme_projectious::ThemeOptions; // before
+  let theme = ThemeOptions::new().kit_theme();
+
+  use rune_theme_projectious::{Preferences, TextSize, ThemeOptions}; // after
+  let mut preferences = Preferences::new();
+  preferences.text_size = Some(TextSize::Normal);
+  let theme = ThemeOptions::new().with_preferences(preferences).kit_theme();
+  ```
+
+- **You use v0.1.0 and show code or terminal output:** nothing has to change. For the brand's dark
+  panels, apply `ThemeOptions::panel_theme` around them, as *Getting started* shows. Accents of badges,
+  switches, checkboxes, radio buttons and sliders are brighter in the dark appearances.
+
 ### Fixed
 
 - `compatibility.toml` says "tested on macOS and Linux". The checks have passed on both for each
@@ -257,7 +305,8 @@ preferences are still missing.
   promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
-[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v0.3.0...main
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v1.0.0-rc.1...main
+[1.0.0-rc.1]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v1.0.0-rc.1
 [0.3.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.3.0
 [0.2.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.2.0
 [0.1.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0

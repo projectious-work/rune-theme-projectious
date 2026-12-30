@@ -397,7 +397,7 @@ fn tfn_002_the_public_interface_is_exactly_the_contract() {
         .arg(&output)
         .env("CARGO_MANIFEST_DIR", repository())
         .env("CARGO_PKG_NAME", "rune-theme-projectious")
-        .env("CARGO_PKG_VERSION", "0.3.0");
+        .env("CARGO_PKG_VERSION", "1.0.0");
     for (name, target) in [("rune", "rune"), ("rune_kit", "rune_kit")] {
         rustdoc.arg(format!("--extern={name}={}", library(&messages, target)));
     }

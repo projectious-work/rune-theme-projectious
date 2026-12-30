@@ -1,12 +1,12 @@
 ---
 title: Token mapping
-description: Which values of Rune's Kit come from the brand, and what is still missing.
+description: Which values of Rune's Kit come from the brand, and which Rune derives.
 weight: 40
 icon: palette
 ---
 
-{{< callout type="info" title="Not complete" >}}
-The theme sets the values in the first table. It also turns off `ring`, because
+{{< callout type="info" title="Two kinds of values" >}}
+The brand gives the values in the first table. The theme also turns off `ring`, because
 each shadow list has its own edge, and fills a checked box (`metrics.checkbox`)
 with the accent. Every other field keeps the value that Rune derives from the
 page, text and accent colours.
