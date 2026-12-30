@@ -120,6 +120,36 @@ impl ThemeOptions {
         KitTheme::new(move |env| options.panel_kit(panel, tone, env))
     }
 
+    /// The values for one of Rune's charts: `kit` with the brand's series colours and quiet grid lines.
+    ///
+    /// Rune has no colours of its own for charts. It would draw the first series in the accent, which
+    /// is close to the colour of danger, and the next ones in the colours of success and warning. Pass
+    /// the `Kit` of the view that shows the chart, so that its text size and contrast stay:
+    ///
+    /// ```
+    /// use rune::{Cx, El};
+    /// use rune_kit::{BarChart, KitCx};
+    /// use rune_theme_projectious::ThemeOptions;
+    ///
+    /// fn hours<S: 'static>(options: ThemeOptions, cx: &mut Cx<S>) -> El {
+    ///     let kit = options.chart_kit(&cx.kit());
+    ///     BarChart::new("hours").bar("Design", 310.0).bar("Research", 204.0).build(&kit)
+    /// }
+    /// ```
+    ///
+    /// In a panel whose brightness is not that of the appearance, such as a dark code panel in Light,
+    /// the series are those for the brightness of `kit`.
+    #[must_use]
+    pub fn chart_kit(&self, kit: &Kit) -> Kit {
+        let mut appearance = self.appearance.resolve(kit.dark);
+        if appearance.is_dark() != kit.dark {
+            appearance = AppearanceChoice::System.resolve(kit.dark);
+        }
+        let mut kit = kit.clone();
+        mapping::chart_colours(&mut kit, appearance);
+        kit
+    }
+
     /// The `Kit` of an appearance or panel with the preferences and the settings of `env`. Every `Kit`
     /// of this crate passes here.
     fn finished(
@@ -147,6 +177,7 @@ impl ThemeOptions {
             if let Some((panel, tone)) = panel {
                 mapping::panel_colours(&mut kit, panel, tone);
             }
+            mapping::flat_looks(&mut kit);
             if loose_text_spacing {
                 mapping::loose_text(&mut kit);
             }

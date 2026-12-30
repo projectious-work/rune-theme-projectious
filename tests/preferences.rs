@@ -1,4 +1,4 @@
-//! `accessibility-preferences@v1` in Rune's headless runtime: PRE-014 and PRE-016 to PRE-020.
+//! `accessibility-preferences@v2` in Rune's headless runtime: PRE-014 and PRE-016 to PRE-020.
 
 #![expect(
     clippy::expect_used,

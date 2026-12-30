@@ -60,8 +60,9 @@ fn group(k: &Kit, title: &str, body: El) -> El {
 }
 
 /// Colours, type, radii and shadows of the brand, as the `Kit` has them.
-pub(super) fn brand(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
+pub(super) fn brand(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let c = &k.c;
+    let accent_text = BrandValues::of(s.appearance.choice().resolve(k.dark)).accent_text;
     let swatch = |name: &str, fill: rune::Color| {
         col()
             .gap(4.0)
@@ -77,7 +78,8 @@ pub(super) fn brand(_: &G, k: &Kit, _: &mut Vec<El>) -> El {
             ("Border", c.border_base),
             ("Control edge", c.border_weak),
             ("Accent, solid", c.bg_accent),
-            ("Accent, text", c.text_accent),
+            ("Accent, text", accent_text),
+            ("Link, selection", c.text_accent),
             ("Contrast", c.bg_contrast),
         ]
         .map(|(name, fill)| swatch(name, fill)),
@@ -355,7 +357,11 @@ pub(super) fn charts(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .format(|v| format!("{v:.0}%"))
         .hovered(s.more.hovered)
         .on_hover(|s: &mut G, i| s.more.hovered = i);
-    col().w(560.0).gap(24.0).child(group(k, "Bars", bars.build(k))).child(group(k, "Lines", lines.build(k)))
+    col().w(560.0).gap(24.0).child(group(k, "Bars", bars.build(&looks::chart(k)))).child(group(
+        k,
+        "Lines",
+        lines.build(&looks::chart(k)),
+    ))
 }
 
 /// Code and terminal output: dark in every appearance, with the brand's light companions below.

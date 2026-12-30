@@ -39,6 +39,12 @@ pub struct BrandValues {
     pub charts: ChartColors,
     /// The colour scales with their twelve steps.
     pub scales: Scales,
+    /// Text in the brand's accent, for example the name of the active chapter.
+    ///
+    /// It is for text on the levels `page` and `card`, where it has a contrast of at least 4.5:1. It
+    /// does not follow high contrast. The `Kit` has no field with this colour: `Kit::c.text_accent` is
+    /// the colour of links, because Rune also tints selected rows with it.
+    pub accent_text: Color,
 }
 
 /// The brand's text styles. Its family for headings is Plus Jakarta Sans, for running text Source
@@ -209,6 +215,7 @@ impl BrandValues {
                 orange: brand::ORANGE.map(colour),
                 slate: brand::SLATE.map(colour),
             },
+            accent_text: colour(brand::ACCENT_TEXT),
         }
     }
 }

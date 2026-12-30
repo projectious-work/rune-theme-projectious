@@ -109,7 +109,8 @@ groups:
       - id: RM-14
         title: Calmer look
         summary: Selected rows and charts no longer look like error messages, and buttons and switches are as flat as the brand's.
-        status: planned
+        status: in_progress
+        devNote: docs/dev-notes/RM-14-calmer-look.md
         specs: [calm-look@v1, accessibility-preferences@v2, brand-values@v4]
         dependencies: [RM-5, RM-11]
       - id: RM-8

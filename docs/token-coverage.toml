@@ -6,7 +6,7 @@
 # [[deviation]]: where the theme breaks a brand rule or a WCAG 2.2 contrast minimum. ratio gives the
 # measured contrast, rounded down. Sorted by target and against.
 #
-# Entries with "values." are about the module `values` (brand-values@v3, chart-colours@v3).
+# Entries with "values." are about the module `values` (brand-values@v4, chart-colours@v3).
 #
 # Entries with "code." are about code and terminal panels (base-components@v1), dark and light.
 #
@@ -275,7 +275,7 @@ token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[toke
 [[value]]
 path = "c.submit_highlight"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "transparent, because the brand's buttons are flat"
 
 [[value]]
 path = "c.submit_hover"
@@ -350,7 +350,7 @@ token = { light = "surfaces[token=--color-surface].light", navy = "surfaces[toke
 [[value]]
 path = "c.text_accent"
 origin = "brand"
-token = { light = "surfaces[token=--color-text-accent].light", navy = "surfaces[token=--color-text-accent].navy", deep = "surfaces[token=--color-text-accent].deep" }
+token = { light = "surfaces[token=--color-text-link].light", navy = "surfaces[token=--color-text-link].navy", deep = "surfaces[token=--color-text-link].deep" }
 
 [[value]]
 path = "c.text_base"
@@ -760,7 +760,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.radio_look"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "RadioLook::kit without light from above, because the brand's controls are flat"
 
 [[value]]
 path = "metrics.segmented"
@@ -790,7 +790,7 @@ rule = "Kit::from_palette_focus"
 [[value]]
 path = "metrics.switch_look"
 origin = "derived"
-rule = "Kit::from_palette_focus"
+rule = "SwitchLook::flat, because the brand's controls are flat"
 
 [[value]]
 path = "metrics.tab_strip"
@@ -973,6 +973,11 @@ origin = "derived"
 rule = "the brand's families in sizes for controls"
 
 [[value]]
+path = "values.accent_text"
+origin = "brand"
+token = { light = "surfaces[token=--color-text-accent].light", navy = "surfaces[token=--color-text-accent].navy", deep = "surfaces[token=--color-text-accent].deep" }
+
+[[value]]
 path = "values.breakpoints"
 origin = "brand"
 token = "breakpoints"
@@ -1098,6 +1103,12 @@ reason = "Rune fills the accent action of a swiped row with the accent of badges
 effect = "In the dark appearances, the text of an orange action behind a swiped list row is harder to read for people with low vision."
 
 [[deviation]]
+target = "charts without chart_kit"
+appearances = ["light", "navy", "deep"]
+reason = "Rune's Kit has no colours for charts and draws series in the accent and status colours and grid lines in the colour of control edges"
+effect = "In an application that builds a chart without ThemeOptions::chart_kit, data looks like errors and successes, and grid lines are as strong as the edge of a field."
+
+[[deviation]]
 target = "code and terminal panels"
 appearances = ["light"]
 reason = "Rune's Kit has no field for code colours, so the application applies the panel theme and the colours itself"
@@ -1122,6 +1133,18 @@ reason = "Rune has one popup surface, so the brand's lighter surfaces and rims f
 effect = "In the dark appearances, popups and dialogs do not become lighter with each level; their edge and shadow set them apart."
 
 [[deviation]]
+target = "gradient of contrast buttons"
+appearances = ["light", "navy", "deep"]
+reason = "Rune brightens the top of a contrast button by a fixed amount of white"
+effect = "Contrast buttons are paler at the top than the brand's flat buttons. Their text stays readable. An application can remove the gradient with skin_with."
+
+[[deviation]]
+target = "height of selects"
+appearances = ["light", "navy", "deep"]
+reason = "Rune gives a select in the form of a field a fixed height of 28 instead of the height of text fields"
+effect = "A select is 4 lower than a text field beside it, unless the application sets control_size to Regular."
+
+[[deviation]]
 target = "kinds and type style of source text"
 appearances = ["light", "navy", "deep"]
 reason = "Rune has no kind for macros and invalid code and no type style for each kind, and the theme has one weight of the brand's code font"
@@ -1144,6 +1167,12 @@ target = "reduced motion"
 appearances = ["light", "navy", "deep"]
 reason = "Rune keeps short fades of colour and opacity when motion is reduced"
 effect = "With reduced motion, controls and panels jump to their place, but colours still change over a short moment, where the brand changes them at once. Spinners hold still, unless the application or Rune marks them as essential."
+
+[[deviation]]
+target = "secondary text on a selected row"
+appearances = ["light", "navy"]
+reason = "Rune tints the row by a fixed amount, which takes the brand's secondary text below 4.5:1"
+effect = "Secondary text in a selected row has 3.9:1 to 4.3:1 in Light and on cards in Navy Dark. It was 4.0:1 to 4.5:1 with the reddish tint. High contrast brings it above 6:1."
 
 [[deviation]]
 target = "text size"

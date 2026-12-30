@@ -1,4 +1,4 @@
-//! The public brand values (`brand-values@v3`) against the brand's token export, and their entries in the
+//! The public brand values (`brand-values@v4`) against the brand's token export, and their entries in the
 //! coverage list together with those of `chart-colours@v3`.
 
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
@@ -13,7 +13,7 @@ use serde_json::Value as Json;
 use toml::{Table, Value};
 
 fn spec(file: &str) -> Table {
-    toml(&format!("docs/specs/brand-values/v3/{file}"))
+    toml(&format!("docs/specs/brand-values/v4/{file}"))
 }
 
 fn values() -> [(&'static str, BrandValues); 3] {
@@ -147,6 +147,7 @@ fn the_values_differ_between_appearances_only_in_colours() {
         values.levels = light.levels;
         values.charts = light.charts;
         values.scales = light.scales;
+        values.accent_text = light.accent_text;
         assert_eq!(values, light);
     }
 }
@@ -198,6 +199,22 @@ fn the_steps_for_text_are_readable_on_the_page_and_on_cards() {
         }
     }
     assert_eq!(checked, 36);
+}
+
+#[test]
+fn accent_text_is_the_brands_and_readable_on_the_page_and_on_cards() {
+    let fixture = spec("fixtures/contrast.toml");
+    let accent = list(&fixture, "accent")[0];
+    assert_eq!(string(accent, "field"), "values.accent_text");
+    let minimum = accent["minimum"].as_float().expect("a number");
+    for (appearance, values) in values() {
+        let expected = exported(&format!("surface.textAccent.{appearance}")) + "ff";
+        assert_eq!(values.accent_text.hex(), expected, "{appearance}");
+        for on in strings(accent, "on") {
+            let ratio = contrast(values.accent_text, level(&values.levels, on));
+            assert!(ratio >= minimum, "{on} in {appearance}: {ratio}");
+        }
+    }
 }
 
 #[test]

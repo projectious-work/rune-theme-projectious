@@ -8,6 +8,7 @@
 )]
 
 pub mod base_components;
+pub mod calm_look;
 
 use std::fs;
 use std::path::Path;
@@ -35,10 +36,11 @@ pub fn toml(file: &str) -> Table {
         .unwrap_or_else(|error| panic!("{file}: {error}"))
 }
 
-/// A file of `theme-foundation` with the changes that `base-components@v1` makes to it.
+/// A file of `theme-foundation` with the changes that `base-components@v1` and `calm-look@v1` make to it.
 pub fn feature(file: &str) -> Table {
     let mut table = toml(&format!("docs/specs/theme-foundation/v9/{file}"));
     base_components::apply(file, &mut table, toml);
+    calm_look::apply(file, &mut table, toml);
     table
 }
 

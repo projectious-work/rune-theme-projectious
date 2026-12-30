@@ -332,13 +332,6 @@ pub(crate) const CONTRAST_LINK: Shades = Shades {
     deep: 0xc5daf0,
 };
 
-/// `supplement: contrast.accent-text`
-pub(crate) const CONTRAST_ACCENT_TEXT: Shades = Shades {
-    light: 0xa02f16,
-    navy: 0xffb49c,
-    deep: 0xffb49c,
-};
-
 /// `supplement: contrast.accent`
 pub(crate) const CONTRAST_ACCENT: Shades = Shades {
     light: 0xa02f16,

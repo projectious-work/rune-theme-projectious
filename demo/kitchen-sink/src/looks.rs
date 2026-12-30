@@ -62,6 +62,12 @@ pub fn of_view(s: &G, k: &Kit) -> Preferences {
     all
 }
 
+/// The `Kit` for a chart in a view with this `Kit`. Rune's neutral look has no switch look of its own, and keeps
+/// Rune's chart colours.
+pub fn chart(k: &Kit) -> Kit {
+    if k.metrics.switch_look.is_none() { k.clone() } else { ThemeOptions::new().chart_kit(k) }
+}
+
 /// The only place that turns a look and the preferences into a `Kit`. The stories need a `'static` one, so each
 /// combination is built once and kept. Rune's neutral look knows more contrast and larger text only.
 fn made(neutral: bool, appearance: Appearance, dark: bool, preferences: Preferences) -> &'static Kit {

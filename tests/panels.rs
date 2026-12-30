@@ -71,7 +71,7 @@ fn bco_003_a_panel_has_its_surface_and_text_and_nothing_else_of_its_own() {
     }
 }
 
-/// Options and environments that change a `Kit`, also those of `accessibility-preferences@v1` (PRE-003).
+/// Options and environments that change a `Kit`, also those of `accessibility-preferences@v2` (PRE-003).
 fn settings() -> Vec<(ThemeOptions, KitEnv)> {
     let env = KitEnv::new(false);
     let mut contrast = Preferences::new();

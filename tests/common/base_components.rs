@@ -9,13 +9,13 @@ pub fn path(file: &str) -> String {
     format!("{FOLDER}/{file}")
 }
 
-fn list<'a>(table: &'a mut Table, name: &str) -> &'a mut Vec<Value> {
+pub(super) fn list<'a>(table: &'a mut Table, name: &str) -> &'a mut Vec<Value> {
     let list = table.get_mut(name).and_then(Value::as_array_mut);
     list.unwrap_or_else(|| panic!("no list {name}"))
 }
 
 /// The entries of one list of `own`, each without the keys that only this specification has.
-fn added(own: &Table, name: &str, left_out: &[&str]) -> Vec<Value> {
+pub(super) fn added(own: &Table, name: &str, left_out: &[&str]) -> Vec<Value> {
     let entries = own[name].as_array().expect("a list").iter();
     entries
         .map(|entry| {
@@ -27,7 +27,7 @@ fn added(own: &Table, name: &str, left_out: &[&str]) -> Vec<Value> {
 }
 
 /// Whether two entries of the contrast lists are about the same two fields.
-fn same_fields(a: &Value, b: &Value) -> bool {
+pub(super) fn same_fields(a: &Value, b: &Value) -> bool {
     let fields = |entry: &Value| {
         let field = |keys: [&str; 2]| keys.iter().find_map(|key| entry.get(key).cloned());
         [
