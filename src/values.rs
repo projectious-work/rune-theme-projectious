@@ -36,7 +36,7 @@ pub struct BrandValues {
     /// The surfaces of the four levels of depth.
     pub levels: Levels,
     /// The colours of data in charts.
-    pub charts: ChartColours,
+    pub charts: ChartColors,
     /// The colour scales with their twelve steps.
     pub scales: Scales,
 }
@@ -141,7 +141,7 @@ pub struct Level {
 /// The colours of data in charts. Each has a contrast of at least 3:1 on the page and on a card.
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[non_exhaustive]
-pub struct ChartColours {
+pub struct ChartColors {
     /// The colours of series, in the order in which to use them.
     pub series: [Color; 5],
     /// Rising values.
@@ -199,7 +199,7 @@ impl BrandValues {
                 floating: level(brand::LEVEL_FLOATING, brand::RIM_FLOATING),
                 dialog: level(brand::LEVEL_DIALOG, brand::RIM_DIALOG),
             },
-            charts: ChartColours {
+            charts: ChartColors {
                 series: brand::CHART_SERIES.map(colour),
                 gain: colour(brand::CHART_GAIN),
                 loss: colour(brand::CHART_LOSS),

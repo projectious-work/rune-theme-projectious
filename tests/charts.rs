@@ -7,7 +7,7 @@ mod common;
 use common::{APPEARANCES, contrast, kit, strings, toml};
 use rune::Color;
 use rune_theme_projectious::AppearanceChoice;
-use rune_theme_projectious::values::{BrandValues, ChartColours};
+use rune_theme_projectious::values::{BrandValues, ChartColors};
 use toml::{Table, Value};
 
 fn palette(appearance: &str) -> Table {
@@ -15,12 +15,12 @@ fn palette(appearance: &str) -> Table {
     fixture[appearance].as_table().expect("a table").clone()
 }
 
-fn charts(choice: AppearanceChoice) -> ChartColours {
+fn charts(choice: AppearanceChoice) -> ChartColors {
     BrandValues::of(choice.resolve(false)).charts
 }
 
 /// The series, then gain and loss.
-fn data_colours(chart: &ChartColours) -> Vec<Color> {
+fn data_colours(chart: &ChartColors) -> Vec<Color> {
     let mut colours = chart.series.to_vec();
     colours.extend([chart.gain, chart.loss]);
     colours
