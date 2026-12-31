@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A logo for the project, in the README and on the website: three surfaces for the three
+  appearances. The files are in `docs-site/static/logo/`.
+
 ## [1.0.0] - 2026-12-31
 
 The first stable version. Selected rows, charts and buttons have a calmer look than in v0.3.0. Code
