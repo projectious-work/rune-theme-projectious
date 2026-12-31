@@ -6,61 +6,37 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Migration
+## [1.0.0-rc.2] - 2026-12-31
 
-- **Your code draws text in the brand's accent with `c.text_accent`:** this field is now the colour of links.
-  Read the accent from the brand's values:
+Release candidate for testing what is to become the first stable version. Selected rows, charts and
+buttons have a calmer look than in v0.3.0. From version 1.0.0 on, code that uses the theme as
+documented compiles with every later 1.x version; the page "Stability" of the documentation has the
+details.
 
-  ```rust
-  let accent = kit.c.text_accent; // before
-  let accent = BrandValues::of(appearance).accent_text; // after
-  ```
-
-### Added
-
-- `ThemeOptions::chart_kit` gives Rune's charts the five colours of the theme's palette and quiet grid lines. Without
-  it Rune draws data in the accent and in the colours of success, warning and danger.
-- `values::BrandValues::accent_text`, the brand's accent for text on the page and on cards.
-
-### Changed
-
-- Selected rows of tables and trees, selected text and matches in trees are grey-blue. They were reddish and looked like an
-  error. `c.text_accent`, from which Rune takes this tint, has the colour of links in place of the accent, also with
-  high contrast.
-- Submit buttons, switches and radio buttons are flat, like the brand's. They had a gradient, which left the text of a
-  submit button only about 3.5:1 at its top; at rest it now has at least 4.5:1
-  over its whole height.
-- A submit button gets darker under the pointer, in the brand's colour for it. In Light it got paler, which left its
-  text only 3.9:1; it now has 5.4:1.
-- Kitchen sink: charts have the palette of the theme, and selects in forms are as high as text fields.
-- `docs/token-coverage.toml` lists 27 known deviations, before 22. New are charts without `chart_kit`, the gradient of
-  contrast buttons, the height of selects, secondary text on a selected row, and a submit button while it is
-  held down in Light.
-- Company standards v5.5.0 for contributors.
-- Kitchen sink: the accessibility preferences fold away, so that the sidebar shows more pages. Examples stand
-  on a surface without an edge, and the figures of the dashboard in one line or in pairs.
-
-## [1.0.0-rc.1] - 2026-12-30
-
-Release candidate for testing what is to become the first stable version. The library has the same
-functions and values as v0.3.0. From version 1.0.0 on, code that uses the theme as documented compiles
-with every later 1.x version; the page "Stability" of the documentation has the details.
-
-- **Use:** depend on the tag `v1.0.0-rc.1` and on Rune revision
+- **Use:** depend on the tag `v1.0.0-rc.2` and on Rune revision
   `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1, as before. The crate's own version
   is `1.0.0`.
-- **Known deviations:** `docs/token-coverage.toml` lists the same 22 as for v0.3.0.
+- **Known deviations:** `docs/token-coverage.toml` lists 27, before 22; *Changed* names the new ones.
+- **First candidate:** `1.0.0-rc.1` was prepared but not released.
 - **Tested:** all checks on Linux x86_64 and macOS (Apple silicon). Windows is not supported.
-- **Cost of an appearance change:** median 0.53 ms, at most 0.88 ms, without a window, on a
+- **Cost of an appearance change:** median 0.49 ms, at most 0.62 ms, without a window, on a
   cloud machine with 4 cores.
 
 ### Migration
 
-- **You use v0.3.0:** change the tag. Nothing else has to change.
+- **You use v0.3.0:** change the tag. Your code compiles as before.
 
   ```toml
   rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.3.0" } # before
-  rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0-rc.1" } # after
+  rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0-rc.2" } # after
+  ```
+
+- **You use any earlier version and your code draws text in the brand's accent with `c.text_accent`:**
+  this field is now the colour of links. Read the accent from the brand's values:
+
+  ```rust
+  let accent = kit.c.text_accent; // before
+  let accent = BrandValues::of(appearance).accent_text; // after
   ```
 
 - **You use v0.2.0 or v0.1.0 and your code names the type `values::ChartColours`:** change the tag and
@@ -87,6 +63,30 @@ with every later 1.x version; the page "Stability" of the documentation has the 
 - **You use v0.1.0 and show code or terminal output:** nothing has to change. For the brand's dark
   panels, apply `ThemeOptions::panel_theme` around them, as *Getting started* shows. Accents of badges,
   switches, checkboxes, radio buttons and sliders are brighter in the dark appearances.
+
+### Added
+
+- `ThemeOptions::chart_kit` gives Rune's charts the five colours of the theme's palette and quiet grid lines. Without
+  it Rune draws data in the accent and in the colours of success, warning and danger.
+- `values::BrandValues::accent_text`, the brand's accent for text on the page and on cards.
+
+### Changed
+
+- Selected rows of tables and trees, selected text and matches in trees are grey-blue. They were reddish and looked like an
+  error. `c.text_accent`, from which Rune takes this tint, has the colour of links in place of the accent, also with
+  high contrast.
+- Submit buttons, switches and radio buttons are flat, like the brand's. They had a gradient, which left the text of a
+  submit button only about 3.5:1 at its top; at rest it now has at least 4.5:1
+  over its whole height.
+- A submit button gets darker under the pointer, in the brand's colour for it. In Light it got paler, which left its
+  text only 3.9:1; it now has 5.4:1.
+- Kitchen sink: charts have the palette of the theme, and selects in forms are as high as text fields.
+- `docs/token-coverage.toml` lists 27 known deviations, before 22. New are charts without `chart_kit`, the gradient of
+  contrast buttons, the height of selects, secondary text on a selected row, and a submit button while it is
+  held down in Light.
+- Company standards v5.5.0 for contributors.
+- Kitchen sink: the accessibility preferences fold away, so that the sidebar shows more pages. Examples stand
+  on a surface without an edge, and the figures of the dashboard in one line or in pairs.
 
 ### Fixed
 
@@ -339,8 +339,8 @@ preferences are still missing.
   promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
-[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v1.0.0-rc.1...main
-[1.0.0-rc.1]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v1.0.0-rc.1
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v1.0.0-rc.2...main
+[1.0.0-rc.2]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v1.0.0-rc.2
 [0.3.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.3.0
 [0.2.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.2.0
 [0.1.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.1.0

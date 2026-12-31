@@ -7,7 +7,7 @@
 
 ## Status
 
-**Release candidate: `v1.0.0-rc.1` is for testing what is to become version 1.0.0.** Until then the theme does
+**Release candidate: `v1.0.0-rc.2` is for testing what is to become version 1.0.0.** Until then the theme does
 not count as complete, and the latest version is `v0.3.0`.
 
 The theme sets the brand's
