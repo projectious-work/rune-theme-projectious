@@ -27,6 +27,7 @@ page, text and accent colours.
 | Midnight 8 (Light) or Slate 10 (dark appearances), as the edge of controls | `c.border_weak`, `c.border_strong`, `c.border_hover`, `c.layer_04` |
 | Accent | `c.icon_accent`, `c.border_active`; in the dark appearances also `c.bg_accent` |
 | Accent-solid | `c.bg_icon_button_contrast` for submit buttons; in Light also `c.bg_accent` |
+| Accent Dark | `c.submit_hover`, for a submit button under the pointer |
 | White, on accent fills | `c.submit_fg`, `c.submit_icon`, `c.knob`, `c.knob_on` |
 | Link text | `roles.link`, `c.text_accent`; Rune tints selected rows and text with the second |
 | Surface (Light) or page (dark appearances), as text on contrast fills | `c.text_inverse`, `c.text_invert_strong`, `c.icon_contrast`, `c.icon_inverse`, `c.std_icon_invert` |

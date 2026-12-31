@@ -532,6 +532,23 @@ pub(crate) const TOKENS: &[Token] = &[
             export: "radius.xl",
         }),
     },
+    Token {
+        name: "ACCENT_DARK",
+        places: Places::Colours([
+            Place {
+                source: "core[name=Accent Dark].hex",
+                export: "color.accentDark",
+            },
+            Place {
+                source: "core[name=Accent Dark].hex",
+                export: "color.accentDark",
+            },
+            Place {
+                source: "core[name=Accent Dark].hex",
+                export: "color.accentDark",
+            },
+        ]),
+    },
 ];
 
 /// Every value of the snapshot that is not a colour or radius, after [`TOKENS`].
@@ -1104,12 +1121,17 @@ mod tests {
 
     const FIXTURE: &str =
         include_str!("../../../docs/specs/theme-foundation/v9/fixtures/brand-values.toml");
+    /// What another specification changes in it (TFN-034).
+    const CHANGES: &str =
+        include_str!("../../../docs/specs/calm-look/v2/fixtures/brand-values.toml");
 
     #[test]
-    fn the_list_names_exactly_the_places_of_the_fixture_in_its_order() {
+    fn the_list_names_exactly_the_places_of_the_fixtures_in_their_order() {
         let fixture: toml::Table = FIXTURE.parse().unwrap();
+        let changes: toml::Table = CHANGES.parse().unwrap();
         let mut expected: Vec<Vec<(&str, &str)>> = Vec::new();
-        for entry in fixture["brand"].as_array().unwrap() {
+        let entries = [&fixture, &changes].map(|table| table["brand"].as_array().unwrap());
+        for entry in entries.into_iter().flatten() {
             let keys: &[&str] = if entry.get("all").is_some() {
                 &["all"]
             } else {

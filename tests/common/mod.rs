@@ -36,7 +36,7 @@ pub fn toml(file: &str) -> Table {
         .unwrap_or_else(|error| panic!("{file}: {error}"))
 }
 
-/// A file of `theme-foundation` with the changes that `base-components@v1` and `calm-look@v1` make to it.
+/// A file of `theme-foundation` with the changes that `base-components@v1` and `calm-look@v2` make to it.
 pub fn feature(file: &str) -> Table {
     let mut table = toml(&format!("docs/specs/theme-foundation/v9/{file}"));
     base_components::apply(file, &mut table, toml);
@@ -104,6 +104,7 @@ pub fn colour(kit: &Kit, path: &str) -> Color {
             "bg_accent" => c.bg_accent,
             "submit_fg" => c.submit_fg,
             "submit_icon" => c.submit_icon,
+            "submit_hover" => c.submit_hover,
             "text_base" => c.text_base,
             "text_strong" => c.text_strong,
             "text_muted" => c.text_muted,

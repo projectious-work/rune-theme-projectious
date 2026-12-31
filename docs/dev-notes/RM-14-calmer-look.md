@@ -1,6 +1,6 @@
 # RM-14: calmer look
 
-Roadmap item: RM-14. Specifications: `calm-look@v1`, `accessibility-preferences@v2`, `brand-values@v4`. Intended reader:
+Roadmap item: RM-14. Specifications: `calm-look@v2`, `accessibility-preferences@v2`, `brand-values@v4`. Intended reader:
 maintainers.
 
 ## 2026-12-30 Implementation
@@ -49,7 +49,19 @@ the changelog and this note, which are corrected.
 
 ### Follow-up
 
-Rune lays white over a submit button on hover and press. In Light its text then has about 4.0:1 and 3.5:1, as in all earlier
-versions; the list of deviations does not have this yet.
+At each Rune update, check whether Rune got colours for charts, a setting for the height of selects or a colour for a pressed submit
+button.
 
-At each Rune update, check whether Rune got colours for charts or a setting for the height of selects.
+## 2026-12-31 Submit button under the pointer (`calm-look@v2`)
+
+Rune laid white over a submit button on hover and press. In Light its text then had 3.9:1 and 3.5:1, as in all earlier versions.
+
+- **`c.submit_hover` is the brand's `--color-accent-dark`,** opaque. The brand's own accent button does the same; white on it has 5.45:1.
+- **The pressed button stays paler in Light** and is in the list of deviations. Rune takes `c.contrast_pressed` for it, which contrast
+  buttons and the days of a calendar need pale.
+
+| Requirements | Evidence |
+|---|---|
+| `CLK-014` | `tests/calm_look.rs` for every choice, preference and environment, also for panels; without the change it fails |
+| `CLK-002` | `tests/acceptance/contrast.rs`: the pair of `c.submit_fg` on `c.submit_hover` |
+| `CLK-011` | `tests/coverage.rs`, `tests/acceptance/coverage.rs` |

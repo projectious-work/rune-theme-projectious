@@ -97,7 +97,7 @@ fn expected_value(interfaces: &Table, path: &str) -> Table {
         ]);
     }
     // Changed by accessibility-preferences@v2 (TFN-034, PRE-023).
-    // And by calm-look@v1 (CLK-011).
+    // And by calm-look@v2 (CLK-011).
     let calm = spec::table(&spec::calm_look::path("interfaces.toml"));
     let preferences = preferences();
     let changed = [&preferences, &calm].map(|table| list(&table["coverage"]));

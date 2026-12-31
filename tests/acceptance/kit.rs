@@ -29,7 +29,7 @@ pub fn colour(kit: &Kit, path: &str) -> Color {
         text_base text_strong text_muted text_weak text_faint text_accent text_contrast
         icon_base icon_muted icon_faint icon_weaker icon_accent
         std_text std_icon std_icon_strong std_border border_base border_weak border_focus
-        bg_contrast bg_icon_button_contrast bg_accent submit_fg submit_icon
+        bg_contrast bg_icon_button_contrast bg_accent submit_fg submit_icon submit_hover
         surface_weak bg_button_neutral bg_inverse surface_float border_muted border_disabled
         border_active text_inverse text_invert_strong icon_contrast icon_inverse std_icon_invert
         border_strong border_hover scrim layer_02 layer_03 layer_04 surface_base surface_disabled

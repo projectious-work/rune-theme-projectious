@@ -1,4 +1,4 @@
-//! Selected rows, flat controls and the `Kit` for charts (`calm-look@v1`: CLK-003 to CLK-010).
+//! Selected rows, flat controls and the `Kit` for charts (`calm-look@v2`: CLK-003 to CLK-010, CLK-014).
 
 #![expect(clippy::expect_used, reason = "a helper that fails is a failed test")]
 
@@ -107,9 +107,11 @@ fn text_on_a_selected_row_is_readable() {
 }
 
 #[test]
-fn controls_are_flat_in_every_kit() {
+fn controls_are_flat_and_a_submit_button_darkens_in_every_kit() {
+    let hover = rune::color::hex("#b84228").expect("the brand's darker accent");
     for (options, kit) in kits() {
         assert!(kit.c.submit_highlight.a == 0.0, "{options:?}");
+        assert_eq!(kit.c.submit_hover, hover, "{options:?}");
         assert_eq!(kit.metrics.switch_look, Some(SwitchLook::flat(&kit)));
         let radio = RadioLook {
             sheen: false,

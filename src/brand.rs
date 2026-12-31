@@ -253,6 +253,13 @@ pub(crate) const RADIUS_LG: f32 = 9.0;
 /// `radius[name=xl].value`
 pub(crate) const RADIUS_XL: f32 = 13.0;
 
+/// `core[name=Accent Dark].hex`
+pub(crate) const ACCENT_DARK: Shades = Shades {
+    light: 0xb84228,
+    navy: 0xb84228,
+    deep: 0xb84228,
+};
+
 /// `elevation[name=shadow-1].value`
 /// `elevation[name=shadow-1].dark`
 pub(crate) const SHADOW_1: Drops = Drops {
