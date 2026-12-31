@@ -2,7 +2,7 @@
 
 Rune's standard components in the projectious.work theme, as a small website: pages in groups, and every example
 of a page as its subpage. The pages under "Examples" combine components: a form, settings, a dashboard and an
-article. `../../scripts/demo-macos.sh` builds and opens it.
+article. `../../docs-site/content/docs/run-the-kitchen-sink.md` says how to run it on macOS, Linux and in the browser.
 
 Each page begins with the examples "every state": one for each of the 78 component families, with all of its states
 beside each other and their names. Hover, pressed and focus stand still there, so you need no pointer to see them.
