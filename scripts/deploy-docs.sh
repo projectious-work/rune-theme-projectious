@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Build the documentation and push it to the gh-pages branch.
+# Build the documentation and the kitchen sink for the browser, and push both to the gh-pages branch.
 #
 #   scripts/deploy-docs.sh [--dry-run]
 #
 # --dry-run builds and commits in a temporary clone but pushes nothing.
+# The first build of the kitchen sink compiles Rune and takes several minutes.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -43,6 +44,7 @@ author_name="$(git config user.name)"
 author_email="$(git config user.email)"
 
 "${root}/scripts/build-docs.sh"
+"${root}/scripts/demo-web.sh"
 
 work="$(mktemp -d)"
 trap 'rm -rf -- "${work}"' EXIT
@@ -67,6 +69,9 @@ case "${status}" in
 esac
 
 cp -R "${root}/docs-site/public/." .
+# The page kitchen-sink.md links to this folder.
+mkdir -p kitchen-sink/live
+cp -R "${root}/demo/target/web/." kitchen-sink/live/
 git add -A
 if git diff --cached --quiet; then
   echo "The published documentation is already up to date."

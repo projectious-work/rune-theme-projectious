@@ -16,6 +16,17 @@ three appearances, and an application can change the appearance while it runs.
 Users can set contrast, text size, motion and more. The [roadmap](roadmap.yaml) lists the work, and
 [Stability](docs-site/content/docs/stability.md) says what stays the same from version 1.0.0 on.
 
+## What it looks like
+
+[![Dashboard with four figures, a line chart and a bar chart in the Light appearance](docs-site/static/kitchen-sink-images/dashboard-light.webp)](https://projectious-work.github.io/rune-theme-projectious/kitchen-sink/)
+
+| Navy Dark | Deep Dark |
+|---|---|
+| ![Form with text fields, a select and radio buttons in Navy Dark](docs-site/static/kitchen-sink-images/form-navy.webp) | ![Buttons in every state in Deep Dark](docs-site/static/kitchen-sink-images/buttons-deep.webp) |
+
+The pictures show the [kitchen sink](https://projectious-work.github.io/rune-theme-projectious/kitchen-sink/),
+which has every standard component of Rune in this theme. You can try it in the browser.
+
 ## Use it
 
 ```rust

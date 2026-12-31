@@ -6,6 +6,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The documentation site shows the kitchen sink, live in the browser and in pictures.
+
+### Fixed
+
+- The kitchen sink can be built for the browser again. The measuring feature, which Rune `6e57ad7` cannot
+  compile for it, is left out there.
+
 ## [1.0.0] - 2026-12-31
 
 The first stable version. Selected rows, charts and buttons have a calmer look than in v0.3.0. Code

@@ -24,7 +24,9 @@ The controls at the bottom left change how every example looks:
   a moment, and "Logs" shows the folder. Without "Measure" the app writes nothing. The folder is
   `demo/target/macos/logs/`, with one folder for each measurement and at most five of them. A ZIP file in it holds the other files, for sending.
   `src/measure.rs` describes the files. Nothing leaves the computer.
-- The browser version cannot be built at the moment: Rune `6e57ad7` does not compile for it.
+- `../../scripts/demo-web.sh` builds it for the browser, without the measurement. The documentation site shows this
+  version; `../../scripts/deploy-docs.sh` builds and publishes it. The address can name a look and a page:
+  `?theme=light`, `navy` or `deep`, and `#page-form`.
 - Cmd (Ctrl) with plus, minus and zero changes the size, as in a browser.
 - The texts of a page are one selection: drag across them, or click into one and press Cmd+A. Cmd+C copies the text,
   with HTML beside it for programs that paste formatted text; Shift+Cmd+C copies the HTML source, and
