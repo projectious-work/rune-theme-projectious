@@ -6,20 +6,17 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [1.0.0-rc.2] - 2026-12-31
+## [1.0.0] - 2026-12-31
 
-Release candidate for testing what is to become the first stable version. Selected rows, charts and
-buttons have a calmer look than in v0.3.0. From version 1.0.0 on, code that uses the theme as
-documented compiles with every later 1.x version; the page "Stability" of the documentation has the
-details.
+The first stable version. Selected rows, charts and buttons have a calmer look than in v0.3.0. Code
+that uses the theme as documented compiles with every later 1.x version; the page "Stability" of the
+documentation has the details. The code is the same as in v1.0.0-rc.2.
 
-- **Use:** depend on the tag `v1.0.0-rc.2` and on Rune revision
-  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1, as before. The crate's own version
-  is `1.0.0`.
-- **Known deviations:** `docs/token-coverage.toml` lists 27, before 22; *Changed* names the new ones.
-- **First candidate:** `1.0.0-rc.1` was prepared but not released.
+- **Use:** depend on the tag `v1.0.0` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1, as before.
+- **Known deviations:** `docs/token-coverage.toml` lists 27, as for v1.0.0-rc.2; v0.3.0 had 22.
 - **Tested:** all checks on Linux x86_64 and macOS (Apple silicon). Windows is not supported.
-- **Cost of an appearance change:** median 0.49 ms, at most 0.62 ms, without a window, on a
+- **Cost of an appearance change:** median 0.56 ms, at most 0.80 ms, without a window, on a
   cloud machine with 4 cores.
 
 ### Migration
@@ -28,7 +25,7 @@ details.
 
   ```toml
   rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.3.0" } # before
-  rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0-rc.2" } # after
+  rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0" } # after
   ```
 
 - **You use any earlier version and your code draws text in the brand's accent with `c.text_accent`:**
@@ -63,6 +60,30 @@ details.
 - **You use v0.1.0 and show code or terminal output:** nothing has to change. For the brand's dark
   panels, apply `ThemeOptions::panel_theme` around them, as *Getting started* shows. Accents of badges,
   switches, checkboxes, radio buttons and sliders are brighter in the dark appearances.
+
+- **You use v1.0.0-rc.2:** change the tag. The code is the same.
+
+The complete list of changes since v0.3.0 is under 1.0.0-rc.2.
+
+## [1.0.0-rc.2] - 2026-12-31
+
+Release candidate for testing what is to become the first stable version. Selected rows, charts and
+buttons have a calmer look than in v0.3.0. From version 1.0.0 on, code that uses the theme as
+documented compiles with every later 1.x version; the page "Stability" of the documentation has the
+details.
+
+- **Use:** depend on the tag `v1.0.0-rc.2` and on Rune revision
+  `6e57ad774e94b3409cd24ba138678b43e7e9ff5a`, with Rust 1.99.1, as before. The crate's own version
+  is `1.0.0`.
+- **Known deviations:** `docs/token-coverage.toml` lists 27, before 22; *Changed* names the new ones.
+- **First candidate:** `1.0.0-rc.1` was prepared but not released.
+- **Tested:** all checks on Linux x86_64 and macOS (Apple silicon). Windows is not supported.
+- **Cost of an appearance change:** median 0.49 ms, at most 0.62 ms, without a window, on a
+  cloud machine with 4 cores.
+
+### Migration
+
+The steps are those under 1.0.0, with the tag `v1.0.0-rc.2`.
 
 ### Added
 
@@ -339,7 +360,8 @@ preferences are still missing.
   promise macOS and Linux; Windows is not claimed until it is tested.
 - Documentation site built with the projectious.work Hugo theme.
 
-[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v1.0.0-rc.2...main
+[Unreleased]: https://github.com/projectious-work/rune-theme-projectious/compare/v1.0.0...main
+[1.0.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v1.0.0
 [1.0.0-rc.2]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v1.0.0-rc.2
 [0.3.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.3.0
 [0.2.0]: https://github.com/projectious-work/rune-theme-projectious/releases/tag/v0.2.0

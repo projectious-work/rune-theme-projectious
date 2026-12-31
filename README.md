@@ -2,13 +2,13 @@
 
 **The projectious.work brand as a theme for [Rune](https://github.com/anomalyco/rune), the native Rust UI toolkit.**
 
-[![Status: release candidate](https://img.shields.io/badge/status-release_candidate-E05232)](#status)
+[![Status: stable](https://img.shields.io/badge/status-stable-1d3352)](#status)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1d3352)](LICENSE)
 
 ## Status
 
-**Release candidate: `v1.0.0-rc.2` is for testing what is to become version 1.0.0.** Until then the theme does
-not count as complete, and the latest version is `v0.3.0`.
+**Stable: the latest version is `v1.0.0`.** Code that uses the theme as documented compiles with every later
+1.x version.
 
 The theme sets the brand's
 colours, fonts, icons, control heights, shadows, motion, corner radii and focus ring in
