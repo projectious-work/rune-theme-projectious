@@ -33,6 +33,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Kitchen sink: charts have the palette of the theme, and selects in forms are as high as text fields.
 - `docs/token-coverage.toml` lists 26 known deviations, before 22. New are charts without `chart_kit`, the gradient of
   contrast buttons, the height of selects, and secondary text on a selected row.
+- Company standards v5.5.0 for contributors.
 - Kitchen sink: the accessibility preferences fold away, so that the sidebar shows more pages. Examples stand
   on a surface without an edge, and the figures of the dashboard in one line or in pairs.
 

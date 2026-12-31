@@ -287,6 +287,18 @@ the repository.
 | **GIT-055** | `dependency-patch` | a patch-level update of existing dependencies in manifests and lockfiles; no new dependency. |
 | **GIT-056** | `test-only` | added or corrected tests and test data; no test removed, skipped, or weakened. |
 | **GIT-057** | `formatting` | output of the repository's configured formatter, without behavior change. |
+| **GIT-079** | `small-fix` | the correction of one defect, with a test that fails without the fix (`VER-072`) and the matching documentation and changelog entry; within the limits below. |
+
+A `small-fix` restores behavior that is documented or evidently intended. It
+changes at most 50 lines, added and removed, outside tests and documentation.
+A change is not a `small-fix` if it:
+
+- adds a feature, or changes intended behavior or a public interface;
+- adds or updates a dependency;
+- removes, skips, or weakens a test or check (`GIT-076`);
+- changes a specification, a decision record, agent instructions, or
+  standards settings; or
+- leaves a security finding open, or asks someone to accept a risk.
 
 **GIT-074** Two kinds of change always need a person's approval (the owner,
 or a listed approver in `second-person` mode), in every mode (*Meaningful
@@ -312,7 +324,9 @@ matrix (`VER-064`), the line `skipped` in the proof is this record (`VER-069`).
 **GIT-076** Removing, skipping, or weakening a test or check is not a repair.
 A change that does so MUST be approved by a second model that did not write
 it, or by a person. This approval comes in addition to the one that
-`approval.mode` requires.
+`approval.mode` requires. The command `change-review` lists the places where a
+change touches a test or a check (`VER-048`). That a place is harmless is the
+judgment of the reviewer, not of the author.
 
 **GIT-059** Changes to the approval settings themselves (`approval` in
 `standards.toml`, branch protection, rulesets) need the owner's approval in
