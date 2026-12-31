@@ -17,6 +17,7 @@ How the projectious.work theme for Rune is designed.
 
 ## Optional
 
+- [Kitchen sink](https://projectious-work.github.io/rune-theme-projectious/kitchen-sink/)
 - [Releases](https://projectious-work.github.io/rune-theme-projectious/releases/)
 - [Roadmap](https://projectious-work.github.io/rune-theme-projectious/roadmap/)
 - [Search](https://projectious-work.github.io/rune-theme-projectious/search/)
