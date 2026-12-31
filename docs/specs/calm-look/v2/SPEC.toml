@@ -1,7 +1,7 @@
 slug = "calm-look"
 kind = "feature"
 version = 2
-status = "draft"
+status = "frozen"
 supersedes = "calm-look@v1"
 basis = ["rune-theme-architecture@v4"]
 roadmap = ["RM-14"]
