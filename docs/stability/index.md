@@ -4,7 +4,7 @@
 
 
 {{< callout type="info" title="From version 1.0.0 on" >}}
-Before version 1.0.0, each version can change names and values. The changelog
+The versions before 1.0.0 did not promise this. If you use one of them, the changelog
 says what to do.
 {{< /callout >}}
 

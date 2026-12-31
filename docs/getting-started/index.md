@@ -3,13 +3,9 @@
 > Add the theme to a Rune application and let the user choose an appearance.
 
 
-{{< callout type="warning" title="Not complete" >}}
 The theme sets colours, fonts, icons, control heights, shadows, motion, corner radii,
-the focus ring and accessibility preferences.
-The [token mapping](/docs/token-mapping.md) shows what is missing, and
-the [roadmap](/roadmap.md) shows what comes next. The latest
-version is `v0.3.0`.
-{{< /callout >}}
+the focus ring and accessibility preferences. The
+[token mapping](/docs/token-mapping.md) shows where Rune does not follow the brand.
 
 ## Add the crate
 
@@ -21,7 +17,7 @@ The theme works with exactly one Rune revision,
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v0.3.0" }
+rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0" }
 ```
 
 You need the Rust version that Rune uses, 1.99.1. The file
@@ -78,6 +74,41 @@ The brand counts the steps of a scale from 1, Rust counts from 0.
 [Token mapping](/docs/token-mapping.md) says what each step is for.
 
 `AppearanceChoice::resolve` gives you the `Appearance` of the user's choice.
+
+Text in the brand's accent, such as the name of the active chapter, takes
+`values.accent_text`. `kit.c.text_accent` is the colour of links, because Rune
+also tints selected rows with it.
+
+## Draw a chart
+
+Rune draws data in the accent and in the colours of success, warning and danger.
+`chart_kit` gives a chart the brand's palette and quiet grid lines instead. It
+keeps the text size and contrast of the view:
+
+```rust
+use rune::{Cx, El};
+use rune_kit::{BarChart, KitCx};
+use rune_theme_projectious::ThemeOptions;
+
+fn hours<S: 'static>(options: ThemeOptions, cx: &mut Cx<S>) -> El {
+    let kit = options.chart_kit(&cx.kit());
+    BarChart::new("hours").bar("Design", 310.0).bar("Research", 204.0).build(&kit)
+}
+```
+
+Charts are in Rune Kit's default features; without them, turn on `chart`. Use this
+`Kit` for the chart only: its status colours no longer mean success or danger.
+
+## Fit two controls to the brand
+
+Rune fixes two looks that a theme cannot change. Set them where you build the control:
+
+- A **select** in a form is 28 high, a text field 32. `.control_size(ControlSize::Regular)`
+  makes the select as high as the field.
+- A **contrast button** is a little paler at the top. `.skin_with(|skin| skin.sheen(None))`
+  makes it flat.
+
+## Use other components
 
 [rune-kit-extended](https://github.com/projectious-work/rune-kit-extended) has
 charts, grids, plans and documents. The theme does not know that library and
