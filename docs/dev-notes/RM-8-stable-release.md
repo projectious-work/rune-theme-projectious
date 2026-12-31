@@ -57,3 +57,24 @@ compared with the catalogs.
 - `theme-foundation@v9` with the status of both systems.
 - Before 1.0.0: the release candidate, the owner's approval of the coverage list, and the checks on macOS and Linux for the
   commit of the release.
+
+## 2026-12-31 Version 1.0.0
+
+Version 1.0.0 (`4b16202`, pull request 85) has the code of v1.0.0-rc.2 (`c67cadb`); only the changelog and the documentation
+differ. v1.0.0-rc.1 was merged but never tagged, because the calmer look (RM-14) came after it.
+
+| Requirements | Evidence |
+|---|---|
+| `STR-001` to `STR-006`, `STR-007` | `docs-site/content/docs/stability.md`, `SECURITY.md`; they bind the releases after this one |
+| `STR-008` | `CHANGELOG.md`, section 1.0.0, "Migration" |
+| `STR-009` | search of `README.md`, `docs-site/content` and `src` for wording that limits the promise: none left |
+| `STR-010` | the table in the [release notes](https://github.com/projectious-work/rune-theme-projectious/releases/tag/v1.0.0) |
+| `STR-011` | both files downloaded again after the publication: `SHA256SUMS` matches, and they equal the files that were built |
+| `STR-012` | an application in an empty directory, with the lines of "Getting started" and the tag `v1.0.0`, builds and runs |
+
+**The candidate in another application.** rune-kit-extended took v1.0.0-rc.2 in its pull request 197 (`06bb519`) on Linux and
+reported nothing against 1.0.0.
+
+**A reading of `stable-release@v1`.** The condition `features` wants RM-6 released before 1.0.0, but its last correction came out
+with 1.0.0 itself. The condition was read as "complete and part of this release", and `roadmap.yaml` follows after the
+publication (`RMP-029`). The next version of the specification should say this.

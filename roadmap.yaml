@@ -67,7 +67,8 @@ groups:
       - id: RM-6
         title: Theme gallery
         summary: Every component state can be inspected in Rune's neutral theme and in each appearance and preference, using real rendering.
-        status: in_progress
+        status: released
+        release: v1.0.0
         devNote: docs/dev-notes/RM-6-theme-gallery.md
         specs: [theme-gallery@v1]
         dependencies: [RM-3]
@@ -109,13 +110,16 @@ groups:
       - id: RM-14
         title: Calmer look
         summary: Selected rows and charts no longer look like error messages, and buttons and switches are as flat as the brand's.
-        status: in_progress
+        status: released
+        release: v1.0.0
         devNote: docs/dev-notes/RM-14-calmer-look.md
         specs: [calm-look@v2, accessibility-preferences@v2, brand-values@v4]
         dependencies: [RM-5, RM-11]
       - id: RM-8
         title: Stable release
         summary: Applications can depend on a stable release with an API stability policy, migration notes and a software bill of materials.
-        status: in_progress
+        status: released
+        release: v1.0.0
+        devNote: docs/dev-notes/RM-8-stable-release.md
         specs: [stable-release@v1, brand-values@v3, theme-foundation@v9]
         dependencies: [RM-5, RM-6, RM-11, RM-14]
