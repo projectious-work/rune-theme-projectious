@@ -9,6 +9,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - The documentation site shows the kitchen sink, live in the browser and in pictures.
+- A logo for the project, in the README and on the website: three surfaces for the three
+  appearances. The files are in `docs-site/static/logo/`.
 
 ### Fixed
 

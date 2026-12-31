@@ -21,3 +21,13 @@ Pages are Markdown files in `content/`. To update the theme, read its release
 notes, then run `hugo mod get github.com/projectious-work/brand-theme-hugo-vanilla@<version>`
 and `hugo mod tidy` in this directory. Keep the Mermaid and Tabler versions in
 `package.json` equal to the ones the theme names.
+
+## Logo
+
+`static/logo/` has the project's logo, each file for light and for dark pages. The logo shows the theme's three
+appearances and uses the brand's colours. It is not the projectious.work mark.
+
+- `rune-theme-logo-*`: symbol and name.
+- `rune-theme-symbol-*`: the symbol alone, from 48 px on.
+- `rune-theme-symbol-small-*`: a simpler drawing for less than 48 px. The website's header uses it.
+- `rune-theme-favicon.svg` and `rune-theme-apple-touch-icon-180.png`: icons for browsers and phones.

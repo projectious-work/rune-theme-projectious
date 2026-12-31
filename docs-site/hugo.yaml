@@ -70,6 +70,11 @@ params:
   github: "https://github.com/projectious-work/rune-theme-projectious"
   brand:
     wordmark: rune-theme-projectious
+    # This project's own logo. The projectious.work mark is not used here (RTP-013).
+    markLight: logo/rune-theme-symbol-small-light.svg
+    markDark: logo/rune-theme-symbol-small-dark.svg
+    favicon32: logo/rune-theme-favicon.svg
+    appleTouchIcon: logo/rune-theme-apple-touch-icon-180.png
   darkSurface: navy
   selfHostAssets: true
   sidebarSections: [docs]

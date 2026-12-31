@@ -1,9 +1,17 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs-site/static/logo/rune-theme-symbol-dark.svg">
+    <img src="docs-site/static/logo/rune-theme-symbol-light.svg" alt="" width="112" height="112">
+  </picture>
+
 # rune-theme-projectious
 
 **The projectious.work brand as a theme for [Rune](https://github.com/anomalyco/rune), the native Rust UI toolkit.**
 
 [![Status: stable](https://img.shields.io/badge/status-stable-1d3352)](#status)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1d3352)](LICENSE)
+
+</div>
 
 ## Status
 

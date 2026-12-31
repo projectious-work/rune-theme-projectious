@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" role="img" aria-label="rune-theme-projectious">
+  <path class="back" fill="#1d3352" d="M8 0h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2V4a2 2 0 0 0-2-2H6a2 2 0 0 1 2-2Z"/><path class="mid" fill="#7490b2" d="M5 3h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2V7a2 2 0 0 0-2-2H3a2 2 0 0 1 2-2Z"/><rect class="edge" y="6" width="10" height="10" rx="2" fill="#1d3352"/><rect x="1" y="7" width="8" height="8" rx="1" fill="#f8f9fb"/><circle cx="5" cy="11" r="2" fill="#e05232"/></svg>
