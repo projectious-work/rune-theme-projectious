@@ -1,0 +1,34 @@
+slug = "calm-look"
+kind = "feature"
+version = 2
+status = "draft"
+supersedes = "calm-look@v1"
+basis = ["rune-theme-architecture@v4"]
+roadmap = ["RM-14"]
+decisions = ["ADR-0001", "ADR-0004"]
+
+[answers]
+figures = false
+options = false
+plan = false
+concept = false
+incident = false
+running = false
+architecture = "The theme still consists of the same parts and talks to nothing new."
+module = "No module is added or removed."
+network = "Nothing opens a connection."
+data = "Nothing is stored."
+process = "The way from the brand's release into the theme stays the same."
+messages = "No new messages are exchanged."
+code = false
+breaking = "One colour of one control changes; every program compiles as before."
+costs = false
+
+[[view]]
+kind = "screen"
+title = "Submit button"
+file = "design/controls.png"
+caption = "Under the pointer the submit button is darker, as on the brand's website, in place of paler"
+alt = "Submit buttons in Light and Navy Dark, at rest, under the pointer, pressed, focused and disabled. Under the pointer the button is a darker red-orange."
+before = "design/controls-before.png"
+before_alt = "The same buttons before: in Light the button gets paler under the pointer."

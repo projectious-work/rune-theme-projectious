@@ -1,0 +1,32 @@
+# Contrast (CLK-002, CLK-003). WCAG 2.2 ratios, rounded down to two decimals. replaces: "ratio" of the same pair in
+# fixtures/contrast.toml of theme-foundation@v9, or "none" for a pair that it does not have.
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.page"
+minimum = 4.5
+ratio = { light = 6.72, navy = 7.98, deep = 9.30 }
+replaces = "ratio"
+
+[[pair]]
+foreground = "c.text_accent"
+background = "c.layer_01"
+minimum = 4.5
+ratio = { light = 7.08, navy = 7.41, deep = 8.66 }
+replaces = "ratio"
+
+[[pair]]
+foreground = "c.submit_fg"
+background = "c.submit_hover"
+minimum = 4.5
+ratio = { light = 5.45, navy = 5.45, deep = 5.45 }
+replaces = "none"
+
+# Text on a selected row. Rune tints the row with `tint` at the opacity `opacity`, the first number in Light and the second in the
+# dark appearances, blended as in a browser: each channel of the sRGB values, not rounded.
+[[selected]]
+foreground = "c.text_base"
+tint = "c.text_accent"
+opacity = [0.2, 0.24]
+on = ["c.page", "c.layer_01"]
+minimum = 4.5

@@ -1,0 +1,18 @@
+# The fields of the Kit that get another brand value (CLK-001, CLK-014). c.text_accent has the value of roles.link in
+# theme-foundation@v9.
+
+[[brand]]
+fields = ["c.text_accent"]
+constant = "LINK"
+light = { source = "surfaces[token=--color-text-link].light", export = "surface.textLink.light", value = "#3a5a82" }
+navy = { source = "surfaces[token=--color-text-link].navy", export = "surface.textLink.navy", value = "#93bfe4" }
+deep = { source = "surfaces[token=--color-text-link].deep", export = "surface.textLink.deep", value = "#93bfe4" }
+replaces = "c.text_accent, --color-text-accent"
+
+[[brand]]
+fields = ["c.submit_hover"]
+constant = "ACCENT_DARK"
+light = { source = "core[name=Accent Dark].hex", export = "color.accentDark", value = "#b84228" }
+navy = { source = "core[name=Accent Dark].hex", export = "color.accentDark", value = "#b84228" }
+deep = { source = "core[name=Accent Dark].hex", export = "color.accentDark", value = "#b84228" }
+replaces = "Kit::from_palette_focus"
