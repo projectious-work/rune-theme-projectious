@@ -37,9 +37,7 @@ third [appearance](/docs/appearances.md), which only the user or the application
 
 ## Run it on your computer
 
-On a Mac, `./scripts/demo-macos.sh` in the
-[repository](https://github.com/projectious-work/rune-theme-projectious) builds and opens it as an
-application. `./scripts/demo-web.sh` builds the browser version.
+[Run the kitchen sink](/docs/run-the-kitchen-sink.md) has the steps for macOS, Linux and the browser.
 
 
 ---
