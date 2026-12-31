@@ -72,3 +72,11 @@ tests of `demo/` on Linux.
 
 RM-6 is released with the next version, which has the correction. Before that, someone presses "Measure" in the app on a Mac: the
 restart of an open window has been tried on Linux only.
+
+## 2026-12-31 "Measure" on a Mac (`GAL-011`)
+
+The owner pressed "Measure" on a Mac (Apple M2, macOS 27.3.1) with commit `c67cadb`, the code of v1.0.0-rc.2 and v1.0.0. The app
+started again, went through nine pages by itself and wrote a report that begins with that restart. So `GAL-011` holds on
+macOS too. The slowest page opened in 385 ms; the limit is 500 ms. At rest only the page "Progress" draws frames.
+
+This closes the follow-up of 2026-12-30. RM-6 is released with v1.0.0.
