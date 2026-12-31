@@ -66,7 +66,7 @@ outputFormats:
 
 params:
   description: "The projectious.work brand as a theme for Rune, the native Rust UI toolkit."
-  version: "Pre-release"
+  version: "v1.0.0"
   github: "https://github.com/projectious-work/rune-theme-projectious"
   brand:
     wordmark: rune-theme-projectious

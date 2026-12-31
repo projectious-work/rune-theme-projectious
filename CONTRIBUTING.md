@@ -45,13 +45,13 @@ cargo run --release --example switch-cost # cost of an appearance change
 ```sh
 ./scripts/demo-macos.sh          # on macOS: build, check and open the kitchen sink
 ./scripts/demo-macos.sh --measure # the same, but open the measuring window
+(cd demo && cargo run --release --locked -p kitchen-sink) # on Linux: build and open the kitchen sink
 ./scripts/demo-web.sh            # in the dev container: build for the browser
 ./scripts/demo-web.sh --serve    # on any machine: open the built page
 ```
 
-`demo-macos.sh` needs only the Apple command line tools; without `rustup` it
-installs Rust inside `demo/target/`. If a step fails, the report names it and
-holds the error.
+[Run the kitchen sink](docs-site/content/docs/run-the-kitchen-sink.md) says what each
+system needs and what is tested.
 
 ## Brand values
 
