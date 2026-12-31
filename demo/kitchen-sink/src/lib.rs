@@ -7,6 +7,7 @@ pub mod copying;
 pub mod explorer;
 #[cfg(test)]
 mod families;
+pub mod late_parts;
 pub mod looks;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod measure;
@@ -98,6 +99,7 @@ pub struct G {
     pub colours: stories::colours::Colours,
     /// Short messages in the corner of the window.
     pub notes: stories::notes::Notes,
+    pub late_parts: late_parts::LateParts,
     /// The guided measurement, while it runs.
     #[cfg(not(target_arch = "wasm32"))]
     pub run: Option<measure::Run>,
@@ -248,6 +250,7 @@ fn state() -> G {
         states: Default::default(),
         colours: Default::default(),
         notes: Default::default(),
+        late_parts: Default::default(),
         #[cfg(not(target_arch = "wasm32"))]
         run: None,
         zoom: explorer::ZOOM,
@@ -407,6 +410,7 @@ pub fn build_app() -> rune::App<G> {
     let app = rune::App::new(AppSpec {
         scenes: stories::SCENES,
         setup: Some(|s, waker| {
+            late_parts::LateParts::connect(&waker);
             s.images.set_waker(waker.clone());
             s.states.media.math.set_waker(waker);
             if s.explorer {
@@ -425,7 +429,8 @@ pub fn build_app() -> rune::App<G> {
             let moved = false;
             let copies = copying::tick(s, tx);
             let formulas = s.states.media.math.changed();
-            s.notes.tick(now, tx) || moved || copies || formulas
+            let late_parts = s.late_parts.changed();
+            s.notes.tick(now, tx) || moved || copies || formulas || late_parts
         }),
         fonts: rune_theme_projectious::FONTS,
         families: rune_theme_projectious::FAMILIES,

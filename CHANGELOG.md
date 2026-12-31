@@ -17,6 +17,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The kitchen sink can be built for the browser again. The measuring feature, which Rune `6e57ad7` cannot
   compile for it, is left out there.
+- In the browser, the kitchen sink draws its Mermaid diagrams instead of showing their source text, and colours source
+  code without waiting for a click.
 
 ## [1.0.0] - 2026-12-31
 
