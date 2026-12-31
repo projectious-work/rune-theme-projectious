@@ -19,6 +19,8 @@ pub struct Gestures {
     after: SwipeState<u8>,
     sortable: SortableState,
     wheel: WheelPickerState,
+    focused_wheel: WheelPickerState,
+    disabled_wheel: WheelPickerState,
     options: Vec<WheelOption<u8>>,
     date: DateWheelState,
     time: TimeWheelState,
@@ -38,6 +40,8 @@ impl Default for Gestures {
             after: open(SwipeSide::Trailing, 160.0),
             sortable: SortableState::new(),
             wheel: WheelPickerState::at(2),
+            focused_wheel: WheelPickerState::at(2),
+            disabled_wheel: WheelPickerState::at(2),
             options: (1..=6)
                 .map(|n| WheelOption { value: n, label: format!("{n} people"), disabled: n == 5 })
                 .collect(),
@@ -158,20 +162,20 @@ pub(in crate::stories) fn swipe_row(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
 
 pub(in crate::stories) fn wheel_picker(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
     let gestures = &s.states.gestures;
-    let wheel = |key: &str| {
-        WheelPicker::new(&gestures.wheel, &gestures.options).key(key).value(Some(3)).label("Table for").width(160.0)
-    };
+    let wheel = |key: &str, state| WheelPicker::new(state, &gestures.options).key(key).label("Table for").width(160.0);
+    // Without `on_edit` a wheel takes the scrolling but does not turn.
+    let chosen = wheel("wheel", &gestures.wheel).on_edit(|s: &mut G| &mut s.states.gestures.wheel);
+    let focused = wheel("focus", &gestures.focused_wheel).on_edit(|s: &mut G| &mut s.states.gestures.focused_wheel);
+    let date = DateWheel::new(&gestures.date).key("date").on_edit(|s: &mut G| &mut s.states.gestures.date);
+    let time = TimeWheel::new(&gestures.time).key("time").on_edit(|s: &mut G| &mut s.states.gestures.time);
     Sheet::new(k)
         .states([
-            ("Third chosen, fifth disabled", wheel("wheel").build(k)),
-            ("Focus", posed(wheel("focus").build(k), k, Pose::Focus)),
-            ("Disabled", wheel("disabled").disabled(true).build(k)),
+            ("Third chosen, fifth disabled", chosen.build(k)),
+            ("Focus", posed(focused.build(k), k, Pose::Focus)),
+            ("Disabled", wheel("disabled", &gestures.disabled_wheel).disabled(true).build(k)),
         ])
         .part("Date and time")
-        .states([
-            ("Date", DateWheel::new(&gestures.date).key("date").build(k)),
-            ("Time", TimeWheel::new(&gestures.time).key("time").build(k)),
-        ])
+        .states([("Date", date.build(k)), ("Time", time.build(k))])
         .done()
 }
 

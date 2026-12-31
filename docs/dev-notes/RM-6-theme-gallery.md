@@ -80,3 +80,15 @@ started again, went through nine pages by itself and wrote a report that begins 
 macOS too. The slowest page opened in 385 ms; the limit is 500 ms. At rest only the page "Progress" draws frames.
 
 This closes the follow-up of 2026-12-30. RM-6 is released with v1.0.0.
+
+## 2026-12-31 The wheel pickers stood still
+
+**Causes, both in the kitchen sink.** The example `states--wheel-picker` gave its wheels no `on_edit`. Rune's wheel then takes
+the scrolling but has nowhere to keep its position. Dragging had a second cause: `copying.rs` made every text of a page
+selectable, and Rune gives a drag that starts on selectable text to the selection. Parts that set `claims_drag_axis` (wheels,
+rows with swipe actions, sortable lists, tabs) now keep their texts as they are, so these texts cannot be selected in the kitchen sink.
+
+**What stays, in Rune `6e57ad7`.** Browsers do not say when a movement on a trackpad ends. `WheelPicker` moves to the next row
+only at that end, so in the browser a wheel can stop between two rows, also on a disabled one, and does not report the new value
+through `on_change`. Seen in Chromium with small wheel steps. A mouse wheel with notches, dragging and the keyboard end on a row.
+Rune has not been told; that needs the owner's consent.

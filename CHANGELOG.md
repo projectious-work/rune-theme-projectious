@@ -16,6 +16,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The kitchen sink can be built for the browser again. The measuring feature, which Rune `6e57ad7` cannot
   compile for it, is left out there.
+- The wheels to pick a value, a date and a time turn in the kitchen sink. They stood still before.
 
 ## [1.0.0] - 2026-12-31
 
