@@ -6,7 +6,7 @@ icon: player-play
 ---
 
 {{< callout type="warning" title="Release candidate" >}}
-This page describes `v1.0.0-rc.1`, which is for testing. Until version 1.0.0 the theme
+This page describes `v1.0.0-rc.2`, which is for testing. Until version 1.0.0 the theme
 does not count as complete; the latest version is `v0.3.0`.
 {{< /callout >}}
 
@@ -24,7 +24,7 @@ The theme works with exactly one Rune revision,
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "6e57ad774e94b3409cd24ba138678b43e7e9ff5a" }
-rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0-rc.1" }
+rune-theme-projectious = { git = "https://github.com/projectious-work/rune-theme-projectious", tag = "v1.0.0-rc.2" }
 ```
 
 You need the Rust version that Rune uses, 1.99.1. The file
