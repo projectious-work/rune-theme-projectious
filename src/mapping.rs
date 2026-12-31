@@ -189,6 +189,8 @@ fn borders_and_accent(kit: &mut Kit, colour: impl Fn(Shades) -> Color) {
     c.text_accent = colour(brand::LINK);
     // The brand's controls are flat; Rune would brighten the top of a submit button.
     c.submit_highlight = c.submit_highlight.alpha(0.0);
+    // Under the pointer they are darker. Rune would lay white over them, on which their text is hard to read.
+    c.submit_hover = colour(brand::ACCENT_DARK);
     kit.roles.link = Some(colour(brand::LINK));
 }
 

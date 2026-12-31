@@ -1,12 +1,12 @@
-//! What `calm-look@v1` changes in the files of `theme-foundation`, which allows it (TFN-034).
+//! What `calm-look@v2` changes in the files of `theme-foundation`, which allows it (TFN-034).
 
 use toml::{Table, Value};
 
 use super::base_components::{added, list, same_fields};
 
-const FOLDER: &str = "docs/specs/calm-look/v1";
+const FOLDER: &str = "docs/specs/calm-look/v2";
 
-/// The path of a file of `calm-look@v1`.
+/// The path of a file of `calm-look@v2`.
 pub fn path(file: &str) -> String {
     format!("{FOLDER}/{file}")
 }

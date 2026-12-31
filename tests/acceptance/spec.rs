@@ -22,7 +22,7 @@ pub fn table(path: &str) -> Table {
     toml::from_str(&read(path)).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
-/// A file of `theme-foundation` with the changes that `base-components@v1` and `calm-look@v1` make to
+/// A file of `theme-foundation` with the changes that `base-components@v1` and `calm-look@v2` make to
 /// it (TFN-034).
 pub fn foundation(file: &str) -> Table {
     let mut contract = table(&format!("docs/specs/theme-foundation/v9/{file}"));

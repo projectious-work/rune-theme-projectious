@@ -3,6 +3,11 @@
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::{Mutex, PoisonError};
+
+/// Lets one test at a time copy and start a program. A process that another test starts during the copy holds the
+/// new file open for writing, and Linux then refuses to start it ("text file busy").
+static ONE_START: Mutex<()> = Mutex::new(());
 
 fn files(folder: &Path) -> Vec<PathBuf> {
     let mut all = Vec::new();
@@ -20,6 +25,7 @@ fn files(folder: &Path) -> Vec<PathBuf> {
 
 /// Starts the gallery as the app bundle in which "Measure" is offered. Gives what is in its folder before and after.
 fn traces(name: &str, arguments: &[&str]) -> (Vec<PathBuf>, Vec<PathBuf>) {
+    let _guard = ONE_START.lock().unwrap_or_else(PoisonError::into_inner);
     let home = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(name);
     let _ = std::fs::remove_dir_all(&home);
     let inside = home.join("gallery.app/Contents/MacOS");

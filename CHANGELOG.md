@@ -30,9 +30,12 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Submit buttons, switches and radio buttons are flat, like the brand's. They had a gradient, which left the text of a
   submit button only about 3.5:1 at its top; at rest it now has at least 4.5:1
   over its whole height.
+- A submit button gets darker under the pointer, in the brand's colour for it. In Light it got paler, which left its
+  text only 3.9:1; it now has 5.4:1.
 - Kitchen sink: charts have the palette of the theme, and selects in forms are as high as text fields.
-- `docs/token-coverage.toml` lists 26 known deviations, before 22. New are charts without `chart_kit`, the gradient of
-  contrast buttons, the height of selects, and secondary text on a selected row.
+- `docs/token-coverage.toml` lists 27 known deviations, before 22. New are charts without `chart_kit`, the gradient of
+  contrast buttons, the height of selects, secondary text on a selected row, and a submit button while it is
+  held down in Light.
 - Company standards v5.5.0 for contributors.
 - Kitchen sink: the accessibility preferences fold away, so that the sidebar shows more pages. Examples stand
   on a surface without an edge, and the figures of the dashboard in one line or in pairs.
