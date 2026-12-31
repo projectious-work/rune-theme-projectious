@@ -91,6 +91,9 @@ menus:
     - name: Documentation
       pageRef: /docs
       weight: 20
+    - name: Kitchen sink
+      pageRef: /kitchen-sink
+      weight: 25
     - name: Roadmap
       pageRef: /roadmap
       weight: 30

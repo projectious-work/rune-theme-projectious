@@ -8,8 +8,14 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The documentation site shows the kitchen sink, live in the browser and in pictures.
 - A logo for the project, in the README and on the website: three surfaces for the three
   appearances. The files are in `docs-site/static/logo/`.
+
+### Fixed
+
+- The kitchen sink can be built for the browser again. The measuring feature, which Rune `6e57ad7` cannot
+  compile for it, is left out there.
 
 ## [1.0.0] - 2026-12-31
 

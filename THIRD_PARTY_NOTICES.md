@@ -55,3 +55,6 @@ The published site contains the three font families (OFL-1.1, texts under `fonts
 icons from Tabler Icons (MIT), FlexSearch (Apache-2.0, text under
 `licenses/flexsearch/`) and Mermaid (MIT, with its dependencies; notices in
 `vendor/mermaid/mermaid.min.js`).
+
+It also contains the kitchen sink for the browser, with parts of Rune and other crates.
+`scripts/demo-web.sh` collects their license texts in `kitchen-sink/live/licenses.txt` on the site.

@@ -5,6 +5,9 @@ tagline: The projectious.work brand as a theme for Rune, the native Rust UI tool
 cta:
   - label: Getting started
     href: /docs/getting-started/
+  - label: Kitchen sink
+    href: /kitchen-sink/
+    variant: secondary
   - label: View on GitHub
     href: https://github.com/projectious-work/rune-theme-projectious
     variant: secondary
@@ -21,5 +24,9 @@ cta:
 Rune Kit components read their look from a set of semantic tokens called a
 `Kit`. The theme fills that `Kit` with projectious.work values, so an
 application gets the brand without hard-coding colours.
+
+## What it looks like
+
+{{< image src="/kitchen-sink-images/dashboard-light.webp" src-dark="/kitchen-sink-images/dashboard-navy.webp" alt="Dashboard with four figures, a line chart and a bar chart in the theme" width="2040" height="1350" caption="The [kitchen sink](/kitchen-sink.md) shows every standard component of Rune in this theme." >}}
 
 The [roadmap](/roadmap.md) shows what is planned and in which order.
