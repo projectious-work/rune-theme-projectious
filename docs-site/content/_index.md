@@ -1,7 +1,7 @@
 ---
 title: rune-theme-projectious
-eyebrow: Pre-release
-tagline: The projectious.work brand as a theme for Rune, the native Rust UI toolkit. The latest version is v0.3.0; v1.0.0-rc.2 is for testing.
+eyebrow: Stable
+tagline: The projectious.work brand as a theme for Rune, the native Rust UI toolkit. The latest version is v1.0.0.
 cta:
   - label: Getting started
     href: /docs/getting-started/
