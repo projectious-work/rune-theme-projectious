@@ -1,15 +1,14 @@
 //! Progress, scrolling, and lists that are moved by hand.
 
-use rune::{Tx, text};
+use rune::text;
 use rune_kit::swipe_row::{SwipeAction, SwipeActionTone, SwipeEvent, SwipeRow, SwipeSide, SwipeState};
 use rune_kit::{
-    DateValue, DateWheel, DateWheelState, HourCycle, ListRow, Loader, NumberPad, Progress, ProgressCircle,
-    ScrollBarStyle, ScrollOverflow, Skeleton, SortableItem, SortableList, SortableState, Spinner, TimeValue, TimeWheel,
-    TimeWheelState, WheelOption, WheelPhase, WheelPicker, WheelPickerState,
+    ListRow, Loader, NumberPad, Progress, ProgressCircle, ScrollBarStyle, ScrollOverflow, Skeleton, SortableItem,
+    SortableList, SortableState, Spinner,
 };
 
 use super::*;
-use crate::pose::{Pose, posed, posed_nth};
+use crate::pose::{Pose, posed_nth};
 use crate::stories::scroll_bar::scroll_feed_with;
 
 /// What the parts that are moved by hand remember.
@@ -18,14 +17,6 @@ pub struct Gestures {
     before: SwipeState<u8>,
     after: SwipeState<u8>,
     sortable: SortableState,
-    wheel: WheelPickerState,
-    focused_wheel: WheelPickerState,
-    disabled_wheel: WheelPickerState,
-    options: Vec<WheelOption<u8>>,
-    date: DateWheelState,
-    time: TimeWheelState,
-    /// Where the wheels were when one last moved between its rows, and when that was.
-    turned: Option<([f64; 7], f64)>,
     pin: String,
 }
 
@@ -41,101 +32,8 @@ impl Default for Gestures {
             before: open(SwipeSide::Leading, 80.0),
             after: open(SwipeSide::Trailing, 160.0),
             sortable: SortableState::new(),
-            wheel: WheelPickerState::at(2),
-            focused_wheel: WheelPickerState::at(2),
-            disabled_wheel: WheelPickerState::at(2),
-            options: (1..=6)
-                .map(|n| WheelOption { value: n, label: format!("{n} people"), disabled: n == 5 })
-                .collect(),
-            date: DateWheelState::new(fields::day(15)),
-            time: TimeWheelState::new(TimeValue::hm(9, 30).expect("a time")),
-            turned: None,
             pin: String::new(),
         }
-    }
-}
-
-/// Seconds without a movement after which a wheel counts as left alone.
-const LEFT_ALONE: f64 = 0.2;
-
-/// The first and the last year of a date wheel without limits of its own.
-const YEARS: (i32, i32) = (1900, 2100);
-
-/// The row nearest to the middle, if the wheel stopped without choosing it. `chosen` is the row of the value, where
-/// the value is kept apart from the wheel.
-fn not_chosen(wheel: &WheelPickerState, chosen: Option<usize>) -> Option<usize> {
-    let row = wheel.selected_index().filter(|_| wheel.phase() == WheelPhase::Idle)?;
-    let between = (wheel.offset() - wheel.offset().round()).abs() > 1e-4;
-    (between || chosen.is_some_and(|chosen| chosen != row)).then_some(row)
-}
-
-impl Gestures {
-    /// For each wheel, in the order of `turned`, the row that it stopped at without choosing it.
-    fn left(&self) -> [Option<usize>; 7] {
-        let (date, time) = (self.date.value(), self.time.value());
-        [
-            not_chosen(&self.wheel, None),
-            not_chosen(&self.focused_wheel, None),
-            not_chosen(&self.date.year, usize::try_from(date.year() - YEARS.0).ok()),
-            not_chosen(&self.date.month, Some(usize::from(date.month()) - 1)),
-            not_chosen(&self.date.day, Some(usize::from(date.day()) - 1)),
-            not_chosen(&self.time.hour, Some(usize::from(time.hour()))),
-            not_chosen(&self.time.minute, Some(usize::from(time.minute()))),
-        ]
-    }
-
-    /// Whether [`settle`](Self::settle) has something to do. It runs before the movement arrives, so the view has to ask for
-    /// one more frame.
-    pub fn unsettled(&self) -> bool {
-        self.left().iter().any(Option::is_some)
-    }
-
-    /// Brings a wheel that was left between two rows onto the nearest one. True when it has done so.
-    ///
-    /// Rune `6e57ad7` does this when the movement on a trackpad ends, but browsers do not report that end.
-    pub fn settle(&mut self, now: f64, tx: &mut Tx) -> bool {
-        let left = self.left();
-        if left.iter().all(Option::is_none) {
-            self.turned = None;
-            return false;
-        }
-
-        let Gestures { date, time, .. } = self;
-        let places = [&self.wheel, &self.focused_wheel, &date.year, &date.month, &date.day, &time.hour, &time.minute]
-            .map(WheelPickerState::offset);
-        let since = self.turned.filter(|(before, _)| *before == places).map_or(now, |(_, since)| since);
-        if now < since + LEFT_ALONE {
-            self.turned = Some((places, since));
-            tx.wake_at(since + LEFT_ALONE);
-            return false;
-        }
-
-        let [wheel, focused, year, month, day, hour, minute] = left;
-        self.turned = None;
-        if let Some(row) = wheel {
-            self.wheel.snap_to_index(row);
-        }
-        if let Some(row) = focused {
-            self.focused_wheel.snap_to_index(row);
-        }
-        let first = DateValue::new(YEARS.0, 1, 1).expect("a date");
-        let last = DateValue::new(YEARS.1, 12, 31).expect("a date");
-        if let Some(row) = year {
-            self.date.set_year(YEARS.0 + row as i32, first, last);
-        }
-        if let Some(row) = month {
-            self.date.set_month(row as u8 + 1, first, last);
-        }
-        if let Some(row) = day {
-            self.date.set_day(row as u8 + 1, first, last);
-        }
-        if let Some(row) = hour {
-            self.time.set_hour_24(row as u8);
-        }
-        if let Some(row) = minute {
-            self.time.set_minute_with_rollover(row as u8, 1, false, HourCycle::H24);
-        }
-        true
     }
 }
 
@@ -244,25 +142,6 @@ pub(in crate::stories) fn swipe_row(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
         .wide("Closed", 320.0, one("closed", &gestures.closed))
         .wide("Open to the right", 320.0, one("before", &gestures.before))
         .wide("Open to the left", 320.0, one("after", &gestures.after))
-        .done()
-}
-
-pub(in crate::stories) fn wheel_picker(s: &G, k: &Kit, _: &mut Vec<El>) -> El {
-    let gestures = &s.states.gestures;
-    let wheel = |key: &str, state| WheelPicker::new(state, &gestures.options).key(key).label("Table for").width(160.0);
-    // Without `on_edit` a wheel takes the scrolling but does not turn.
-    let chosen = wheel("wheel", &gestures.wheel).on_edit(|s: &mut G| &mut s.states.gestures.wheel);
-    let focused = wheel("focus", &gestures.focused_wheel).on_edit(|s: &mut G| &mut s.states.gestures.focused_wheel);
-    let date = DateWheel::new(&gestures.date).key("date").on_edit(|s: &mut G| &mut s.states.gestures.date);
-    let time = TimeWheel::new(&gestures.time).key("time").on_edit(|s: &mut G| &mut s.states.gestures.time);
-    Sheet::new(k)
-        .states([
-            ("Third chosen, fifth disabled", chosen.build(k)),
-            ("Focus", posed(focused.build(k), k, Pose::Focus)),
-            ("Disabled", wheel("disabled", &gestures.disabled_wheel).disabled(true).build(k)),
-        ])
-        .part("Date and time")
-        .states([("Date", date.build(k)), ("Time", time.build(k))])
         .done()
 }
 

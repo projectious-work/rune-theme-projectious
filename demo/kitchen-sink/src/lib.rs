@@ -350,11 +350,12 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
     if let Some(reduced) = s.preferences.reduced_motion {
         cx.reduced_motion(reduced);
     }
-    if s.states.gestures.unsettled() {
+    if s.states.wheels.unsettled() {
         cx.wake_at_unix(cx.unix_ms() + 20);
     }
     let dark = s.appearance.is_dark(cx.system_dark());
     let preferences = looks::effective(s.preferences, cx);
+    s.states.wheels.calm.set(preferences.reduced_motion == Some(true));
     let k = looks::window(s, dark, preferences);
     if s.story == "rune-tooltip--help-arrow" {
         cx.help_look(
@@ -433,7 +434,7 @@ pub fn build_app() -> rune::App<G> {
             let copies = copying::tick(s, tx);
             let formulas = s.states.media.math.changed();
             let late_parts = s.late_parts.changed();
-            let wheels = s.states.gestures.settle(now, tx);
+            let wheels = s.states.wheels.tick(now, tx);
             s.notes.tick(now, tx) || moved || copies || formulas || late_parts || wheels
         }),
         fonts: rune_theme_projectious::FONTS,

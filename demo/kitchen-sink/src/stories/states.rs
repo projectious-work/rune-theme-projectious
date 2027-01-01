@@ -11,6 +11,7 @@ mod fields;
 mod layout;
 mod media;
 mod overlays;
+mod wheels;
 
 pub(super) use actions::*;
 pub(super) use choices::*;
@@ -21,6 +22,7 @@ pub(super) use layout::*;
 pub(super) use media::*;
 pub(crate) use overlays::panels;
 pub(super) use overlays::*;
+pub(super) use wheels::*;
 
 use rune::{El, TextEdit, TextStyle, col, row, text};
 use rune_kit::{ComboboxEvent, ComboboxState, DatePickerState, Kit, ShortcutRecorderState};
@@ -37,7 +39,8 @@ pub struct States {
     shortcut: ShortcutRecorderState,
     panels: overlays::Panels,
     layout: layout::Layout,
-    pub gestures: feedback::Gestures,
+    gestures: feedback::Gestures,
+    pub wheels: wheels::Wheels,
     pub media: media::Media,
 }
 
@@ -54,6 +57,7 @@ impl Default for States {
             panels: Default::default(),
             layout: Default::default(),
             gestures: Default::default(),
+            wheels: Default::default(),
             media: Default::default(),
         }
     }

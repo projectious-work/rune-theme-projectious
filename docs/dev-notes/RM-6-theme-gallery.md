@@ -95,8 +95,18 @@ Rune has not been told; that needs the owner's consent.
 
 ## 2027-01-01 Wheels settle without the end of a movement
 
-The kitchen sink works around the fault above: `Gestures::settle` runs before each frame, and a wheel that has not moved for
+The kitchen sink works around the fault above: `Motion::settle` runs before each frame, and a wheel that has not moved for
 0.2 seconds goes to the nearest row that can be chosen and hands on its value. It works on all systems, so on a Mac a wheel also
 settles while the fingers rest on the trackpad. An application that uses these wheels in the browser needs the same.
 
 **At the next Rune update.** Take `settle` out and run the test `a_wheel_left_between_two_rows_settles`. If it passes, leave it out.
+
+## 2027-01-01 Wheels roll on after a flick
+
+The owner asked for wheels that roll like those on an iPhone. Rune `6e57ad7` has `momentum_poll(true)`, but its spring brings every
+flick to a stop after about half a second, and its strength cannot be set. So `stories/states/wheels.rs` takes over when a drag ends with
+some speed: it computes where friction would stop the wheel, moves that place onto the nearest row, and turns the wheel there.
+The two constants `DRAG` and `BRAKE` set how long it rolls. Everything else stays with Rune's spring.
+
+This is code of the kitchen sink, not of the theme. Another application gets it only by taking over that file, or when Rune
+makes its friction adjustable. Rune has not been asked; that needs the owner's consent.
