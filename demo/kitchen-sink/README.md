@@ -46,6 +46,9 @@ The controls at the bottom left change how every example looks:
 - `pose.rs`: new; shows a component as if the pointer or the keyboard were on it, with the values that Rune stored in
   it. Like `looks.rs` and `copying.rs` it reads fields that Rune hides from its documentation: check them at an update
 - `copying.rs`, `copying/markdown.rs`: new; selecting a whole page, and copying it as HTML or Markdown
+- `late_parts.rs`: new; in a browser, builds the view again when Rune has loaded its Mermaid or source code module or
+  finished a diagram, and keeps the finished diagrams. Without it they stay source text; check at an update whether Rune
+  still keeps only 24
 - `pages.rs`: new; which page an example belongs to
 - `stories.rs`: also lists the stories of `stories/more.rs` and `stories/screens.rs`
 - `stories/screens.rs`: new; whole screens made of many components, the SVG page and the icon page
