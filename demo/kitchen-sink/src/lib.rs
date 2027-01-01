@@ -350,6 +350,9 @@ fn view(s: &G, cx: &mut Cx<G>) -> El {
     if let Some(reduced) = s.preferences.reduced_motion {
         cx.reduced_motion(reduced);
     }
+    if s.states.gestures.unsettled() {
+        cx.wake_at_unix(cx.unix_ms() + 20);
+    }
     let dark = s.appearance.is_dark(cx.system_dark());
     let preferences = looks::effective(s.preferences, cx);
     let k = looks::window(s, dark, preferences);
@@ -430,7 +433,8 @@ pub fn build_app() -> rune::App<G> {
             let copies = copying::tick(s, tx);
             let formulas = s.states.media.math.changed();
             let late_parts = s.late_parts.changed();
-            s.notes.tick(now, tx) || moved || copies || formulas || late_parts
+            let wheels = s.states.gestures.settle(now, tx);
+            s.notes.tick(now, tx) || moved || copies || formulas || late_parts || wheels
         }),
         fonts: rune_theme_projectious::FONTS,
         families: rune_theme_projectious::FAMILIES,

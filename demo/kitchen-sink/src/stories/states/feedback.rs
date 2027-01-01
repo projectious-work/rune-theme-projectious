@@ -1,11 +1,11 @@
 //! Progress, scrolling, and lists that are moved by hand.
 
-use rune::text;
+use rune::{Tx, text};
 use rune_kit::swipe_row::{SwipeAction, SwipeActionTone, SwipeEvent, SwipeRow, SwipeSide, SwipeState};
 use rune_kit::{
-    DateWheel, DateWheelState, ListRow, Loader, NumberPad, Progress, ProgressCircle, ScrollBarStyle, ScrollOverflow,
-    Skeleton, SortableItem, SortableList, SortableState, Spinner, TimeValue, TimeWheel, TimeWheelState, WheelOption,
-    WheelPicker, WheelPickerState,
+    DateValue, DateWheel, DateWheelState, HourCycle, ListRow, Loader, NumberPad, Progress, ProgressCircle,
+    ScrollBarStyle, ScrollOverflow, Skeleton, SortableItem, SortableList, SortableState, Spinner, TimeValue, TimeWheel,
+    TimeWheelState, WheelOption, WheelPhase, WheelPicker, WheelPickerState,
 };
 
 use super::*;
@@ -24,6 +24,8 @@ pub struct Gestures {
     options: Vec<WheelOption<u8>>,
     date: DateWheelState,
     time: TimeWheelState,
+    /// Where the wheels were when one last moved between its rows, and when that was.
+    turned: Option<([f64; 7], f64)>,
     pin: String,
 }
 
@@ -47,8 +49,93 @@ impl Default for Gestures {
                 .collect(),
             date: DateWheelState::new(fields::day(15)),
             time: TimeWheelState::new(TimeValue::hm(9, 30).expect("a time")),
+            turned: None,
             pin: String::new(),
         }
+    }
+}
+
+/// Seconds without a movement after which a wheel counts as left alone.
+const LEFT_ALONE: f64 = 0.2;
+
+/// The first and the last year of a date wheel without limits of its own.
+const YEARS: (i32, i32) = (1900, 2100);
+
+/// The row nearest to the middle, if the wheel stopped without choosing it. `chosen` is the row of the value, where
+/// the value is kept apart from the wheel.
+fn not_chosen(wheel: &WheelPickerState, chosen: Option<usize>) -> Option<usize> {
+    let row = wheel.selected_index().filter(|_| wheel.phase() == WheelPhase::Idle)?;
+    let between = (wheel.offset() - wheel.offset().round()).abs() > 1e-4;
+    (between || chosen.is_some_and(|chosen| chosen != row)).then_some(row)
+}
+
+impl Gestures {
+    /// For each wheel, in the order of `turned`, the row that it stopped at without choosing it.
+    fn left(&self) -> [Option<usize>; 7] {
+        let (date, time) = (self.date.value(), self.time.value());
+        [
+            not_chosen(&self.wheel, None),
+            not_chosen(&self.focused_wheel, None),
+            not_chosen(&self.date.year, usize::try_from(date.year() - YEARS.0).ok()),
+            not_chosen(&self.date.month, Some(usize::from(date.month()) - 1)),
+            not_chosen(&self.date.day, Some(usize::from(date.day()) - 1)),
+            not_chosen(&self.time.hour, Some(usize::from(time.hour()))),
+            not_chosen(&self.time.minute, Some(usize::from(time.minute()))),
+        ]
+    }
+
+    /// Whether [`settle`](Self::settle) has something to do. It runs before the movement arrives, so the view has to ask for
+    /// one more frame.
+    pub fn unsettled(&self) -> bool {
+        self.left().iter().any(Option::is_some)
+    }
+
+    /// Brings a wheel that was left between two rows onto the nearest one. True when it has done so.
+    ///
+    /// Rune `6e57ad7` does this when the movement on a trackpad ends, but browsers do not report that end.
+    pub fn settle(&mut self, now: f64, tx: &mut Tx) -> bool {
+        let left = self.left();
+        if left.iter().all(Option::is_none) {
+            self.turned = None;
+            return false;
+        }
+
+        let Gestures { date, time, .. } = self;
+        let places = [&self.wheel, &self.focused_wheel, &date.year, &date.month, &date.day, &time.hour, &time.minute]
+            .map(WheelPickerState::offset);
+        let since = self.turned.filter(|(before, _)| *before == places).map_or(now, |(_, since)| since);
+        if now < since + LEFT_ALONE {
+            self.turned = Some((places, since));
+            tx.wake_at(since + LEFT_ALONE);
+            return false;
+        }
+
+        let [wheel, focused, year, month, day, hour, minute] = left;
+        self.turned = None;
+        if let Some(row) = wheel {
+            self.wheel.snap_to_index(row);
+        }
+        if let Some(row) = focused {
+            self.focused_wheel.snap_to_index(row);
+        }
+        let first = DateValue::new(YEARS.0, 1, 1).expect("a date");
+        let last = DateValue::new(YEARS.1, 12, 31).expect("a date");
+        if let Some(row) = year {
+            self.date.set_year(YEARS.0 + row as i32, first, last);
+        }
+        if let Some(row) = month {
+            self.date.set_month(row as u8 + 1, first, last);
+        }
+        if let Some(row) = day {
+            self.date.set_day(row as u8 + 1, first, last);
+        }
+        if let Some(row) = hour {
+            self.time.set_hour_24(row as u8);
+        }
+        if let Some(row) = minute {
+            self.time.set_minute_with_rollover(row as u8, 1, false, HourCycle::H24);
+        }
+        true
     }
 }
 

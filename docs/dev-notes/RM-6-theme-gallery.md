@@ -92,3 +92,11 @@ rows with swipe actions, sortable lists, tabs) now keep their texts as they are,
 only at that end, so in the browser a wheel can stop between two rows, also on a disabled one, and does not report the new value
 through `on_change`. Seen in Chromium with small wheel steps. A mouse wheel with notches, dragging and the keyboard end on a row.
 Rune has not been told; that needs the owner's consent.
+
+## 2027-01-01 Wheels settle without the end of a movement
+
+The kitchen sink works around the fault above: `Gestures::settle` runs before each frame, and a wheel that has not moved for
+0.2 seconds goes to the nearest row that can be chosen and hands on its value. It works on all systems, so on a Mac a wheel also
+settles while the fingers rest on the trackpad. An application that uses these wheels in the browser needs the same.
+
+**At the next Rune update.** Take `settle` out and run the test `a_wheel_left_between_two_rows_settles`. If it passes, leave it out.

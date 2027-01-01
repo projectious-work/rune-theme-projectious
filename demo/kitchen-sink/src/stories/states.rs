@@ -37,7 +37,7 @@ pub struct States {
     shortcut: ShortcutRecorderState,
     panels: overlays::Panels,
     layout: layout::Layout,
-    gestures: feedback::Gestures,
+    pub gestures: feedback::Gestures,
     pub media: media::Media,
 }
 
