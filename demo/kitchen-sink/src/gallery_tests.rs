@@ -281,6 +281,41 @@ fn the_wheels_turn() {
     }
 }
 
+/// A trackpad in a browser does not say when a movement ends. A wheel still comes to rest on a row, keeps the new
+/// value, and passes over the row that cannot be chosen.
+#[test]
+fn a_wheel_left_between_two_rows_settles() {
+    let mut rt = gallery((1280.0, 1400.0), Preferences::new());
+    rt.update(|s, _| explorer::select_story(s, "states--wheel-picker"));
+    draw(&mut rt);
+    for (key, travel, value) in [
+        ("wheel", 70.0, "4 people"),
+        ("focus", 100.0, "6 people"),
+        ("date-year", 70.0, "2028"),
+        ("date-month", 70.0, "June"),
+        // Exactly two rows: it stands on a row, but nothing has chosen it.
+        ("date-day", 88.0, "17"),
+        ("time-hour", 70.0, "11"),
+        ("time-minute", 70.0, "32"),
+    ] {
+        let [x, y, w, h] = place(&rt, key);
+        let (x, y) = (x + w / 2.0, y + h / 2.0);
+        for _ in 0..2 {
+            rt.wheel_event(rune::WheelEvent::new(0.0, -travel / 2.0).at(x, y).precise(true));
+            rt.frame(0.016);
+        }
+        // Like a window: it draws again only when something asks for it.
+        for _ in 0..20 {
+            let Some(wait) = rt.next_wake() else { break };
+            rt.frame(wait.as_secs_f64().max(0.016));
+        }
+        let all = rt.elements();
+        let middle = |r: [f32; 4]| (r[0]..=r[0] + r[2]).contains(&x) && (r[1] + r[3] / 2.0 - y).abs() < 1.0;
+        let found: Vec<_> = all.iter().filter(|e| middle(e.rect)).filter_map(|e| e.text.as_deref()).collect();
+        assert_eq!(found, [value], "{key}");
+    }
+}
+
 /// The preferences need a press to be seen, and leave the room to the pages before.
 #[test]
 fn the_preferences_open_and_close() {
