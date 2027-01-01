@@ -9,9 +9,9 @@
 <main id="status" aria-live="polite">Loading…</main>
 
 <script type="module">
-import init from './app.js?v=a6fd1624f9a19d29';
+import init from './app.js?v=9ac7479f6bbcd553';
 try {
-    await init({ module_or_path: './app_bg.wasm?v=2f2c314637622473' });
+    await init({ module_or_path: './app_bg.wasm?v=4fd66d688ca00414' });
     document.querySelector('#status').remove();
 } catch (error) {
     document.querySelector('#status').textContent = String(error);
