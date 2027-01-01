@@ -245,6 +245,42 @@ fn the_sidebar_sets_each_preference() {
     rt.update(move |s, _| assert_eq!(s.preferences, set));
 }
 
+/// Every wheel turns with the mouse wheel, by dragging and with the keyboard; the disabled one stands still.
+#[test]
+fn the_wheels_turn() {
+    let mut rt = gallery((1280.0, 1400.0), Preferences::new());
+    rt.update(|s, _| explorer::select_story(s, "states--wheel-picker"));
+    draw(&mut rt);
+    // The text in the middle of a wheel is its value.
+    let value = |rt: &rune::Runtime<G>, key: &str| {
+        let ([x, y, w, h], all) = (place(rt, key), rt.elements());
+        let middle = |r: [f32; 4]| (x..x + w).contains(&r[0]) && (r[1] + r[3] / 2.0 - y - h / 2.0).abs() < 2.0;
+        all.iter().find(|e| middle(e.rect) && e.text.is_some()).expect("a value").text.clone()
+    };
+    let wheels = ["wheel", "focus", "date-year", "date-month", "date-day", "time-hour", "time-minute"];
+    for key in wheels.into_iter().chain(["disabled"]) {
+        let [x, y, w, h] = place(&rt, key);
+        let (x, y) = (x + w / 2.0, y + h / 2.0);
+        let mut seen = vec![value(&rt, key)];
+        rt.wheel_event(rune::WheelEvent::new(0.0, -40.0).at(x, y));
+        draw(&mut rt);
+        seen.push(value(&rt, key));
+        rt.pointer_down(x, y);
+        rt.pointer_move(x, y + 30.0);
+        rt.pointer_move(x, y + 60.0);
+        draw(&mut rt);
+        rt.pointer_up(x, y + 60.0);
+        draw(&mut rt);
+        seen.push(value(&rt, key));
+        rt.key(rune::KeyEvent::from(rune::Key::Down));
+        draw(&mut rt);
+        seen.push(value(&rt, key));
+        let turned = seen.windows(2).all(|two| two[0] != two[1]);
+        let stood = seen.windows(2).all(|two| two[0] == two[1]);
+        assert!(if key == "disabled" { stood } else { turned }, "{key}: {seen:?}");
+    }
+}
+
 /// The preferences need a press to be seen, and leave the room to the pages before.
 #[test]
 fn the_preferences_open_and_close() {

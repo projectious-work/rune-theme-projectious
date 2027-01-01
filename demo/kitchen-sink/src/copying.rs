@@ -17,19 +17,23 @@ pub fn page(page: El, k: &Kit) -> El {
     selectable(page, k).selection_group(true)
 }
 
-/// Every text of `el`, with nested selections dissolved into the one around them.
+/// Every text of `el`, with nested selections dissolved into the one around them. Parts that turn or slide under a
+/// dragging pointer, such as a wheel or a row with swipe actions, keep their texts as they are: Rune gives a drag
+/// that starts on selectable text to the selection, and the part would not move.
 pub fn selectable(el: El, k: &Kit) -> El {
-    texts(el, k, false)
+    texts(el, k, false, false)
 }
 
 /// `pressed`: something around takes a press, so its texts keep the arrow instead of the text pointer.
-fn texts(mut el: El, k: &Kit, pressed: bool) -> El {
+/// `dragged`: something around takes a drag, so its texts are not made selectable.
+fn texts(mut el: El, k: &Kit, pressed: bool, dragged: bool) -> El {
     let handlers = el.handlers.get();
     let pressed = pressed || handlers.is_some_and(|h| h.on_press.is_some());
+    let dragged = dragged || handlers.is_some_and(|h| h.claims_drag_axis.is_some());
     let own_cursor = handlers.is_some_and(|h| h.cursor.is_some());
     let children = std::mem::take(&mut el.children);
-    el.children = children.into_iter().map(|child| texts(child, k, pressed)).collect();
-    if el.text.is_some() {
+    el.children = children.into_iter().map(|child| texts(child, k, pressed, dragged)).collect();
+    if el.text.is_some() && !dragged {
         el = el.selectable(true).selection_color(k.selection());
         if pressed && !own_cursor {
             el = el.cursor(Cursor::Default);
