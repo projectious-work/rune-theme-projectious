@@ -12,6 +12,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   run it on macOS, Linux and in the browser.
 - A logo for the project, in the README and on the website: three surfaces for the three
   appearances. The files are in `docs-site/static/logo/`.
+- The wheels of the kitchen sink roll on after a flick, as on a phone: they slow down and come to rest on a row. A
+  press stops them, and with less motion they do not roll.
 
 ### Fixed
 

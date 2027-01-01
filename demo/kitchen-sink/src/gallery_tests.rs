@@ -245,36 +245,72 @@ fn the_sidebar_sets_each_preference() {
     rt.update(move |s, _| assert_eq!(s.preferences, set));
 }
 
+/// The gallery with the page of the wheels.
+fn wheels(preferences: Preferences) -> rune::Runtime<G> {
+    let mut rt = gallery((1280.0, 1400.0), preferences);
+    rt.update(|s, _| explorer::select_story(s, "states--wheel-picker"));
+    draw(&mut rt);
+    rt
+}
+
+fn middle(rt: &rune::Runtime<G>, key: &str) -> (f32, f32) {
+    let [x, y, w, h] = place(rt, key);
+    (x + w / 2.0, y + h / 2.0)
+}
+
+/// The value of a wheel, which is the text in its middle. None while it stands between two rows.
+fn value(rt: &rune::Runtime<G>, key: &str) -> Option<String> {
+    let (x, y) = middle(rt, key);
+    let here = |r: [f32; 4]| (r[0]..=r[0] + r[2]).contains(&x) && (r[1] + r[3] / 2.0 - y).abs() < 0.2;
+    rt.elements().iter().find(|e| here(e.rect) && e.text.is_some())?.text.clone()
+}
+
+/// Draws until nothing asks for a frame any more, as a window does. Returns the seconds that it took.
+fn rest(rt: &mut rune::Runtime<G>) -> f64 {
+    // What a person did arrives with the next frame.
+    rt.frame(1.0 / 60.0);
+    let mut time = 1.0 / 60.0;
+    for _ in 0..400 {
+        let Some(wait) = rt.next_wake() else { return time };
+        let wait = wait.as_secs_f64().max(1.0 / 60.0);
+        rt.frame(wait);
+        time += wait;
+    }
+    panic!("the wheel does not come to rest");
+}
+
+/// Drags a wheel by `travel` points in `frames` frames and lets it go.
+fn flick(rt: &mut rune::Runtime<G>, key: &str, travel: f32, frames: usize) {
+    let (x, y) = middle(rt, key);
+    rt.pointer_move(x, y);
+    rt.pointer_down(x, y);
+    for n in 1..=frames {
+        rt.frame(1.0 / 60.0);
+        rt.pointer_move(x, y + travel * n as f32 / frames as f32);
+    }
+    rt.pointer_up(x, y + travel);
+    rt.frame(1.0 / 60.0);
+}
+
+const WHEELS: [&str; 7] = ["wheel", "focus", "date-year", "date-month", "date-day", "time-hour", "time-minute"];
+
 /// Every wheel turns with the mouse wheel, by dragging and with the keyboard; the disabled one stands still.
 #[test]
 fn the_wheels_turn() {
-    let mut rt = gallery((1280.0, 1400.0), Preferences::new());
-    rt.update(|s, _| explorer::select_story(s, "states--wheel-picker"));
-    draw(&mut rt);
-    // The text in the middle of a wheel is its value.
-    let value = |rt: &rune::Runtime<G>, key: &str| {
-        let ([x, y, w, h], all) = (place(rt, key), rt.elements());
-        let middle = |r: [f32; 4]| (x..x + w).contains(&r[0]) && (r[1] + r[3] / 2.0 - y - h / 2.0).abs() < 2.0;
-        all.iter().find(|e| middle(e.rect) && e.text.is_some()).expect("a value").text.clone()
-    };
-    let wheels = ["wheel", "focus", "date-year", "date-month", "date-day", "time-hour", "time-minute"];
-    for key in wheels.into_iter().chain(["disabled"]) {
-        let [x, y, w, h] = place(&rt, key);
-        let (x, y) = (x + w / 2.0, y + h / 2.0);
+    let mut rt = wheels(Preferences::new());
+    for key in WHEELS.into_iter().chain(["disabled"]) {
+        let (x, y) = middle(&rt, key);
         let mut seen = vec![value(&rt, key)];
         rt.wheel_event(rune::WheelEvent::new(0.0, -40.0).at(x, y));
-        draw(&mut rt);
+        rest(&mut rt);
         seen.push(value(&rt, key));
-        rt.pointer_down(x, y);
-        rt.pointer_move(x, y + 30.0);
-        rt.pointer_move(x, y + 60.0);
-        draw(&mut rt);
-        rt.pointer_up(x, y + 60.0);
-        draw(&mut rt);
+        flick(&mut rt, key, 60.0, 30);
+        rest(&mut rt);
         seen.push(value(&rt, key));
         rt.key(rune::KeyEvent::from(rune::Key::Down));
-        draw(&mut rt);
+        rest(&mut rt);
         seen.push(value(&rt, key));
+        assert!(seen.iter().all(Option::is_some), "{key}: {seen:?}");
         let turned = seen.windows(2).all(|two| two[0] != two[1]);
         let stood = seen.windows(2).all(|two| two[0] == two[1]);
         assert!(if key == "disabled" { stood } else { turned }, "{key}: {seen:?}");
@@ -285,10 +321,8 @@ fn the_wheels_turn() {
 /// value, and passes over the row that cannot be chosen.
 #[test]
 fn a_wheel_left_between_two_rows_settles() {
-    let mut rt = gallery((1280.0, 1400.0), Preferences::new());
-    rt.update(|s, _| explorer::select_story(s, "states--wheel-picker"));
-    draw(&mut rt);
-    for (key, travel, value) in [
+    let mut rt = wheels(Preferences::new());
+    for (key, travel, expected) in [
         ("wheel", 70.0, "4 people"),
         ("focus", 100.0, "6 people"),
         ("date-year", 70.0, "2028"),
@@ -298,22 +332,92 @@ fn a_wheel_left_between_two_rows_settles() {
         ("time-hour", 70.0, "11"),
         ("time-minute", 70.0, "32"),
     ] {
-        let [x, y, w, h] = place(&rt, key);
-        let (x, y) = (x + w / 2.0, y + h / 2.0);
+        let (x, y) = middle(&rt, key);
         for _ in 0..2 {
             rt.wheel_event(rune::WheelEvent::new(0.0, -travel / 2.0).at(x, y).precise(true));
-            rt.frame(0.016);
+            rt.frame(1.0 / 60.0);
         }
-        // Like a window: it draws again only when something asks for it.
-        for _ in 0..20 {
-            let Some(wait) = rt.next_wake() else { break };
-            rt.frame(wait.as_secs_f64().max(0.016));
-        }
-        let all = rt.elements();
-        let middle = |r: [f32; 4]| (r[0]..=r[0] + r[2]).contains(&x) && (r[1] + r[3] / 2.0 - y).abs() < 1.0;
-        let found: Vec<_> = all.iter().filter(|e| middle(e.rect)).filter_map(|e| e.text.as_deref()).collect();
-        assert_eq!(found, [value], "{key}");
+        rest(&mut rt);
+        assert_eq!(value(&rt, key).as_deref(), Some(expected), "{key}");
     }
+}
+
+/// After a flick a wheel rolls on, further after a faster one, and comes to rest on a row that it keeps.
+#[test]
+fn a_flicked_wheel_rolls_on() {
+    let year = |rt: &rune::Runtime<G>| value(rt, "date-year").expect("a row").parse::<i32>().expect("a year");
+    let mut rolled = Vec::new();
+    for travel in [-40.0, -80.0, -120.0] {
+        let mut rt = wheels(Preferences::new());
+        flick(&mut rt, "date-year", travel, 5);
+        let time = rest(&mut rt);
+        rolled.push((time, year(&rt) - 2026));
+        // The value is the one that the wheel shows: the next step starts from it.
+        rt.key(rune::KeyEvent::from(rune::Key::Down));
+        rest(&mut rt);
+        assert_eq!(year(&rt) - 2026, rolled.last().expect("a result").1 + 1);
+    }
+    assert!(rolled.windows(2).all(|two| two[0].0 < two[1].0 && two[0].1 < two[1].1), "{rolled:?}");
+    assert!(rolled[2].0 > 1.0 && rolled[2].1 > 10, "{rolled:?}");
+
+    // All the others roll too, and the short ones stop at their end.
+    let mut rt = wheels(Preferences::new());
+    for (key, end) in [("wheel", Some("6 people")), ("focus", Some("6 people"))]
+        .into_iter()
+        .chain(WHEELS[3..].iter().map(|key| (*key, None)))
+    {
+        let before = value(&rt, key);
+        flick(&mut rt, key, -120.0, 5);
+        rest(&mut rt);
+        let after = value(&rt, key);
+        assert!(after.is_some() && after != before, "{key}: {after:?}");
+        assert!(end.is_none() || after.as_deref() == end, "{key}: {after:?}");
+    }
+}
+
+/// Two wheels roll at the same time, and both keep what they show.
+#[test]
+fn two_wheels_roll_at_once() {
+    let mut rt = wheels(Preferences::new());
+    flick(&mut rt, "date-year", -120.0, 5);
+    flick(&mut rt, "date-month", -60.0, 5);
+    rest(&mut rt);
+    let date = [value(&rt, "date-year"), value(&rt, "date-month")];
+    assert!(date[0].as_deref().is_some_and(|year| year > "2036") && date[1].is_some(), "{date:?}");
+    flick(&mut rt, "date-day", -60.0, 5);
+    rest(&mut rt);
+    assert_eq!([value(&rt, "date-year"), value(&rt, "date-month")], date);
+}
+
+/// A press stops a wheel that rolls.
+#[test]
+fn a_press_stops_a_rolling_wheel() {
+    let rolled = |press: bool| {
+        let mut rt = wheels(Preferences::new());
+        flick(&mut rt, "date-year", -120.0, 5);
+        for _ in 0..6 {
+            rt.frame(1.0 / 60.0);
+        }
+        let (x, y) = middle(&rt, "date-year");
+        if press {
+            rt.pointer_down(x, y);
+            rt.frame(1.0 / 60.0);
+            rt.pointer_up(x, y);
+        }
+        rest(&mut rt);
+        value(&rt, "date-year").expect("a row").parse::<i32>().expect("a year")
+    };
+    let (free, stopped) = (rolled(false), rolled(true));
+    assert!(stopped > 2026 && stopped + 5 < free, "{stopped}, {free}");
+}
+
+/// With less motion the wheel is at its new row at once.
+#[test]
+fn a_wheel_does_not_roll_with_less_motion() {
+    let mut rt = wheels(with(|p| p.reduced_motion = Some(true)));
+    flick(&mut rt, "date-year", -120.0, 5);
+    let time = rest(&mut rt);
+    assert!(time < 0.4 && value(&rt, "date-year").is_some_and(|year| year != "2026"), "{time}");
 }
 
 /// The preferences need a press to be seen, and leave the room to the pages before.
