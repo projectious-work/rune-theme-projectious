@@ -19,6 +19,7 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   compile for it, is left out there.
 - In the browser, the kitchen sink draws its Mermaid diagrams instead of showing their source text, and colours source
   code without waiting for a click.
+- The wheels to pick a value, a date and a time turn in the kitchen sink. They stood still before.
 
 ## [1.0.0] - 2026-12-31
 
