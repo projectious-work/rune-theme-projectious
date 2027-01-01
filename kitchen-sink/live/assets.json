@@ -43,8 +43,8 @@
     {
       "path": "app_bg.wasm",
       "kind": "entry",
-      "bytes": 29548194,
-      "sha256": "4fd66d688ca00414416bf3615f3d5bfaef00127fd0f27c80dcd99a65bc323bc8"
+      "bytes": 29550988,
+      "sha256": "8d84adbb4a7e99f54cb876a6bf39d80d9e49b03a5dd1a7f4517c5e5b868f7c65"
     },
     {
       "path": "highlights.522209e3b153.wasm",
